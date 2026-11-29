@@ -37,6 +37,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      # check-site.mjs reads the redirects from next.config.mjs, which imports
+      # next-intl and the kit, so the packages have to be there.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check the site
         id: check
         run: |
