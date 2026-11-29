@@ -112,6 +112,16 @@ describe('the partners in data/partners.ts', () => {
       .filter((path) => !existsSync(join(root, 'public', path)))
     expect(missing).toEqual([])
   })
+
+  it('send a former partner\'s profile to the list, and keep none of their pictures', async () => {
+    const { default: config } = await import('../next.config.mjs')
+    const redirects = (await config.redirects?.()) ?? []
+    for (const slug of ['cwgaming32']) {
+      expect(partners.map((partner) => partner.slug)).not.toContain(slug)
+      expect(redirects).toContainEqual({ source: `/partners/${slug}`, destination: '/partners', permanent: true })
+      expect(existsSync(join(root, 'public', 'partners', slug))).toBe(false)
+    }
+  })
 })
 
 describe('the partner checks', () => {
