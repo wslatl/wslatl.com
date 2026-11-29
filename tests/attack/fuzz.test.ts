@@ -322,7 +322,9 @@ describe('fuzzing the public routes', () => {
     // The one redirect the proxy makes: an address that cannot be decoded,
     // after the HTTPS and method rules, to our 404 page in its language on
     // this site (brokenAddress in proxy.ts), a path of the site's own.
-    const brokenTarget = new RegExp(`^${origin}/(?:(?:${[...locales.filter((locale) => locale !== defaultLocale), 'admin'].join('|')})/)?broken-address$`)
+    // origin escaped, so its dots match only dots.
+    const site = origin.replaceAll(/[.*+?^${}()|[\]\\/]/g, String.raw`\$&`)
+    const brokenTarget = new RegExp(`^${site}/(?:(?:${[...locales.filter((locale) => locale !== defaultLocale), 'admin'].join('|')})/)?broken-address$`)
     for (let i = 0; i < 2000; i++) {
       const path = `/${text(30)}`.replace(/[#?]/g, '')
       const method = pick(methods)
