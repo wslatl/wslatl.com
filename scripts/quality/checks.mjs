@@ -1,0 +1,74 @@
+// The browser checks, driven by the app's page list (quality.config.mjs).
+// Playwright runs this file once for every browser and width in
+// playwright.config.mjs.
+//
+//   Every project:  each key page loads, fits the width (no horizontal
+//                   scroll) and logs no console error or uncaught exception.
+//   "@axe" tests:   Chromium only, once per colour scheme: no serious or
+//                   critical WCAG 2.1 A or AA violation. Moderate and minor
+//                   ones are listed in the report and do not fail the run.
+import { AxeBuilder } from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+import { AXE_FAILING_IMPACTS, AXE_TAGS, COLOR_SCHEMES, loadQuality } from './config.mjs'
+
+const { pages } = await loadQuality()
+
+/**
+ * Waits for the web fonts, so text is measured and contrast is judged as it
+ * ends up, not in the fallback font.
+ * @param {import('@playwright/test').Page} page
+ */
+async function settle(page) {
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+}
+
+for (const { path, status } of pages) {
+  test(`${path} loads, fits the width and logs no error`, async ({ page }, testInfo) => {
+    /** @type {string[]} */
+    const problems = []
+    page.on('console', (message) => {
+      if (message.type() === 'error') problems.push(`console error: ${message.text()}`)
+    })
+    page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`))
+
+    const response = await page.goto(path, { waitUntil: 'load' })
+    expect(response?.status(), `${path} should answer ${status}`).toBe(status)
+    await settle(page)
+
+    const { content, window } = await page.evaluate(() => ({
+      content: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+      window: document.documentElement.clientWidth,
+    }))
+    expect(content, `${path} is ${content}px wide in a ${window}px window: a horizontal scroll bar`).toBeLessThanOrEqual(window)
+    expect(problems, `${path} logged errors`).toEqual([])
+
+    // For the people who review UI changes: a full-page picture of each, in the report.
+    if (process.env.CI) await testInfo.attach('screenshot', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' })
+  })
+}
+
+for (const colorScheme of COLOR_SCHEMES) {
+  test.describe(`axe, ${colorScheme} colour scheme`, { tag: '@axe' }, () => {
+    test.use({ colorScheme: /** @type {'dark' | 'light'} */ (colorScheme) })
+
+    for (const { path, status } of pages) {
+      test(`${path} has no serious or critical violation`, async ({ page, browserName }, testInfo) => {
+        test.skip(browserName !== 'chromium', 'axe runs in Chromium; the other engines are for layout and errors')
+
+        const response = await page.goto(path, { waitUntil: 'load' })
+        expect(response?.status(), `${path} should answer ${status}`).toBe(status)
+        await settle(page)
+
+        const { violations } = await new AxeBuilder({ page }).withTags([...AXE_TAGS]).analyze()
+        const failing = violations.filter((violation) => AXE_FAILING_IMPACTS.some((impact) => impact === violation.impact))
+        const minor = violations.filter((violation) => !failing.includes(violation))
+        if (minor.length > 0) {
+          testInfo.annotations.push({ type: 'axe, not failing', description: minor.map((v) => `${v.id} (${v.impact}, ${v.nodes.length})`).join(', ') })
+        }
+
+        const detail = failing.map((violation) => `${violation.id} (${violation.impact}): ${violation.help}\n    ${violation.nodes.map((node) => node.target.join(' ')).join('\n    ')}`)
+        expect(detail, `${path} in the ${colorScheme} scheme`).toEqual([])
+      })
+    }
+  })
+}

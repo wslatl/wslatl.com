@@ -46,3 +46,7 @@ lighthouse-reports/
 # Local archives
 *.rar
 *.zip
+
+# quality gate (scripts/quality/): Playwright's report and results
+quality-report/
+test-results/
