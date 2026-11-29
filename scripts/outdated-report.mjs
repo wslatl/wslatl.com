@@ -14,8 +14,16 @@ import { appendFileSync } from 'node:fs'
  * ignore list in .github/dependabot.yml.
  */
 const heldMajors = {
-  eslint: 'Stays on 9 until eslint-plugin-react supports ESLint 10.',
+  eslint: 'Moves with the kit, which sets the lint versions (platform/versions.json).',
   '@types/node': 'Follows the Node.js version in .nvmrc.',
+}
+
+/**
+ * Pinned by the kit to one exact version, whatever npm calls the latest.
+ * Keep this in step with the ignore list in .github/dependabot.yml.
+ */
+const kitPinned = {
+  '@typescript/native': 'A TypeScript 7 dev build, the one typescript-eslint accepts. The kit moves it (platform/versions.json).',
 }
 
 function npmJson(args) {
@@ -43,6 +51,10 @@ for (const [name, info] of Object.entries(npmJson(['outdated', '--json', '--long
   const use = info.type === 'dependencies' ? 'site' : 'tooling'
   if (!info.current) {
     take.push({ name, from: 'not installed', to: info.wanted, kind: 'missing', use })
+    continue
+  }
+  if (kitPinned[name]) {
+    held.push({ name, current: info.current, latest: info.latest, reason: kitPinned[name] })
     continue
   }
   const reason = heldMajors[name]
