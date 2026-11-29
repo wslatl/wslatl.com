@@ -28,6 +28,10 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: '@types/node'
         update-types: [version-update:semver-major]
+      # TypeScript 7 dev builds publish daily. The kit pins the one every app
+      # uses (platform/versions.json) and moves it at most weekly; another one
+      # here breaks npm ci on the servers (platform/README.md, "ESLint").
+      - dependency-name: '@typescript/native'
 
   # Every action is pinned to a full commit with its version in a comment
   # beside it. Dependabot moves both together, all in one pull request, with
