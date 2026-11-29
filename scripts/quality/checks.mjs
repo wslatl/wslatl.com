@@ -41,6 +41,7 @@ for (const { path, status } of pages) {
       // failure names what to fix rather than only how wide the page is.
       const past = [...document.body.querySelectorAll('*')].filter((element) => element.getBoundingClientRect().right > width + 1)
       const outermost = past.filter((element) => !past.includes(/** @type {Element} */ (element.parentElement)))
+      // oxlint-disable-next-line unicorn/consistent-function-scoping -- it runs in the page, where nothing from this file exists
       const name = (/** @type {Element} */ element) =>
         `<${element.tagName.toLowerCase()}${element.id ? ` id="${element.id}"` : ''}${element.getAttribute('class') ? ` class="${String(element.getAttribute('class')).slice(0, 80)}"` : ''}> ${Math.round(element.getBoundingClientRect().right)}px`
       return {
