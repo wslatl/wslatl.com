@@ -90,6 +90,8 @@ export async function startSite(env: Record<string, string> = {}): Promise<Site>
  */
 export function raw(base: string, method: string, path: string, headers: Record<string, string> = {}): Promise<{ status: number; headers: Record<string, string | string[] | undefined>; body: string }> {
   const { hostname, port } = new URL(base)
+  // Only ever the build these tests started, never a host read from elsewhere.
+  if (hostname !== 'localhost' && hostname !== '127.0.0.1') throw new Error(`raw() sends only to the local test server, not ${hostname}`)
   return new Promise((resolve, reject) => {
     const request = httpRequest({ hostname, port, method, path, headers, timeout: 20_000 }, (response) => {
       const chunks: Buffer[] = []
