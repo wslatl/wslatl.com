@@ -3,6 +3,8 @@
  * @typedef {object} Floors
  * @property {string} node the Node major every app runs, such as "22"
  * @property {string[]} [requires] packages the kit's own code imports, which every app must list in its dependencies
+ * @property {string[]} [requiresDev] packages every app needs for its checks (the lint set), in "dependencies" or "devDependencies"
+ * @property {string[]} [forbidden] packages an app must not list at all, because they are what the kit replaced
  * @property {Record<string, string>} packages the lowest version allowed for each shared package
  * @typedef {object} PackageJson
  * @property {Record<string, string>} [dependencies]
@@ -50,6 +52,12 @@ export function versionProblems(floors, pkg, nvmrc) {
         ? `The kit's code imports ${name}, so the app needs it in "dependencies".`
         : `The kit's code imports ${name} at run time, so move it from "devDependencies" to "dependencies".`,
     )
+  }
+  for (const name of floors.requiresDev ?? []) {
+    if (declared[name] === undefined) problems.push(`The kit's lint needs ${name}, so the app needs it in "devDependencies".`)
+  }
+  for (const name of floors.forbidden ?? []) {
+    if (declared[name] !== undefined) problems.push(`${name} is replaced by the kit's platform/eslint.mjs. Remove it from package.json.`)
   }
   for (const [name, floor] of Object.entries(floors.packages)) {
     const range = declared[name]
