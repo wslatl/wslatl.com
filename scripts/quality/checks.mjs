@@ -27,7 +27,7 @@ for (const { path, status } of pages) {
     /** @type {string[]} */
     const problems = []
     page.on('console', (message) => {
-      if (message.type() === 'error') problems.push(`console error: ${message.text()}`)
+      if (message.type() === 'error') problems.push(`console error: ${message.text()} ${message.location().url}`.trim())
     })
     page.on('pageerror', (error) => problems.push(`uncaught: ${error.message}`))
 
