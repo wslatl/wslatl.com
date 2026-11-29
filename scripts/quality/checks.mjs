@@ -35,11 +35,21 @@ for (const { path, status } of pages) {
     expect(response?.status(), `${path} should answer ${status}`).toBe(status)
     await settle(page)
 
-    const { content, window } = await page.evaluate(() => ({
-      content: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
-      window: document.documentElement.clientWidth,
-    }))
-    expect(content, `${path} is ${content}px wide in a ${window}px window: a horizontal scroll bar`).toBeLessThanOrEqual(window)
+    const { content, window, wide } = await page.evaluate(() => {
+      const width = document.documentElement.clientWidth
+      // The outermost elements whose right edge passes the window, so a
+      // failure names what to fix rather than only how wide the page is.
+      const past = [...document.body.querySelectorAll('*')].filter((element) => element.getBoundingClientRect().right > width + 1)
+      const outermost = past.filter((element) => !past.includes(/** @type {Element} */ (element.parentElement)))
+      const name = (/** @type {Element} */ element) =>
+        `<${element.tagName.toLowerCase()}${element.id ? ` id="${element.id}"` : ''}${element.getAttribute('class') ? ` class="${String(element.getAttribute('class')).slice(0, 80)}"` : ''}> ${Math.round(element.getBoundingClientRect().right)}px`
+      return {
+        content: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+        window: width,
+        wide: outermost.slice(0, 5).map(name),
+      }
+    })
+    expect(content, `${path} is ${content}px wide in a ${window}px window: a horizontal scroll bar. Past the edge: ${wide.join(', ') || 'nothing measurable'}`).toBeLessThanOrEqual(window)
     expect(problems, `${path} logged errors`).toEqual([])
 
     // For the people who review UI changes: a full-page picture of each, in the report.

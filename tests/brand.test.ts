@@ -430,8 +430,8 @@ describe('the brand kit in search results and the footer', () => {
     expect(messagesFor('en').footer.links.brandKit).toBe('Brand kit')
   })
 
-  it('is on the Lighthouse run, which holds its pages to the byte budget', () => {
-    const run = JSON.parse(readFileSync(join(root, 'lighthouserc.json'), 'utf8'))
-    expect(run.ci.collect.url).toContain('http://localhost:3100/brand')
+  it('is on the quality gate, which holds its pages to the byte budget', async () => {
+    const { default: quality } = await import('../quality.config.mjs')
+    expect(quality.pages).toContain('/brand')
   })
 })

@@ -29,7 +29,7 @@ describe('house style', () => {
           'next.config.mjs',
           'eslint.config.mjs',
           'vitest.config.mts',
-          'lighthouserc.json',
+          'quality.config.mjs',
           'lychee.toml',
         ].map((f) => join(root, f)),
       )
