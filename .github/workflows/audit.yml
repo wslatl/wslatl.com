@@ -5,9 +5,9 @@ name: Security audit
 on:
   push:
     branches: [main]
-    paths: [package.json, package-lock.json]
+    paths: [package.json, package-lock.json, platform/tools/audit-signatures.mjs, .github/workflows/audit.yml]
   pull_request:
-    paths: [package.json, package-lock.json]
+    paths: [package.json, package-lock.json, platform/tools/audit-signatures.mjs, .github/workflows/audit.yml]
   schedule:
     - cron: '30 11 * * *'
   workflow_dispatch:
@@ -34,7 +34,9 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Registry signatures and provenance
-        run: npm audit signatures
+        # Retried: the registry sometimes answers a runner badly for one
+        # package, and the same lockfile verifies on the next try.
+        run: node platform/tools/audit-signatures.mjs
       # The site's own dependencies run on the server, so any advisory counts.
       - name: Vulnerabilities in what the site runs
         run: npm audit --omit=dev --audit-level=moderate
