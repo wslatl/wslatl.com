@@ -20,13 +20,62 @@ const UNDRAWABLE = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200b-\u200f\u202a-
  */
 export function clean(value: unknown): string {
   if (typeof value !== 'string') return ''
+  return cleanInline(value).trim()
+}
+
+/**
+ * The dashes and dots the brand never writes, each with at most one space
+ * on either side. White space is made single spaces before these run, so
+ * each looks at one character beside the mark and the time they take
+ * grows with the length of the words, however long a run of white space
+ * a customer typed (a pattern with \s* on both sides takes time in the
+ * square of it).
+ */
+const DASH = / ?[\u2012-\u2015] ?/g
+const MINUS = /\u2212/g
+const DOT = / ?[\u00b7\u2219\u22c5\u30fb] ?/g
+
+/**
+ * Like clean, for one run of words inside a paragraph: the space at either
+ * end is kept, so 'Write to us at ', a link and '.' join up as written. A
+ * finite number is written as it is, for an amount or a count.
+ */
+export function cleanInline(value: unknown): string {
+  if (typeof value === 'number') return Number.isFinite(value) ? String(value) : ''
+  if (typeof value !== 'string') return ''
   return value
     .replace(UNDRAWABLE, '')
-    .replace(/\s*[\u2012-\u2015]\s*/g, ' - ')
-    .replace(/\u2212/g, '-')
-    .replace(/\s*[\u00b7\u2219\u22c5\u30fb]\s*/g, ', ')
     .replace(/\s+/g, ' ')
+    .replace(DASH, ' - ')
+    .replace(MINUS, '-')
+    .replace(DOT, ', ')
+    .replace(/ {2,}/g, ' ')
+}
+
+/**
+ * Like clean, for stored wording an admin typed: the line breaks are kept,
+ * as plain new lines, so blank lines can split it into paragraphs. Every
+ * other run of white space becomes one space, and each line is trimmed.
+ */
+export function cleanLines(value: unknown): string {
+  if (typeof value !== 'string') return ''
+  return value
+    .replace(/\r\n?/g, '\n')
+    .replace(UNDRAWABLE, '')
+    .replace(/[^\S\n]+/g, ' ')
+    .replace(DASH, ' - ')
+    .replace(MINUS, '-')
+    .replace(DOT, ', ')
+    .replace(/ {2,}/g, ' ')
+    .replace(/ *\n */g, '\n')
     .trim()
+}
+
+const EMAIL_ADDRESS = /^[A-Za-z0-9._%+-]{1,64}@(?=.{1,253}$)[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/
+
+/** True for a plain email address, such as support@wslatl.com, with nothing in it a link or a header could trip on. */
+export function isEmailAddress(value: unknown): value is string {
+  return typeof value === 'string' && EMAIL_ADDRESS.test(value)
 }
 
 /** Escapes a text for HTML, both between tags and inside a quoted attribute. */
@@ -80,5 +129,9 @@ export function safeUrl(value: unknown, what: string, allowed: readonly string[]
   return url.href
 }
 
+/** What renderEmail has always taken for a link. */
 export const LINK_PROTOCOLS = ['https:', 'http:', 'mailto:'] as const
+/** What renderEmail has always taken for a picture. */
 export const IMAGE_PROTOCOLS = ['https:', 'http:', 'cid:'] as const
+/** What the frame and the parts take, for links and pictures alike: web addresses only. */
+export const WEB_PROTOCOLS = ['https:', 'http:'] as const
