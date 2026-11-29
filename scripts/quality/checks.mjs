@@ -67,7 +67,7 @@ for (const { path, status } of pages) {
         content: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
         window: width,
         wide: outermost.slice(0, 5).map(name),
-        spill: spilling.slice(0, 5).map((element) => { const chain = []; for (let up = /** @type {Element | null} */ (element); up && up !== document.body && chain.length < 6; up = up.parentElement) { const cs = getComputedStyle(up); chain.push(`${up.tagName.toLowerCase()}[${cs.display} w${Math.round(up.getBoundingClientRect().width)} minw=${cs.minWidth} ct=${cs.containerType}]`) } return `${name(element)} chain ${chain.join(' < ')}` }),
+        spill: spilling.slice(0, 5).map((element) => `${name(element)} in a box ending at ${Math.round(element.parentElement?.getBoundingClientRect().right ?? 0)}px`),
       }
     })
     expect.soft(spill, `${path}: a picture or table is wider than its box`).toEqual([])
@@ -75,7 +75,12 @@ for (const { path, status } of pages) {
     expect(problems, `${path} logged errors`).toEqual([])
 
     // For the people who review UI changes: a full-page picture of each, in the report.
-    if (process.env.CI) await testInfo.attach('screenshot', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' })
+    // WebKit refuses a picture taller than 32767px, which a long page (a legal text) is on a phone: keep the top of it.
+    if (process.env.CI) {
+      const height = await page.evaluate(() => document.documentElement.scrollHeight)
+      const clip = { x: 0, y: 0, width: page.viewportSize()?.width ?? 1280, height: Math.min(height, 30_000) }
+      await testInfo.attach('screenshot', { body: await page.screenshot({ fullPage: true, clip }), contentType: 'image/png' })
+    }
   })
 }
 
