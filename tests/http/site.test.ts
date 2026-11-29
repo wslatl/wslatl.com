@@ -358,11 +358,14 @@ describe('a made-up game, document or partner', () => {
     const server = join(root, '.next', 'server')
     const before = new Set(filesUnder(server))
     for (const list of ['/games', '/es/games', '/legal', '/fr/legal', '/partners', '/de/partners']) {
+      // The 404's title is in the address's own language.
+      const lang = /^\/(es|fr|de|pt)\//.exec(list)?.[1] ?? 'en'
+      const messages = JSON.parse(readFileSync(join(root, 'messages', `${lang}.json`), 'utf8'))
       for (let i = 0; i < 3; i++) {
         const path = `${list}/no-such-${randomBytes(6).toString('hex')}`
         const response = await ask(path)
         expect(response.status, path).toBe(404)
-        expect(await response.text(), path).toContain('<title>Page not found | WSLATL</title>')
+        expect(await response.text(), path).toContain(`<title>${messages.notFound.metaTitle} | WSLATL</title>`)
       }
     }
     // A real one is still served, from what the build made.
