@@ -23,6 +23,10 @@ export default [
       parserOptions: { ecmaFeatures: { jsx: true }, sourceType: 'module' },
     },
   },
+  // TypeScript's own rules (no any, no @ts-ignore, no require and the rest),
+  // which eslint-config-next/typescript used to bring. Before oxlint's list,
+  // so a rule oxlint already runs is switched off here.
+  ...tseslint.configs.recommended,
   // The recommended set holds the React Compiler rules.
   reactHooks.configs.flat.recommended,
   {

@@ -1,6 +1,6 @@
 {
-  "version": "v0.3.2",
-  "commit": "538482cbab23339ba1b810084deb7da4d65b77eb",
+  "version": "v0.3.3",
+  "commit": "a606902b40479735508bb69572ae8160ce9f9e2c",
   "files": {
     "platform/README.md": {
       "sha256": "e599266cf20ffc817c8bda54f3c04867b60c83672be522d454df6cb7b6c9a36e"
@@ -303,7 +303,7 @@
       "sha256": "cf80c2f622130a78c67a938bc6fe687f1ad3304203300c1919134c873ffb0302"
     },
     "platform/eslint.mjs": {
-      "sha256": "3aa0cbc2cccb8986daeb7a9b71d6fcf9cc9d30abedda8730defd518c7cc1c5ff"
+      "sha256": "18d274b790754fc0c1e5f16a680d16f7b44241c7c9cbda5184d8e697d2dd68f2"
     },
     "platform/fonts.ts": {
       "sha256": "b8c2b525457738f8f17a0338562273a9f49acf6d41413cb59152471b3935afb3"
@@ -389,6 +389,9 @@
     "platform/styles/tokens.css": {
       "sha256": "b7a8acd514e62518009c919a1b68ffd9156ce002a8b8935cd7157fe27e474883"
     },
+    "platform/tools/audit-signatures.mjs": {
+      "sha256": "51e060fd30c80ab3c199e75175e7521acb3e8882922dc6ba971f09d3a68770a1"
+    },
     "platform/tools/check.mjs": {
       "sha256": "50f6cd3d2bf93bd0fd9327efe25f7ca2dcddd9e0987802525b226a3c848aba37"
     },
@@ -405,10 +408,10 @@
       "sha256": "ce213162f878f2d14e6808e6e7511f7e3efc1eabd2ff29e9bf1df0871c2db0b8"
     },
     "platform/tools/versions.mjs": {
-      "sha256": "15b4710579d7cb98be08767d4fe7e67a8ab13935317eead121b8745ba962bba9"
+      "sha256": "87156270dacfe4b54625ca38bc79887e5aa1e676e3fbd6ad73f94713de14851e"
     },
     "platform/versions.json": {
-      "sha256": "49a606e0e5d6aa0bb6ae713254c3db879b0636456c9bb6997dc123ae0349a2ef"
+      "sha256": "75c0267d249c3400eddd1e15e6df6d1f30d6000ed308512d97bbd13befd5d180"
     },
     "scripts/serve.mjs": {
       "sha256": "22dd6fb41679965aeef2bef8f43ca696d6650ca4a1bac2f6f8f32beabc447680"
