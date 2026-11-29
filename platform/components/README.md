@@ -32,7 +32,7 @@ The shared look: the pieces every WSLATL app uses, so the four apps read as one.
    }
    ```
 
-3. **Components.** Import from `../platform/components` (or from a single file in it). Only `SiteHeader`, `CopyButton` and `useCopyText` run in the browser; everything else renders on the server.
+3. **Components.** Import from `../platform/components` (or from a single file in it). Only the scripts that render nothing (`HeaderBehavior`, `CopyBehavior`), `useCopyText` and `LanguagePicker` (from `../i18n`) run in the browser; everything else, `SiteHeader` and `CopyButton` included, renders on the server.
 
 The mark files are in `platform/assets/brand/`. They are the brand kit's own PNGs, as shipped, and `Logo` imports them, so the app copies nothing into `public/`.
 
@@ -40,7 +40,7 @@ The mark files are in `platform/assets/brand/`. They are the brand kit's own PNG
 
 All text below is an example. The app passes its own, in the page's language.
 
-**Button** takes `variant` (`default`, `outline`, `ghost`), `size` (`default`, `sm`, `lg`, `icon-sm`) and `asChild`. An icon-only button needs an `aria-label`.
+**Button** takes `variant` (`default`, `outline`, `ghost`), `size` (`default`, `sm`, `lg`, `icon-sm`) and `asChild`. An icon-only button needs an `aria-label`. A Client Component that cannot afford `Button` (it brings class merging, variants and Slot with it, to every page the component is on) takes the same look from `buttonClass(variant, size)` in `button-styles.ts`, which is plain strings; an error boundary in the layout is the usual case.
 
 ```tsx
 <Button asChild size="lg">
@@ -48,7 +48,9 @@ All text below is an example. The app passes its own, in the page's language.
 </Button>
 ```
 
-**SiteHeader** shows the mark (32px, the same everywhere) and the app's `appName` in small text beside it on the smaller apps. `nav` fills the bar and the mobile menu; `actions` is the right-hand area; `mobileFooter` goes under the links in the menu; `switcher` is the small Website, Guides, Status menu with addresses from the app. Give `localePrefixes` if the app puts the language in the path, and `languages` for the language picker (`../i18n/README.md`), which then sits in the bar from 40rem up, before `actions`, and at the end of the mobile menu below that. The kit's own words for every label here, in five languages, are under `platform.header` in the app's messages.
+**SiteHeader** shows the mark (32px, the same everywhere) and the app's `appName` in small text beside it on the smaller apps. `nav` fills the bar and the mobile menu; `actions` is the right-hand area; `mobileFooter` goes under the links in the menu (a tap on any link in the menu closes it; a function gets the close callback, which only a Client Component can pass); `switcher` is the small Website, Guides, Status menu with addresses from the app. Give `localePrefixes` if the app puts the language in the path, and `languages` for the language picker (`../i18n/README.md`), which then sits in the bar from 40rem up, before `actions`, and at the end of the mobile menu below that. The kit's own words for every label here, in five languages, are under `platform.header` in the app's messages.
+
+The header is a Server Component, so none of the code that builds its class names (class merging, button variants, icons) reaches the browser. Its one script is `HeaderBehavior`, which imports none of those: it marks the current page (`aria-current="page"`, from the router, on the links the server tagged `data-nav-link`), closes the menu after a navigation, a tap on a link or a Tab out of it, and handles Escape and a move of focus out of any `<details data-header-menu>` in the bar. Put that attribute on a menu of your own in `actions` (a Login menu, say) to get the same without a script of your own. Without script the menu still opens and closes and every link works; only the current-page mark waits, unless the app passes `currentPath`, which the server then marks itself. Keep what you pass as `actions` free of class merging and a variants library if it is a Client Component, or it ships to every page.
 
 ```tsx
 <SiteHeader
@@ -100,7 +102,7 @@ All text below is an example. The app passes its own, in the page's language.
 </PageStart>
 ```
 
-**BannerCard** is the one card shape: a 3:1 banner, a round picture overlapping it, the name, one line, and the thing to do. `headingLevel` is `3` where the cards sit under a section's own heading. `meta` sits under the line (icon links) and `actions` at the bottom. `featured` needs `featuredLabel`. Without pictures it shows a plain banner and the initials. When the name is in another language than the page, such as an English guide title on a Spanish page, pass `titleLang` so the heading is marked as that language. `bannerFit` is `cover` by default, which fills the 3:1 box and crops what spills over; pass `contain` for a picture that must show whole, such as a 16:9 logo on a transparent background, which is then centred on the card's colour.
+**BannerCard** is the one card shape: a 3:1 banner, a round picture overlapping it, the name, one line, and the thing to do. `headingLevel` is `3` where the cards sit under a section's own heading. `meta` sits under the line (icon links) and `actions` at the bottom. `featured` needs `featuredLabel`. Without pictures it shows a plain banner and the initials. When the name is in another language than the page, such as an English guide title on a Spanish page, pass `titleLang` so the heading is marked as that language. `bannerPreload` loads the banner at once, at high priority, and belongs on the first card of a page, whose banner is usually the largest thing on the first screen; every other card keeps the lazy default. `bannerFit` is `cover` by default, which fills the 3:1 box and crops what spills over; pass `contain` for a picture that must show whole, such as a 16:9 logo on a transparent background, which is then centred on the card's colour.
 
 ```tsx
 <BannerCard
@@ -129,7 +131,7 @@ All text below is an example. The app passes its own, in the page's language.
 <StatusBadge tone="success">Operational</StatusBadge>
 ```
 
-**CopyButton** shows a value as selectable text with a Copy button. `labels` has the three words, `size` is `sm` or `lg`.
+**CopyButton** shows a value as selectable text with a Copy button. `labels` has the three words, `size` is `sm` or `lg`. It is server markup with one small script for the whole page (`CopyBehavior`, which it includes), so a page with fifty of them ships no more than a page with one.
 
 ```tsx
 <CopyButton value="NXTLYFE10" labels={{ copy: 'Copy', copied: 'Copied', copyFailed: 'Could not copy, select it by hand' }} />

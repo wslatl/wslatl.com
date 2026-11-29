@@ -1,9 +1,6 @@
-'use client'
-
-import { useRef } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { Button } from './button'
-import { useCopyText } from './use-copy-text'
+import { CopyBehavior } from './copy-behavior'
 import { cn } from '../lib/cn'
 
 export interface CopyButtonLabels {
@@ -35,20 +32,24 @@ function largeTextSize(length: number): string {
  * without JavaScript; the button only saves the reader the selecting. Screen
  * readers hear "Copied" from a status message, and the button keeps its
  * width while its label changes, so nothing around it moves.
+ *
+ * A Server Component: the button is markup, and "Copied" is a `data-copied`
+ * mark on the wrapper that the classes below read, so the page ships no
+ * button code for it. CopyBehavior, one small script however many buttons the
+ * page has, makes them work.
  */
 export function CopyButton({ value, labels, size = 'sm', className }: CopyButtonProps) {
-  const valueRef = useRef<HTMLElement>(null)
-  // Without a clipboard the value itself is selected, so the reader can copy it.
-  const { state, copy } = useCopyText(valueRef)
-
-  const copied = state === 'copied'
-
   return (
     // When the value and the button do not fit on one line, the button moves
     // under the value rather than the value breaking in the middle.
-    <div className={cn('flex min-w-0 flex-wrap items-center gap-2', className)}>
+    <div
+      data-copy-button=""
+      data-copied-label={labels.copied}
+      data-failed-label={labels.copyFailed}
+      className={cn('group/copy flex min-w-0 flex-wrap items-center gap-2', className)}
+    >
       <code
-        ref={valueRef}
+        data-copy-value=""
         translate="no"
         className={cn(
           'min-w-0 font-mono font-semibold tracking-wider break-all text-foreground select-all',
@@ -61,28 +62,28 @@ export function CopyButton({ value, labels, size = 'sm', className }: CopyButton
         type="button"
         variant="outline"
         size={size === 'lg' ? 'default' : 'sm'}
-        onClick={() => copy(value)}
+        data-copy=""
         className="ml-auto shrink-0"
       >
-        {copied ? <Check aria-hidden="true" className="text-link" /> : <Copy aria-hidden="true" />}
+        <Copy aria-hidden="true" className="group-data-[copied]/copy:hidden" />
+        <Check aria-hidden="true" className="hidden text-link group-data-[copied]/copy:block" />
         {/* Both words take the same cell, so the button is as wide as the
             longer one in every language. "Copy" stays readable to screen
             readers (opacity, not visibility), so the button's name never
             changes under them; the status message below says "Copied". */}
         <span className="grid">
-          <span className={cn('col-start-1 row-start-1', copied && 'opacity-0')}>
+          <span className="col-start-1 row-start-1 group-data-[copied]/copy:opacity-0">
             {labels.copy}
             <span className="sr-only"> {value}</span>
           </span>
-          <span aria-hidden="true" className={cn('col-start-1 row-start-1', !copied && 'opacity-0')}>
+          <span aria-hidden="true" className="col-start-1 row-start-1 opacity-0 group-data-[copied]/copy:opacity-100">
             {labels.copied}
           </span>
         </span>
       </Button>
       {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an explicit status role is announced more reliably across screen readers than <output>'s implicit one */}
-      <p role="status" className="sr-only">
-        {state === 'copied' ? labels.copied : state === 'failed' ? labels.copyFailed : ''}
-      </p>
+      <p role="status" data-copy-status="" className="sr-only" />
+      <CopyBehavior />
     </div>
   )
 }

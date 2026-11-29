@@ -1,5 +1,6 @@
 export { BannerCard, initialsOf, type BannerCardProps } from './banner-card'
 export { Button, buttonVariants } from './button'
+export { buttonClass } from './button-styles'
 export { CopyButton, type CopyButtonLabels, type CopyButtonProps } from './copy-button'
 export { ErrorPage, errorLinkClassName, type ErrorDestination, type ErrorPageProps } from './error-page'
 export { Field, Input, type FieldControlProps, type FieldProps } from './field'
