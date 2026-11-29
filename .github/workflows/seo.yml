@@ -50,6 +50,8 @@ jobs:
           port: '3000'
           path: /robots.txt
       - name: Check what search engines read
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           status=0
           node scripts/check-seo.mjs http://localhost:3000 > "$RUNNER_TEMP/seo.md" || status=$?
@@ -77,6 +79,8 @@ jobs:
           package-manager-cache: false
       - name: Check the site
         id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           status=0
           node scripts/check-seo.mjs "$SITE_URL" > "$RUNNER_TEMP/seo.md" || status=$?

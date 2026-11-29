@@ -186,7 +186,10 @@ async function checkProfiles(pages) {
     const login = new URL(profile).pathname.split('/').filter(Boolean)[0]
     if (!login) continue
     try {
-      const res = await fetch(`https://api.github.com/orgs/${login}`, { headers: { 'user-agent': 'wslatl-seo-check', accept: 'application/vnd.github+json' } })
+      // In Actions the job's own read token goes with it: unauthenticated
+      // calls share the runner's address and its rate limit, and get 403.
+      const auth = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}
+      const res = await fetch(`https://api.github.com/orgs/${login}`, { headers: { 'user-agent': 'wslatl-seo-check', accept: 'application/vnd.github+json', ...auth } })
       if (res.status !== 200) {
         await res.body?.cancel()
         orgProblems.push(`${login}: the GitHub API answers ${res.status}`)
