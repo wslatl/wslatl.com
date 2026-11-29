@@ -1,6 +1,6 @@
 # wslatl.com
 
-The public website for WSLATL LLC. Private hosting based in Missouri: VPS hosting, game server hosting, dedicated servers, and web hosting. Built with Next.js 16, React 19, Tailwind v4, and a small set of shadcn/ui primitives. Designed and built by [RejectModders](https://rejectmodders.dev).
+The public website for WSLATL LLC. Private hosting based in Missouri: VPS hosting, game server hosting, dedicated servers, and web hosting. Built with Next.js 16, React 19, Tailwind v4, and a small set of shadcn/ui primitives.
 
 ---
 
@@ -118,7 +118,7 @@ To add a legal document: add its path to `siteConfig.paths` and its date to `eff
 
 ## Short links
 
-Every link to a panel, portal, or profile goes through a short path on this site: `/billing`, `/register`, `/game-panel`, `/vps-panel`, `/dedicated-portal`, `/cpanel`, `/status`, `/discord`, `/github`, `/trustpilot`, and `/rejectmodders`. Pages link to the path; `next.config.mjs` redirects it to the destination in `config/links.json`.
+Every link to a panel, portal, or profile goes through a short path on this site: `/billing`, `/register`, `/game-panel`, `/vps-panel`, `/dedicated-portal`, `/cpanel`, `/status`, `/discord`, `/github` and `/trustpilot`. Pages link to the path; `next.config.mjs` redirects it to the destination in `config/links.json`.
 
 To change where one goes, edit its `url` in `config/links.json`. Nothing else changes: every button on the site follows, and so does every `wslatl.com/discord` link already shared in a chat or an email. To add one, add an entry there and link to `siteConfig.links.<name>`, or `<ShortLink name="..." />` in running text, which shows the short address itself.
 
@@ -452,9 +452,7 @@ Runtime site config lives in `config/site.ts`: company name and location, the si
 
 ## Credits
 
-Designed and built by [RejectModders](https://rejectmodders.dev). The fonts the share cards are drawn in are credited in `CREDITS.md`.
-
-The site footer also displays "Made by RejectModders" with a link to the same place. If you fork this project, please keep the credit or replace it with your own.
+The fonts the share cards are drawn in are credited in `CREDITS.md`.
 
 ---
 
