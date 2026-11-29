@@ -298,6 +298,18 @@ export function partnerCardBanner(partner: Pick<Partner, 'slug' | 'banner'>): st
 }
 
 /**
+ * The cards on /partners and the home page show a partner's picture in a
+ * 64px circle, so they load a copy twice that across (npm run
+ * partners:cards) instead of the 256px original.
+ */
+export const cardAvatarSize = 128
+
+/** The small copy of a partner's avatar that the cards load, or undefined when they have no avatar. */
+export function partnerCardAvatar(partner: Pick<Partner, 'slug' | 'avatar'>): string | undefined {
+  return partner.avatar === undefined ? undefined : `/partners/${partner.slug}/avatar-card.webp`
+}
+
+/**
  * The trusted clients strip on the home page shows a partner's picture at
  * 40px at most, near the top of the page, so it loads a small copy made
  * beside the avatar (npm run partners:cards), twice that across.
@@ -415,6 +427,16 @@ export function partnerProblems(list: readonly Partner[], context: PartnerCheckC
       if (!size) at(`${card} is missing from public/: run npm run partners:cards`)
       else if (size.width !== width || size.height !== height) {
         at(`${card} is ${size.width}x${size.height}, not ${width}x${height}: run npm run partners:cards`)
+      }
+    }
+
+    // The small copy the cards load (cardAvatarSize), made the same way.
+    const cardAvatar = partnerCardAvatar(partner)
+    if (cardAvatar && partner.avatar?.startsWith(folder)) {
+      const size = context.imageSize(cardAvatar)
+      if (!size) at(`${cardAvatar} is missing from public/: run npm run partners:cards`)
+      else if (size.width !== cardAvatarSize || size.height !== cardAvatarSize) {
+        at(`${cardAvatar} is ${size.width}x${size.height}, not ${cardAvatarSize}x${cardAvatarSize}: run npm run partners:cards`)
       }
     }
 
