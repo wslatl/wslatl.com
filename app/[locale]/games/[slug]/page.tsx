@@ -155,7 +155,13 @@ export default async function GamePage({ params }: PageProps) {
             {t('games.detail.ramHeading', { game: game.name })}
           </h2>
           {/* A table when there is room (measured in rem, so enlarged text counts); stacked rows otherwise, where three columns would crush the plan names. */}
-          <div className="mt-5 hidden overflow-hidden rounded-xl border @min-[36rem]:block">
+          <section
+            aria-label={t('games.detail.ramCaption', { game: game.name })}
+            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll area must be reachable by keyboard
+            tabIndex={0}
+            className="mt-5 hidden max-w-full min-w-0 overflow-x-auto rounded-xl border @min-[36rem]:block"
+          >
+            <div className="min-w-[30rem]">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">
                 {t('games.detail.ramCaption', { game: game.name })}
@@ -188,7 +194,8 @@ export default async function GamePage({ params }: PageProps) {
                 </tfoot>
               )}
             </table>
-          </div>
+            </div>
+          </section>
           <ul className="mt-5 divide-y rounded-xl border @min-[36rem]:hidden">
             {game.recommendedRam.map((row) => (
               <li key={row.players} className="p-4">
@@ -264,7 +271,7 @@ export default async function GamePage({ params }: PageProps) {
           </div>
         </section>
 
-        <div className="mt-16 grid max-w-4xl gap-12 md:grid-cols-2">
+        <div className="mt-16 grid grid-cols-1 max-w-4xl gap-12 md:grid-cols-2">
           {game.popularFor.length > 0 && (
             <section aria-labelledby="popular-heading">
               <h2 id="popular-heading" className="text-lg font-semibold tracking-tight text-foreground">

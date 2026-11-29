@@ -75,7 +75,7 @@ export function Services() {
           <p>{t('intro')}</p>
         </SectionHeader>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
           {services.map((service) => {
             const Icon = icons[service.id] ?? Server
             return (

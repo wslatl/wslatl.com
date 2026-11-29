@@ -34,13 +34,13 @@ export function DosSection() {
 
   return (
     <BrandSection id="dos-and-donts" number="5" title={t('heading')} intro={t('intro')}>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Verdict verdict="do" heading={t('doHeading')} items={listOf('brand.dos.doItems')} />
         <Verdict verdict="dont" heading={t('dontHeading')} items={listOf('brand.dos.dontItems')} />
       </div>
 
       {/* The rule that matters most, beside the pictures of it on a wide screen and under them on a phone. */}
-      <div className="grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-12">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-12">
         <ul style={{ maxWidth: width }} className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           {tiles.map((tile) => {
             const Icon = tile.verdict === 'do' ? Check : X

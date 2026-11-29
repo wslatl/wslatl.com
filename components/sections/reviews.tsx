@@ -10,7 +10,7 @@ export function Reviews() {
 
   return (
     <section id="reviews" aria-labelledby="reviews-heading" className="shell">
-      <div className="grid gap-8 rounded-2xl border bg-card/30 p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
+      <div className="grid grid-cols-1 gap-8 rounded-2xl border bg-card/30 p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
         <div className="max-w-2xl">
           <h2 id="reviews-heading" className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
             {reviewsSection.title}

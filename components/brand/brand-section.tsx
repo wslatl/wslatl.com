@@ -69,8 +69,9 @@ export function BrandPicture({ id, alt, className }: { id: PictureId; alt: strin
       width={width}
       height={height}
       loading="lazy"
-      style={{ maxWidth: width }}
-      className={cn('h-auto w-full', className)}
+      // Never wider than its box, nor than the picture itself: WebKit takes an inline max-width as the minimum width of a grid or flex item.
+      style={{ '--picture-width': `${width}px` } as React.CSSProperties}
+      className={cn('h-auto w-full max-w-[min(100%,var(--picture-width))] min-w-0', className)}
     />
   )
 }

@@ -57,7 +57,7 @@ export function TypeSection() {
   const t = words('brand.type')
   return (
     <BrandSection id="type" number="3" title={t('heading')} intro={t('intro')}>
-      <ul className="grid gap-5 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Face name="Geist" role={t('sans.role')} use={t('sans.use')} size={t('sans.size')} sample={{ className: 'font-sans font-semibold' }} />
         <Face
           name="Instrument Serif"

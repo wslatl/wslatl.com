@@ -97,7 +97,7 @@ export function ColorSection() {
 
       <SubSection title={t('gradientsHeading')}>
         <Prose>{t('gradientsIntro')}</Prose>
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {gradients.map((gradient) => (
             <GradientCard
               key={gradient.id}

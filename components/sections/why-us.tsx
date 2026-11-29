@@ -45,7 +45,7 @@ export function WhyUs() {
           .
         </p>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div className="self-start border-l-2 border-primary/70 pl-6">
             <h3 className="text-2xl font-semibold tracking-tight text-balance text-foreground md:text-3xl">
               {leadFeature.title}
@@ -76,7 +76,7 @@ export function WhyUs() {
             {features.map((feature) => {
               const Icon = feature.icon ?? Check
               return (
-                <li key={feature.title} className="grid gap-1.5 py-5 sm:grid-cols-[13rem_1fr] sm:items-baseline sm:gap-6">
+                <li key={feature.title} className="grid grid-cols-1 gap-1.5 py-5 sm:grid-cols-[13rem_1fr] sm:items-baseline sm:gap-6">
                   <h3 className="flex items-center gap-2.5 font-semibold text-foreground">
                     <Icon aria-hidden="true" className="size-4 shrink-0 text-link" />
                     {feature.title}

@@ -32,7 +32,7 @@ export function VoiceSection() {
   const t = words('brand.voice')
   return (
     <BrandSection id="voice" number="4" title={t('heading')} intro={`${t('intro')} ${t('scope')}`}>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Words heading={t('areHeading')} list={listOf('brand.voice.are')} icon={Check} />
         <Words heading={t('notHeading')} list={listOf('brand.voice.not')} icon={X} />
       </div>
@@ -56,7 +56,7 @@ export function VoiceSection() {
       </SubSection>
 
       <SubSection title={t('examplesHeading')}>
-        <ul className="grid gap-4 pt-1 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 pt-1 md:grid-cols-2">
           {voiceExamples().map((example) => (
             <li key={example.insteadOf} className="rounded-xl border bg-card/30 p-5">
               <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t('insteadOf')}</p>

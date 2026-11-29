@@ -27,7 +27,7 @@ export function FullKitSection() {
   return (
     <BrandSection id="full-kit" number="6" title={b('heading')} intro={b('body')}>
       <div className="rounded-3xl border border-primary/30 bg-card/30 p-6 sm:p-10">
-        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto] md:items-center">
           <ul className="space-y-3">
             {contents.map((item) => (
               <li key={item} className="flex gap-3 text-foreground">

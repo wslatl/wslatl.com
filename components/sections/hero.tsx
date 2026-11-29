@@ -56,7 +56,7 @@ export function Hero() {
       </div>
 
       <nav aria-label={t('products')} className="animate-rise mx-auto mt-14 max-w-3xl" style={{ animationDelay: '320ms' }}>
-        <ul className="grid gap-px overflow-hidden rounded-2xl border bg-border text-left sm:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border bg-border text-left sm:grid-cols-3">
           {entryPoints.map((entry) => (
             <li key={entry.label} className="bg-background">
               <Link

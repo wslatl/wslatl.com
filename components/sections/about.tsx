@@ -14,7 +14,7 @@ export function About() {
           {t('heading')}
         </h2>
 
-        <div className="mt-12 grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <div className="mt-12 grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div>
             <div className="space-y-4 leading-relaxed text-muted-foreground">
               {listOf('home.about.paragraphs').map((paragraph) => (

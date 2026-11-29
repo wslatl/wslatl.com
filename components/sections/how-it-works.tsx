@@ -24,7 +24,7 @@ export function HowItWorks({ compact = false }: HowItWorksProps) {
 
         {/* A real sequence, so numbered nodes joined by a rule: vertical on
             phones, horizontal from md up. */}
-        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        <ol className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
           {steps.map((step, idx) => (
             <li
               key={step.title}

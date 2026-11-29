@@ -35,21 +35,42 @@ for (const { path, status } of pages) {
     expect(response?.status(), `${path} should answer ${status}`).toBe(status)
     await settle(page)
 
-    const { content, window, wide } = await page.evaluate(() => {
+    const { content, window, wide, spill } = await page.evaluate(() => {
       const width = document.documentElement.clientWidth
       // The outermost elements whose right edge passes the window, so a
-      // failure names what to fix rather than only how wide the page is.
-      const past = [...document.body.querySelectorAll('*')].filter((element) => element.getBoundingClientRect().right > width + 1)
+      // failure names what to fix rather than only how wide the page is. One
+      // inside a box that clips or scrolls sideways (a marquee, a table's
+      // scroll wrapper) cannot widen the page, so it is not named; the box is,
+      // if it sticks out itself.
+      // oxlint-disable-next-line unicorn/consistent-function-scoping -- it runs in the page, where nothing from this file exists
+      const clipped = (/** @type {Element} */ element) => {
+        for (let up = element.parentElement; up && up !== document.body; up = up.parentElement) {
+          if (getComputedStyle(up).overflowX !== 'visible') return true
+        }
+        return false
+      }
+      const past = [...document.body.querySelectorAll('*')].filter((element) => element.getBoundingClientRect().right > width + 1 && !clipped(element))
       const outermost = past.filter((element) => !past.includes(/** @type {Element} */ (element.parentElement)))
       // oxlint-disable-next-line unicorn/consistent-function-scoping -- it runs in the page, where nothing from this file exists
       const name = (/** @type {Element} */ element) =>
         `<${element.tagName.toLowerCase()}${element.id ? ` id="${element.id}"` : ''}${element.getAttribute('class') ? ` class="${String(element.getAttribute('class')).slice(0, 80)}"` : ''}> ${Math.round(element.getBoundingClientRect().right)}px`
+      // A picture or a table wider than the box it sits in. A box that clips
+      // it hides the overflow, but it is the same WebKit sizing fault (an item
+      // grown to its content's natural width) that stretches a page when
+      // nothing clips, and it shows as a banner cropped to the wrong part.
+      const spilling = [...document.body.querySelectorAll('img, video, canvas, table')].filter((element) => {
+        const box = element.parentElement?.getBoundingClientRect()
+        const own = element.getBoundingClientRect()
+        return box !== undefined && own.width > 0 && own.right > box.right + 1
+      })
       return {
         content: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
         window: width,
         wide: outermost.slice(0, 5).map(name),
+        spill: spilling.slice(0, 5).map((element) => `${name(element)} in a box ending at ${Math.round(element.parentElement?.getBoundingClientRect().right ?? 0)}px`),
       }
     })
+    expect.soft(spill, `${path}: a picture or table is wider than its box`).toEqual([])
     expect(content, `${path} is ${content}px wide in a ${window}px window: a horizontal scroll bar. Past the edge: ${wide.join(', ') || 'nothing measurable'}`).toBeLessThanOrEqual(window)
     expect(problems, `${path} logged errors`).toEqual([])
 

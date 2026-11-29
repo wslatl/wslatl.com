@@ -83,6 +83,9 @@ jobs:
       - name: Install Chromium for the quality gate
         run: npx playwright install --with-deps chromium
       - name: axe on the key pages, dark and light, at three widths
+        env:
+          # axe runs in Chromium only, the one browser installed above.
+          QUALITY_BROWSERS: chromium
         run: npm run quality -- axe
       - name: Keep the report
         if: ${{ !cancelled() }}

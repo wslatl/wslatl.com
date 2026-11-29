@@ -71,7 +71,7 @@ export function PartnerBanner({
         height={500}
         preload={preload}
         sizes={sizes}
-        className="size-full object-cover"
+        className="absolute inset-0 size-full max-w-full object-cover"
       />
     )
   }
@@ -79,7 +79,7 @@ export function PartnerBanner({
     <div
       aria-hidden="true"
       data-plain-banner=""
-      className="size-full bg-linear-to-br from-primary/40 via-primary/15 to-card"
+      className="absolute inset-0 size-full bg-linear-to-br from-primary/40 via-primary/15 to-card"
     />
   )
 }

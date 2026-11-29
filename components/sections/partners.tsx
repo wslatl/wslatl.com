@@ -37,7 +37,7 @@ export function Partners() {
           <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((partner, index) => (
           <li key={partner.slug} className={cn(index === 2 && 'sm:max-lg:hidden')}>
             <PartnerCard partner={partner} headingLevel={3} />

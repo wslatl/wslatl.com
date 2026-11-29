@@ -188,7 +188,7 @@ export function LegalLayout({ page, content }: LegalLayoutProps) {
               </div>
             </dl>
 
-            <div className="mb-12 grid gap-3 sm:grid-cols-2 lg:hidden print:hidden">
+            <div className="mb-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:hidden print:hidden">
               <MobileDisclosure label={t('onThisPage')}>
                 <nav aria-label={t('onThisPage')}>
                   <TocList entries={toc} />
