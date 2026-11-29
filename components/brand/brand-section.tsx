@@ -69,9 +69,8 @@ export function BrandPicture({ id, alt, className }: { id: PictureId; alt: strin
       width={width}
       height={height}
       loading="lazy"
-      // Never wider than its box, nor than the picture itself: WebKit takes an inline max-width as the minimum width of a grid or flex item.
-      style={{ '--picture-width': `${width}px` } as React.CSSProperties}
-      className={cn('h-auto w-full max-w-[min(100%,var(--picture-width))] min-w-0', className)}
+      // Its own size (the width attribute), shrinking to fit a narrower box and never stretching past it. Not w-full with an inline max-width: WebKit then sizes a grid or flex item from the picture's natural width.
+      className={cn('h-auto max-w-full min-w-0', className)}
     />
   )
 }

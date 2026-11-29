@@ -49,6 +49,9 @@ export function publicPolicy({ dev = false } = {}) {
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
-    'upgrade-insecure-requests',
+    // WebKit, unlike Chromium and Firefox, upgrades subresources of http://localhost
+    // too, and then fails them. Only the browser check's build (browsers.yml) sets this,
+    // to look at pages over plain HTTP; no release build does.
+    ...(process.env.QUALITY_PLAIN_HTTP === '1' ? [] : ['upgrade-insecure-requests']),
   ].join('; ')
 }
