@@ -75,10 +75,10 @@ for (const { path, status } of pages) {
     expect(problems, `${path} logged errors`).toEqual([])
 
     // For the people who review UI changes: a full-page picture of each, in the report.
-    // WebKit refuses a picture taller than 32767px, which a long page (a legal text) is on a phone: those get the first screen only.
+    // WebKit refuses a picture taller than 32767 device pixels, which a long page (a legal text) is on a phone: those get the first screen only.
     if (process.env.CI) {
       const height = await page.evaluate(() => document.documentElement.scrollHeight)
-      await testInfo.attach('screenshot', { body: await page.screenshot({ fullPage: height < 30_000 }), contentType: 'image/png' })
+      await testInfo.attach('screenshot', { body: await page.screenshot({ fullPage: height < 15_000 }), contentType: 'image/png' })
     }
   })
 }
