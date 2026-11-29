@@ -86,7 +86,7 @@ const nextConfig = {
       // would rightly flag the looser one.
       {
         source: outsideAdmin,
-        headers: [{ key: 'Content-Security-Policy', value: publicPolicy({ dev: isDev }) }],
+        headers: [{ key: 'Content-Security-Policy', value: publicPolicy({ dev: isDev, plainHttp: process.env.QUALITY_PLAIN_HTTP === '1' }) }],
       },
       // The pictures every app's emails load (the kit appends ?v= and bumps it
       // when a file changes), so mail clients and proxies may keep them for a

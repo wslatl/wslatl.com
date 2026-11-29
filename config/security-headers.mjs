@@ -35,9 +35,9 @@ export const securityHeaders = [
 
 /**
  * The policy of every page outside the admin.
- * @param {{ dev?: boolean }} [options]
+ * @param {{ dev?: boolean, plainHttp?: boolean }} [options] plainHttp leaves out upgrade-insecure-requests, for the browser check's build
  */
-export function publicPolicy({ dev = false } = {}) {
+export function publicPolicy({ dev = false, plainHttp = false } = {}) {
   return [
     "default-src 'self'",
     "img-src 'self' data: blob:",
@@ -49,9 +49,9 @@ export function publicPolicy({ dev = false } = {}) {
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
-    // WebKit, unlike Chromium and Firefox, upgrades subresources of http://localhost
-    // too, and then fails them. Only the browser check's build (browsers.yml) sets this,
-    // to look at pages over plain HTTP; no release build does.
-    ...(process.env.QUALITY_PLAIN_HTTP === '1' ? [] : ['upgrade-insecure-requests']),
+    // WebKit, unlike Chromium and Firefox, upgrades the files of http://localhost
+    // too, and then fails them. Only the browser check's build (browsers.yml) asks to
+    // leave it out, to look at pages over plain HTTP; no release build does.
+    ...(plainHttp ? [] : ['upgrade-insecure-requests']),
   ].join('; ')
 }
