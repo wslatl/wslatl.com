@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { unscrambleEmail } from '@/lib/email-cipher'
 import { getServerSnapshot, getSnapshot, markPresent, subscribe } from '@/lib/presence'
-import { cn } from '@/lib/utils'
 
 interface EmailLinkProps {
   /** The address, scrambled by scrambleEmail(). */
@@ -32,7 +31,7 @@ export function EmailLink({ code, label, className }: EmailLinkProps) {
     return (
       <button
         type="button"
-        className={cn('email-reveal', className)}
+        className={className ? `email-reveal ${className}` : 'email-reveal'}
         onClick={() => {
           setFocusOnReveal(true)
           markPresent()

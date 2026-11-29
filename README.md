@@ -48,7 +48,7 @@ platform/                  The shared kit, a copy of one tagged version, never e
 platform.config.mjs        This site's settings for the kit: its name, address, repository and how the admin signs in.
 
 components/
-  ui/                      Primitives: dropdown-menu, section-header, the email link. Buttons and links are the kit's.
+  ui/                      Primitives: section-header, the email link. Buttons and links are the kit's.
   layout/                  The kit's header and footer with this site's links and words, the login menu, the language picker, the page header (the kit's page start with breadcrumb data), legal layout.
   sections/                Home page sections.
   pricing/                 Plan tables and the sticky section switcher.

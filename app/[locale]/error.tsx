@@ -6,7 +6,7 @@ import { siteConfig } from '@/config/site'
 import { defaultLocale, isLocale, localePath } from '@/i18n/config'
 import { errorCopy } from '@/i18n/error-copy'
 import { crashWords } from '@/platform/i18n/crash-words'
-import { Button } from '@/platform/components/button'
+import { buttonClass } from '@/platform/components/button-styles'
 import { ErrorPage, errorLinkClassName } from '@/platform/components/error-page'
 
 /**
@@ -33,18 +33,16 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       heading={t.heading}
       actions={
         <>
-          <Button type="button" onClick={reset}>
+          <button type="button" onClick={reset} className={buttonClass()}>
             {t.tryAgain}
-          </Button>
-          <Button asChild variant="outline">
-            <Link href={localePath(locale, '/')}>{t.home}</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <a href={siteConfig.links.discord} target="_blank" rel="noopener noreferrer">
-              {kit.discord}
-              <span className="sr-only">{t.newTab}</span>
-            </a>
-          </Button>
+          </button>
+          <Link href={localePath(locale, '/')} className={buttonClass('outline')}>
+            {t.home}
+          </Link>
+          <a href={siteConfig.links.discord} target="_blank" rel="noopener noreferrer" className={buttonClass('outline')}>
+            {kit.discord}
+            <span className="sr-only">{t.newTab}</span>
+          </a>
         </>
       }
     >

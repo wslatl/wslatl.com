@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useId, useState } from 'react'
 import { Search } from 'lucide-react'
-import { cn, slugify } from '@/lib/utils'
+import { slugify } from '@/lib/utils'
 
 export interface GameListing {
   slug: string
@@ -70,19 +70,18 @@ function GameGrid({
   featured?: boolean
 }) {
   return (
-    <ul className={cn('grid gap-3 sm:grid-cols-2', featured ? 'lg:grid-cols-4' : 'lg:grid-cols-3')}>
+    <ul className={`grid gap-3 sm:grid-cols-2 ${featured ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
       {games.map((game) => (
         <li key={game.slug}>
           {/* No prefetch: scrolling the directory would otherwise download every game page. */}
           <Link
             href={game.href}
             prefetch={false}
-            className={cn(
-              'group flex h-full flex-col rounded-xl border p-5 transition-colors hover:border-foreground/25 hover:bg-card/50',
-              featured ? 'border-primary/30 bg-primary/[0.04]' : 'bg-card/20',
-            )}
+            className={`group flex h-full flex-col rounded-xl border p-5 transition-colors hover:border-foreground/25 hover:bg-card/50 ${
+              featured ? 'border-primary/30 bg-primary/[0.04]' : 'bg-card/20'
+            }`}
           >
-            <span className={cn('font-semibold text-foreground group-hover:text-link', featured && 'text-lg')}>
+            <span className={`font-semibold text-foreground group-hover:text-link${featured ? ' text-lg' : ''}`}>
               {game.name}
             </span>
             <span className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{game.tagline}</span>

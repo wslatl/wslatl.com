@@ -46,6 +46,8 @@ const nextConfig = {
   // package-lock.json as the workspace root (and warn about it).
   turbopack: {
     root: import.meta.dirname,
+    // The icons as server markup (components/ui/icons.tsx), not lucide's Client Components.
+    resolveAlias: { 'lucide-react': './components/ui/icons.tsx' },
   },
   // What this build is, for the admin's Updates page: the release the
   // updater built it from (SITE_RELEASE) and its commit (SITE_COMMIT), from
