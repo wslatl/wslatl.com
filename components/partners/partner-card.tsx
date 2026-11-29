@@ -29,7 +29,16 @@ export function copyLabels(t: Translator) {
  * way to their profile. `headingLevel` is 3 where the cards sit under a
  * section's own heading.
  */
-export function PartnerCard({ partner, headingLevel = 2 }: { partner: Partner; headingLevel?: 2 | 3 }) {
+export function PartnerCard({
+  partner,
+  headingLevel = 2,
+  first = false,
+}: {
+  partner: Partner
+  headingLevel?: 2 | 3
+  /** The first card of the page: its banner loads at once, as it is the largest thing on the first screen. */
+  first?: boolean
+}) {
   const locale = getLocale()
   const t = words()
   const links = socialLinks(partner)
@@ -44,6 +53,7 @@ export function PartnerCard({ partner, headingLevel = 2 }: { partner: Partner; h
       lineLang={partnerTextLang(partner.tagline, locale)}
       // The banner's small copy (lib/partners.ts, partnerCardBanner).
       bannerSrc={partnerCardBanner(partner)}
+      bannerPreload={first}
       pictureSrc={partner.avatar}
       {...featured}
       meta={
@@ -77,6 +87,8 @@ export function PartnerCard({ partner, headingLevel = 2 }: { partner: Partner; h
           <SharePartnerAd partner={partner} size="sm" className={cn('mb-4', hasReferralCode(partner) && 'mt-4')} />
           <Link
             href={localePath(locale, `/partners/${partner.slug}`)}
+            // Not prefetched: a directory of cards would otherwise fetch every profile as it scrolls into view, in the middle of loading the page.
+            prefetch={false}
             className="group inline-flex items-center gap-1.5 text-sm font-medium text-link transition-colors hover:text-foreground"
           >
             {t('partners.viewProfile')}

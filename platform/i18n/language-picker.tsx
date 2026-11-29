@@ -3,8 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { useRef } from 'react'
 import { Check, Languages } from 'lucide-react'
-import { buttonVariants } from '../components/button'
-import { cn } from '../lib/cn'
+import { ghostIconButtonClass } from '../components/button-styles'
 import { localeNames, localePath, locales, stripLocale, type Locale } from './config'
 
 export interface LanguagePickerProps {
@@ -83,7 +82,7 @@ export function LanguagePicker({ locale, label, heading, path, variant = 'menu',
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape and a move of focus out of the open menu reach it from the summary and the links inside, which are the interactive elements; it only closes the menu again
     <details
       ref={menuRef}
-      className={cn('relative', className)}
+      className={className ? `relative ${className}` : 'relative'}
       onBlur={(e) => {
         const next = e.relatedTarget as Node | null
         if (!next || !e.currentTarget.contains(next)) e.currentTarget.open = false
@@ -97,10 +96,7 @@ export function LanguagePicker({ locale, label, heading, path, variant = 'menu',
     >
       <summary
         aria-label={label}
-        className={cn(
-          buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
-          'cursor-pointer list-none [&::-webkit-details-marker]:hidden',
-        )}
+        className={`${ghostIconButtonClass} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}
       >
         <Languages aria-hidden="true" className="size-[18px]" />
       </summary>

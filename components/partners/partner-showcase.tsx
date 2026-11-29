@@ -26,9 +26,9 @@ export function PartnerShowcase({ partners }: { partners: readonly Partner[] }) 
   return (
     <>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((partner) => (
+        {list.map((partner, index) => (
           <li key={partner.slug}>
-            <PartnerCard partner={partner} />
+            <PartnerCard partner={partner} first={index === 0} />
           </li>
         ))}
         <li className={ghostItemClass(alone) || undefined}>

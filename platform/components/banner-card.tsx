@@ -32,6 +32,12 @@ export type BannerCardProps = FeaturedProps & {
   lineLang?: string
   /** The 3:1 banner. Without one a plain branded banner of the same shape shows. */
   bannerSrc?: string
+  /**
+   * Load the banner at once, at high priority, instead of lazily: for the
+   * first card of a page, whose banner is then the largest thing on screen.
+   * Leave it off for any card below the first screen.
+   */
+  bannerPreload?: boolean
   /** The `sizes` hint for the banner image. */
   bannerSizes?: string
   /**
@@ -63,6 +69,7 @@ export function BannerCard({
   line,
   lineLang,
   bannerSrc,
+  bannerPreload,
   bannerSizes = '(min-width: 64rem) 22rem, (min-width: 40rem) 50vw, 100vw',
   bannerFit = 'cover',
   pictureSrc,
@@ -91,6 +98,9 @@ export function BannerCard({
             alt=""
             width={1500}
             height={500}
+            preload={bannerPreload}
+            // Without the hint the request goes out at low priority, behind the page's scripts, and Lighthouse then does not count the image as what the paint waits for.
+            fetchPriority={bannerPreload ? 'high' : undefined}
             sizes={bannerSizes}
             className={cn('size-full', bannerFit === 'contain' ? 'object-contain' : 'object-cover')}
           />

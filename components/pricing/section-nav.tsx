@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { cn } from '@/lib/utils'
 
 export interface SectionNavItem {
   id: string
@@ -57,14 +56,13 @@ export function SectionNav({ items, label }: { items: SectionNavItem[]; label: s
               <a
                 href={`#${item.id}`}
                 aria-current={isActive ? 'location' : undefined}
-                className={cn(
-                  'flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
-                  isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
-                )}
+                className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                  isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'
+                }`}
               >
                 {item.label}
                 {item.detail && (
-                  <span className={cn('text-xs tabular-nums', isActive ? 'text-background/70' : 'text-muted-foreground')}>
+                  <span className={`text-xs tabular-nums ${isActive ? 'text-background/70' : 'text-muted-foreground'}`}>
                     {item.detail}
                   </span>
                 )}

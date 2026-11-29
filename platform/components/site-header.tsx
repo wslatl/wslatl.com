@@ -1,10 +1,9 @@
-'use client'
-
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useCallback, useRef } from 'react'
 import { ArrowUpRight, LayoutGrid, Menu, X } from 'lucide-react'
-import { Button, buttonVariants } from './button'
+import { Button } from './button'
+import { ghostIconButtonClass } from './button-styles'
+import { HeaderBehavior, MOBILE_MENU_ID, MobileFooterWithClose } from './header-behavior'
+import { isCurrentPath } from './header-path'
 import { Logo } from './logo'
 import { SiteLink, isExternal } from './site-link'
 import { cn } from '../lib/cn'
@@ -69,31 +68,23 @@ export interface SiteHeaderProps {
   languages?: Omit<LanguagePickerProps, 'variant' | 'className'>
 }
 
-// A component of its own so the close callback arrives as a prop: calling
-// the footer function in SiteHeader's body would pass a ref reader during render.
-function MobileFooter({ footer, close }: { footer: SiteHeaderProps['mobileFooter']; close: () => void }) {
-  return <>{typeof footer === 'function' ? footer(close) : footer}</>
-}
-
-function stripPrefix(path: string, prefixes: string[]): string {
-  const [, first = '', ...rest] = path.split('/')
-  return prefixes.includes(first) ? `/${rest.join('/')}` : path
-}
-
-function isCurrent(pathname: string, item: NavItem, prefixes: string[]) {
-  if (isExternal(item.href, item.external) || item.href.includes('#')) return false
-  // Both without the language: an English page can be prerendered under a
-  // prefix while its links have none, so comparing them as they are would
-  // never mark the current page.
-  const [page, link] = [stripPrefix(pathname, prefixes), stripPrefix(item.href, prefixes)]
-  return link === '/' ? page === '/' : page === link || page.startsWith(`${link}/`)
+/** A link that can be the current page: on this site, and not an anchor within a page. */
+function canBeCurrent(item: NavItem) {
+  return !isExternal(item.href, item.external) && !item.href.includes('#')
 }
 
 /**
  * The header: the mark, the app's name on the smaller apps, the page links,
  * the app switcher, and whatever the app puts on the right. Below 64rem the
- * links move into a menu. It runs in the browser (the current page and the
- * menu), so it only takes plain props and elements.
+ * links move into a menu.
+ *
+ * It is a server component: all the markup and its class names are made on
+ * the server, so none of what makes them (class merging, button variants,
+ * icons) reaches the browser. The one script it needs is HeaderBehavior,
+ * which renders nothing: it marks the current page, closes the menu after a
+ * navigation and handles Escape and blur in the switcher. With no script
+ * the menu still opens and closes natively and every link works; only the
+ * current-page mark waits for it, unless the app gives `currentPath`.
  */
 export function SiteHeader({
   homeHref,
@@ -110,21 +101,20 @@ export function SiteHeader({
   currentPath,
   languages,
 }: SiteHeaderProps) {
-  const routerPath = usePathname()
-  const pathname = currentPath ?? routerPath ?? '/'
   // The mobile menu is a native popover: the browser opens and closes it
   // (button, Escape, tap outside) with or without JavaScript. Script is only
   // needed to close it after an in-app navigation keeps the page mounted.
-  const menuRef = useRef<HTMLDivElement>(null)
-  const closeMenu = useCallback(() => menuRef.current?.hidePopover(), [])
-  const switcherRef = useRef<HTMLDetailsElement>(null)
+  // The server does not know the visitor's page (the pages are prerendered),
+  // so it marks one only when the app says which it is; HeaderBehavior
+  // marks it in the browser otherwise.
+  const markCurrent = (item: NavItem) => currentPath !== undefined && canBeCurrent(item) && isCurrentPath(currentPath, item.href, localePrefixes)
   // The picker wants the page without its language; currentPath may have one.
   const languagePath = languages?.path ?? (currentPath === undefined ? undefined : stripLocale(currentPath))
 
   // Solid, not see-through: the brand kit puts the logo on a solid surface,
   // never over the page scrolling underneath.
   return (
-    <header className="site-header sticky top-0 z-50 border-b bg-background print:hidden">
+    <header data-site-header="" className="site-header sticky top-0 z-50 border-b bg-background print:hidden">
       <div className="shell flex h-16 items-center gap-3 lg:gap-6">
         <Link
           href={homeHref}
@@ -142,21 +132,15 @@ export function SiteHeader({
               long label may wrap. */}
           <ul className="flex items-center">
             {nav.filter((link) => !link.mobileOnly).map((link) => {
-              const current = isCurrent(pathname, link, localePrefixes)
               return (
                 <li key={link.href} className={cn(link.wideOnly && 'hidden min-[72rem]:block')}>
                   <SiteLink
                     href={link.href}
                     external={link.external}
                     newTab={newTabLabel}
-                    aria-current={current ? 'page' : undefined}
-                    // A 404 is prerendered without the visitor's URL, so the
-                    // current-page mark can legitimately differ on the client.
-                    suppressHydrationWarning
-                    className={cn(
-                      'inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium transition-colors min-[72rem]:whitespace-nowrap',
-                      current ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
-                    )}
+                    aria-current={markCurrent(link) ? 'page' : undefined}
+                    data-nav-link={canBeCurrent(link) ? '' : undefined}
+                    className="inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground min-[72rem]:whitespace-nowrap"
                   >
                     {link.label}
                     {isExternal(link.href, link.external) && (
@@ -171,27 +155,12 @@ export function SiteHeader({
 
         <div className="ml-auto flex items-center gap-2">
           {switcher && (
-            // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape and a move of focus out of the open menu reach it from the summary and the links inside, which are the interactive elements; it only closes the menu again
-            <details
-              ref={switcherRef}
-              className="relative hidden lg:block"
-              onBlur={(e) => {
-                const next = e.relatedTarget as Node | null
-                if (!next || !e.currentTarget.contains(next)) e.currentTarget.open = false
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Escape' && switcherRef.current) {
-                  switcherRef.current.open = false
-                  switcherRef.current.querySelector('summary')?.focus()
-                }
-              }}
-            >
+            // Escape and a move of focus out of the open menu close it
+            // (HeaderBehavior, for any details marked data-header-menu).
+            <details data-header-menu="" className="relative hidden lg:block">
               <summary
                 aria-label={switcher.label}
-                className={cn(
-                  buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
-                  'cursor-pointer list-none [&::-webkit-details-marker]:hidden',
-                )}
+                className={`${ghostIconButtonClass} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}
               >
                 <LayoutGrid aria-hidden="true" className="size-[18px]" />
               </summary>
@@ -217,7 +186,7 @@ export function SiteHeader({
             variant="ghost"
             size="icon-sm"
             className="text-foreground lg:hidden"
-            popoverTarget="mobile-menu"
+            popoverTarget={MOBILE_MENU_ID}
             aria-label={openMenuLabel}
           >
             <Menu aria-hidden="true" className="menu-icon-closed size-5" />
@@ -227,18 +196,9 @@ export function SiteHeader({
       </div>
 
       <div
-        id="mobile-menu"
-        ref={menuRef}
+        id={MOBILE_MENU_ID}
         popover="auto"
         className="mobile-menu lg:hidden"
-        // The menu covers the page, so once keyboard focus leaves it (Tab past
-        // the last link) close it rather than let focus land on hidden content.
-        onBlur={(e) => {
-          const next = e.relatedTarget as HTMLElement | null
-          if (!next) return
-          if (e.currentTarget.contains(next) || next.getAttribute('popovertarget') === 'mobile-menu') return
-          closeMenu()
-        }}
       >
         <nav aria-label={navLabel} className="shell py-4">
           <ul className="divide-y divide-border">
@@ -248,9 +208,8 @@ export function SiteHeader({
                   href={link.href}
                   external={link.external}
                   newTab={newTabLabel}
-                  onClick={closeMenu}
-                  aria-current={isCurrent(pathname, link, localePrefixes) ? 'page' : undefined}
-                  suppressHydrationWarning
+                  aria-current={markCurrent(link) ? 'page' : undefined}
+                  data-nav-link={canBeCurrent(link) ? '' : undefined}
                   className="flex items-center justify-between py-3.5 text-base font-medium text-foreground aria-[current=page]:text-link"
                 >
                   {link.label}
@@ -261,7 +220,7 @@ export function SiteHeader({
               </li>
             ))}
           </ul>
-          <MobileFooter footer={mobileFooter} close={closeMenu} />
+          {typeof mobileFooter === 'function' ? <MobileFooterWithClose footer={mobileFooter} /> : mobileFooter}
           {languages && <LanguagePicker {...languages} path={languagePath} variant="list" className="mt-6 border-t pt-4 sm:hidden" />}
           {switcher && (
             <div className="mt-6 border-t pt-4">
@@ -271,7 +230,6 @@ export function SiteHeader({
                   <li key={app.href}>
                     <a
                       href={app.href}
-                      onClick={closeMenu}
                       aria-current={app.current ? 'true' : undefined}
                       className="text-muted-foreground hover:text-foreground aria-[current]:font-medium aria-[current]:text-foreground"
                     >
@@ -284,6 +242,7 @@ export function SiteHeader({
           )}
         </nav>
       </div>
+      <HeaderBehavior currentPath={currentPath} localePrefixes={localePrefixes} />
     </header>
   )
 }
