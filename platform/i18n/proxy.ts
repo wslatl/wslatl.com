@@ -1,6 +1,6 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
-import { isAdminPath, redirectToHttps, refuseUnsafeRequests, secureRequest, type SecureOptions } from '../admin/proxy'
+import { adminPolicy, isAdminPath, isAdminPathInAnyCase, redirectToHttps, refuseUnsafeRequests, secureRequest, type SecureOptions } from '../admin/proxy'
 import { isLocale } from './config'
 import { routing } from './routing'
 
@@ -221,7 +221,15 @@ function redirectOnSite(target: string, base: string, status: number): Response 
   return NextResponse.redirect(url, status)
 }
 
-const refused = () => new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } })
+/**
+ * A plain 404. On the admin's address, in any case, it carries the admin's
+ * policy: next.config.mjs gives no policy there, the app's own included.
+ */
+const refused = (pathname: string, development: boolean) =>
+  new Response(null, {
+    status: 404,
+    headers: { 'Cache-Control': 'no-store', ...(isAdminPathInAnyCase(pathname) && { 'Content-Security-Policy': adminPolicy({ development }) }) },
+  })
 
 /**
  * The locale step alone (2 and 3 above, and the broken address), for a
@@ -245,13 +253,13 @@ export function createLocaleRouting(options: LocaleRoutingOptions): (request: Ne
     const base = development ? request.nextUrl.origin : new URL(url).origin
     if (!decodable(pathname)) {
       const target = brokenAddress?.(pathname) ?? null
-      if (target !== null) return redirectOnSite(target, base, 307) ?? refused()
+      if (target !== null) return redirectOnSite(target, base, 307) ?? refused(pathname, development)
       // createProxy sends such an address here before secureRequest, which
       // gives the admin its rules: an admin one the app has no page for is
       // answered here, never handed on without them.
-      return isAdminPath(pathname) ? refused() : NextResponse.next(handOnPlain(request))
+      return isAdminPathInAnyCase(pathname) ? refused(pathname, development) : NextResponse.next(handOnPlain(request))
     }
-    if (hasDotSegment(pathname)) return refused()
+    if (hasDotSegment(pathname)) return refused(pathname, development)
     if (hasNoLanguage(pathname, { isFile })) return NextResponse.next(handOnPlain(request))
     if (hasPercentSign(pathname)) return handOnWithPercent(request)
     // next-intl hands every page the request's own headers, with the
@@ -266,7 +274,7 @@ export function createLocaleRouting(options: LocaleRoutingOptions): (request: Ne
     // Not taken on trust: a rewrite out of the five languages, or off this
     // site, would reach what the kit's own rules never saw.
     const rewrite = response.headers.get('x-middleware-rewrite')
-    if (rewrite !== null) return staysUnderLanguage(rewrite, request) ? response : refused()
+    if (rewrite !== null) return staysUnderLanguage(rewrite, request) ? response : refused(pathname, development)
     const location = response.headers.get('location')
     if (location === null) return response
     // Rebuilt as path and query on the app's own address, whatever Host the
@@ -277,10 +285,10 @@ export function createLocaleRouting(options: LocaleRoutingOptions): (request: Ne
     try {
       target = new URL(location, request.url)
     } catch {
-      return refused()
+      return refused(pathname, development)
     }
-    if (target.origin !== request.nextUrl.origin) return refused()
-    return redirectOnSite(`${target.pathname}${target.search}`, base, response.status) ?? refused()
+    if (target.origin !== request.nextUrl.origin) return refused(pathname, development)
+    return redirectOnSite(`${target.pathname}${target.search}`, base, response.status) ?? refused(pathname, development)
   }
 }
 

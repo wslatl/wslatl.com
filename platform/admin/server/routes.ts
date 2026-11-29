@@ -3,7 +3,7 @@ import { isLocale, type Locale } from '../../i18n/config'
 import { adoptUpdater } from './adopt-updater'
 import { adminRequest } from './auth'
 import type { AdminCore, AdminSettings, SignedIn } from './core'
-import { createDevice, DEVICE_COOKIE, deviceCookie, readDevice } from './device'
+import { createDevice, deviceCookie, knownDevice } from './device'
 import { chooseAdminLocale, cookieLocale, localeCookie, requestLocale } from './locale'
 import { verifyPassword } from './password'
 import { adminLimits } from './rate-limit'
@@ -98,14 +98,17 @@ export function adminRoutes(core: AdminCore): AdminRoutes {
         // Counted before the password is checked, so a burst is refused at
         // once. A browser that signed in here before, with a device cookie
         // the site signed (device.ts), is counted on its own, so a flood of
-        // guesses that fills everyone's limit cannot keep it out. Any other
+        // guesses that fills everyone's limit does not hold it up. Any other
         // cookie counts as none, and its attempt is counted by Cloudflare's
-        // address and against everyone's limit.
+        // address and against everyone's limit. Every device cookie sent is
+        // tried, up to 64, so ones planted ahead of the owner's do not hide
+        // it. A browser made to drop its cookie counts as any other
+        // (README.md, "What the device cookie cannot hold against").
         const ip = clientIp(request.headers)
         const who = whoFrom(request.headers)
         const key = limitKey(ip)
         const limits = adminLimits()
-        const device = readDevice(readCookie(request.headers.get('cookie'), DEVICE_COOKIE), keys)
+        const device = knownDevice(request.headers.get('cookie'), keys)
         const wait = device
           ? limits.perDevice.retryAfter(device)
           : Math.max(limits.perAddress.retryAfter(key), limits.everyone.retryAfter('all'))

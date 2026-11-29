@@ -113,9 +113,11 @@ next-intl makes two redirects, both to the same page on this site: `/en/pricing`
 
 The visitor's `Content-Security-Policy` headers, which Next would take a page's nonce from, and any `X-NEXT-INTL-LOCALE`, never reach a page or route, the admin's included: a page's language comes from its address alone, and the admin's from the account or its cookie. No answer sets a cookie or a `Link` header.
 
-**An address that cannot be decoded** (`/%E0%A4%A`) goes to Next as it came, which answers it with a bare error, unless the app has a page for it: `brokenAddress: (pathname) => '/es/broken-address'`. Then, after the kit's HTTPS and method rules, it gets a 307 to that path on the app's own `url`, the admin's addresses included. A path that would leave the site is refused with a 404, and so is an admin address the app's `brokenAddress` leaves null, since it never got the admin's rules.
+**An address that cannot be decoded** (`/%E0%A4%A`) goes to Next as it came, which answers it with a bare error, unless the app has a page for it: `brokenAddress: (pathname) => '/es/broken-address'`. Then, after the kit's HTTPS and method rules, it gets a 307 to that path on the app's own `url`, the admin's addresses included. A path that would leave the site is refused with a 404, and so is an admin address the app's `brokenAddress` leaves null, in any case (`/ADMIN/%ZZ` too), since it never got the admin's rules: that 404 carries the admin's policy, as `next.config.mjs` gives an admin address none.
 
 A `proxy.ts` with work of its own calls the steps apart: `secureRequest(request, { url }) ?? createLocaleRouting({ url, isFile })(request)`.
+
+**Behind Cloudflare.** Every request reaches the app with Host set to its own address and `X-Forwarded-Proto: https`, and Next on plain HTTP builds the address it hands the proxy from them. Each language's rewrite is built on that same address, which Next keeps inside the app; the test app's smoke checks and `tests/i18n/proxy.test.ts` ask exactly that. Start the app with `next start` alone, as the updater does. Bound with `--hostname 127.0.0.1`, Next hands the proxy an address on `localhost` while the request names `127.0.0.1`, then takes every rewrite for another host and proxies it out: English pages loop, or answer 500 with EPROTO behind Cloudflare. That comes from Next, not the kit, and an app's own rewrites do the same.
 
 ## The admin's language
 
