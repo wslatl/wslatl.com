@@ -6,7 +6,7 @@ import type { Partner } from '@/data/partners'
 import { localePath } from '@/i18n/config'
 import { words, type Translator } from '@/i18n/words'
 import { getLocale } from '@/i18n/locale'
-import { hasReferralCode, partnerCardBanner, partnerText, partnerTextLang, platformName, socialLinks } from '@/lib/partners'
+import { hasReferralCode, partnerCardAvatar, partnerCardBanner, partnerText, partnerTextLang, platformName, socialLinks } from '@/lib/partners'
 import { cn } from '@/lib/utils'
 import { BannerCard } from '@/platform/components/banner-card'
 import { CopyButton } from '@/platform/components/copy-button'
@@ -54,7 +54,8 @@ export function PartnerCard({
       // The banner's small copy (lib/partners.ts, partnerCardBanner).
       bannerSrc={partnerCardBanner(partner)}
       bannerPreload={first}
-      pictureSrc={partner.avatar}
+      // The picture's small copy, for its 64px circle (partnerCardAvatar).
+      pictureSrc={partnerCardAvatar(partner)}
       {...featured}
       meta={
         links.length > 0 && (

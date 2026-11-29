@@ -38,6 +38,8 @@ import {
   socialLinkProblem,
   socialLinks,
   stripAvatarSize,
+  cardAvatarSize,
+  partnerCardAvatar,
   type PartnerCheckContext,
 } from '@/lib/partners'
 import { examplePartner, exampleImages, partnerWithoutCode } from './fixtures/partners'
@@ -77,13 +79,14 @@ function shapes(avatar: { width: number; height: number }, banner: { width: numb
     imageSize: (path) => {
       if (path.endsWith('avatar.webp')) return avatar
       if (path.endsWith('avatar-strip.webp')) return { width: stripAvatarSize, height: stripAvatarSize }
+      if (path.endsWith('avatar-card.webp')) return { width: cardAvatarSize, height: cardAvatarSize }
       return path.endsWith('banner-card.webp') ? cardBannerSize : banner
     },
   }).join('\n')
 }
 
 /** A partner's problems when the small copy of one of their pictures measures as given, or is missing. */
-function smallCopy(file: 'banner-card.webp' | 'avatar-strip.webp', size: { width: number; height: number } | null) {
+function smallCopy(file: 'banner-card.webp' | 'avatar-strip.webp' | 'avatar-card.webp', size: { width: number; height: number } | null) {
   return partnerProblems([examplePartner], {
     ...exampleContext,
     imageSize: (path) => (path.endsWith(file) ? size : exampleContext.imageSize(path)),
@@ -239,11 +242,19 @@ describe('the partner checks', () => {
     expect(problemsWith({ avatar: undefined }).join('\n')).not.toMatch(/avatar-strip/)
   })
 
+  it('need the small copy of an avatar that the cards load, at its size', () => {
+    expect(smallCopy('avatar-card.webp', null)).toMatch(/avatar-card\.webp is missing from public\/: run npm run partners:cards/)
+    expect(smallCopy('avatar-card.webp', { width: 512, height: 512 })).toMatch(/is 512x512, not 128x128/)
+    expect(smallCopy('avatar-card.webp', { width: cardAvatarSize, height: cardAvatarSize })).toBe('')
+    expect(problemsWith({ avatar: undefined }).join('\n')).not.toMatch(/avatar-card/)
+  })
+
   it('make the small copies at the sizes the check asks for', () => {
     const script = readFileSync(join(root, 'scripts', 'partner-cards.mjs'), 'utf8')
     expect(script).toContain(`const width = ${cardBannerSize.width}`)
     expect(script).toContain(`const height = ${cardBannerSize.height}`)
     expect(script).toContain(`const stripSize = ${stripAvatarSize}`)
+    expect(script).toContain(`const cardAvatar = ${cardAvatarSize}`)
   })
 
   it('accept a partner with no pictures, and still check any picture that is given', () => {
@@ -611,7 +622,7 @@ describe('the partners page', () => {
     expect(html).toContain(`>${partnerWithoutCode.name}</h2>`)
     expect(html).toContain(partnerText(partnerWithoutCode.tagline, 'en'))
     expect(html).toContain(encodeURIComponent(partnerCardBanner(partnerWithoutCode) ?? ''))
-    expect(html).toContain(encodeURIComponent(partnerWithoutCode.avatar ?? ''))
+    expect(html).toContain(encodeURIComponent(partnerCardAvatar(partnerWithoutCode) ?? ''))
     expect(html).toContain(en.partners.featured)
     expect(html).toContain(`href="/partners/${partnerWithoutCode.slug}"`)
     for (const link of socialLinks(partnerWithoutCode)) expect(html, link.platform).toContain(`href="${link.href}"`)
@@ -637,14 +648,15 @@ describe('the partners page', () => {
     expect(profile).toContain('data-plain-banner')
   })
 
-  it('keeps the pictures of a partner who has them: the small banner on the card, the full one on the profile', () => {
+  it('keeps the pictures of a partner who has them: the small copies on the card, the full ones on the profile', () => {
     const card = renderCard(examplePartner)
     const profile = renderProfile(examplePartner)
     for (const html of [card, profile]) {
       expect(html).toContain('<img')
-      expect(html).toContain(encodeURIComponent(examplePartner.avatar ?? ''))
       expect(html).not.toContain('data-plain-banner')
     }
+    expect(card).toContain(encodeURIComponent(partnerCardAvatar(examplePartner) ?? ''))
+    expect(profile).toContain(encodeURIComponent(examplePartner.avatar ?? ''))
     expect(card).toContain(encodeURIComponent(partnerCardBanner(examplePartner) ?? ''))
     expect(card).not.toContain(encodeURIComponent(examplePartner.banner ?? ''))
     expect(profile).toContain(encodeURIComponent(examplePartner.banner ?? ''))
