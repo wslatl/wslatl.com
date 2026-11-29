@@ -138,6 +138,15 @@ describe('the security headers', () => {
     expect(seen.size).toBe(4)
   })
 
+  it('tell browsers to load every page resource over HTTPS (upgrade-insecure-requests)', async () => {
+    // The browser check's build alone leaves it out (CI and QUALITY_PLAIN_HTTP
+    // together, next.config.mjs). This build has neither, as a server's has not.
+    for (const path of ['/', '/pricing', '/es/games']) {
+      const policy = (await ask(path)).headers.get('content-security-policy') ?? ''
+      expect(policy, path).toContain('upgrade-insecure-requests')
+    }
+  })
+
   it('keep the admin out of every cache and every search engine', async () => {
     const { cookie } = await signIn()
     for (const [path, headers] of [

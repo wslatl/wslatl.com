@@ -1,0 +1,76 @@
+name: Browsers
+
+# The quality gate's browser check (scripts/quality/, which the kit later ships
+# as platform/quality/): the key pages in quality.config.mjs, in Chromium,
+# Firefox and WebKit at 375, 768 and 1280 wide. Each page must answer as
+# expected, fit its width with no horizontal scroll, and log no console error
+# or uncaught exception. Every browser is headless. A full-page screenshot of
+# each is kept in the report, for whoever reviews a change to the look. Runs on
+# every pull request that touches the pages, and every Monday.
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'config/**'
+      - 'content/**'
+      - 'i18n/**'
+      - 'lib/**'
+      - 'messages/**'
+      - 'platform/**'
+      - 'public/**'
+      - 'next.config.mjs'
+      - 'proxy.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'quality.config.mjs'
+      - 'scripts/quality/**'
+      - '.github/actions/**'
+      - '.github/workflows/browsers.yml'
+  schedule:
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browsers:
+    name: Three browsers at three widths
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      # The build leaves out upgrade-insecure-requests (config/security-headers.mjs): WebKit
+      # would send this plain-HTTP server's files over TLS and fail every one.
+      QUALITY_PLAIN_HTTP: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - uses: ./.github/actions/start-site
+        with:
+          port: '3100'
+      # Only the three browsers the check uses.
+      - name: Install the browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Check the key pages
+        run: npm run quality -- browsers
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browsers-report
+          path: quality-report/html/
+          if-no-files-found: ignore
+          retention-days: 14

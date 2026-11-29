@@ -69,8 +69,8 @@ export function BrandPicture({ id, alt, className }: { id: PictureId; alt: strin
       width={width}
       height={height}
       loading="lazy"
-      style={{ maxWidth: width }}
-      className={cn('h-auto w-full', className)}
+      // Its own size (the width attribute), shrinking to fit a narrower box and never stretching past it. Not w-full with an inline max-width: WebKit then sizes a grid or flex item from the picture's natural width.
+      className={cn('h-auto max-w-full min-w-0', className)}
     />
   )
 }

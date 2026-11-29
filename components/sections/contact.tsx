@@ -19,7 +19,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="pt-20 md:pt-28">
       <div className="shell">
-        <div className="grid gap-12 rounded-3xl border border-primary/30 bg-card/30 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-14">
+        <div className="grid grid-cols-1 gap-12 rounded-3xl border border-primary/30 bg-card/30 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-14">
           <div>
             <h2 id="contact-heading" className={sectionHeadingClass}>
               {t('home.contact.heading')}

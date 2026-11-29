@@ -49,7 +49,7 @@ export function PartnerProfile({ partner }: { partner: Partner }) {
           className="mb-6"
         />
 
-        <div className="aspect-[3/1] overflow-hidden rounded-2xl border bg-card">
+        <div className="relative aspect-[3/1] overflow-hidden rounded-2xl border bg-card">
           <PartnerBanner
             src={partner.banner}
             alt={p('profile.bannerAlt', { name: partner.name })}
@@ -134,7 +134,7 @@ export function PartnerProfile({ partner }: { partner: Partner }) {
               <h2 id="links-heading" className="text-2xl font-semibold tracking-tight text-foreground">
                 {p('profile.links', { name: partner.name })}
               </h2>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {links.map((link) => (
                   // min-w-0 lets a long address (a Steam group, a website) shorten with an
                   // ellipsis instead of widening the page on a phone.

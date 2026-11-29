@@ -36,7 +36,7 @@ export function BecomePartner({ className }: { className?: string }) {
       className={cn('@container rounded-3xl border border-primary/30 bg-card/30 p-6 sm:p-10', className)}
     >
       {/* Two columns when the section itself is wide (in rem, so enlarged text counts); stacked beside the lone card. */}
-      <div className="grid gap-10 @min-[52rem]:grid-cols-[1fr_1.25fr] @min-[52rem]:gap-14">
+      <div className="grid grid-cols-1 gap-10 @min-[52rem]:grid-cols-[1fr_1.25fr] @min-[52rem]:gap-14">
         <div>
           <h2
             id="become-partner-heading"

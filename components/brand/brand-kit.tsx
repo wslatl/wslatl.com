@@ -49,7 +49,7 @@ function ShortVersion() {
       <h2 id="short-version-heading" className="font-semibold text-foreground">
         {t('heading')}
       </h2>
-      <ul className="mt-4 grid gap-x-10 gap-y-3 md:grid-cols-2">
+      <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
         {listOf('brand.shortVersion.items').map((item) => (
           <li key={item} className="flex gap-3 leading-relaxed text-muted-foreground">
             <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-link" />

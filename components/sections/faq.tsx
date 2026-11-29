@@ -50,7 +50,7 @@ export function FAQ({ faqs }: { faqs: Faq[] }) {
 
   return (
     <section id="faq" aria-labelledby="faq-heading" className="py-20 md:py-28">
-      <div className="shell grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <SectionHeader id="faq-heading" title={t('home.faq.heading')}>
           <p>
             {t('home.faq.stillNotSure')}{' '}

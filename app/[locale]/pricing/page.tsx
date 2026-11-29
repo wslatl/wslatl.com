@@ -97,7 +97,7 @@ export default async function PricingPage({ params }: PageProps) {
             </p>
           </PageHeader>
 
-          <ul className="mb-14 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
+          <ul className="mb-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
             {productLines.map((line) => (
               <li key={line.id}>
                 <LineOverview line={line} />
@@ -116,7 +116,7 @@ export default async function PricingPage({ params }: PageProps) {
 
           {productLines.map((line) => (
             <section key={line.id} id={line.anchor} aria-labelledby={`${line.anchor}-heading`} className="scroll-mt-14 pt-14 md:pt-20">
-              <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-14">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
                 <div>
                   <h2 id={`${line.anchor}-heading`} className="text-3xl font-bold tracking-[-0.03em] text-foreground md:text-4xl">
                     {t(`lines.${line.id}`)}
@@ -145,7 +145,7 @@ export default async function PricingPage({ params }: PageProps) {
             </section>
           ))}
 
-          <section aria-labelledby="custom-heading" className="mt-20 grid gap-6 rounded-2xl border bg-card/30 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+          <section aria-labelledby="custom-heading" className="mt-20 grid grid-cols-1 gap-6 rounded-2xl border bg-card/30 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
             <div>
               <h2 id="custom-heading" className="text-xl font-semibold tracking-tight text-foreground">
                 {t('custom.heading')}

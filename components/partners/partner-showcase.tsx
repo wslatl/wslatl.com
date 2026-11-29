@@ -14,7 +14,7 @@ export function PartnerShowcase({ partners }: { partners: readonly Partner[] }) 
 
   if (list.length === 0) {
     return (
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
         <GhostCard hero />
         <BecomePartner />
       </div>
@@ -25,7 +25,7 @@ export function PartnerShowcase({ partners }: { partners: readonly Partner[] }) 
 
   return (
     <>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((partner, index) => (
           <li key={partner.slug}>
             <PartnerCard partner={partner} first={index === 0} />

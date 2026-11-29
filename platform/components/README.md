@@ -175,3 +175,25 @@ export default function GlobalError({ reset }: { reset: () => void }) {
 ```
 
 Also exported: `Main` and `SkipLink` (the landmark and the first link in `<body>`), `Breadcrumbs`, `SiteLink` (internal and off-site links; off-site opens in a new tab and says so), `Logo`, `useCopyText`, and `cn` from `../lib/cn`.
+
+## Wide content in a grid
+
+WebKit (Safari, every iPhone browser) gives a grid or flex item a minimum width of its content's natural width ("min-width: auto"), and takes that width from a picture set to `w-full` or from a table's columns, where Chromium and Firefox do not. One wide banner then stretched its track, its card and the page, and the page scrolled sideways. The kit settles it in three places, and an app's own markup follows the same rules:
+
+- `base.css` gives every direct child of `.grid` and `.inline-grid` `min-width: 0`, so a grid item can shrink below its content. An item that must not shrink says so with a `min-w-*` utility, which wins.
+- A grid with no `grid-cols-*` at the smallest width has one `auto` column, which grows to its widest item. Write `grid-cols-1` (Tailwind's is `minmax(0, 1fr)`), and `minmax(0, 1fr)` instead of a bare `1fr` in a column template.
+- A picture that may be wider than its box is taken out of the flow (`absolute inset-0 size-full`, as `BannerCard` does inside its 3:1 box) or has `max-w-full`. Do not set an inline `maxWidth` to the picture's own width on one that also has `w-full`: it restores the natural width as the minimum.
+
+### Wide tables
+
+A table that is wider than a phone goes in a scroll wrapper, which is a labelled, focusable `section` (a scroll area the keyboard can reach) so the keyboard can scroll it, with `min-w-0 max-w-full` so that as a grid or flex item it cannot grow to the table's width, and the width the table needs on the inner box:
+
+```tsx
+<section aria-label="Plans and prices" tabIndex={0} className="max-w-full min-w-0 overflow-x-auto rounded-xl border">
+  <div className="min-w-[40rem]">
+    <table className="w-full text-left text-sm">{/* caption, thead, tbody */}</table>
+  </div>
+</section>
+```
+
+A table that is only shown where there is room (`hidden @min-[44rem]:block` in an `@container`) needs no wrapper, but its container must be a grid item the rules above apply to. Both are in the test app's `/stress` page, which the quality gate runs in WebKit.

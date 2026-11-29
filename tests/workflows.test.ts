@@ -37,6 +37,13 @@ const uses = everything.flatMap(({ name, lines }) =>
 )
 
 describe('the workflows', () => {
+  it('ask for the plain-HTTP policy only in the browser check, never in a build that ships', () => {
+    // QUALITY_PLAIN_HTTP leaves upgrade-insecure-requests out of the public
+    // policy (next.config.mjs), for browsers.yml's build on localhost alone.
+    const asking = workflows.filter(({ lines }) => lines.some((line) => line.includes('QUALITY_PLAIN_HTTP'))).map(({ name }) => name)
+    expect(asking).toEqual(['browsers.yml'])
+  })
+
   it('are all here to be checked', () => {
     expect(workflows.length).toBeGreaterThan(10)
     for (const { name, lines } of workflows) expect(jobsOf(lines).length, name).toBeGreaterThan(0)

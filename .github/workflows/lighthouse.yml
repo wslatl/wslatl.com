@@ -1,16 +1,45 @@
 name: Lighthouse
 
-# Builds the site and audits key pages (settings in lighthouserc.json).
-# Accessibility, best practices, and SEO must stay at 100, and page weight
-# and layout shift have budgets. The full reports are kept as an artifact.
-# The Accessibility workflow runs all of axe's rules on every kind of page,
-# in all five languages.
+# Builds the site and audits its key pages (quality.config.mjs) with Lighthouse
+# CI on the mobile and desktop presets, then holds each route's first-load
+# JavaScript to its budget. Every number is an error, not a warning:
+# performance 90 or more, accessibility, best practices and SEO at 100,
+# largest contentful paint 2.5 s, layout shift 0.05 (tighter than the standard's
+# 0.1), total blocking time 200 ms (the lab stand-in for INP), and page
+# weight. The full reports are kept as an artifact. Chrome is always
+# headless. The Accessibility workflow runs all of axe's rules on every kind
+# of page, in all five languages, and the Browsers workflow runs Chromium,
+# Firefox and WebKit at three widths.
+#
+# The checks are scripts/quality/, the same files the kit ships as
+# platform/quality/ from the version after v0.3.2. To use the kit's copy,
+# change the "quality" script in package.json to point at platform/quality/
+# and delete scripts/quality/. Nothing here changes.
 on:
   push:
     branches: [main]
     paths-ignore: ['**.md', '.github/**', 'tests/**']
   pull_request:
-    paths-ignore: ['**.md', 'tests/**']
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'config/**'
+      - 'content/**'
+      - 'i18n/**'
+      - 'lib/**'
+      - 'messages/**'
+      - 'platform/**'
+      - 'public/**'
+      - 'next.config.mjs'
+      - 'proxy.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'quality.config.mjs'
+      - 'scripts/quality/**'
+      - '.github/actions/**'
+      - '.github/workflows/lighthouse.yml'
+  schedule:
+    - cron: '15 14 * * 1'
   workflow_dispatch:
 
 permissions: {}
@@ -22,7 +51,7 @@ concurrency:
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -35,13 +64,21 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build
+      # Next's own numbers from the build, before anything is started.
+      - name: Bundle budgets
+        run: |
+          status=0
+          npm run --silent quality -- bundle > "$RUNNER_TEMP/bundle.md" || status=$?
+          cat "$RUNNER_TEMP/bundle.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/bundle.md"
+          exit "$status"
       # Started here rather than by Lighthouse itself, so a server that never
       # comes up fails in seconds instead of hanging the run.
       - uses: ./.github/actions/start-site
         with:
           port: '3100'
-      - name: Audit key pages
-        run: npx --yes @lhci/cli@0.15.1 autorun
+      - name: Audit key pages, mobile and desktop
+        run: npm run quality -- lighthouse
       - name: Keep the reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

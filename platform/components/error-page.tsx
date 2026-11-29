@@ -46,7 +46,7 @@ export function ErrorPage({ variant, heading, children, code, destinations, acti
       </h1>
       <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{children}</p>
       {destinations && destinations.length > 0 && (
-        <ul className="mt-8 grid max-w-xl gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2">
+        <ul className="mt-8 grid max-w-xl grid-cols-1 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2">
           {destinations.map((d) => (
             <li key={d.href} className="bg-background">
               <Link

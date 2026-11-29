@@ -7,12 +7,37 @@ name: Accessibility
 # seven English pages to 100 on the part of these rules it scores; this adds
 # the translations, whose words and labels differ, and the admin. Any
 # violation fails the pull request, and the report is in the job summary.
+#
+# The second step is the quality gate's axe check (scripts/quality/, which the
+# kit later ships as platform/quality/): the key pages in Chromium at 375,
+# 768 and 1280 wide, with the browser's colour scheme set to dark and then
+# light. No serious or critical violation. The site has only a dark theme
+# today, so both schemes show the same page.
 on:
   push:
     branches: [main]
     paths-ignore: ['**.md', '.github/**', 'tests/**']
   pull_request:
-    paths-ignore: ['**.md', 'tests/**']
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'config/**'
+      - 'content/**'
+      - 'i18n/**'
+      - 'lib/**'
+      - 'messages/**'
+      - 'platform/**'
+      - 'public/**'
+      - 'next.config.mjs'
+      - 'proxy.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'quality.config.mjs'
+      - 'scripts/quality/**'
+      - '.github/actions/**'
+      - '.github/workflows/accessibility.yml'
+  schedule:
+    - cron: '30 14 * * 1'
   workflow_dispatch:
 
 permissions: {}
@@ -55,3 +80,18 @@ jobs:
           cat "$RUNNER_TEMP/a11y.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/a11y.md"
           exit "$status"
+      - name: Install Chromium for the quality gate
+        run: npx playwright install --with-deps chromium
+      - name: axe on the key pages, dark and light, at three widths
+        env:
+          # axe runs in Chromium only, the one browser installed above.
+          QUALITY_BROWSERS: chromium
+        run: npm run quality -- axe
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: axe-report
+          path: quality-report/html/
+          if-no-files-found: ignore
+          retention-days: 14

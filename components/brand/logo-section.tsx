@@ -36,7 +36,7 @@ function Specimen({
     <figure className="overflow-hidden rounded-2xl border">
       <div
         className={cn(
-          'relative flex min-h-60 items-center justify-center px-6 py-12 sm:px-10',
+          'relative flex min-h-60 min-w-0 items-center justify-center px-6 py-12 sm:px-10',
           surface === 'white' && 'bg-white',
         )}
         style={surface === 'ink' ? { backgroundColor: ink.hex } : undefined}
@@ -76,7 +76,7 @@ function Downloads() {
   return (
     <SubSection id="downloads" title={t('heading')}>
       <Prose>{t('intro')}</Prose>
-      <div className="grid gap-5 pt-2 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 pt-2 lg:grid-cols-2">
         <div className="rounded-2xl border bg-card/30 p-5 sm:p-6">
           <h4 className="font-semibold text-foreground">{t('markHeading')}</h4>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('markBody')}</p>
@@ -118,7 +118,7 @@ function Specimens() {
       <Prose>
         <WithEnglish text={t('parts', keep('0'))} english={[subline]} />
       </Prose>
-      <div className="grid gap-5 pt-2 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 pt-2 md:grid-cols-2">
         <Specimen picture="mark" surface="white" alt={t('alt.markWhite')} caption={t('specimens.markWhite')} />
         <Specimen picture="mark" surface="ink" alt={t('alt.markInk')} caption={`${t('specimens.markInk')} (${ink.hex})`} />
         <Specimen picture="lockup" surface="white" alt={t('alt.lockupWhite')} caption={t('specimens.lockupWhite')} />
@@ -140,7 +140,7 @@ function Specimens() {
 /** A diagram from the guide, on the white it was drawn on, with what it shows written under it. */
 function Diagram({ id, alt, caption }: { id: PictureId; alt: string; caption?: string }) {
   return (
-    <figure style={{ maxWidth: pictures[id].width }} className="w-full">
+    <figure style={{ maxWidth: pictures[id].width }} className="w-full min-w-0">
       <div className="overflow-hidden rounded-xl border bg-white">
         <BrandPicture id={id} alt={alt} />
       </div>
@@ -220,7 +220,7 @@ function WhichFile() {
   const t = words('brand.logo.which')
   return (
     <SubSection title={t('heading')}>
-      <ul className="grid gap-5 pt-2 md:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-5 pt-2 md:grid-cols-3">
         {listOf<{ space: string; examples: string; pick: string }>('brand.logo.which.rows').map((row) => (
           <li key={row.space} className="rounded-2xl border bg-card/30 p-5">
             <h4 className="font-semibold text-foreground">{row.space}</h4>

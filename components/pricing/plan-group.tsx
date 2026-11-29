@@ -57,7 +57,13 @@ export function PlanGroupTable({ line, group, showComparisons = true }: PlanGrou
       {showComparisons && group.comparisons && <ComparisonList ids={group.comparisons} className="mt-4" />}
 
       {/* Wide containers (in rem, so large text counts): comparison table */}
-      <div className="mt-5 hidden overflow-hidden rounded-xl border @min-[44rem]:block">
+      <section
+        aria-label={t('table.caption', { group: group.label })}
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll area must be reachable by keyboard
+        tabIndex={0}
+        className="mt-5 hidden max-w-full min-w-0 overflow-x-auto rounded-xl border @min-[44rem]:block"
+      >
+        <div className="min-w-[36rem]">
         <table className="w-full table-fixed text-left text-sm tabular-nums">
           <caption className="sr-only">
             {t('table.caption', { group: group.label })}
@@ -110,7 +116,8 @@ export function PlanGroupTable({ line, group, showComparisons = true }: PlanGrou
             ))}
           </tbody>
         </table>
-      </div>
+        </div>
+      </section>
 
       {/* Narrow containers: stacked plans */}
       <ul className="mt-5 divide-y rounded-xl border @min-[44rem]:hidden">

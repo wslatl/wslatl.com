@@ -36,7 +36,7 @@ export default async function LegalIndexPage({ params }: PageProps) {
           <p>{t('intro')}</p>
         </PageHeader>
 
-        <ul className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
           {localizedLegalPages().map((doc) => (
             <li key={doc.href} className="bg-background">
               <Link

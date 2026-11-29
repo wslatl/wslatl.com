@@ -33,6 +33,17 @@
       scroll-behavior: smooth;
     }
   }
+  /*
+   * A grid item may shrink below its content. Its default minimum is the
+   * content's own width ("min-width: auto"), and WebKit takes that from an
+   * image's natural size or a table's columns even when they are set to
+   * 100% wide, so one wide picture stretched the track, the card and the
+   * page into a sideways scroll. An item that must not shrink says so with
+   * a min-w utility, which is in a later layer and wins.
+   */
+  :is(.grid, .inline-grid) > * {
+    min-width: 0;
+  }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: 'ss01' on, 'cv11' on;
