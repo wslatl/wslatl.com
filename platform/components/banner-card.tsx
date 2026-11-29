@@ -85,13 +85,19 @@ export function BannerCard({
     <article
       aria-labelledby={headingId}
       className={cn(
-        'flex h-full flex-col overflow-hidden rounded-2xl border bg-card/20',
+        'flex h-full min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border bg-card/20',
         featured && 'border-primary/40 bg-primary/[0.04]',
         className,
       )}
     >
-      {/* overflow-hidden holds the box at 3:1 when a banner is a little taller than that. */}
-      <div className="relative aspect-[3/1] overflow-hidden bg-card">
+      {/*
+        overflow-hidden holds the box at 3:1 when a banner is a little taller than that.
+        The picture is positioned out of the flow (absolute, below) so its own size never
+        counts toward the card's: WebKit sizes a grid or flex item from the natural width of
+        an image set to a percentage width, which stretched the card, and the page, to the
+        picture's width.
+      */}
+      <div className="relative aspect-[3/1] w-full min-w-0 overflow-hidden bg-card">
         {bannerSrc ? (
           <Image
             src={bannerSrc}
@@ -102,13 +108,13 @@ export function BannerCard({
             // Without the hint the request goes out at low priority, behind the page's scripts, and Lighthouse then does not count the image as what the paint waits for.
             fetchPriority={bannerPreload ? 'high' : undefined}
             sizes={bannerSizes}
-            className={cn('size-full', bannerFit === 'contain' ? 'object-contain' : 'object-cover')}
+            className={cn('absolute inset-0 size-full max-w-full', bannerFit === 'contain' ? 'object-contain' : 'object-cover')}
           />
         ) : (
           <div
             aria-hidden="true"
             data-plain-banner=""
-            className="size-full bg-linear-to-br from-primary/40 via-primary/15 to-card"
+            className="absolute inset-0 size-full bg-linear-to-br from-primary/40 via-primary/15 to-card"
           />
         )}
         {featured && (
@@ -118,7 +124,7 @@ export function BannerCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pb-5">
+      <div className="flex min-w-0 flex-1 flex-col px-5 pb-5">
         {pictureSrc ? (
           <Image
             src={pictureSrc}

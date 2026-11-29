@@ -32,7 +32,7 @@ export interface SiteFooterProps {
 export function SiteFooter({ columns, newTabLabel, about, legal, credit, className }: SiteFooterProps) {
   return (
     <footer className={cn('mt-24 border-t bg-card/20 print:hidden', className)}>
-      <div className={cn('shell grid gap-12 py-14', about && 'lg:grid-cols-[1.1fr_3fr]')}>
+      <div className={cn('shell grid grid-cols-1 gap-12 py-14', about && 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,3fr)]')}>
         {about && <div className="max-w-xs">{about}</div>}
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">

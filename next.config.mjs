@@ -84,9 +84,12 @@ const nextConfig = {
       // stricter one with a nonce of their own from the kit's proxy
       // (proxy.ts). Two policies on one page would both apply, and the scan
       // would rightly flag the looser one.
+      // plainHttp (no upgrade-insecure-requests) only for the browser check's build in
+      // GitHub Actions, which serves over plain HTTP on localhost. It needs both CI
+      // and QUALITY_PLAIN_HTTP, so no server build can get the looser policy.
       {
         source: outsideAdmin,
-        headers: [{ key: 'Content-Security-Policy', value: publicPolicy({ dev: isDev, plainHttp: process.env.QUALITY_PLAIN_HTTP === '1' }) }],
+        headers: [{ key: 'Content-Security-Policy', value: publicPolicy({ dev: isDev, plainHttp: process.env.CI === 'true' && process.env.QUALITY_PLAIN_HTTP === '1' }) }],
       },
       // The pictures every app's emails load (the kit appends ?v= and bumps it
       // when a file changes), so mail clients and proxies may keep them for a
