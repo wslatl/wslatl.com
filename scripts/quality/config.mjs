@@ -55,6 +55,18 @@ export const CONFIG_FILE = 'quality.config.mjs'
  * @property {number} lcpMs
  * @property {number} tbtMs
  * @property {number | null} totalByteWeight the most bytes a page may transfer, or null for no limit
+ * @property {KnownMiss[]} knownMisses pages that may miss the performance standard by a stated amount, each with a reason
+ */
+
+/**
+ * A key page that misses the standard and is tracked to be fixed. It is held
+ * to these numbers instead, so it cannot get worse unnoticed, and every
+ * other page stays on the standard.
+ * @typedef {object} KnownMiss
+ * @property {string} path one of the key pages
+ * @property {number} lcpMs the most largest-contentful-paint this page may take
+ * @property {number} performance the least performance score, 0 to 1
+ * @property {string} why what is wrong and where it is tracked
  */
 
 /**
@@ -63,7 +75,7 @@ export const CONFIG_FILE = 'quality.config.mjs'
  * @property {string} [base] defaults to http://localhost:3100, or QUALITY_URL
  * @property {(string | { path: string, status?: number })[]} pages
  * @property {{ firstLoadJs?: Record<string, number> }} [bundle]
- * @property {{ cls?: number, lcpMs?: number, tbtMs?: number, totalByteWeight?: number }} [lighthouse] tighter limits than STANDARD, and the page weight
+ * @property {{ cls?: number, lcpMs?: number, tbtMs?: number, totalByteWeight?: number, knownMisses?: KnownMiss[] }} [lighthouse] tighter limits than STANDARD, the page weight, and any known misses
  */
 
 /**
@@ -111,7 +123,20 @@ export function normalizeQuality(input, env = process.env) {
   const weight = own.totalByteWeight
   if (weight !== undefined && (!Number.isFinite(weight) || weight <= 0)) throw new Error(`${CONFIG_FILE}: lighthouse.totalByteWeight must be a number of bytes above 0`)
 
-  return { base, pages, firstLoadJs, cls: limit('cls'), lcpMs: limit('lcpMs'), tbtMs: limit('tbtMs'), totalByteWeight: weight ?? null }
+  const knownMisses = (own.knownMisses ?? []).map((miss) => {
+    const where = `${CONFIG_FILE}: lighthouse.knownMisses for ${JSON.stringify(miss?.path)}`
+    if (!paths.includes(miss?.path)) throw new Error(`${where} is not one of the key pages`)
+    if (typeof miss.why !== 'string' || miss.why.trim().length < 10) throw new Error(`${where} needs a reason in why: what is wrong and where it is tracked`)
+    if (!Number.isFinite(miss.lcpMs) || miss.lcpMs <= STANDARD.lcpMs || miss.lcpMs > 2 * STANDARD.lcpMs) {
+      throw new Error(`${where}: lcpMs must be above the standard's ${STANDARD.lcpMs} and at most ${2 * STANDARD.lcpMs}`)
+    }
+    if (!Number.isFinite(miss.performance) || miss.performance >= STANDARD.performance || miss.performance < 0.5) {
+      throw new Error(`${where}: performance must be below the standard's ${STANDARD.performance} and at least 0.5`)
+    }
+    return { path: miss.path, lcpMs: miss.lcpMs, performance: miss.performance, why: miss.why }
+  })
+
+  return { base, pages, firstLoadJs, cls: limit('cls'), lcpMs: limit('lcpMs'), tbtMs: limit('tbtMs'), totalByteWeight: weight ?? null, knownMisses }
 }
 
 /**

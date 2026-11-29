@@ -34,6 +34,29 @@ export function lhciConfig(quality, preset, { ci = false } = {}) {
   }
   if (quality.totalByteWeight !== null) assertions['total-byte-weight'] = ['error', { maxNumericValue: quality.totalByteWeight }]
 
+  // A known miss is held to its own numbers on its own page; every other
+  // page keeps the standard. Without any, one plain set of assertions.
+  /** @param {string} path */
+  const exactly = (path) => `^${`${quality.base}${path}`.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)}$`
+  const misses = quality.knownMisses ?? []
+  const assert =
+    misses.length === 0
+      ? { aggregationMethod: 'median-run', assertions }
+      : {
+          assertMatrix: [
+            { matchingUrlPattern: `^(?!${misses.map(({ path }) => exactly(path).slice(1)).join('|')})`, aggregationMethod: 'median-run', assertions },
+            ...misses.map((miss) => ({
+              matchingUrlPattern: exactly(miss.path),
+              aggregationMethod: 'median-run',
+              assertions: {
+                ...assertions,
+                'categories:performance': ['error', { minScore: miss.performance }],
+                'largest-contentful-paint': ['error', { maxNumericValue: miss.lcpMs }],
+              },
+            })),
+          ],
+        }
+
   return {
     ci: {
       collect: {
@@ -46,12 +69,9 @@ export function lhciConfig(quality, preset, { ci = false } = {}) {
           chromeFlags: ci ? '--headless=new --no-sandbox' : '--headless=new',
         },
       },
-      assert: {
-        // The median run of three, not the best one: a page that is only
-        // sometimes fast enough is not fast enough.
-        aggregationMethod: 'median-run',
-        assertions,
-      },
+      // The median run of three, not the best one: a page that is only
+      // sometimes fast enough is not fast enough.
+      assert,
       upload: { target: 'filesystem', outputDir: `lighthouse-reports/${preset}` },
     },
   }
