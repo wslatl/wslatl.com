@@ -180,12 +180,19 @@ export function setUp(admin: Admin, env: Record<string, string> = {}) {
  */
 const inMemory = ['wslatl.admin.copyingUpdater', 'wslatl.admin.endedSessions', 'wslatl.admin.limits', 'wslatl.admin.problemsLogged']
 
+/**
+ * Names the kit's admin uses that are not memory on globalThis, so a restart
+ * has nothing of theirs to forget: quietRouterStateErrors marks the wrapper
+ * it puts on console.error, so the error filter is installed only once.
+ */
+const notMemory = ['wslatl.admin.quietRouterStateErrors']
+
 /** The names the kit's admin code itself keeps on globalThis, read from its source. */
 function keptByTheKit(): string[] {
   const dir = join(__dirname, '..', '..', 'platform', 'admin')
   const files = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) => /\.tsx?$/.test(file))
   const names = files.flatMap((file) => [...readFileSync(join(dir, file), 'utf8').matchAll(/Symbol\.for\('(wslatl\.admin\.[^']+)'\)/g)].map((match) => match[1]))
-  return [...new Set(names)].toSorted()
+  return [...new Set(names)].filter((name) => !notMemory.includes(name)).toSorted()
 }
 
 // A kit version that renames one of them, or keeps something new, stops every

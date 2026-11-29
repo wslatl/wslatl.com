@@ -89,7 +89,9 @@ const anHour = 60 * 60_000
  * A sign-in from a browser with no device cookie the site signed counts
  * against its address and against everyone's limit, which anyone can fill.
  * One with a device cookie (device.ts) counts against that browser alone, so
- * a flood that fills everyone's limit cannot keep the owner out.
+ * a flood that fills everyone's limit does not hold up a browser that still
+ * has its cookie. Another host under the same domain can make the browser
+ * drop it, and then it counts as any other (device.ts).
  */
 export type AdminLimits = {
   /** Sign-ins per address: 5 every 15 minutes. */

@@ -22,7 +22,9 @@ import { sameOrigin } from './origin'
  * 2. lets Next's own error overlay through, in development only;
  * 3. refuses what nothing in the app takes (refuseUnsafeRequests);
  * 4. lets an admin page or route through with the admin's own Content
- *    Security Policy and a nonce that is new for every request.
+ *    Security Policy and a nonce that is new for every request, and
+ *    answers the admin's address in another case (/ADMIN), where no page
+ *    is, with a 404 under that policy.
  *
  * Anything else is a public page: null, and the app goes on with its own
  * rewrites, passing handOn(request) to every NextResponse.next() and
@@ -49,6 +51,19 @@ export const adminPostRoutes: readonly string[] = Object.freeze([
 /** The admin's own addresses. /administrator and the like are not it. */
 export function isAdminPath(pathname: string): boolean {
   return pathname === '/admin' || pathname.startsWith('/admin/')
+}
+
+/**
+ * The admin's addresses in any case: /admin, and /ADMIN or /Admin/login as
+ * well. Next matches the sources in next.config.mjs's headers() without
+ * case, so outsideAdmin leaves /ADMIN out of the app's own policy just as
+ * it leaves /admin out, while Next's routes, and isAdminPath, match case
+ * for case. Such an address has no page, and before this it went out with
+ * no Content Security Policy at all. The same rule as Next's, `i` without
+ * `u`: only the ASCII letters of "admin" count in either case.
+ */
+export function isAdminPathInAnyCase(pathname: string): boolean {
+  return /^\/admin(?:\/|$)/i.test(pathname)
 }
 
 export type RefuseOptions = {
@@ -189,9 +204,10 @@ const under = (pathname: string, prefix: string) =>
  *   Server Action before its page's script has run, which sends no
  *   Next-Action header, is refused too.
  *
- * The 405 says in Allow what the address does take. On an admin address it
- * carries the admin's policy, since the app's own (next.config.mjs) leaves
- * the admin out. secureRequest calls this; an app may call it on its own.
+ * The 405 says in Allow what the address does take. On an admin address, in
+ * any case, it carries the admin's policy, since the app's own
+ * (next.config.mjs) leaves the admin out, /ADMIN included. secureRequest
+ * calls this; an app may call it on its own.
  */
 export function refuseUnsafeRequests(request: Request, options: RefuseOptions = {}): Response | null {
   const { postRoutes = adminPostRoutes, serverActions = [], development = process.env.NODE_ENV === 'development' } = options
@@ -208,7 +224,7 @@ export function refuseUnsafeRequests(request: Request, options: RefuseOptions = 
       headers: {
         ...(status === 405 && { Allow: takesPost ? 'GET, HEAD, POST' : 'GET, HEAD' }),
         'Cache-Control': 'no-store',
-        ...(isAdminPath(pathname) && { 'Content-Security-Policy': adminPolicy({ development }) }),
+        ...(isAdminPathInAnyCase(pathname) && { 'Content-Security-Policy': adminPolicy({ development }) }),
       },
     })
 
@@ -221,6 +237,19 @@ export function refuseUnsafeRequests(request: Request, options: RefuseOptions = 
 }
 
 // ----- All of it -----
+
+/**
+ * The answer to the admin's address in another case (/ADMIN, /Admin/login):
+ * a plain 404 with the admin's policy. No page is there, and no policy from
+ * next.config.mjs reaches it (isAdminPathInAnyCase), so handed on it would
+ * be the app's 404 page with none at all.
+ */
+function adminInAnotherCase(development: boolean): Response {
+  return new Response(null, {
+    status: 404,
+    headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Security-Policy': adminPolicy({ development }) },
+  })
+}
 
 /**
  * What the kit answers before the app's own proxy work, in order (above):
@@ -236,5 +265,6 @@ export function secureRequest(request: Request, options: SecureOptions): Respons
   if (development && pathname.startsWith('/__nextjs_')) return NextResponse.next()
   const refused = refuseUnsafeRequests(request, { ...options, development })
   if (refused) return refused
-  return isAdminPath(pathname) ? withNonce(request, development) : null
+  if (isAdminPath(pathname)) return withNonce(request, development)
+  return isAdminPathInAnyCase(pathname) ? adminInAnotherCase(development) : null
 }

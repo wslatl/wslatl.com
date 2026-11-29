@@ -1,12 +1,12 @@
 {
-  "version": "v0.3.0",
-  "commit": "15dae3b600f7b30dc59a85886501cc799553bf42",
+  "version": "v0.3.1",
+  "commit": "c46e55e43d9be6e0276754ebe713e64ca397d560",
   "files": {
     "platform/README.md": {
       "sha256": "73f80f77d4f3bef0e85fdd934669caa56ea4c6a66cf74cc921c527660fe166a4"
     },
     "platform/admin/README.md": {
-      "sha256": "7bed1681cfa56a75f68f64cc9d26beb757fc7db603392c2e626379b66d39da89"
+      "sha256": "2fe306934a65b202f439d66d490b5309c2fe5807f021a1ed665e47dac2d2cfc3"
     },
     "platform/admin/admin.css": {
       "sha256": "90cfb97cf237a67335f9fb81e244d255263117c5ebcf2754407ceb5dab1bde41"
@@ -84,7 +84,7 @@
       "sha256": "5fcdcd8620310f997a20f74bf58465b6d217d1087ee6d0873b18903b2450237c"
     },
     "platform/admin/instrumentation.ts": {
-      "sha256": "c40e0b6c023c9918a9c81ab0a801ef39f1e71fd87e221cbc41d2003177e1da54"
+      "sha256": "8bcd6ae0c05463d18376420d338895aefa62446f7cc6f683875d9b2aa19ae617"
     },
     "platform/admin/nav.ts": {
       "sha256": "dd18ac5d0fcecf13633e26e8e28a2f4c2e7e015f0a8ead8a8434eb68fe56a9f7"
@@ -117,7 +117,7 @@
       "sha256": "89999455a253a9b54270b6630af3217e45bb0b61d579faa6837ee362831ca085"
     },
     "platform/admin/proxy.ts": {
-      "sha256": "a834337d9d8a38ecac5a3ccb0e80d91f9d15bbc017aef62ceb8d4078468ab998"
+      "sha256": "adf2137e7041dafcb97cce501c805c05ac5734a32a0207ce96eb1106d0ec2a90"
     },
     "platform/admin/routes/adopt-updater.ts": {
       "sha256": "a0a1ce04d3a5f7fb6991502e4771f8dcd77bf24c8a28125ae7804c9d427bddf7"
@@ -150,7 +150,7 @@
       "sha256": "904447dea40d4e6c9fcafeedaebb45eccb82226451b574e21c830b0ae63bc74d"
     },
     "platform/admin/server/device.ts": {
-      "sha256": "c10b74572db8af3f04faf6992516325f49c1e0ad670bf1cd3287930c05581447"
+      "sha256": "27ae13fed351533e6c33b0cafb8aafb0da354fb8be835bd655f4f03c13c57aed"
     },
     "platform/admin/server/ended-sessions.ts": {
       "sha256": "4b066319e8c8106ab8b9d31f30157ff9a6a3e9266c1de9adfaafcca8337f407c"
@@ -168,13 +168,13 @@
       "sha256": "5cc0a24429c4800ecf60e09c033587afe41e7f1257bf966adada582d5fe0e908"
     },
     "platform/admin/server/rate-limit.ts": {
-      "sha256": "3b4d052ce6348e0ddc4711a468313c8e233a07f88d5bae4edaa1de1ba7ba1f78"
+      "sha256": "78efd9d7f94b220c1e2fb7f8df6d16384fc1ac0264eb45c5d8400186e5d5ebf3"
     },
     "platform/admin/server/request.ts": {
       "sha256": "6eb425149f03d63bd098c293ba433b27fc4320d2605919e65a5e0915c4875501"
     },
     "platform/admin/server/routes.ts": {
-      "sha256": "c396ec59b36d072881ca066baad6dcae5904b7f158dcabb28f87710085baa6d6"
+      "sha256": "754b42b75969e6396d9e3c70b8cc3d6be443e0920ccc6e279d04e4da8036a849"
     },
     "platform/admin/server/session.ts": {
       "sha256": "f6c9c0205531174aada9312e6d79254ed78251781cf41ec441cde9812c6f0d2b"
@@ -282,7 +282,7 @@
       "sha256": "b8c2b525457738f8f17a0338562273a9f49acf6d41413cb59152471b3935afb3"
     },
     "platform/i18n/README.md": {
-      "sha256": "cb852c96ae61e0fab5ad08b62c27ffbccc327d5b0c505b8f02d76a29e735c8c8"
+      "sha256": "58855ff046dcfe4babf00cf90f3b5e64cc1d00a484e4c936877134d42a3d21ab"
     },
     "platform/i18n/admin-locale.ts": {
       "sha256": "7a6ce3e629e50d998c203a4c59e27d38ba2927e71c01e6f2a48957d6f218c5ff"
@@ -318,7 +318,7 @@
       "sha256": "6487af060b59fb4235ae7882b01373faac14a039b4c6ed27c7532667b670400b"
     },
     "platform/i18n/proxy.ts": {
-      "sha256": "92c5c360aefc2b87443b0e55c39c6099d94b0aa711701d1cbad698ce985b3b84"
+      "sha256": "0dd621916e053ba221cc8b869a2322e98b42a4cccc5677bb71c9dd88ec8bd97b"
     },
     "platform/i18n/request.ts": {
       "sha256": "862e4ea00e3b26bc17eea13844f5cc86177299a187abf34a70813193823b73e8"
@@ -333,7 +333,7 @@
       "sha256": "e46429536f43f5910f5b2b0c50bb2769b510a4558bb4b5d20a3b0a9091dbf7c3"
     },
     "platform/lib/cookies.ts": {
-      "sha256": "c41fa9bb458b11ad7509adbfa06a2eede42f037cd429922de5723414b3a4dc8d"
+      "sha256": "5ed563c1b55c48ee9d0cab63ab3d7b756b830d971e24b1dfcc320299129a5baf"
     },
     "platform/og/README.md": {
       "sha256": "02c0b95c38301d7785586e5f033d8f294a5f350e290a3d24f0c3e0dd9402ff2f"
