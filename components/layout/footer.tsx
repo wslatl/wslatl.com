@@ -1,6 +1,5 @@
 import { ShareSiteAd } from '@/components/share/ads'
 import { Email } from '@/components/ui/email'
-import { markShortLink } from '@/config/links'
 import { footerColumns } from '@/data/footer'
 import { siteConfig } from '@/config/site'
 import { words } from '@/i18n/words'
@@ -35,7 +34,6 @@ export function Footer() {
         </>
       }
       legal={t('footer.rights', { year: String(copyrightYear), company: siteConfig.legal.companyName })}
-      credit={markShortLink({ label: siteConfig.credits.label, href: siteConfig.links.credits })}
     />
   )
 }

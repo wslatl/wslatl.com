@@ -37,8 +37,9 @@ export interface CompanyProfile {
 }
 
 /**
- * Short links that are not about the company itself. The credit link goes to
- * the developer of this site, so it stays out of the company's profile.
+ * Short links that are not about the company itself. `credits` (/rejectmodders)
+ * is no longer linked from the site and stays only so old links still land,
+ * so it stays out of the company's profile.
  */
 const notCompanyLinks: readonly string[] = ['credits']
 

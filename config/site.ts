@@ -52,10 +52,6 @@ export const siteConfig = {
     contact:        '/#contact',
   },
 
-  credits: {
-    label: 'Made by RejectModders',
-  },
-
   legal: {
     companyName:   'WSLATL LLC',
     mailingAddress: 'Missouri, United States',

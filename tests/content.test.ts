@@ -44,6 +44,20 @@ describe('house style', () => {
   })
 })
 
+describe('builder credits', () => {
+  // WSLATL's sites carry no builder credit: no 'Made by' or 'Built by' line
+  // in the footer, the pages, the messages or the README.
+  it('appear nowhere a visitor or a reader of the README sees', () => {
+    const files = ['app', 'components', 'config', 'content', 'data', 'i18n', 'lib', 'messages']
+      .flatMap((dir) => sourceFiles(join(root, dir)))
+      .concat([join(root, 'README.md')])
+    // A credit line names someone: "Made by RejectModders", "Built by [X](...)".
+    const credit = /\b(?:[Mm]ade|[Bb]uilt|[Dd]esigned|[Dd]eveloped)(?: and built)? by \[?[A-Z][a-z]/
+    const offenders = files.filter((file) => credit.test(readFileSync(file, 'utf8'))).map((file) => relative(root, file))
+    expect(offenders).toEqual([])
+  })
+})
+
 describe('legal paths', () => {
   it('links to legal documents through siteConfig.paths, never a hard-coded path', () => {
     // A literal "/terms" silently goes stale when documents move (they did,
