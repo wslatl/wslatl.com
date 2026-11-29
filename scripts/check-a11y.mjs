@@ -59,6 +59,11 @@ try {
             return
           }
           await page.evaluate(() => document.fonts.ready.then(() => undefined))
+          // The 404 page is drawn in the browser from data, outside the layout
+          // that sets <html lang>, so it has its language only once its script
+          // has run; a slow phone run could check it before. Waits up to 10 s,
+          // and a page that never gets one is still reported by axe.
+          await page.waitForFunction(() => document.documentElement.lang !== '', null, { timeout: 10_000 }).catch(() => undefined)
           const { violations } = await new AxeBuilder({ page }).withTags(axeTags).analyze()
           results.push({ path, width: width.name, violations })
         } finally {
