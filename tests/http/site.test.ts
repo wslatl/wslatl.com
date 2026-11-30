@@ -81,7 +81,7 @@ describe('the security headers', () => {
     const asset = /\/_next\/static\/[^"']+\.js/.exec(home)?.[0]
     expect(asset).toBeTruthy()
     const { cookie } = await signIn()
-    const kinds: [string, string, RequestInit, { admin?: boolean; page?: boolean }][] = [
+    const kinds: [string, string, RequestInit, { admin?: boolean; page?: boolean; sitemap?: boolean }][] = [
       ['the home page', '/', {}, {}],
       ['a page', '/pricing', {}, {}],
       ['a page in Spanish', '/es/pricing', {}, {}],
