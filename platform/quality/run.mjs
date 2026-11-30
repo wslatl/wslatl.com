@@ -17,6 +17,7 @@ export function commands(here, playwrightCli) {
     lighthouse: [join(here, 'lighthouse.mjs')],
     bundle: [join(here, 'bundle.mjs')],
     csp: [join(here, 'csp.mjs')],
+    psi: [join(here, 'psi.mjs')],
     browsers: [playwrightCli, 'test', '-c', config, '--grep-invert', '@axe'],
     axe: [playwrightCli, 'test', '-c', config, '--grep', '@axe'],
   }
