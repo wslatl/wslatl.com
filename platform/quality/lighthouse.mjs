@@ -34,6 +34,10 @@ export function lhciConfig(quality, preset, { ci = false } = {}) {
     'total-blocking-time': ['error', { maxNumericValue: quality.tbtMs }],
   }
   if (quality.totalByteWeight !== null) assertions['total-byte-weight'] = ['error', { maxNumericValue: quality.totalByteWeight }]
+  // An app that measures performance elsewhere keeps only the three scores.
+  if (!quality.performance) {
+    for (const name of ['categories:performance', 'largest-contentful-paint', 'cumulative-layout-shift', 'total-blocking-time', 'total-byte-weight']) delete assertions[name]
+  }
 
   return {
     ci: {

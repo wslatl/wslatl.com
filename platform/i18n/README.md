@@ -131,6 +131,29 @@ A value that is not one of the five codes, exactly as written, counts as none. T
 
 For the app's own admin pages, which have no `[locale]`, `createRequestConfig` asks `adminLocale` from `admin-locale.ts`, the cookie then English, so their `getTranslations('...')` is in the same language as the kit's. An app whose accounts keep a language passes its own admin's: `adminLocale: () => admin.locale()`. An admin route handler passes the language itself: `getTranslations({ locale: await adminLocale(), namespace })`, or the `locale` that `admin.signedInRoute` and `admin.signedInPost` hand back.
 
+## The app's own admin words
+
+The kit's words in the admin follow the admin's language; an app's own admin pages need theirs to, or the frame says German while the page says English. They live in `messages/admin/<locale>.json`, five files beside the app's messages, English the source, and `createRequestConfig` adds them under the top-level name `admin`, on the admin's pages (a page with no `[locale]`) and in route handlers, never on a public page:
+
+```ts
+import { locale } from 'next/root-params'
+import platform from '../platform.config.mjs'
+import { createRequestConfig } from '@/platform/i18n/request'
+
+export default createRequestConfig({
+  rootLocale: locale,
+  messages: (language) => import(`../messages/${language}.json`),
+  adminMessages: (language) => import(`../messages/admin/${language}.json`),
+  adminLanguages: platform.admin.languages,
+})
+```
+
+- **`admin` is the second top-level name an app's public messages may not use**, after `platform`: the request config throws, naming the file, and the check fails on it.
+- **Typed keys:** `Messages: typeof messages & { platform: PlatformMessages; admin: typeof adminMessages }` in `global.d.ts`, with `import type adminMessages from './messages/admin/en.json'`.
+- **Reading them:** `getTranslations({ locale: await admin.contentLocale(), namespace: 'admin.guides' })` in a page, so its words are in the page's language (`platform/admin/README.md`); in a route, the `locale` that `signedInRoute` and `signedInPost` hand back; in a client island, `useAdminAppText('admin.guides.editor')` from `@/platform/admin/ui/client`, for the namespaces its page names (`<Page messages={['admin.guides.editor']}>`), so the browser gets those and no others.
+- **An app that has not translated them yet** lists the languages they are complete in, `admin.languages` in `platform.config.mjs` (all five unless it says less; English always among them). A language it does not list is never loaded: its pages are in English, with `lang="en"`, under one line in the admin's language that says so, and the kit's own words inside them are English too.
+- **The check** reads `messages/admin/` as it reads the app's messages, in the languages `admin.languages` lists: each needs every key English has, and a language it does not list may have no file.
+
 ## The kit's own words
 
 `messages/<locale>.json`, English the source, five languages, checked by the kit's own tests and by every app's check. Two parts:

@@ -8,6 +8,7 @@ import { adminText, say } from '../server/text'
 import { updaterStatus } from '../server/updater'
 import type { AdminText } from '../text'
 import { cn } from '../../lib/cn'
+import { type } from '../ui/type'
 import type { AdminNavItem } from './admin-nav'
 import { formatWhen, shortSha } from './format'
 import { Badge, Notice, type Tone } from './notice'
@@ -61,6 +62,7 @@ function ReleaseCard({
   badge,
   details,
   empty,
+  offer = false,
   t,
 }: {
   id: string
@@ -69,22 +71,24 @@ function ReleaseCard({
   badge?: { tone: Tone | 'neutral'; label: string } | null
   details?: React.ReactNode
   empty: React.ReactNode
+  /** A release that is ready to install: a link-blue edge. */
+  offer?: boolean
   t: AdminText
 }) {
   const published = release ? formatWhen(release.publishedAt, t) : ''
   // The address comes from GitHub, so it is linked only when it is an ordinary web address.
   const href = release ? safeHref(release.url) : null
   return (
-    <section aria-labelledby={`${id}-heading`} className="flex flex-col rounded-xl border bg-card p-5">
+    <section aria-labelledby={`${id}-heading`} className={cn('card card-pad flex flex-col', offer && 'card-offer')}>
       <div className="flex min-h-6 flex-wrap items-center justify-between gap-2">
-        <h2 id={`${id}-heading`} className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <h2 id={`${id}-heading`} className="text-[13px] font-medium text-muted-foreground">
           {heading}
         </h2>
         {badge && <Badge tone={badge.tone}>{badge.label}</Badge>}
       </div>
       {release ? (
         <>
-          <p className="mt-3 font-mono text-2xl font-semibold tracking-tight break-all">{release.tag}</p>
+          <p className="mt-3 font-mono text-[1.75rem]/[1.1] font-semibold tracking-tight break-all">{release.tag}</p>
           {release.name !== release.tag && <p className="mt-1 text-sm break-words">{release.name}</p>}
           <dl className="mt-3 space-y-1 text-sm">
             {published && <Detail label={t('updates.published')}>{published}</Detail>}
@@ -185,7 +189,7 @@ function UpdatesOff({
   return (
     <>
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('updates.title')}</h1>
+        <h1 className={type.title}>{t('updates.title')}</h1>
         <UpdateLinks links={links} t={t} />
       </div>
       <Notice tone="warning" title={t('updates.off.title')}>
@@ -278,7 +282,7 @@ export async function Updates({
   return (
     <>
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('updates.title')}</h1>
+        <h1 className={type.title}>{t('updates.title')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {t.rich('updates.intro', { repo, link: outTo(`https://github.com/${repo}/releases`, t('newTab')) })}
         </p>
@@ -308,6 +312,7 @@ export async function Updates({
           id="latest"
           heading={t('updates.latest')}
           release={latest}
+          offer={offer !== null}
           badge={badge && { tone: badge.tone, label: t(`updates.badge.${badge.key}`) }}
           empty={
             github.ok ? (
@@ -331,7 +336,7 @@ export async function Updates({
       />
 
       {notes && (
-        <section aria-labelledby="notes-heading" className="rounded-xl border bg-card p-5 sm:p-6">
+        <section aria-labelledby="notes-heading" className="card card-pad">
           <h2 id="notes-heading" className="text-base font-semibold">
             {t('updates.brings', { tag: notes.tag })}
           </h2>

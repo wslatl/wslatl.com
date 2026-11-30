@@ -87,7 +87,7 @@ export function LoginForm() {
           required
           aria-invalid={problem ? true : undefined}
           aria-describedby={problem ? 'admin-login-problem' : undefined}
-          className="mt-1.5 block h-11 w-full rounded-md border border-input bg-background px-3 text-base text-foreground transition-colors hover:border-muted-foreground focus-visible:border-ring aria-invalid:border-danger"
+          className="mt-1.5 block h-11 w-full rounded-md border border-input bg-background px-3 text-base text-foreground transition-control hover:border-muted-foreground focus-visible:border-ring aria-invalid:border-danger"
         />
       </div>
       {/* Always in the page, so a screen reader announces each problem as it appears. */}

@@ -12,6 +12,7 @@ import { adminMessages } from '../../i18n/messages'
 import type { Admin } from '../admin'
 import { admin, app } from '../app'
 import { AdminRoot } from '../components/root'
+import { pageNonce } from '../../theme/nonce'
 
 /**
  * The admin's root layout, beside the public site's. Never indexed: this
@@ -28,11 +29,19 @@ export const metadata: Metadata = {
   referrer: 'no-referrer',
 }
 
+/**
+ * The page reaches under a phone's rounded corners and notch (bars at the
+ * bottom pad themselves by the safe area), and Chrome on Android shrinks
+ * the page while its on-screen keyboard is open, so a bar stuck to the
+ * bottom rides above the keyboard instead of under it.
+ */
 export const viewport: Viewport = {
   themeColor: '#0073c7',
-  colorScheme: 'dark',
+  colorScheme: 'dark light',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
 }
 
 /**
@@ -44,7 +53,7 @@ export function adminLayout(target: Admin) {
   return async function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     const locale = await target.locale()
     return (
-      <AdminRoot locale={locale} messages={adminMessages(locale)}>
+      <AdminRoot locale={locale} messages={adminMessages(locale)} nonce={await pageNonce()}>
         {children}
       </AdminRoot>
     )

@@ -22,6 +22,7 @@ An app adds a few short files under `app/admin/` that re-export from here, and t
 | `app/admin/api/update/route.ts` | `export { GET, POST } from '@/platform/admin/routes/update'` |
 | `app/admin/api/adopt-updater/route.ts` | `export { GET, POST } from '@/platform/admin/routes/adopt-updater'` |
 | `app/admin/api/language/route.ts` | `export { GET, POST } from '@/platform/admin/routes/language'` |
+| `app/admin/(signed-in)/loading.tsx` | `export { PageLoading as default } from '@/platform/admin/pages/loading'` |
 
 `app/admin/layout.tsx` is a root layout, beside the public site's own, so the app has no `app/layout.tsx` above both. `(signed-in)` is a route group: it adds nothing to the address.
 
@@ -131,6 +132,169 @@ export async function register() {
 - **The stylesheet** already has `@source '../platform'`, which covers the admin's classes.
 - **robots.txt** never names `/admin`, and the sitemap leaves it out.
 
+## Building an admin page
+
+Every admin page is put together from the kit's components, so it looks like every other app's and needs no CSS of its own. A server page imports them from `@/platform/admin/ui`; a client component of the app's own takes the ones a browser can run from `@/platform/admin/ui/client`, so nothing of the server's reaches its bundle.
+
+```tsx
+import { getTranslations } from 'next-intl/server'
+import { admin } from '@/platform/admin/app'
+import { Button, Page, PageHeader, Section, DescriptionList } from '@/platform/admin/ui'
+
+export const generateMetadata = admin.titled('Monitors')
+
+export default async function Monitors() {
+  await admin.signedInPage()
+  const t = await getTranslations({ locale: await admin.contentLocale(), namespace: 'admin.monitors' })
+  return (
+    <Page>
+      <PageHeader title={t('title')} description={t('intro')} actions={<Button variant="primary" icon="plus" href="/admin/monitors/new">{t('add')}</Button>} />
+      <Section title={t('details')}>
+        <DescriptionList items={[{ term: t('host'), value: 'api.wslatl.com', mono: true, copy: 'api.wslatl.com' }]} />
+      </Section>
+    </Page>
+  )
+}
+```
+
+| Part | What it is |
+| --- | --- |
+| `Page` | The page container: `width` is `narrow` (720px), `default` (1200px) or `full`, left-aligned one gutter from the sidebar, with 32px between its parts (24px on a phone). It is a container named `page`, which everything inside answers to, and it carries the page's language (below). `messages` names the app's admin namespaces its client islands read. |
+| `PageHeader` | The h1 (`titleKind="page"`, the serif, for a page's name; `"data"`, Geist and never hyphenated, for a record's own title such as a host), a description, the breadcrumb trail on detail pages, a status, a meta line, at most one primary action and two others, and tabs. |
+| `Section` | A titled region of a page, on a card unless `variant="plain"`: description, status, actions, a footer, `tone="danger"` for the danger zone, `flush` for a table that reaches its edges. |
+| `Card` | The one surface for grouping. With `href` and `title`, the title is its one link and the whole card leads there. |
+| `Stat`, `StatGrid` | A live number with its label, unit, status in words, change, trend and the list behind it; `null` is "No data", never 0. Up to four in a row, in as many columns as there are tiles. |
+| `DescriptionList` | Facts as terms and values, with "Not set" for a value that is not there, mono values and Copy. |
+| `Button`, `IconButton` | Six looks (`primary`, `secondary`, `ghost`, `danger`, `danger-secondary`, `link`), three sizes, an icon by name, `pending` with its `pendingLabel`, and `disabledReason`, which keeps the button focusable and shows the reason beside it. An IconButton's label is its name and its tooltip. |
+| `Badge`, `CountBadge`, `StatusBadge` | A word in full corners; a count whose number screen readers hear as a sentence; a state from the app's own set, with its icon, word and tone. |
+| `InlineAlert`, `Banner` | A message in its tone, its title in the tone's colour, announced only when it appears after an action (`live`). Dismissible when nothing is wrong. |
+| `EmptyState` | What a list shows when it has nothing to show: no data yet, no results with the filters in use and Clear filters, an error with its own words, done. |
+| `Skeleton`, `LoadingRegion`, `PageSkeleton` | Grey stand-ins at the real sizes, shown after 300ms, and the sentence that says what is loading. |
+| `RelativeTime` | A time in the page's language and US Central, labelled CT: "3 hours ago" with the exact time on hover and focus and in words for screen readers, or `short` and `long` for records; `live` keeps it true while the page is open. |
+| `type`, `space`, `Icon`, `uiIcons` | The type and spacing scales as class strings, and the icons by name. |
+
+Components take icon names from the kit's list (`IconName`), never a component, and words as props, in the page's language. An app passes `className` for layout only. No `style` anywhere: the admin's policy blocks it.
+
+### Forms
+
+Every field an admin page asks for sits in a `Form`, which posts JSON to one of the app's routes under `/admin/api`, made with `admin.signedInPost`. The form reads its values from its own controls, so a server page writes plain elements and nothing registers:
+
+```tsx
+import { Field, Form, SecretField, SettingsLayout, SettingsSection, Switch, TextInput } from '@/platform/admin/ui'
+
+<SettingsLayout sections={[{ id: 'smtp', title: t('smtp.title') }]}>
+  <Form action="/admin/api/settings/email" saveBar initialValues={{ 'email.enabled': true, 'smtp.host': 'mail.wslatl.com' }} version={revision}>
+    <SettingsSection id="smtp" title={t('smtp.title')} description={t('smtp.about')} test={{ route: '/admin/api/settings/test/smtp', label: t('smtp.test') }}>
+      <Switch name="email.enabled" label={t('enabled')} defaultChecked />
+      <Field name="smtp.host" label={t('host')} help={t('hostHelp')} source={{ kind: 'env', name: 'SMTP_HOST' }} applies="now">
+        <TextInput mono defaultValue="mail.wslatl.com" />
+      </Field>
+      <SecretField name="smtp.password" label={t('password')} stepUp state={{ set: true, source: 'stored', changedAt, changedBy }} />
+    </SettingsSection>
+  </Form>
+</SettingsLayout>
+```
+
+| Part | What it is |
+| --- | --- |
+| `Form` | One JSON POST of `{ values, version?, stepUp? }` to its `action`. It counts unsaved changes against `initialValues`, checks a field when it is left after a change and every field on Save (the kit's words, in the page's language), shows the ErrorSummary and moves focus to it, saves with Ctrl or Cmd + S, and keeps what was typed whatever happens. `saveBar` adds the sticky bar (the count, Discard, Save changes) and the leave guard; without it, `submitLabel` is the primary button at its end, or a `SubmitButton` sits anywhere inside it. |
+| `Field` | A label, help, an error and one control, tied together: the control puts the field's id, name, `aria-describedby` (help, error, unit, then the lines under it), `aria-invalid` and `required` on the input itself. Required unless `optional` or it has a `defaultNote`. For settings: `source` (the default, `.env`, the panel, Compose, a secret file, or saved here and by whom), `applies` (at once, the next update, the next build, or the restart sentence for how this app restarts), `tighten`, `locked` with its reason, which makes the control read-only and keeps it out of what the form sends, and `stepUp`, which asks for the password before a change to it is saved (an address a key is sent to, a value the updater reads). An app's own control joins a Field through `useFieldControl()`. |
+| `TextInput`, `Textarea`, `Select` | The one-line field (`numeric`, `prefix`, `suffix`, `mono`, `width`, `counter`), the several-line one that grows from `rows` to `maxRows`, and the native select with its groups. `maxLength` is checked by the form and counted, never cut short. |
+| `Switch`, `AutoSwitch` | A native checkbox with the switch role, with its `description`, why it is in this state (`stateReason`, one sentence from the app's messages) and why it cannot be turned (`disabledReason`). `AutoSwitch` saves itself outside a form, with `askReason` asks why first, and with `stepUp` asks for the password before it posts. A `Switch`, `CheckboxGroup`, `RadioGroup` and the list editors take `stepUp` as a Field does. |
+| `Checkbox`, `CheckboxGroup`, `RadioGroup` | Native boxes and radio buttons. A `CheckboxGroup` sends `{ values }`, and with `withDefault` `{ values, default }`, a Default radio on each ticked row. A `RadioGroup` option that cannot be chosen keeps its place, with its `disabledReason`. |
+| `Combobox` | A searchable choice from a long list, one or `multiple`: every word typed must start a word of a label or its `keywords`, without regard to case or accents, at most 100 shown at once, in `groups`. Before its script runs it is the server's own native select. `searchRoute` looks it up on the server instead. Many values send `{ values, default? }`, as a CheckboxGroup does. |
+| `SecretField` | A secret is never sent to the browser: the page hands its state (not set, saved here and by whom, in `.env` or the panel, cleared, or off and why), and the form sends nothing to keep it, `{ "set": "..." }` or `{ "clear": true }`. `stepUp` asks for the password before the save; `generate` has the server make one and show it once; `bound` says where the key may go. |
+| `SecretReveal` | A secret a route made, shown once: each value in full with Copy, Copy all, and no way out until "I've saved it somewhere safe" is ticked. |
+| `CopyField`, `Code` | A value to copy in a well, and inline code in its chip, with a 24px Copy when `copy` is set. |
+| `KeyValueEditor`, `ListEditor` | Rows of names and values, or of single values, with Add and Remove, each input named for its row, and a name that is already in an earlier row marked on the later one. |
+| `TestButton`, `SettingsSection` | A test in the header of the section it tests, posting `{ uses, values }` (the section's values, saved or not) to the app's test route, which answers `{ ok: true, result }`, or `{ ok: false, error, detail }` (a 200 when the test ran and what it reached said no); the result stays under the header until the next test. `SettingsSection` puts the two in place. |
+| `SettingsLayout`, `ShowWhen` | A settings page's 720px column, with "On this page" beside it from a 960px page with more than three sections; and fields that show only while another field holds a value, which keep their values and are not checked while hidden. |
+| `SettingsUnit` | Names that only work together, such as a relay's host, user and password: one fieldset with one line for where all of it comes from (`.env`, or saved here since a date, or in warning, fell back to `.env` because something saved could not be used). Its fields take `source={{ kind: 'unit', unit }}` and show no line of their own. Rendered on the server. |
+| `StepUpDialog`, `InlineResult` | The password asked again, worded for how the app signs in, and the one line that says how an action went, beside its control. |
+
+**What a form's route answers.** 200 `{ ok: true, values?, message?, appliesLater?, notice?, version? }`: saved, the server's `values` become the form's own, "Saved" shows for 2 seconds, and `appliesLater` stays under the form until the next save. 422 `{ errors: { [name]: message }, together?: [{ fields, message }] }`: each field marked, a `together` error on every field it names and listed once. 428 `{ stepUp: { reasons, wrong? } }`: the password, asked (again); the form sends the same values with `stepUp: { password }`, which the route checks with the same limits as signing in, and never keeps or logs. 202 `{ verify: { sentTo, expiresAt, route } }`: a code went out through a new login, and the form posts `{ code }` to `route` once it is typed. 409 `{ conflict: true }`: someone saved first. 401: the session ran out. Any other status: its `error`, or the status itself. The route checks everything again: the form's checks are a convenience, never a permission.
+
+**A route that makes a secret** answers with `revealAnswer({ title, items, note? })` from `@/platform/admin/server`: the one answer that ever holds the clear value, with `Cache-Control: no-store`, which the island that posted opens in SecretReveal. Keep the value out of the page's own render, a toast, a flash, the address and the log. **A test route** never echoes a value it used, and runs anything the remote said back (an SMTP transcript, an error body) through `redactSecrets(text, secrets)` before it goes into its `detail` or the log: it takes each secret out in clear, URL-encoded and in base64, and any base64 word that holds one, as AUTH PLAIN and Basic credentials do.
+
+**The leave guard** asks before unsaved changes are lost: the browser's own question for a reload, a closed tab or an address typed in, and the kit's for a link inside the app. The browser's Back button cannot be held inside the app.
+
+The words of these parts are the kit's, `admin.ui.*` in all five languages, and follow the page's language. How the app restarts and how its people sign in come from the admin's layout, so a restart sentence and the password's question are right without a page passing them.
+
+### Lists, details and long work
+
+A list's state lives in its address, so a filtered view survives a reload, can be shared and comes back with Back. The page reads it once and hands it to the Table:
+
+```tsx
+import { Button, StatusBadge, Table, readListParams, type Column } from '@/platform/admin/ui'
+
+export default async function Monitors({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  await admin.signedInPage()
+  const filters = [{ key: 'status', label: t('status'), type: 'select', options: [{ value: 'down', label: t('down') }] }] as const
+  const list = readListParams(await searchParams, { path: '/admin/monitors', sorts: ['name', 'uptime'], sort: { key: 'name' }, filters: [...filters] })
+  const { rows, total } = await monitors(list) // filtered, sorted and paged where the data is
+  return (
+    <Table
+      id="monitors"
+      caption={t('title')}
+      columns={columns}
+      rows={rows}
+      rowKey={(row) => row.id}
+      rowLabel={(row) => row.name}
+      rowHref={(row) => `/admin/monitors/${row.id}`}
+      rowActions={(row) => [{ kind: 'post', label: t('pause'), route: '/admin/api/monitors/pause', body: { id: row.id }, done: { refresh: true } }]}
+      list={list}
+      total={total}
+      noun={(count) => t('count', { count })}
+      toolbar={{ search: { label: t('search') }, filters: [...filters] }}
+      selection={{ bulk: [{ label: t('pause'), route: '/admin/api/monitors/pause' }] }}
+      pagination="pages"
+      empty={{ noData: { title: t('empty'), action: <Button variant="primary" href="/admin/monitors/new">{t('add')}</Button> } }}
+    />
+  )
+}
+```
+
+| Part | What it is |
+| --- | --- |
+| `readListParams`, `listHref` | The list's state from the address, checked: `q`, `sort` and `dir` from the sorts it names, `page` from 1, `size` from its sizes (25, 50, 100), each filter's own key with only the values it allows, `from` and `to` for a date range, `cursor` for a log, `open` for a row in a drawer, and the parameters it `keep`s. `listHref(list, changes)` builds a link to the same list with some of it changed; a new search, filter, sort or size goes back to page 1, and any change but `open` closes a drawer. Defaults stay out of the address. |
+| `Table` | Every list, in one card: the toolbar (a search box, filters as compact selects, a popover of checkboxes, a Combobox, a yes or no, a date range in CT with three presets, the count, two actions at most, Columns), the active filters as chips with Clear all, the table, and Pagination. Sortable headers are links with `aria-sort` on the sorted one; the key column is a row header whose link covers the row (`rowHref`, or `rowDrawer` for `?open=`). Empty cells say "None" or the column's `empty` word. `groups` draws rows under headings with their counts. `rowActions` are a Menu, or with `rowActionsAs="buttons"` the first two as labelled buttons from a 960px table. `selection` adds the row checkboxes and the bulk bar, which posts `{ ids }`, or `{ matching: { q, filters } }` once every row that matches is chosen; its confirm's words may hold `{count}` (pass the app's raw message, `t.raw(...)`), and a danger one asks for the count to be typed from 10 rows. No data yet: the EmptyState in place of everything. Nothing matches: the toolbar stays, with Clear filters. `error`: the toolbar stays, with Try again, never "No results". `hideable` columns are remembered per browser (the `__Secure-admin_view` cookie, read on the server). Under a 640px table each row is a card, by CSS, from the same DOM. `filtering="client"` with `values` sends every row (at most 1,000; past that the server filters and logs why) and filters, sorts and pages them in the browser on every key, the address written with `replaceState`. |
+| `Pagination` | "Showing 51 to 100 of 128", Previous, the pages, Next and Rows per page; "Page 2 of 3" on a narrow list; `cursor` gives Newer and Older. Every control is a link that keeps the rest of the list. |
+| `Menu`, `ActionButton`, `ConfirmDialog` | Descriptors, never functions: a `link` or a `post` to an `/admin/api/` route, with its `confirm` (`typeToConfirm`, `impact`), `reason`, `stepUp` and `done` (`toast`, `result`, `refresh`, `redirect` inside the admin). A route answers `{ ok: true, toast?, result?, redirect?, reveal? }`; 428 asks for the password and sends the same post again; anything else is said where the action was, inside its dialog while one is open, never in a toast. An action that cannot run keeps its place with its `disabledReason`. |
+| `Dialog`, `Drawer`, `RowDrawer` | A native modal dialog, the first layer: a confirm, the password, a secret shown once or a reason may open over it, and nothing else. A click on the backdrop does nothing while a Form inside it has unsaved changes, and Escape or Close ask "Discard your changes?". `RowDrawer` is a row's details at the list's address plus `?open=<key>`: put it first in the page with the row's details fetched on the server; it reopens on a reload, closes with Back, moves to the neighbours in the list's order with the app's own words ("Previous message"), and is a plain section at the top of the page without script. |
+| `Toaster`, `toast()` | A short confirmation of something that finished out of view. The shell holds the Toaster, so a toast raised before a move shows on the next page. Never for an error. |
+| `Tabs`, `TabNav` | Tabs inside a page keep every panel mounted, so what was typed survives a switch; a tab whose panel holds a field the Form marks wrong shows the count, and a link to that field chooses its tab first. `TabNav` is links between pages, for a PageHeader's `tabs`. |
+| `Timeline`, `Steps`, `LogList`, `JobPanel` | Records in time with their full time in CT and who did it; a job's steps, the running one `aria-current="step"`; a log's well with Wrap lines, Copy log and a level filter (`lang="en"` for English-only lines); and long work whose state the page reads from the server, so a reload shows the same job: `JobPanel` polls `pollRoute` (`GET ?id=` answering `{ job }`) every 2 seconds while it runs. |
+| `DiffView`, `ChangeList` | What changes, worked out on the server (`diffLines`, `diffWords`), unified or side by side from a 960px container, unchanged runs folded; past 2,000 changed lines "Too large to show here." with `moreHref`. `mode="resolve"` asks Keep mine, Take theirs or Keep both for each change, then "Use this text" puts the merged text in the field named `into` of the Form around it. |
+| `EditorLayout` | A long text beside its live preview, inside the Form that saves it, in a `Page width="full"`: side by side from 880px with a separator remembered per browser, the details column folded to a strip until 1280px and sticky from there, one column with a sticky save bar on a phone. Its save state follows the Form (`EditorSaveBadge` says it in the header). `useLivePreview({ route, fields })` in the app's own preview island posts the named fields after 700ms of stillness and hands back the route's JSON, never HTML. |
+| `Disclosure`, `Kbd` | A native details and summary; a shortcut, said in words for screen readers. |
+
+**A click shows something at once.** Each folder under `app/admin/(signed-in)/` that holds a `page.tsx` also holds a one-line `loading.tsx` with the skeleton that matches it: `export { ListLoading as default } from '@/platform/admin/pages/loading'`. The kit has `OverviewLoading`, `ListLoading`, `DetailLoading`, `SettingsLoading`, `EditorLoading` and `PageLoading`, and `(signed-in)/loading.tsx` with `PageLoading` catches any folder that has none. Each draws the next page's real heading at once, the label of the sidebar row being opened, and the outlines of its parts. A folder's own `layout.tsx` under `(signed-in)` never awaits the request outside a `Suspense`, or its skeleton never shows.
+
+**The page's language.** The frame (the sidebar, the phone bar) is always in the admin's language. A page is in it too when it is one of the kit's own, or when the app's admin words are written in it (`admin.languages`, `platform/i18n/README.md`); otherwise it is in English, with `lang="en"`, under one line in the admin's language that says so. Every kit word and format inside a `Page` follows the page's language: `admin.contentLocale()` gives it to the app's own `getTranslations`. Nothing inside one page is ever mixed, and `lang` never claims a language the text is not in. Every page calls `admin.signedInPage()` first, which is what tells the kit's components the admin's language.
+
+**A page that needs settings of its own.** An app whose pages need more than signing in, as the knowledge base's need its GitHub settings, names those parts once, as features, and each page that needs one asks first:
+
+```ts
+export const admin = createAdmin({
+  config,
+  auth,
+  features: {
+    github: {
+      label: 'features.github.label', // a key in messages/admin/<locale>.json: "Guides are read and saved through GitHub."
+      check: ({ env, locale }) => githubProblems(env, locale), // one sentence per setting, by name, never a value
+      help: '/admin/help/settings#github',
+    },
+  },
+})
+
+// first thing in a page that needs it
+const { featureOff } = await admin.signedInPage()
+const off = await featureOff('github')
+if (off) return off
+```
+
+While the check names a problem, the page returns the NeedsSettings panel, inside the shell: the page's title, which settings are missing or wrong, each by name in a code chip, and the fix in the words for how this app restarts (`admin.settings.restartHow`: `"panel"` or `"compose"`), with the app's Help topic. Never a value. A check that throws keeps the page closed, and the log says why. Anyone not signed in still gets the sign-in page, and the plain 404 while the admin is off. The app's JSON routes for the feature keep answering 404 themselves; Help never needs a feature.
+
 ## The admin's language
 
 The admin is in five languages, and its addresses never change for it: `/admin`, never `/es/admin`. Its language comes from, in this order:
@@ -152,9 +316,9 @@ A value that is not one of the five codes, exactly as written, counts as none, a
 - **Tab title**, for a page: `export const generateMetadata = admin.titled('Guides')`, the same call the kit's own pages use, or `admin.titled({ en: 'Guides', es: 'Guías', fr: 'Guides', de: 'Anleitungen', pt: 'Guias' })` for the name in each language. It is the whole title, "Guides | WSLATL Guides admin", in the admin's language. While the admin is off it is a 404, so no tab ever says what a page would have been. For a page that sets its title after the browser has built it (a 404 page, say), put `<TabTitle title="Page not found" />` in it: `import { TabTitle } from '@/platform/admin/components/tab-title'`, a client component that sets `document.title`.
 - **The plain 404**, for a route: `import { bare } from '@/platform/admin/server'`, then `return bare(404)`. No body, with the admin's `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow`; a second argument adds headers, such as `bare(405, { Allow: 'POST' })`. It is the answer the kit's own routes give while the admin is off. A route that calls `admin.signedInRoute` or `admin.signedInPost` first already gets it; `bare` is for a check the app makes itself.
 
-## `admin.css` and the app's own variables
+## `admin.css`, the colours and the theme
 
-The admin's colours are set under `--admin-*` names (`--admin-muted`, `--admin-border` and so on) on the admin's `<html>`, never under `--muted`, `--accent`, `--border`, `--link`, `--input`, `--ring` or any other plain name. The kit's colour utilities (`bg-card`, `text-link`, `border-border`) read the `--admin-*` name first and the plain one after it, so the admin looks as it always did and an app's own variables with those names are left as the app set them. An app's own admin pages that use these classes get the admin's colours; its own CSS that reads `var(--muted)` gets its own.
+The admin has no colours of its own. It reads the kit's tokens (`styles/tokens.css`: `--background`, `--card`, `--border`, `--link` and so on), in dark and in light, the same values as every public page; dark's are the ones the admin UI spec measured. The theme follows the system setting until the sidebar's Theme row is used, which remembers the choice in this browser. The admin's layout puts the theme script in the head with the request's nonce, so a saved choice shows from the first paint and the admin's policy stays as strict as it was (`platform/theme`, and the look's section in `../components/README.md`). Page titles stay in the serif italic in both themes. The content area is the plain page colour, with no light or grid behind it, and cards are the kit's `.card`. An app's own CSS that reads `var(--muted)` gets the kit's value, as it does on every page.
 
 ## The sidebar
 
@@ -200,7 +364,9 @@ export const admin = createAdmin({
 | --- | --- |
 | `auth` | `"password"` or `"custom"`, as above. |
 | `nav` | The admin's own pages in the sidebar, flat or in groups (below). Left out, the sidebar lists none, as on the main website. |
-| `wide` | `true` for pages 72rem wide instead of 56rem, for an admin with tables. |
+| `wide` | `true` for pages the whole content area wide unless a page chooses its own width with `<Page width>`, for an admin with tables. |
+| `languages` | The languages the app's own admin words (`messages/admin/<locale>.json`) are complete in, English always among them. All five unless set. |
+| `settings` | How the app's server runs: `{ restartHow: 'panel' }` (the default, stopped and started in the hosting panel) or `'compose'` (restarted with `docker compose up -d`), which words the fixes the admin gives. |
 | `signInText` | The line on the sign-in card. "Sign in to update the site.", in the admin's language, unless set. |
 | `updateLinks` | The app's own admin pages that belong next to updates, as `[{ href: '/admin/updates/publish', label: 'Publish a release' }]`. Shown as a row of links under the Updates heading, also while updates are off. At most 5; each `href` an address in the admin (`/admin` or a path under it, no query), each `label` plain text of 40 characters at most, no angle brackets or control characters, and no address twice. While no release is published, the page says "Publish one from" the first link "or on GitHub" instead of pointing to GitHub alone. A setting that breaks these rules stops `platform.config.mjs` from loading, with the reason. |
 

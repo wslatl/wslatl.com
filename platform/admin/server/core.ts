@@ -1,6 +1,6 @@
 import 'server-only'
 import type { PlatformConfig } from '../../config.mjs'
-import { isLocale, textIn, type LocalizedText, type Locale } from '../../i18n/config'
+import { isLocale, locales, textIn, type LocalizedText, type Locale } from '../../i18n/config'
 import type { AdminNavItem } from '../components/admin-nav'
 import type { NavEntry } from '../nav'
 import { adminRequest, type AdminAuth, type AdminUser } from './auth'
@@ -30,6 +30,14 @@ export type AdminApp = {
   signInText: LocalizedText | null
   /** The app's own admin pages shown on the Updates page. */
   updateLinks: readonly AdminLink[]
+  /**
+   * The languages the app's own admin words are written in (admin.languages),
+   * English always among them. Its pages are in the admin's language when it
+   * is one of these, and in English when it is not.
+   */
+  adminLanguages: readonly Locale[]
+  /** How the app's server is restarted, which words the fixes the admin gives (admin.settings.restartHow): in a hosting panel, or with Docker Compose. */
+  restartHow: 'panel' | 'compose'
 }
 
 export function adminApp(config: PlatformConfig): AdminApp {
@@ -44,6 +52,8 @@ export function adminApp(config: PlatformConfig): AdminApp {
     wide: config.admin.wide === true,
     signInText: config.admin.signInText ?? null,
     updateLinks: Object.freeze(config.admin.updateLinks?.map((link) => Object.freeze({ ...link })) ?? []),
+    adminLanguages: Object.freeze(locales.filter((locale) => (config.admin.languages ?? locales).includes(locale))),
+    restartHow: config.admin.settings?.restartHow ?? 'panel',
   })
 }
 

@@ -1,4 +1,4 @@
-import { CircleCheck, CircleDashed, CircleX, Info, TriangleAlert } from 'lucide-react'
+import { CircleCheck, CircleDashed, CircleX, Info, TriangleAlert, type LucideIcon } from 'lucide-react'
 import { cn } from '../lib/cn'
 
 /**
@@ -20,23 +20,34 @@ export interface StatusBadgeProps {
   tone: StatusTone
   /** The state in words, for example "Operational". A state is never shown in colour alone. */
   children: React.ReactNode
+  /** Another icon than the tone's own, for a set of states that tells them apart by shape, as the admin's do. */
+  icon?: LucideIcon
+  /** md is a step larger, for a card whose point is its status. */
+  size?: 'sm' | 'md'
   className?: string
 }
 
-/** A status in a rounded badge: a colour, an icon and always a word. */
-export function StatusBadge({ tone, children, className }: StatusBadgeProps) {
-  const { classes, Icon } = tones[tone]
+/**
+ * A status in a rounded badge: a colour, an icon and always a word. The
+ * one badge for public pages and the admin alike; inside the admin its
+ * colours are the admin's, through the same classes.
+ */
+export function StatusBadge({ tone, children, icon, size = 'sm', className }: StatusBadgeProps) {
+  const { classes, Icon: ToneIcon } = tones[tone]
+  const Icon = icon ?? ToneIcon
 
   return (
     <span
       data-tone={tone}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium',
+        'inline-flex items-center gap-1.5 rounded-full border',
+        size === 'md' ? 'px-2.5 py-1 text-[13px]/[18px]' : 'px-2.5 py-0.5 text-xs',
+        'font-medium',
         classes,
         className,
       )}
     >
-      <Icon aria-hidden="true" className="size-3.5" />
+      <Icon aria-hidden="true" className={size === 'md' ? 'size-4 shrink-0' : 'size-3.5'} />
       {children}
     </span>
   )

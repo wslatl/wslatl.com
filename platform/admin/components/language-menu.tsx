@@ -90,7 +90,7 @@ export function LanguageMenu({ variant = 'menu', className }: { variant?: 'menu'
       <div className={className}>
         <ul aria-label={t('language.group')} className="flex flex-wrap justify-center gap-x-1 gap-y-1">
           {choices(
-            'rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50 aria-[current]:text-foreground',
+            'rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-control hover:bg-accent hover:text-foreground disabled:opacity-50 aria-[current]:text-foreground',
           )}
         </ul>
         {problem('mt-2 text-center')}
@@ -130,7 +130,7 @@ export function LanguageMenu({ variant = 'menu', className }: { variant?: 'menu'
       <div className={cn(inline ? 'mt-1 border-l pl-2' : 'absolute top-full right-0 z-50 mt-2 w-48 rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-xl')}>
         <ul>
           {choices(
-            'flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50 aria-[current]:text-foreground',
+            'flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-control hover:bg-accent hover:text-foreground disabled:opacity-50 aria-[current]:text-foreground',
           )}
         </ul>
         {problem('px-3 pt-1 pb-1.5')}

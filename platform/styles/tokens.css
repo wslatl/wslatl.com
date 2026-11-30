@@ -4,81 +4,267 @@
  *
  *   @import 'tailwindcss';
  *   @import '../platform/styles/tokens.css';
+ *   @import '../platform/styles/base.css';
  *   @source '../platform';
  *
- * WSLATL is dark only, so there is one set. These are the values
- * wslatl.com/partners renders, the page the owner chose as the standard.
- * The names are the ones the apps already use (background, card, primary
- * and so on), so pages keep their classes. In the brand guide's words:
- * background is the page black, card is Ink's role, foreground is Paper's,
- * muted-foreground is Muted's. Contrast ratios are against --background.
- * Pages use these names, never raw colours.
+ * Two themes, dark (a black page) and light (a white one), in plain neutral
+ * greys with the brand blue as the one accent, from the design direction
+ * (plan-notes/design-direction, tools/tokens.mjs). The page follows
+ * the system setting until data-theme="dark" or "light" on <html> says
+ * otherwise: the theme script (platform/theme) sets it before the first
+ * paint, from the visitor's saved choice, and without script the media
+ * block below gives the same result. The names are the ones the apps
+ * already use (background, card, primary and so on), so pages keep their
+ * classes, and the admin reads the same values: there is no separate admin
+ * layer. Pages use these names, never raw colours.
+ *
+ * tests/styles/tokens.test.ts reads the values below and measures every
+ * pair that matters with the WCAG 2.x formula: text 4.5:1, control edges,
+ * the focus ring and large text 3:1, in both themes. Change a value only
+ * together with that test passing.
+ *
+ * Colours are hex, with alpha where a colour is laid over what is under it
+ * (accent, selected, field). Not colours: tint is how strongly a status
+ * colour fills its badge, and the shadows are the theme's depth.
  */
-:root {
-  --background: oklch(0.08 0 0);
-  --foreground: oklch(0.95 0.005 0);
-  --card: oklch(0.15 0.01 0);
-  --card-foreground: oklch(0.95 0.005 0);
-  --popover: oklch(0.15 0.01 0);
-  --popover-foreground: oklch(0.95 0.005 0);
-  /* Fills (buttons, badges) with white text on them: 4.9:1. */
-  --primary: oklch(0.53 0.18 240);
-  --primary-foreground: oklch(1 0 0);
-  /* The primary blue lifted for text: links and small labels, 7.9:1. */
-  --link: oklch(0.7 0.15 240);
-  --secondary: oklch(0.2 0.01 0);
-  --secondary-foreground: oklch(0.95 0.005 0);
-  --muted: oklch(0.25 0.01 0);
-  /* Secondary text, 7.7:1. */
-  --muted-foreground: oklch(0.7 0.015 0);
-  --accent: oklch(0.2 0.01 0);
-  --accent-foreground: oklch(0.95 0.005 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.24 0.01 0);
-  /* Form control outlines need 3:1 against the page: this is 3.2:1. The
-     main website's old oklch(0.42 0.01 0) drew as #524b4d, only 2.4:1. */
-  --input: #645d5f;
-  --ring: oklch(0.7 0.15 240);
-  --radius: 0.625rem;
-  /* The brand kit's status colours. A state is never shown in colour
-     alone: a word or an icon always goes with it. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #ededed;
+  --card: #0a0a0a;
+  --card-foreground: #ededed;
+  --popover: #141414;
+  --popover-foreground: #ededed;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #1a1a1a;
+  --muted-foreground: #a1a1a1;
+  --subtle-foreground: #8f8f8f;
+  --disabled-foreground: #5c5c5c;
+  --accent: #ffffff0f;
+  --accent-foreground: #ededed;
+  --selected: #ffffff17;
+  --row-selected: #0088ec29;
+  --field: #ffffff08;
+  --border: #262626;
+  --border-strong: #404040;
+  --input: #737373;
+  --ring: #48c5ff;
+  --primary: #0079ce;
+  --primary-hover: #006cb8;
+  --primary-pressed: #005fa3;
+  --primary-foreground: #ffffff;
+  --link: #26a9f1;
+  --icon: #26a9f1;
   --success: #05df72;
   --warning: #fcbb00;
-  --danger: #fb2c36;
-  --info: #4a70ff;
+  --danger: #ff6670;
+  --danger-strong: #d42a35;
+  --destructive: #d42a35;
+  --info: #48c5ff;
+  --gradient-from: #1fc6ff;
+  --gradient-to: #496fff;
+  --tint: 14%;
+  --card-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+  --card-shadow-hover: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 18px 40px -22px rgb(0 0 0 / 0.9);
+  --raised-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.8);
+  --danger-strong-hover: #c4202c;
+  --highlight-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+  --overlay-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.75);
+  --backdrop: rgb(0 0 0 / 0.72);
+  --skeleton-sheen: rgb(255 255 255 / 0.06);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --secondary: #f4f4f4;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f4f4f4;
+  --muted-foreground: #525252;
+  --subtle-foreground: #666666;
+  --disabled-foreground: #a3a3a3;
+  --accent: #0000000a;
+  --accent-foreground: #0a0a0a;
+  --selected: #00000010;
+  --row-selected: #0088ec1a;
+  --field: #ffffff;
+  --border: #e5e5e5;
+  --border-strong: #d0d0d0;
+  --input: #858585;
+  --ring: #0072c4;
+  --primary: #0070bf;
+  --primary-hover: #0063aa;
+  --primary-pressed: #005694;
+  --primary-foreground: #ffffff;
+  --link: #0062ad;
+  --icon: #0079ce;
+  --success: #08703c;
+  --warning: #8a5800;
+  --danger: #c01f2b;
+  --danger-strong: #c01f2b;
+  --destructive: #c01f2b;
+  --info: #0062ad;
+  --gradient-from: #0079ce;
+  --gradient-to: #5000f8;
+  --tint: 10%;
+  --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05), 0 6px 20px -12px rgb(0 0 0 / 0.12);
+  --card-shadow-hover: 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.24);
+  --raised-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.22);
+  --danger-strong-hover: #a8192a;
+  --highlight-shadow: 0 0 #0000;
+  --overlay-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.35);
+  --backdrop: rgb(10 10 10 / 0.45);
+  --skeleton-sheen: rgb(255 255 255 / 0.7);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #0a0a0a;
+    --card: #ffffff;
+    --card-foreground: #0a0a0a;
+    --popover: #ffffff;
+    --popover-foreground: #0a0a0a;
+    --secondary: #f4f4f4;
+    --secondary-foreground: #0a0a0a;
+    --muted: #f4f4f4;
+    --muted-foreground: #525252;
+    --subtle-foreground: #666666;
+    --disabled-foreground: #a3a3a3;
+    --accent: #0000000a;
+    --accent-foreground: #0a0a0a;
+    --selected: #00000010;
+    --row-selected: #0088ec1a;
+    --field: #ffffff;
+    --border: #e5e5e5;
+    --border-strong: #d0d0d0;
+    --input: #858585;
+    --ring: #0072c4;
+    --primary: #0070bf;
+    --primary-hover: #0063aa;
+    --primary-pressed: #005694;
+    --primary-foreground: #ffffff;
+    --link: #0062ad;
+    --icon: #0079ce;
+    --success: #08703c;
+    --warning: #8a5800;
+    --danger: #c01f2b;
+    --danger-strong: #c01f2b;
+    --destructive: #c01f2b;
+    --info: #0062ad;
+    --gradient-from: #0079ce;
+    --gradient-to: #5000f8;
+    --tint: 10%;
+    --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05), 0 6px 20px -12px rgb(0 0 0 / 0.12);
+    --card-shadow-hover: 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.24);
+    --raised-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.22);
+    --danger-strong-hover: #a8192a;
+    --highlight-shadow: 0 0 #0000;
+    --overlay-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.35);
+    --backdrop: rgb(10 10 10 / 0.45);
+    --skeleton-sheen: rgb(255 255 255 / 0.7);
+  }
+}
+
+:root {
+  --radius: 0.375rem;
+  /* The brand's fixed colours, sampled from the mark and the lockup: the
+     same in both themes. The wordmark's two stops run along the admin's
+     top bar. */
+  --brand-cyan: #00bbfc;
+  --brand-blue: #0088ec;
+  --brand-violet: #5000f8;
+  --wordmark-from: #7879f2;
+  --wordmark-to: #23c7e5;
 }
 
 @theme inline {
   --font-sans: var(--font-sans), 'Geist Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif), 'Instrument Serif Fallback', ui-serif, Georgia, serif;
   --font-mono: var(--font-mono), 'Geist Mono Fallback', ui-monospace, monospace;
-  --color-background: var(--admin-background, var(--background));
-  --color-foreground: var(--admin-foreground, var(--foreground));
-  --color-card: var(--admin-card, var(--card));
-  --color-card-foreground: var(--admin-card-foreground, var(--card-foreground));
-  --color-popover: var(--admin-popover, var(--popover));
-  --color-popover-foreground: var(--admin-popover-foreground, var(--popover-foreground));
-  --color-primary: var(--admin-primary, var(--primary));
-  --color-primary-foreground: var(--admin-primary-foreground, var(--primary-foreground));
-  --color-link: var(--admin-link, var(--link));
-  --color-secondary: var(--admin-secondary, var(--secondary));
-  --color-secondary-foreground: var(--admin-secondary-foreground, var(--secondary-foreground));
-  --color-muted: var(--admin-muted, var(--muted));
-  --color-muted-foreground: var(--admin-muted-foreground, var(--muted-foreground));
-  --color-accent: var(--admin-accent, var(--accent));
-  --color-accent-foreground: var(--admin-accent-foreground, var(--accent-foreground));
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-link: var(--link);
+  --color-icon: var(--icon);
+  --color-icon: var(--icon);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-border: var(--admin-border, var(--border));
-  --color-input: var(--admin-input, var(--input));
-  --color-ring: var(--admin-ring, var(--ring));
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-selected: var(--selected);
+  --color-row-selected: var(--row-selected);
+  --color-field: var(--field);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-strong-hover: var(--danger-strong-hover);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-info: var(--info);
+  --color-gradient-from: var(--gradient-from);
+  --color-gradient-to: var(--gradient-to);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* Menus, dialogs, toasts and the save bar: 10px, not Tailwind's 16px. */
+  --radius-2xl: calc(var(--radius) + 4px);
+}
+
+/* Cards and their kin are 8px; controls 6px (--radius). Kept small on
+   purpose: big round corners on everything read as a template. */
+@theme {
+  --radius-card: 0.5rem;
+}
+
+/*
+ * Depth, per theme. Surfaces are told apart by fill and edge first; these
+ * are the few shadows on top, three steps: card, card on hover, raised.
+ * highlight is the 1px line of light along a dark card's top edge (none in
+ * light), primary-highlight the primary button's; raised is for menus,
+ * toasts and the save bar, overlay for dialogs and drawers.
+ */
+@theme inline {
+  --shadow-highlight: var(--highlight-shadow);
+  --shadow-primary-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.14);
+  --shadow-card: var(--card-shadow);
+  --shadow-card-hover: var(--card-shadow-hover);
+  --shadow-raised: var(--raised-shadow);
+  --shadow-overlay: var(--overlay-shadow);
+}
+
+/*
+ * How a control changes colour on hover and press: colours, fill, stroke
+ * and opacity, never the outline, so a focus ring is its own colour from
+ * the first frame. transition-colors animates outline-color too, which drew
+ * every ring grey for a moment as it faded in from the text colour.
+ */
+@utility transition-control {
+  transition-property: color, background-color, border-color, fill, stroke, opacity;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-duration: 120ms;
 }
 
 /* The one content width. Header, sections and footer all line up on it. */
@@ -93,4 +279,73 @@
   @media (width >= 64rem) {
     padding-inline: 2rem;
   }
+}
+
+/*
+ * The public type scale (the design direction's Type table). The admin
+ * keeps its own, denser one in admin/ui/type.ts. The serif is only ever
+ * italic, and has two jobs: the slogan's "actually" and a whole page title
+ * (PageStart, the admin's titles). Never one word inside a sans title.
+ */
+@utility t-display {
+  font-size: clamp(3rem, 10.5vw, 6.75rem);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+@utility t-h1 {
+  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility t-h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility t-h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility t-lead {
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+@utility t-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+@utility t-small {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+/* Italic Instrument Serif, at the size it sits in. */
+@utility serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-feature-settings: 'liga' on, 'dlig' on;
+}
+/* The slogan's gradient, from gradient-from to gradient-to: the theme picks
+   the stops. For the word "actually" in the slogan, and nothing else. */
+@utility gradient-text {
+  background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding: 0 0.2em 0.15em;
+  margin-inline: -0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }

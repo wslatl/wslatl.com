@@ -25,6 +25,9 @@
     "copied": "Copiado",
     "copyFailed": "O texto está selecionado. Copie com o teclado ou o menu."
   },
+  "theme": {
+    "switch": "Alternar o tema"
+  },
   "status": {
     "noData": "Sem dados"
   },
@@ -66,7 +69,8 @@
       "menu": "Menu",
       "closeMenu": "Fechar o menu",
       "badge": "{count, plural, one {# item precisa de atenção} other {# itens precisam de atenção}}",
-      "account": "Site e conta"
+      "account": "Site e conta",
+      "theme": "Tema"
     },
     "language": {
       "group": "Idioma",
@@ -279,6 +283,434 @@
       "copyNoRelease": "Nenhuma versão está instalada, então não há um novo atualizador para copiar.",
       "copyNoBuild": "A compilação de {tag} não existe mais, então não há atualizador para copiar dela.",
       "copyFailed": "Não foi possível copiar o atualizador: {reason}"
+    },
+    "ui": {
+      "notSet": "Não definido",
+      "noData": "Sem dados",
+      "loading": "Carregando {what}",
+      "loadingPage": "Carregando a página",
+      "breadcrumb": "Trilha de navegação",
+      "copy": "Copiar",
+      "copyNamed": "Copiar {name}",
+      "copied": "Copiado",
+      "copyFailed": "O texto está selecionado. Copie com o teclado ou o menu.",
+      "dismiss": "Dispensar",
+      "activeFilters": "Filtros ativos",
+      "clearFilters": "Limpar filtros",
+      "removeFilter": "Remover o filtro {label}",
+      "notTranslated": "Esta página ainda não está em {language}, por isso está em inglês.",
+      "tone": {
+        "info": "Observação:",
+        "success": "Concluído:",
+        "warning": "Aviso:",
+        "danger": "Erro:"
+      },
+      "stat": {
+        "withUnit": "{value} {unit}",
+        "name": "{label}: {value}",
+        "nameStatus": "{label}: {value}, {status}",
+        "delta": "{change} {period}",
+        "better": "melhor",
+        "worse": "pior",
+        "same": "sem mudança"
+      },
+      "time": {
+        "spoken": "{at, date, adminSpoken}, horário central dos EUA"
+      },
+      "needs": {
+        "title": "Esta página precisa de configurações que estão faltando",
+        "body": "Até que essas configurações estejam corretas, esta página não pode funcionar:",
+        "fixEnvPanel": "{count, plural, one {Defina-a no <code>.env</code> e depois pare e inicie o servidor no painel de hospedagem.} other {Defina-as no <code>.env</code> e depois pare e inicie o servidor no painel de hospedagem.}}",
+        "fixEnvCompose": "{count, plural, one {Defina-a no <code>.env</code> e depois execute <code>docker compose up -d</code> no servidor.} other {Defina-as no <code>.env</code> e depois execute <code>docker compose up -d</code> no servidor.}}",
+        "help": "{count, plural, one {Veja como defini-la} other {Veja como defini-las}}",
+        "checkFailed": "Não foi possível verificar essas configurações, então esta página continua fechada. O log do servidor diz por quê.",
+        "row": "precisa de configurações"
+      },
+      "optional": "(opcional)",
+      "default": "Padrão: {value}",
+      "errorPrefix": "Erro:",
+      "onThisPage": "Nesta página",
+      "field": {
+        "helpLink": "O que isso significa"
+      },
+      "settings": {
+        "tighten": "Daqui você só pode deixar isso mais rigoroso. Valores mais flexíveis vão no <code>.env</code>."
+      },
+      "source": {
+        "default": "Padrão: {value}.",
+        "defaultPlain": "Usa o valor padrão.",
+        "env": "Do <code>.env</code> (<code>{name}</code>).",
+        "panel": "Das variáveis de inicialização do painel (<code>{name}</code>).",
+        "compose": "Do <code>docker-compose.yml</code> (<code>{name}</code>, para {service}).",
+        "secretFile": "Do arquivo secreto <code>{path}</code>.",
+        "savedBy": "{actor, select, shared {Salvo aqui em {date} com a senha compartilhada, a partir de {ip}.} other {Salvo aqui em {date} por {who}.}}",
+        "stored": "Salvo aqui.",
+        "overridesEnv": "Substitui <code>{name}</code> do <code>.env</code>.",
+        "overridesPanel": "Substitui <code>{name}</code> das variáveis de inicialização do painel.",
+        "overridesCompose": "Substitui <code>{name}</code> do <code>docker-compose.yml</code>.",
+        "lockedEnv": "Definido no <code>.env</code> como <code>{name}</code>.",
+        "lockedPanel": "Definido nas variáveis de inicialização do painel como <code>{name}</code>.",
+        "lockedCompose": "Definido no <code>docker-compose.yml</code> como <code>{name}</code>, para {service}.",
+        "lockedFile": "Definido no arquivo secreto <code>{path}</code>."
+      },
+      "applies": {
+        "now": "Vale na hora.",
+        "nextUpdate": "Vale a partir da próxima atualização.",
+        "nextBuild": "Vale a partir do próximo build; o site no ar não muda.",
+        "restartPanel": "Vale depois de reiniciar por completo: pare e inicie o servidor no painel de hospedagem.",
+        "restartCompose": "Vale depois de reiniciar: execute <code>docker compose up -d</code> no servidor."
+      },
+      "count": {
+        "of": "{count, number} de {max, number} caracteres",
+        "over": "{over, plural, one {# caractere a mais} other {# caracteres a mais}}"
+      },
+      "check": {
+        "required": "Preencha este campo.",
+        "choose": "Escolha uma opção.",
+        "chooseSome": "Escolha pelo menos uma opção.",
+        "addOne": "Adicione pelo menos um.",
+        "range": "Digite um número de {min} a {max}.",
+        "min": "Digite um número igual ou maior que {min}.",
+        "max": "Digite um número igual ou menor que {max}.",
+        "whole": "Digite um número inteiro.",
+        "number": "Digite um número, como 2,5.",
+        "url": "Digite um endereço que comece com https://.",
+        "email": "Digite um endereço de e-mail, como nome@example.com.",
+        "tooLong": "Use no máximo {max} caracteres.",
+        "tooShort": "Use pelo menos {min} caracteres.",
+        "pattern": "Escreva do jeito que a ajuda descreve."
+      },
+      "form": {
+        "unsaved": "{count, plural, one {# alteração não salva} other {# alterações não salvas}}",
+        "region": "Alterações não salvas",
+        "save": "Salvar alterações",
+        "saving": "Salvando",
+        "saved": "Salvo",
+        "discard": "Descartar",
+        "problems": "{count, plural, one {Corrija este problema antes de salvar} other {Corrija # problemas antes de salvar}}",
+        "problem": "{label}: {message}",
+        "notSaved": "Não foi salvo.",
+        "notSavedFix": "{count, plural, one {Não foi salvo. Corrija # problema.} other {Não foi salvo. Corrija # problemas.}}",
+        "conflict": "Outra pessoa salvou isto depois que você abriu.",
+        "conflictBody": "Recarregue a página para ver o que foi salvo. O que você digitou aqui fica até lá.",
+        "reload": "Recarregar",
+        "sessionEnded": "Sua sessão expirou. Entre de novo em outra aba e depois salve.",
+        "signIn": "Entrar de novo",
+        "unreachable": "Não foi possível falar com o servidor. Verifique a conexão e salve de novo.",
+        "answered": "O servidor respondeu {status}.",
+        "tooLarge": "Isso é mais do que o formulário consegue enviar de uma vez. Encurte alguns valores e salve de novo."
+      },
+      "leave": {
+        "title": "Sair sem salvar?",
+        "body": "{count, plural, one {Você tem # alteração não salva nesta página. Ela será perdida.} other {Você tem # alterações não salvas nesta página. Elas serão perdidas.}}",
+        "stay": "Ficar nesta página",
+        "go": "Sair sem salvar"
+      },
+      "stepUp": {
+        "title": "{auth, select, account {Digite sua senha para salvar isto} other {Digite a senha de administração para salvar isto}}",
+        "reasons": "Estas alterações precisam dela:",
+        "password": "Senha",
+        "show": "Mostrar senha",
+        "capsLock": "O Caps Lock está ativado",
+        "code": "Código do seu app autenticador",
+        "wrong": "Essa senha não está certa.",
+        "tooMany": "Tentativas demais. Tente de novo em alguns minutos.",
+        "noNotice": "Nenhum aviso pode ser enviado: {reason}",
+        "notice": "Um aviso foi para {where}."
+      },
+      "verify": {
+        "title": "Confira o novo acesso",
+        "body": "Enviamos um código para {address} pelo novo acesso. Digite-o aqui para salvar.",
+        "code": "Código recebido",
+        "until": "O código vale até {time}.",
+        "resend": "Enviar um código novo",
+        "wait": "Dá para enviar um código novo uma vez por minuto.",
+        "wrong": "Esse código não está certo.",
+        "expired": "Este código expirou. Peça um novo."
+      },
+      "dialog": {
+        "close": "Fechar",
+        "cancel": "Cancelar",
+        "discardTitle": "Descartar suas alterações?",
+        "discardBody": "{count, plural, one {Você tem # alteração não salva aqui. Ela será perdida.} other {Você tem # alterações não salvas aqui. Elas serão perdidas.}}",
+        "keepEditing": "Continuar editando",
+        "discard": "Descartar as alterações"
+      },
+      "secret": {
+        "notSet": "Não definido.",
+        "keep": "Deixe em branco para manter o valor atual.",
+        "replace": "Substituir",
+        "keepCurrent": "Manter o valor atual",
+        "savedHere": "{actor, select, shared {Salvo aqui, alterado {when} com a senha compartilhada, a partir de {ip}} other {Salvo aqui, alterado {when} por {who}}}",
+        "savedHereWhen": "Salvo aqui, alterado {when}",
+        "savedHereNoDate": "Salvo aqui",
+        "savedNow": "Salvo agora mesmo",
+        "clearedNow": "Apagado agora mesmo. Nada é usado até um valor novo ser salvo.",
+        "fromEnv": "Definido no <code>.env</code> como <code>{name}</code>",
+        "fromPanel": "Definido nas variáveis de inicialização do painel como <code>{name}</code>",
+        "enterHere": "Digitar um valor aqui",
+        "clear": "Apagar o valor salvo",
+        "willClear": "Será apagado ao salvar.",
+        "cleared": "{actor, select, shared {Apagado aqui em {date} com a senha compartilhada, a partir de {ip}.} other {Apagado aqui em {date} por {who}.}}",
+        "envStill": "O <code>.env</code> ainda tem <code>{name}</code>, que não é usado.",
+        "boundEnv": "Enviado só para <code>{host}</code>. Se <code>{name}</code> mudar no <code>.env</code>, esta chave para de funcionar até você digitá-la de novo.",
+        "boundHere": "Enviado só para <code>{host}</code>. Mudar {field} aqui apaga esta senha, a menos que você a digite de novo.",
+        "boundChanged": "{field} mudou, então esta senha será apagada a menos que você a digite de novo.",
+        "off": "Os segredos não podem ser lidos: {reason}",
+        "show": "Mostrar o valor"
+      },
+      "combo": {
+        "results": "{count, plural, =0 {Nenhum resultado} one {# resultado} other {# resultados}}",
+        "capped": "Mostrando {shown} de {total}. Digite para filtrar a lista.",
+        "searching": "Pesquisando",
+        "failed": "Não foi possível pesquisar.",
+        "retry": "Tentar de novo",
+        "empty": "Nada corresponde.",
+        "emptyHint": "Confira a grafia ou limpe a pesquisa.",
+        "clear": "Limpar a pesquisa",
+        "clearNamed": "Remover {label}",
+        "fromList": "Escolha um item da lista.",
+        "default": "Padrão",
+        "defaultMoved": "{label} agora é o padrão.",
+        "remove": "Remover {label}",
+        "removed": "{label} removido",
+        "chosen": "Escolhidos: {label}",
+        "max": "Você pode escolher até {max}.",
+        "done": "{count, plural, =0 {Pronto} one {Pronto, # escolhido} other {Pronto, # escolhidos}}"
+      },
+      "rows": {
+        "cell": "{label}, linha {row}",
+        "remove": "Remover a linha {row}",
+        "removeNamed": "Remover a linha {row}, {name}",
+        "added": "Linha adicionada",
+        "removed": "Linha removida",
+        "max": "Você pode adicionar até {max}.",
+        "duplicate": "Este nome já está na linha {row}.",
+        "pattern": "A linha {row} não está escrita do jeito que a ajuda descreve.",
+        "patternHere": "Isto não está escrito do jeito que a ajuda descreve.",
+        "empty": "Nada adicionado ainda.",
+        "secretKeep": "Um valor em branco mantém o que já está salvo.",
+        "show": "Mostrar o valor da linha {row}"
+      },
+      "test": {
+        "usesForm": "Usa os valores desta seção, salvos ou não.",
+        "usesSaved": "Usa os valores salvos.",
+        "changed": "Os valores mudaram depois deste teste.",
+        "running": "Testando",
+        "passed": "Funcionou.",
+        "unreachable": "Não foi possível falar com o servidor. Verifique a conexão e teste de novo.",
+        "sessionEnded": "Sua sessão expirou. Entre de novo em outra aba e depois teste de novo."
+      },
+      "switch": {
+        "why": "Por quê",
+        "turnOn": "Ativar {label}?",
+        "turnOff": "Desativar {label}?",
+        "confirmOn": "Ativar",
+        "confirmOff": "Desativar",
+        "suggestions": "Sugestões",
+        "notChanged": "Não mudou. {reason}"
+      },
+      "reveal": {
+        "warning": "Copie agora. Isso não será mostrado de novo.",
+        "clipboard": "Continua na sua área de transferência até você copiar outra coisa.",
+        "copyAll": "Copiar tudo",
+        "saved": "Salvei em um lugar seguro",
+        "done": "Pronto",
+        "copyFirst": "Copie primeiro. Isso não será mostrado de novo.",
+        "leave": "Sair sem salvar? Isso não será mostrado de novo."
+      },
+      "unit": {
+        "env": "Todos estes valores vêm do <code>.env</code>, como um só conjunto.",
+        "stored": "Todos estes valores estão salvos aqui, como um só conjunto, desde {date}.",
+        "storedNoDate": "Todos estes valores estão salvos aqui, como um só conjunto.",
+        "fellBack": "Alguns valores salvos não puderam ser usados, então todos estes vêm do <code>.env</code> até serem salvos de novo."
+      },
+      "none": "Nenhum",
+      "apply": "Aplicar",
+      "clearAll": "Remover tudo",
+      "filters": "{count, plural, =0 {Filtros} other {Filtros (#)}}",
+      "actionsFor": "Ações para {name}",
+      "moreActions": "Mais ações",
+      "select": "Selecionar {name}",
+      "selectAll": "Selecionar tudo nesta página",
+      "selected": "{count, plural, one {# selecionado} other {# selecionados}}",
+      "allMatchingSelected": "{count, plural, one {A linha que corresponde está selecionada} other {As # linhas que correspondem estão selecionadas}}",
+      "selectAllMatching": "{count, plural, one {Selecionar o # resultado} other {Selecionar os # resultados}}",
+      "clearSelection": "Limpar a seleção",
+      "selectionCleared": "Seleção limpa",
+      "toast": {
+        "region": "Mensagens",
+        "dismiss": "Dispensar",
+        "undo": "Desfazer"
+      },
+      "action": {
+        "working": "Em andamento",
+        "done": "Pronto.",
+        "unreachable": "Não foi possível acessar o servidor. Verifique a conexão e tente de novo.",
+        "sessionEnded": "Sua sessão expirou. Entre de novo em outra aba e depois tente de novo.",
+        "failed": "{action} não funcionou.",
+        "failedFor": "{action} não funcionou para {name}."
+      },
+      "confirm": {
+        "type": "Digite <code>{name}</code> para confirmar"
+      },
+      "drawer": {
+        "first": "É o primeiro desta página.",
+        "last": "É o último desta página.",
+        "fullPage": "Abrir a página completa",
+        "backToList": "Voltar para a lista",
+        "gone": "Não está mais nesta lista."
+      },
+      "table": {
+        "bulk": "Linhas selecionadas",
+        "columns": "Colunas",
+        "resetColumns": "Restaurar as colunas",
+        "showDetails": "Mostrar os detalhes de {name}",
+        "details": "Detalhes",
+        "actions": "Ações",
+        "searchChip": "Busca: {q}",
+        "chip": "{label}: {value}",
+        "range": "de {from} a {to}",
+        "since": "Desde {from}",
+        "until": "Até {to}",
+        "abbr": "{short} quer dizer {long}.",
+        "noResults": "Nada corresponde",
+        "tryAgain": "Tentar de novo",
+        "all": "Todos",
+        "chosen": "{count, plural, one {# escolhido} other {# escolhidos}}",
+        "from": "De",
+        "to": "Até",
+        "last24Hours": "Últimas 24 horas",
+        "last7Days": "Últimos 7 dias",
+        "last30Days": "Últimos 30 dias"
+      },
+      "pagination": {
+        "label": "Paginação",
+        "previous": "Anterior",
+        "next": "Próxima",
+        "newer": "Mais recentes",
+        "older": "Mais antigos",
+        "range": "{from} a {to} de {total}",
+        "page": "Página {page} de {pages}",
+        "size": "Linhas por página",
+        "goTo": "Página {page}"
+      },
+      "tabs": {
+        "problems": "{label}, {count, plural, one {# problema} other {# problemas}}"
+      },
+      "timeline": {
+        "by": "por {actor}",
+        "actionsFor": "Ações para o registro das {time}"
+      },
+      "steps": {
+        "pending": "Aguardando",
+        "running": "Em andamento",
+        "done": "Pronto",
+        "failed": "Falhou",
+        "skipped": "Ignorado"
+      },
+      "log": {
+        "zone": "horários no horário Central",
+        "wrap": "Quebrar as linhas",
+        "copy": "Copiar o registro",
+        "newest": "Ir para o mais recente",
+        "level": "Nível",
+        "allLevels": "Todos os níveis",
+        "atLeast": "{level} e acima",
+        "levels": {
+          "debug": "Depuração",
+          "info": "Informação",
+          "warn": "Aviso",
+          "error": "Erro"
+        },
+        "newLines": "{count, plural, one {# linha nova} other {# linhas novas}}",
+        "empty": "Nada registrado ainda."
+      },
+      "job": {
+        "status": {
+          "queued": "Na fila",
+          "running": "Em andamento",
+          "done": "Pronto",
+          "failed": "Falhou",
+          "cancelled": "Parado",
+          "rolledBack": "Revertido"
+        },
+        "elapsed": "Em andamento há {duration}",
+        "expected": "Costuma levar {duration}",
+        "leave": "Você pode sair desta página. Continua em andamento, e a visão geral avisa quando terminar.",
+        "steps": "Etapas",
+        "log": "Registro",
+        "keptUntil": "Guardado até {time}",
+        "gone": "Este resultado não é mais guardado.",
+        "goneRestart": "Este resultado não é mais guardado, porque o servidor reiniciou.",
+        "restarting": "O site está reiniciando. Aguardando a resposta dele.",
+        "sessionEnded": "Sua sessão expirou. Entre de novo para ver como terminou.",
+        "stepNow": "{step}: {state}"
+      },
+      "diff": {
+        "added": "Adicionado:",
+        "removed": "Removido:",
+        "unchanged": "{count, plural, one {Mostrar # linha sem alteração} other {Mostrar # linhas sem alteração}}",
+        "keepMine": "Manter a minha",
+        "takeTheirs": "Usar a outra",
+        "keepBoth": "Manter as duas",
+        "decided": "{done, number} de {total, plural, one {# alteração decidida} other {# alterações decididas}}",
+        "decideAll": "Decida cada alteração primeiro.",
+        "use": "Usar este texto",
+        "used": "O texto está no lugar. Salve para mantê-lo.",
+        "sides": "A sua: {mine}. A outra: {theirs}.",
+        "changeAt": "Alteração na linha {line}",
+        "tooLarge": "Grande demais para mostrar aqui.",
+        "more": "Ver no GitHub",
+        "noChanges": "Nenhuma alteração.",
+        "counts": "{added, plural, one {# linha adicionada} other {# linhas adicionadas}}, {removed, plural, one {# removida} other {# removidas}}",
+        "lineBefore": "Linha antes",
+        "lineAfter": "Linha depois",
+        "line": "Linha",
+        "change": "Alteração",
+        "text": "Texto",
+        "textBefore": "Antes",
+        "textAfter": "Depois",
+        "changesTo": "Alterações em {path}",
+        "renamedFrom": "Renomeado de <code>{path}</code>",
+        "status": {
+          "added": "Adicionado",
+          "changed": "Alterado",
+          "removed": "Removido",
+          "renamed": "Renomeado"
+        }
+      },
+      "editor": {
+        "write": "Escrever",
+        "preview": "Prévia",
+        "details": "Detalhes",
+        "hideDetails": "Ocultar os detalhes",
+        "showDetails": "Mostrar os detalhes",
+        "sideBySide": "Lado a lado",
+        "tabs": "Abas",
+        "panes": "Texto e prévia",
+        "split": "Largura do texto ao lado da prévia",
+        "save": "Salvar",
+        "unsaved": "Alterações não salvas",
+        "notYet": "Ainda não salvo",
+        "savedAt": "Salvo {when}",
+        "lastSaved": "Salvo pela última vez {when}",
+        "problems": "{count, plural, one {# problema impede de salvar} other {# problemas impedem de salvar}}"
+      },
+      "keys": {
+        "mod": "Ctrl",
+        "modSpoken": "Controle",
+        "modApple": "⌘",
+        "modAppleSpoken": "Comando",
+        "shift": "Shift",
+        "shiftSpoken": "Tecla Shift",
+        "alt": "Alt",
+        "altSpoken": "Tecla Alt",
+        "enter": "Enter",
+        "enterSpoken": "Tecla Enter",
+        "escape": "Esc",
+        "escapeSpoken": "Tecla Esc"
+      }
     }
   }
 }

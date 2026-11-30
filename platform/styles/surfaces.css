@@ -1,0 +1,125 @@
+/*
+ * The look's surfaces: the card frame and its kin, the brand bar, and the
+ * theme toggle's icons. The design direction (plan-notes/design-direction,
+ * DIRECTION.md) says what each is for; every value comes from tokens.css, so
+ * both themes follow. base.css imports this file, so an app does not import
+ * it on its own.
+ *
+ * There is no background layer: every page is the plain page colour, with
+ * no grid, light or grain behind it. No image is fetched and nothing moves.
+ * The rules sit in the components layer, under Tailwind's utilities, so a
+ * utility on the same element (p-0, bg-popover) still wins.
+ */
+@layer components {
+  /* The admin's 2px brand rule along the top of the sidebar and the sign-in
+     card, in the wordmark's own stops: never behind the logo or any text. */
+  .brand-bar {
+    height: 2px;
+    background-image: linear-gradient(90deg, var(--wordmark-from), var(--wordmark-to));
+  }
+
+  /* ----- Cards ----- */
+  /*
+   * One frame for every card: the card colour, a 1px border, 8px corners,
+   * and the theme's depth (dark: a 1px highlight along the top edge; light:
+   * a soft two-layer shadow). No sheen and no glass. Cards never sit inside
+   * cards. Padding is card-pad's: 20px on a phone, 24px from 640px.
+   *
+   * A card that leads somewhere is .card-interactive with one link inside,
+   * .card-link (or the admin's data-card-link), whose ::after covers the
+   * card. On hover the border steps up to border-strong, the shadow rises
+   * and the card lifts 2px (only without reduced motion); on keyboard focus
+   * the whole card takes the focus ring. A button or link beside it is
+   * lifted above the covering link.
+   */
+  .card {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--card-shadow);
+  }
+  .card-pad {
+    padding: 1.25rem;
+  }
+  @media (width >= 40rem) {
+    .card-pad {
+      padding: 1.5rem;
+    }
+  }
+  :is(.card-link, [data-card-link])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+  :is(.card-link, [data-card-link]):focus-visible {
+    outline: none;
+  }
+  .card-interactive {
+    transition:
+      border-color 160ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 160ms cubic-bezier(0.2, 0, 0, 1),
+      translate 160ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .card-interactive:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--card-shadow-hover);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-interactive:hover {
+      translate: 0 -2px;
+    }
+  }
+  .card-interactive:has(:is(.card-link, [data-card-link]):focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .card-interactive :is(a, button, input, select, textarea, summary, [tabindex]):not(.card-link, [data-card-link]) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /*
+   * The plan the pricing data marks popular: a 1px edge in the primary blue
+   * and the badge ("Popular", in the page's language), nothing filled. It is
+   * the only card with an accent, because it is the only one that means
+   * something: the plan most people pick. Its button is the filled one; the
+   * other plans get outline buttons. It keeps its edge on hover.
+   */
+  .card-popular {
+    border-color: var(--primary);
+  }
+  .card-popular.card-interactive:hover {
+    border-color: var(--primary);
+  }
+
+  /* The admin's release card that offers an install: a link-blue edge, which
+     says "this one is new". */
+  .card-offer {
+    border-color: color-mix(in srgb, var(--link) 45%, var(--border));
+  }
+
+  /* ----- The theme toggle ----- */
+  /* It shows where it goes: a sun in dark, a moon in light. Both icons are
+     in the markup, so what shows needs no script and no state: data-theme is
+     set before the first paint (platform/theme), or follows the system. */
+  .theme-toggle .theme-moon {
+    display: none;
+  }
+  :root[data-theme='light'] .theme-toggle .theme-sun {
+    display: none;
+  }
+  :root[data-theme='light'] .theme-toggle .theme-moon {
+    display: block;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) .theme-toggle .theme-sun {
+      display: none;
+    }
+    :root:not([data-theme]) .theme-toggle .theme-moon {
+      display: block;
+    }
+  }
+}

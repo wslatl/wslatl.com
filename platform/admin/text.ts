@@ -17,8 +17,18 @@ export type AdminMessages = (typeof en)['admin']
 /** Every time the admin shows is US Central time, the same on the server and in the browser. */
 export const adminTimeZone = 'America/Chicago'
 
-/** `{at, date, admin}` in a message: the date and time the Updates page shows, as "Nov 2, 2026, 9:00 AM" in English. */
-export const adminFormats: Formats = { dateTime: { admin: { dateStyle: 'medium', timeStyle: 'short' } } }
+/**
+ * The dates the admin's messages name. `{at, date, admin}`: the date and
+ * time the Updates page shows, as "Nov 2, 2026, 9:00 AM" in English.
+ * `{at, date, adminSpoken}`: the same in words, as a screen reader hears a
+ * time, "November 2, 2026 at 9:00 AM".
+ */
+export const adminFormats: Formats = {
+  dateTime: {
+    admin: { dateStyle: 'medium', timeStyle: 'short' },
+    adminSpoken: { dateStyle: 'long', timeStyle: 'short' },
+  },
+}
 
 /** A translator for the admin's words in one language. */
 export function translatorFor(locale: Locale, messages: AdminMessages) {

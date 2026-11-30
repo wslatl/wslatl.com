@@ -20,6 +20,9 @@ export const devOnlyPaths = Object.freeze([
   '.vscode',
   'coverage',
   'lighthouse-reports',
+  '.lighthouseci',
+  'quality-report',
+  'test-results',
   'vitest.config.ts',
   'vitest.config.mts',
   'vitest.config.cts',
@@ -32,6 +35,7 @@ export const devOnlyPaths = Object.freeze([
   '.gitleaksignore',
   'lighthouserc.json',
   'lychee.toml',
+  'quality.config.mjs',
   'tsconfig.tsbuildinfo',
   '.next/cache',
 ])

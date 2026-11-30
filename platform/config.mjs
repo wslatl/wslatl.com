@@ -17,9 +17,16 @@
  * @typedef {object} AdminConfig
  * @property {'password' | 'custom'} auth "password" is the kit's one shared password. "custom" means the app plugs in its own check, such as staff accounts. platform/admin/README.md has both.
  * @property {AdminNavEntry[]} [nav] The admin's own pages, in the order its sidebar lists them, when it has more than Updates: pages (each { href, label, icon?, exact? }) and groups of pages ({ group?, items }). A flat list of pages works as ever, each page ungrouped. Left out, the sidebar lists none, as on the main website. platform/admin/README.md has the shapes.
- * @property {boolean} [wide] Pages 72rem wide instead of 56rem, for an admin with tables.
+ * @property {boolean} [wide] Pages the whole content area wide unless a page chooses its own width, for an admin with tables.
  * @property {LocalizedText} [signInText] The line on the sign-in card under "Admin". "Sign in to update the site.", in the admin's language, unless set.
  * @property {AdminLink[]} [updateLinks] The app's own admin pages that belong next to updates, such as { href: "/admin/updates/publish", label: "Publish a release" }. Shown on the Updates page, at most 5, each href an address in the admin and each label plain text of 40 characters at most. While no release is published, the page points to the first one as well as to GitHub.
+ * @property {AdminLanguage[]} [languages] The languages the app's own admin words (messages/admin/<locale>.json) are complete in, English always among them. All five unless set. While the admin's language is not one of them, each of the app's pages is in English, under one line in the admin's language that says so.
+ * @property {AdminSettingsConfig} [settings] How the app's server runs, which decides how the admin words its fixes.
+ *
+ * @typedef {'en' | 'es' | 'fr' | 'de' | 'pt'} AdminLanguage
+ *
+ * @typedef {object} AdminSettingsConfig
+ * @property {'panel' | 'compose'} [restartHow] "panel" (the default): the server is stopped and started in the hosting panel. "compose": with docker compose up -d on the server, as on the notification site.
  *
  * @typedef {object} AdminLink
  * @property {string} href An address in the admin, such as "/admin/guides".
@@ -185,7 +192,7 @@ export function navProblems(nav, { where = 'admin.nav', badge = false } = {}) {
 function adminProblems(admin) {
   /** @type {string[]} */
   const problems = []
-  const { nav, wide, signInText, updateLinks } = admin
+  const { nav, wide, signInText, updateLinks, languages, settings } = admin
   if (nav !== undefined) problems.push(...navProblems(nav))
   if (wide !== undefined && typeof wide !== 'boolean') problems.push('admin.wide must be true or false.')
   if (signInText !== undefined && !eachText(signInText, someWords)) {
@@ -202,6 +209,25 @@ function adminProblems(admin) {
       )
     } else if (new Set(updateLinks.map((item) => item.href)).size !== updateLinks.length) {
       problems.push('admin.updateLinks lists the same address twice.')
+    }
+  }
+  if (languages !== undefined) {
+    const good = Array.isArray(languages) && languages.length > 0 && languages.every((locale) => textLocales.includes(locale)) && !hasRepeats(languages)
+    if (!good || !languages.includes('en')) {
+      problems.push(
+        "admin.languages must list the languages the app's admin words are written in, each once, from en, es, fr, de and pt, with en among them: English is the source every other language is written from.",
+      )
+    }
+  }
+  if (settings !== undefined) {
+    if (!isObject(settings)) problems.push('admin.settings must be an object of settings, such as { restartHow: "panel" }.')
+    else {
+      for (const key of Object.keys(settings)) {
+        if (key !== 'restartHow') problems.push(`admin.settings.${key.slice(0, 40)} is not a setting the kit knows.`)
+      }
+      if (settings.restartHow !== undefined && settings.restartHow !== 'panel' && settings.restartHow !== 'compose') {
+        problems.push('admin.settings.restartHow must be "panel", for a server stopped and started in the hosting panel, or "compose", for one restarted with docker compose up -d.')
+      }
     }
   }
   return problems
