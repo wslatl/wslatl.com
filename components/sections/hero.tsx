@@ -88,11 +88,12 @@ export function Hero() {
         </ul>
       </div>
 
-      {/* The Continue button goes to /register on this site, which sends the visitor on to the
-          application (config/links.json): the policy's form-action stays 'self'. */}
+      {/* Continue is a link to /register, which sends the visitor on to the application on
+          billing (config/links.json). A form could not go there: browsers hold its redirect to
+          the policy's form-action, which stays 'self'. */}
       <PlanPicker
         products={pickerProducts()}
-        action={siteConfig.links.register}
+        continueHref={siteConfig.links.register}
         labels={{
           form: t('picker.form'),
           products: t('picker.products'),

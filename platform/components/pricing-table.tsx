@@ -46,6 +46,20 @@ export interface PricingTableProps {
  * the kit's wrapper for a wide table (README, "Wide tables"): the width the
  * table needs is on the inner box, so a grid item cannot grow to it.
  */
+/**
+ * The width the table needs before it scrolls, by its number of spec columns:
+ * the plan, the specs, the price and Order side by side, with a Popular badge
+ * on the plan. Written out whole so Tailwind sees each class.
+ */
+const minWidth: Record<number, string> = {
+  0: 'min-w-[26rem]',
+  1: 'min-w-[30rem]',
+  2: 'min-w-[34rem]',
+  3: 'min-w-[38rem]',
+  4: 'min-w-[44rem]',
+  5: 'min-w-[50rem]',
+}
+
 export function PricingTable({ columns, rows, labels, newTabLabel, caption, className }: PricingTableProps) {
   const head = 'h-11 border-b bg-secondary px-5 text-left text-[13px] font-medium text-muted-foreground'
   const cell = 'h-14 px-5 border-b group-last/row:border-b-0'
@@ -53,7 +67,7 @@ export function PricingTable({ columns, rows, labels, newTabLabel, caption, clas
     // A scroll area a keyboard can reach, as WCAG asks of one that may overflow.
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the table's own scroll area
     <section className={cn('card max-w-full min-w-0 overflow-x-auto', className)} tabIndex={0} aria-label={caption}>
-      <div className="min-w-[36rem]">
+      <div className={minWidth[Math.min(columns.length, 5)] ?? minWidth[5]}>
         <table className="w-full border-collapse text-[15px] tabular-nums">
           <caption className="sr-only">{caption}</caption>
           <thead>

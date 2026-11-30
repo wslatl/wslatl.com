@@ -10,6 +10,7 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { AXE_FAILING_IMPACTS, AXE_TAGS, COLOR_SCHEMES, loadQuality } from './config.mjs'
+import { fullPageFits, WEBKIT_MAX_PIXELS } from './screenshot.mjs'
 
 const { pages } = await loadQuality()
 
@@ -74,8 +75,16 @@ for (const { path, status } of pages) {
     expect(content, `${path} is ${content}px wide in a ${window}px window: a horizontal scroll bar. Past the edge: ${wide.join(', ') || 'nothing measurable'}`).toBeLessThanOrEqual(window)
     expect(problems, `${path} logged errors`).toEqual([])
 
-    // For the people who review UI changes: a full-page picture of each, in the report.
-    if (process.env.CI) await testInfo.attach('screenshot', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' })
+    // For the people who review UI changes: a full-page picture of each, in the
+    // report. A page past WebKit's picture limit gets its first screen (screenshot.mjs).
+    if (process.env.CI) {
+      const { height, scale } = await page.evaluate(() => ({ height: document.documentElement.scrollHeight, scale: globalThis.devicePixelRatio }))
+      const fullPage = fullPageFits(height, scale)
+      if (!fullPage) {
+        testInfo.annotations.push({ type: 'screenshot', description: `${path} is ${height}px tall at ${scale}x, past WebKit's ${WEBKIT_MAX_PIXELS}-pixel picture limit: the first screen only` })
+      }
+      await testInfo.attach('screenshot', { body: await page.screenshot({ fullPage }), contentType: 'image/png' })
+    }
   })
 }
 

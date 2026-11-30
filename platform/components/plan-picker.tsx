@@ -36,9 +36,17 @@ export interface PickerProduct {
 export interface PlanPickerProps {
   /** The products as tabs, each with its tiers and their plans. All of it comes from the app's own pricing data. */
   products: PickerProduct[]
-  /** Where the form goes. */
-  action: string
+  /** Where the form goes. Give this or `continueHref`. */
+  action?: string
   method?: 'get' | 'post'
+  /**
+   * Continue as a link instead of a form: the chosen `tier` and `plan` are
+   * added to this address as query parameters. For an app whose policy keeps
+   * `form-action 'self'` while the order page is elsewhere, or behind a
+   * redirect: browsers block a form whose submission redirects off the site,
+   * and a link is not a form submission.
+   */
+  continueHref?: string
   labels: {
     /** The form's accessible name, such as "Choose a plan". */
     form: string
@@ -74,7 +82,7 @@ const focusRing = 'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-o
  * are in the server's markup, so the form works before the script loads;
  * the other tabs wait for it.
  */
-export function PlanPicker({ products, action, method = 'get', labels, per, note, className }: PlanPickerProps) {
+export function PlanPicker({ products, action, method = 'get', continueHref, labels, per, note, className }: PlanPickerProps) {
   const id = useId()
   const [productId, setProductId] = useState(products[0]?.id)
   const [tierId, setTierId] = useState<string>()
@@ -101,9 +109,8 @@ export function PlanPicker({ products, action, method = 'get', labels, per, note
   }
 
   return (
-    <form
-      action={action}
-      method={method}
+    <Frame
+      {...(continueHref ? { role: 'group' } : { action, method })}
       aria-label={labels.form}
       className={`card overflow-hidden shadow-raised${className ? ` ${className}` : ''}`}
     >
@@ -191,11 +198,39 @@ export function PlanPicker({ products, action, method = 'get', labels, per, note
           <span className="text-2xl font-bold tracking-[-0.02em] tabular-nums">{plan.price}</span>
           <span className="text-[13px] text-muted-foreground">{per}</span>
         </p>
-        <button type="submit" className={buttonClass('default')}>
-          {labels.continue.replace('{plan}', plan.name)}
-        </button>
+        {continueHref ? (
+          <a href={withChoice(continueHref, tier.id, plan.id)} className={buttonClass('default')}>
+            {labels.continue.replace('{plan}', plan.name)}
+          </a>
+        ) : (
+          <button type="submit" className={buttonClass('default')}>
+            {labels.continue.replace('{plan}', plan.name)}
+          </button>
+        )}
       </div>
       {note && <p className="px-5 pb-5 text-[13px]/normal text-subtle-foreground">{note}</p>}
+    </Frame>
+  )
+}
+
+/** A form, or a fieldset grouping the choices when Continue is a link. */
+function Frame({ role, children, className, ...rest }: React.ComponentProps<'form'> & { role?: 'group' }) {
+  return role ? (
+    <fieldset aria-label={rest['aria-label']} className={`m-0 min-w-0 p-0 ${className ?? ''}`}>
+      {children}
+    </fieldset>
+  ) : (
+    <form className={className} {...rest}>
+      {children}
     </form>
   )
+}
+
+/** The address with the chosen tier and plan as query parameters, keeping any it has. */
+function withChoice(href: string, tier: string, plan: string) {
+  const [path, query = ''] = href.split('?')
+  const params = new URLSearchParams(query)
+  params.set('tier', tier)
+  params.set('plan', plan)
+  return `${path}?${params}`
 }

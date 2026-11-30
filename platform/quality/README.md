@@ -98,6 +98,7 @@ The `csp` check keeps production safe: it fetches the key pages and fails when t
 | `playwright.config.mjs` | One project per browser and width |
 | `plain-http.mjs` | `plainHttp` and `withoutUpgrade`: the guarded way to leave `upgrade-insecure-requests` out for the browser job |
 | `csp.mjs` | The `csp` check, and `upgradeProblem`, which tests one policy |
+| `screenshot.mjs` | Whether a full-page picture fits under WebKit's 32767-pixel limit; a longer page gets its first screen, with a note in the report |
 | `bundle.mjs` | Reads Next's route stats and holds each route to its budget |
 | `run.mjs` | `node run.mjs <lighthouse \| browsers \| axe \| bundle \| csp>`, what an app's `quality` script runs |
 

@@ -29,7 +29,9 @@ describe("the home page's plan picker", () => {
     expect(html).toContain(`Continue with ${popular?.name}`)
   })
 
-  it('sends the form to the site, whose policy keeps form-action on itself', () => {
-    expect(html).toMatch(/<form[^>]*action="\/register"/)
+  it('continues by a link to /register, so no form has to leave the site', () => {
+    // A form posting to /register is blocked: its redirect to billing breaks form-action 'self'.
+    expect(html).not.toMatch(/<form/)
+    expect(html).toMatch(/<a href="\/register\?tier=[^"&]+&amp;plan=[^"&]+"/)
   })
 })
