@@ -35,7 +35,8 @@ export function PlanGroupTable({ line, group, showComparisons = true }: PlanGrou
       <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{group.description}</p>
       {showComparisons && group.comparisons && <ComparisonList ids={group.comparisons} className="mt-5" />}
       <PricingTable
-        className="mt-6"
+        // The kit sizes the scroll box for four columns; with traffic and a Popular badge the table needs more (44rem holds the widest).
+        className="mt-6 [&>div]:min-w-[44rem]"
         caption={t('table.caption', { group: group.label })}
         columns={[line.cpuUnit, t('table.ram'), t('table.storage'), ...(showTraffic ? [t('table.traffic')] : [])]}
         labels={{ plan: t('table.plan'), price: t('table.price'), per: t('perMonth'), order: t('table.order'), popular: t('table.popular') }}
