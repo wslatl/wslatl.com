@@ -40,9 +40,10 @@ function margin(value: unknown, fallback: number): number {
  * there left the part touching whatever came next. The space above a part
  * is the space under what comes before it, a paragraph's margin or another
  * part's cell, as the margins between them came to in every other client.
+ * A few parts also take space above (billing gives them a top margin), the same way.
  */
-function spaced(table: string, below: number): string {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">\n<tr>\n<td style="padding:0 0 ${below}px;">\n${table}\n</td>\n</tr>\n</table>`
+function spaced(table: string, below: number, above = 0): string {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">\n<tr>\n<td style="padding:${above}px 0 ${below}px;">\n${table}\n</td>\n</tr>\n</table>`
 }
 
 /**
@@ -100,6 +101,7 @@ export function button(theme: Theme, label: string, url: string): Block {
         spacer('') +
         `</a>\n</td>\n</tr>\n</table>`,
       b.space,
+      b.top,
     ),
     text: `${label}:\n${url}`,
   }
@@ -227,6 +229,7 @@ export function summary(rows: readonly Row[], options: { stacked?: boolean } = {
         rows.map((row, index) => summaryRow(row, index === 0, options.stacked === true)).join('\n') +
         `\n</table>\n</td>\n</tr>\n</table>`,
       s.space,
+      s.top,
     ),
     text: lines.join('\n'),
   }
@@ -293,6 +296,7 @@ export function highlight(label: string, value: string, options: { note?: string
         (note ? `<p class="wm-muted" style="margin:0;font-family:${font.sans};font-size:${h.note.size}px;line-height:${h.note.line}px;color:${color.muted};">${e(note)}</p>\n` : '') +
         `</td>\n</tr>\n</table>`,
       h.space,
+      h.top,
     ),
     text: [label && !mono ? `${label}: ${value}` : label, label && !mono ? '' : shown, note].filter(Boolean).join('\n'),
   }
@@ -303,7 +307,7 @@ export function quote(theme: Theme, content: Block, who: string): Block {
   const q = size.quote
   return {
     html: spaced(
-      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="wm-quote" style="background-color:${color.surfaceMuted};border:${q.border}px solid ${color.border};border-left:${q.rule}px solid ${theme.brand};border-radius:${q.radius}px;border-collapse:separate;">\n<tr>\n` +
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="wm-box" style="background-color:${color.surfaceMuted};border:${q.border}px solid ${color.border};border-left:${q.rule}px solid ${theme.brand};border-radius:${q.radius}px;border-collapse:separate;">\n<tr>\n` +
         `<td style="padding:${q.padding};">\n` +
         (who ? `<p class="wm-muted" style="margin:${q.who.margin};font-family:${font.sans};font-size:${q.who.size}px;line-height:${q.who.line}px;font-weight:${q.who.weight};color:${color.muted};">${e(who)}</p>\n` : '') +
         `<div class="wm-text" style="margin:0;font-family:${font.sans};font-size:${q.text.size}px;line-height:${q.text.line}px;color:${color.body};word-break:break-word;">${content.html}</div>\n` +

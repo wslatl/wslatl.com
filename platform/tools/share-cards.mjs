@@ -5,28 +5,31 @@
  *   node platform/tools/share-cards.mjs <outDir>
  *
  * Run it from an app with the kit synced and `next` and `sharp` installed.
- * The PNGs are attached to a kit release by hand.
+ * The kit keeps them in kit/brand/share/ (names in brand.json): run it again with
+ * that folder as <outDir> whenever the card look changes, and commit the PNGs.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
+import { brandFile } from '../brand/index.mjs'
 import { drawSloganCard } from '../og/slogan-card.mjs'
 
-// Each address is the one the kit's docs give the app (README.md, kit/email/README.md).
+// Each name is a key of brand.json. Each address is the one the kit's docs give the app (README.md, kit/email/README.md).
 export const CARDS = [
-  { file: 'share-card.png', address: 'wslatl.com' },
-  { file: 'share-card-billing.png', appName: 'Billing', address: 'billing.wslatl.com' },
-  { file: 'share-card-kb.png', appName: 'Knowledge Base', address: 'knowledge.wslatl.com' },
-  { file: 'share-card-status.png', appName: 'Status', address: 'status.wslatl.com' },
-  { file: 'share-card-notifications.png', appName: 'Notifications', address: 'notification.wslatl.com' },
+  { name: 'share-card', address: 'wslatl.com' },
+  { name: 'share-card-billing', appName: 'Billing', address: 'billing.wslatl.com' },
+  { name: 'share-card-kb', appName: 'Knowledge Base', address: 'knowledge.wslatl.com' },
+  { name: 'share-card-status', appName: 'Status', address: 'status.wslatl.com' },
+  { name: 'share-card-notifications', appName: 'Notifications', address: 'notification.wslatl.com' },
 ]
 
 /** @param {string} outDir */
 export async function writeShareCards(outDir) {
   const assetsDir = join(import.meta.dirname, '..', 'assets')
   mkdirSync(outDir, { recursive: true })
-  for (const { file, ...card } of CARDS) {
+  for (const { name, ...card } of CARDS) {
+    const file = basename(brandFile(name))
     const drawn = Buffer.from(await drawSloganCard({ ...card, assetsDir }).arrayBuffer())
     const png = await sharp(drawn).flatten({ background: '#000000' }).png({ palette: true, quality: 95, effort: 10, dither: 1 }).toBuffer()
     writeFileSync(join(outDir, file), png)

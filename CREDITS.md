@@ -61,4 +61,4 @@ SOFTWARE.
 
 ## The WSLATL lockup
 
-`platform/assets/brand/wslatl-lockup.png` is the full WSLATL lockup (the mark, "WSLATL" and "Private Hosting") from the brand kit, as it ships: trimmed of its transparent margin and resized, nothing else. It is WSLATL LLC's own artwork. The header's mark is the kit's too, `platform/assets/brand/wslatl-mark-32.png` and its 64px copy for sharper screens. See Images in `README.md`.
+`platform/brand/lockup/wslatl-lockup.png` is the full WSLATL lockup (the mark, "WSLATL" and "Private Hosting") from the brand kit, as it ships: trimmed of its transparent margin and resized, nothing else. It is WSLATL LLC's own artwork. The header's mark is the kit's too, `platform/brand/lockup/wslatl-mark-32.png` and its 64px copy for sharper screens. See Images in `README.md`.

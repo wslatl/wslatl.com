@@ -1,0 +1,345 @@
+{
+  "logo-16": {
+    "file": "logo/wslatl-logo-16x16.png",
+    "width": 16,
+    "height": 16,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-32": {
+    "file": "logo/wslatl-logo-32x32.png",
+    "width": 32,
+    "height": 32,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-48": {
+    "file": "logo/wslatl-logo-48x48.png",
+    "width": 48,
+    "height": 48,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-64": {
+    "file": "logo/wslatl-logo-64x64.png",
+    "width": 64,
+    "height": 64,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-96": {
+    "file": "logo/wslatl-logo-96x96.png",
+    "width": 96,
+    "height": 96,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-128": {
+    "file": "logo/wslatl-logo-128x128.png",
+    "width": 128,
+    "height": 128,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-144": {
+    "file": "logo/wslatl-logo-144x144.png",
+    "width": 144,
+    "height": 144,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-152": {
+    "file": "logo/wslatl-logo-152x152.png",
+    "width": 152,
+    "height": 152,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-180": {
+    "file": "logo/wslatl-logo-180x180.png",
+    "width": 180,
+    "height": 180,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-192": {
+    "file": "logo/wslatl-logo-192x192.png",
+    "width": 192,
+    "height": 192,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-256": {
+    "file": "logo/wslatl-logo-256x256.png",
+    "width": 256,
+    "height": 256,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-512": {
+    "file": "logo/wslatl-logo-512x512.png",
+    "width": 512,
+    "height": 512,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-1024": {
+    "file": "logo/wslatl-logo-1024x1024.png",
+    "width": 1024,
+    "height": 1024,
+    "type": "png",
+    "use": "the logo mark on its own, at this size"
+  },
+  "logo-svg": {
+    "file": "logo/wslatl-logo.svg",
+    "width": 2000,
+    "height": 2000,
+    "type": "svg",
+    "use": "the logo as a vector, for print and anything larger than 1024"
+  },
+  "profile-128": {
+    "file": "profile/wslatl-profile-128x128.png",
+    "width": 128,
+    "height": 128,
+    "type": "png",
+    "use": "round or cropped slots (profileAvatar picks the size)"
+  },
+  "profile-192": {
+    "file": "profile/wslatl-profile-192x192.png",
+    "width": 192,
+    "height": 192,
+    "type": "png",
+    "use": "round or cropped slots (profileAvatar picks the size)"
+  },
+  "profile-256": {
+    "file": "profile/wslatl-profile-256x256.png",
+    "width": 256,
+    "height": 256,
+    "type": "png",
+    "use": "round or cropped slots (profileAvatar picks the size)"
+  },
+  "profile-512": {
+    "file": "profile/wslatl-profile-512x512.png",
+    "width": 512,
+    "height": 512,
+    "type": "png",
+    "use": "webhook and external avatars; any round or cropped slot"
+  },
+  "profile-1024": {
+    "file": "profile/wslatl-profile-1024x1024.png",
+    "width": 1024,
+    "height": 1024,
+    "type": "png",
+    "use": "round or cropped slots (profileAvatar picks the size)"
+  },
+  "lockup": {
+    "file": "lockup/wslatl-lockup.png",
+    "width": 448,
+    "height": 128,
+    "type": "png",
+    "use": "the wide lockup, as drawn on share cards (448 by 128)"
+  },
+  "mark-32": {
+    "file": "lockup/wslatl-mark-32.png",
+    "width": 32,
+    "height": 32,
+    "type": "png",
+    "use": "the header mark at 32px"
+  },
+  "mark-64": {
+    "file": "lockup/wslatl-mark-64.png",
+    "width": 64,
+    "height": 64,
+    "type": "png",
+    "use": "the header mark for sharper screens"
+  },
+  "banner-234x60": {
+    "file": "banner/wslatl-banner-234x60.png",
+    "width": 234,
+    "height": 60,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-300x250": {
+    "file": "banner/wslatl-banner-300x250.png",
+    "width": 300,
+    "height": 250,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-300x600": {
+    "file": "banner/wslatl-banner-300x600.png",
+    "width": 300,
+    "height": 600,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-320x50": {
+    "file": "banner/wslatl-banner-320x50.png",
+    "width": 320,
+    "height": 50,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-320x100": {
+    "file": "banner/wslatl-banner-320x100.png",
+    "width": 320,
+    "height": 100,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-468x60": {
+    "file": "banner/wslatl-banner-468x60.png",
+    "width": 468,
+    "height": 60,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-728x90": {
+    "file": "banner/wslatl-banner-728x90.png",
+    "width": 728,
+    "height": 90,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-960x540": {
+    "file": "banner/wslatl-banner-960x540.png",
+    "width": 960,
+    "height": 540,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-970x90": {
+    "file": "banner/wslatl-banner-970x90.png",
+    "width": 970,
+    "height": 90,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-970x250": {
+    "file": "banner/wslatl-banner-970x250.png",
+    "width": 970,
+    "height": 250,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-1200x300": {
+    "file": "banner/wslatl-banner-1200x300.png",
+    "width": 1200,
+    "height": 300,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-1200x630": {
+    "file": "banner/wslatl-banner-1200x630.png",
+    "width": 1200,
+    "height": 630,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-1500x500": {
+    "file": "banner/wslatl-banner-1500x500.png",
+    "width": 1500,
+    "height": 500,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "banner-1920x600": {
+    "file": "banner/wslatl-banner-1920x600.png",
+    "width": 1920,
+    "height": 600,
+    "type": "png",
+    "use": "a social or web banner at exactly this size"
+  },
+  "email-logo": {
+    "file": "email/wslatl-wide-dark.png",
+    "width": 196,
+    "height": 56,
+    "type": "png",
+    "use": "the wide logo in every email header (196 by 56, drawn at 98 by 28)"
+  },
+  "email-mark": {
+    "file": "email/wslatl-mark.png",
+    "width": 64,
+    "height": 64,
+    "type": "png",
+    "use": "the mark in every email (64 by 64, drawn at 32 by 32)"
+  },
+  "favicon-ico": {
+    "file": "icons/favicon.ico",
+    "width": 48,
+    "height": 48,
+    "type": "ico",
+    "use": "the site favicon (16, 32 and 48 in one file)"
+  },
+  "favicon-png": {
+    "file": "icons/favicon.png",
+    "width": 64,
+    "height": 64,
+    "type": "png",
+    "use": "a 64px favicon"
+  },
+  "icon-192": {
+    "file": "icons/icon-192.png",
+    "width": 192,
+    "height": 192,
+    "type": "png",
+    "use": "web app manifest icon"
+  },
+  "icon-512": {
+    "file": "icons/icon-512.png",
+    "width": 512,
+    "height": 512,
+    "type": "png",
+    "use": "web app manifest icon"
+  },
+  "icon-maskable-512": {
+    "file": "icons/icon-maskable-512.png",
+    "width": 512,
+    "height": 512,
+    "type": "png",
+    "use": "web app manifest maskable icon (the plain profile)"
+  },
+  "apple-icon": {
+    "file": "icons/apple-icon.png",
+    "width": 180,
+    "height": 180,
+    "type": "png",
+    "use": "the iOS home screen icon (180, from the plain profile)"
+  },
+  "share-card": {
+    "file": "share/share-card.png",
+    "width": 1200,
+    "height": 630,
+    "type": "png",
+    "use": "the 1200 by 630 share card for the main site"
+  },
+  "share-card-billing": {
+    "file": "share/share-card-billing.png",
+    "width": 1200,
+    "height": 630,
+    "type": "png",
+    "use": "the 1200 by 630 share card for billing"
+  },
+  "share-card-kb": {
+    "file": "share/share-card-kb.png",
+    "width": 1200,
+    "height": 630,
+    "type": "png",
+    "use": "the 1200 by 630 share card for the knowledge base"
+  },
+  "share-card-status": {
+    "file": "share/share-card-status.png",
+    "width": 1200,
+    "height": 630,
+    "type": "png",
+    "use": "the 1200 by 630 share card for status"
+  },
+  "share-card-notifications": {
+    "file": "share/share-card-notifications.png",
+    "width": 1200,
+    "height": 630,
+    "type": "png",
+    "use": "the 1200 by 630 share card for notifications"
+  }
+}

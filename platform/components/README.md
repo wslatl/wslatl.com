@@ -34,7 +34,7 @@ The shared look: the pieces every WSLATL app uses, so the four apps read as one.
 
 3. **Components.** Import from `../platform/components` (or from a single file in it). Only the scripts that render nothing (`HeaderBehavior`, `CopyBehavior`), `useCopyText`, `ThemeToggle` and `LanguagePicker` (from `../i18n`) run in the browser; everything else, `SiteHeader` and `CopyButton` included, renders on the server.
 
-The mark files are in `platform/assets/brand/`. They are the brand kit's own PNGs, as shipped, and `Logo` imports them, so the app copies nothing into `public/`.
+The mark files are in `platform/brand/lockup/`. They are the brand kit's own PNGs, as shipped, and `Logo` imports them, so the app copies nothing into `public/`.
 
 ## The look: two themes, plain pages, the cards
 

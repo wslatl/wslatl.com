@@ -94,10 +94,6 @@ export function PlanPicker({ products, action, method = 'get', continueHref, lab
   const plan = tier?.plans.find((p) => p.id === planId) ?? tier?.plans.find((p) => p.popular) ?? tier?.plans[0]
   if (!product || !tier || !plan) return null
 
-  // The tallest panel any product can show: the tier with the most plans, under a tier choice if any product has one.
-  const widest = products.flatMap((p) => p.tiers).reduce((most, t) => (t.plans.length > most.plans.length ? t : most))
-  const reserve = { tier: widest, tiers: (products.find((p) => p.tiers.length > 1)?.tiers ?? [widest]) }
-
   const choose = (index: number) => {
     setProductId(products[index].id)
     setTierId(undefined)
@@ -140,7 +136,7 @@ export function PlanPicker({ products, action, method = 'get', continueHref, lab
         ))}
       </div>
 
-      {/* One grid cell holds the live panel and an invisible copy of the tallest one (the most plans, and a tier choice if any product has one), so switching tabs or tiers changes no height. */}
+      {/* One grid cell holds the live panel and an invisible copy of every product's every tier, so the tallest by real wrapping sets the height and switching tabs or tiers changes none. */}
       <div className="grid">
         <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${product.id}`} className="col-start-1 row-start-1">
           <Choices
@@ -155,9 +151,18 @@ export function PlanPicker({ products, action, method = 'get', continueHref, lab
             onPlan={(p) => setPlanId(p.id)}
           />
         </div>
-        <div aria-hidden="true" data-picker-reserve="" className="pointer-events-none invisible col-start-1 row-start-1 select-none">
-          <Choices tiers={reserve.tiers} tier={reserve.tier} plan={reserve.tier.plans[0]} labels={labels} />
-        </div>
+        {products.flatMap((p) =>
+          p.tiers.map((t) => (
+            <div
+              key={`${p.id}/${t.id}`}
+              aria-hidden="true"
+              data-picker-reserve={`${p.id}/${t.id}`}
+              className="pointer-events-none invisible col-start-1 row-start-1 select-none"
+            >
+              <Choices tiers={p.tiers} tier={t} plan={t.plans[0]} labels={labels} />
+            </div>
+          )),
+        )}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t px-5 py-4">

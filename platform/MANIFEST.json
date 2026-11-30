@@ -1,9 +1,9 @@
 {
-  "version": "v0.4.4",
-  "commit": "3e1b3a561198570024ccf2a7da3f191f68bc02c0",
+  "version": "v0.4.6",
+  "commit": "03c4c3a3fe6be07dce1be32749122b7bdad5f2bb",
   "files": {
     "platform/README.md": {
-      "sha256": "21d356bb3dfa49e0032ad66063e60bb4b7cdc4fc1867d6055402a7491260e67b"
+      "sha256": "95c0d20a5e91a91c9646cb576139e58e8f6230be37fb9ab20aaa0d866ae12358"
     },
     "platform/admin/README.md": {
       "sha256": "cd392cc0a8bbb5cb738ebaff86051553f6571fcd238e5ada7998f8a67319eae9"
@@ -512,15 +512,6 @@
     "platform/admin/version.mjs": {
       "sha256": "5710e4d5020c19a5490cbfe76633ed8e73dcff372c5c3ddea54a8f1d089f58be"
     },
-    "platform/assets/brand/wslatl-lockup.png": {
-      "sha256": "1444c7524baebc7cf938a11491d662d2e2f1dd0bcf0e36d539d4b1c5fd3e20a6"
-    },
-    "platform/assets/brand/wslatl-mark-32.png": {
-      "sha256": "62b665e117f7b6f1034a9178d05d0129211428f9c513e59595ea3908a50972c5"
-    },
-    "platform/assets/brand/wslatl-mark-64.png": {
-      "sha256": "5f68a803b517411e1d4792b6186bf098ca3394b1fbc28cfbb99eb3bae22c7e24"
-    },
     "platform/assets/fonts/Geist-400.ttf": {
       "sha256": "d5742523e855be369165dbe06970479448807a5613a75c4ca454b58e813deb4b"
     },
@@ -530,8 +521,170 @@
     "platform/assets/fonts/InstrumentSerif-Italic.ttf": {
       "sha256": "08939b8bdf534afec24ae0ef5e03f948940cd9a8fe08e7fecbad040e62327385"
     },
+    "platform/brand/README.md": {
+      "sha256": "a0e45ddd557500119dad9bb9a519816363d8456eabef2dcb72199c6f27789946"
+    },
+    "platform/brand/banner/wslatl-banner-1200x300.png": {
+      "sha256": "863607b944b4fb0235fe8f79ff9dde3473db07ce80165f78a1437e80e0a52b22"
+    },
+    "platform/brand/banner/wslatl-banner-1200x630.png": {
+      "sha256": "8a115a43ac76afdb8f861b55145139c755d07c6f6501f2d3d0610daf083fb78e"
+    },
+    "platform/brand/banner/wslatl-banner-1500x500.png": {
+      "sha256": "b9fab3215c8feb2d8acac252555094d5816df0436e74f461a5832f60f9532cb4"
+    },
+    "platform/brand/banner/wslatl-banner-1920x600.png": {
+      "sha256": "e5326f57f55f03d2a88dacd49e0326ec6eac8f9e3a4785edfaba3c198d1e4d69"
+    },
+    "platform/brand/banner/wslatl-banner-234x60.png": {
+      "sha256": "f6520e6437fc365b607ab2178d1c9da188601f616ea2cb024e3e540ad5fa9459"
+    },
+    "platform/brand/banner/wslatl-banner-300x250.png": {
+      "sha256": "242b9629830bf1a9f1e33624685535ba8102c1de5ece6e5fac435eecd052b247"
+    },
+    "platform/brand/banner/wslatl-banner-300x600.png": {
+      "sha256": "69683ea309fe12cbf6c9c74b506e998594a5e5a9a0bc74d11aa67561d38575ce"
+    },
+    "platform/brand/banner/wslatl-banner-320x100.png": {
+      "sha256": "5b47860ea9eb9e92cb49beca003ab2635923f1e11fdb9598a2dbb7af847e9682"
+    },
+    "platform/brand/banner/wslatl-banner-320x50.png": {
+      "sha256": "57b657bced6350a05aee1243e672d71e5ed84a583223e6700255c5c3d6b0e59a"
+    },
+    "platform/brand/banner/wslatl-banner-468x60.png": {
+      "sha256": "41e46519b84d1d2ee0ebb17ff50248c5fc99959fd6fb1c5337e47545abee26dc"
+    },
+    "platform/brand/banner/wslatl-banner-728x90.png": {
+      "sha256": "ee07c56e1d0f183fa21dbbd11b60cd80e7aca10a7025096e9cb4ef49c9a6b309"
+    },
+    "platform/brand/banner/wslatl-banner-960x540.png": {
+      "sha256": "db07611a7b49a359cbd4c37fd6491604a2e5e3f420ac3ba5e7ddf1756ce80bf9"
+    },
+    "platform/brand/banner/wslatl-banner-970x250.png": {
+      "sha256": "aa61a52c0cf0239ff5fc5dc1a2503f2d05921b49dbd0c4047613d5773e75ac9a"
+    },
+    "platform/brand/banner/wslatl-banner-970x90.png": {
+      "sha256": "9838318f0e0a03a022c5d55810569d99579d7660cfceb689f2a41ace08257e06"
+    },
+    "platform/brand/brand.json": {
+      "sha256": "72063b2d77200b7c0dd8241fbae28fed30b28ef30b9a5b7a65f5399ca2ade640"
+    },
+    "platform/brand/email/wslatl-mark.png": {
+      "sha256": "b7e57ac22ce2cc1299a9fede9be08856fcc9d1fe955504552416eba460e35f9f"
+    },
+    "platform/brand/email/wslatl-wide-dark.png": {
+      "sha256": "59ec2e1da9251199fc2abf4c1474ee8fe8bcfc487d284681d365894d68a576c0"
+    },
+    "platform/brand/icons/apple-icon.png": {
+      "sha256": "326611741452c631c50b0ad81006e3f633ae81b59ad375540e2c2a4ee95114ee"
+    },
+    "platform/brand/icons/favicon.ico": {
+      "sha256": "23b094a274d5b89cf926e0993bf14e5997776bca4eba1922dd2d732c0796b057"
+    },
+    "platform/brand/icons/favicon.png": {
+      "sha256": "5f68a803b517411e1d4792b6186bf098ca3394b1fbc28cfbb99eb3bae22c7e24"
+    },
+    "platform/brand/icons/icon-192.png": {
+      "sha256": "4944c278fdee625e2e93788064072ab4caa9ae2437c0766dece8243a487dd8f9"
+    },
+    "platform/brand/icons/icon-512.png": {
+      "sha256": "0450feba8d8c5126f58e1d2c6efed6664b7fc5c087b3ea6e7576ce57279663dc"
+    },
+    "platform/brand/icons/icon-maskable-512.png": {
+      "sha256": "8a755dd58703dfe6e4a5f16caf618767a62d8504b52179a134ce84bf0dedd868"
+    },
+    "platform/brand/index.mjs": {
+      "sha256": "5af726af14d8d61f99dd8612b7ff96cd029d1291e8ad30fdfd45f6ac6bc9ed7d"
+    },
+    "platform/brand/index.ts": {
+      "sha256": "c9529d3e1a0a9860555287c4e3826de4b7f0d33afc9c959d000bc11a115e07f8"
+    },
+    "platform/brand/lockup/wslatl-lockup.png": {
+      "sha256": "1444c7524baebc7cf938a11491d662d2e2f1dd0bcf0e36d539d4b1c5fd3e20a6"
+    },
+    "platform/brand/lockup/wslatl-mark-32.png": {
+      "sha256": "62b665e117f7b6f1034a9178d05d0129211428f9c513e59595ea3908a50972c5"
+    },
+    "platform/brand/lockup/wslatl-mark-64.png": {
+      "sha256": "5f68a803b517411e1d4792b6186bf098ca3394b1fbc28cfbb99eb3bae22c7e24"
+    },
+    "platform/brand/logo/wslatl-logo-1024x1024.png": {
+      "sha256": "28dc0a044d97710b396bd93376ef486efb934a42c3c8a4d9fdbab5b1e77862a4"
+    },
+    "platform/brand/logo/wslatl-logo-128x128.png": {
+      "sha256": "4c7f067905ba9ae38fe1261c6ca422dd68827ffe28e331c2dd73a000174c2114"
+    },
+    "platform/brand/logo/wslatl-logo-144x144.png": {
+      "sha256": "afd43fe3eaf22def9e90f6048ed4d28d2dc8e54b8faf38fe696cc90b05528c66"
+    },
+    "platform/brand/logo/wslatl-logo-152x152.png": {
+      "sha256": "1eac67ba8afe80e8295a1e4a2a2ed80fcea74d2ff9ca6bfef2fbc973e8fbf1e5"
+    },
+    "platform/brand/logo/wslatl-logo-16x16.png": {
+      "sha256": "0a2d84c003231877d08a3d02693d4a1df6af51b0ce03fde3aec262e27dfd0f71"
+    },
+    "platform/brand/logo/wslatl-logo-180x180.png": {
+      "sha256": "aa91acf1adce94d09c98d152cfa1558aeebaed3ed79925688eae9289d77f81c1"
+    },
+    "platform/brand/logo/wslatl-logo-192x192.png": {
+      "sha256": "4944c278fdee625e2e93788064072ab4caa9ae2437c0766dece8243a487dd8f9"
+    },
+    "platform/brand/logo/wslatl-logo-256x256.png": {
+      "sha256": "689ed2cca3f3e3ec5c39e769264ddf4dd400045437ec1d52e42c2306e0b4dbc2"
+    },
+    "platform/brand/logo/wslatl-logo-32x32.png": {
+      "sha256": "62b665e117f7b6f1034a9178d05d0129211428f9c513e59595ea3908a50972c5"
+    },
+    "platform/brand/logo/wslatl-logo-48x48.png": {
+      "sha256": "5ba45d85d0fbcc4c7bcae7a9a980b7cc037b3f58ecb6ea0c1e8a4a72df6cda18"
+    },
+    "platform/brand/logo/wslatl-logo-512x512.png": {
+      "sha256": "0450feba8d8c5126f58e1d2c6efed6664b7fc5c087b3ea6e7576ce57279663dc"
+    },
+    "platform/brand/logo/wslatl-logo-64x64.png": {
+      "sha256": "5f68a803b517411e1d4792b6186bf098ca3394b1fbc28cfbb99eb3bae22c7e24"
+    },
+    "platform/brand/logo/wslatl-logo-96x96.png": {
+      "sha256": "11cae205d67741065bd9335101600a981143a79b5cb7e4730281c1f0993bded7"
+    },
+    "platform/brand/logo/wslatl-logo.svg": {
+      "sha256": "24317fea25913d18085004295e1c9d7469d211892ab968c38c6b3940d4b28ca8"
+    },
+    "platform/brand/profile.ts": {
+      "sha256": "535c1216c42753972cf9f63ae5963020367b9b1c7fe339aa35bfab3bc95a3a64"
+    },
+    "platform/brand/profile/wslatl-profile-1024x1024.png": {
+      "sha256": "39b26c1aa2b4f7b40d88ee2f2a5ac4e3d52e90750839afc5d76651369c233e65"
+    },
+    "platform/brand/profile/wslatl-profile-128x128.png": {
+      "sha256": "ffc43b599e512a5ac9377e60b6a2d49dc10b9bb01e363d61aa2947fc7bcafa5e"
+    },
+    "platform/brand/profile/wslatl-profile-192x192.png": {
+      "sha256": "d2d52add6e09ecb74618b7690c7b2c0ea1ee77419df1ee2ff16e70e138d59cee"
+    },
+    "platform/brand/profile/wslatl-profile-256x256.png": {
+      "sha256": "1ca462ad69da3633aee883e9fdf10396256d27bbf8dc0a801aa84e3fcf8ed905"
+    },
+    "platform/brand/profile/wslatl-profile-512x512.png": {
+      "sha256": "8a755dd58703dfe6e4a5f16caf618767a62d8504b52179a134ce84bf0dedd868"
+    },
+    "platform/brand/share/share-card-billing.png": {
+      "sha256": "266a721aa4f2a848f4ad79ffbd6029f8282c86b4ce42fa7393c44254c5df0572"
+    },
+    "platform/brand/share/share-card-kb.png": {
+      "sha256": "cbf50cb1deadca4fc9a9577e7a131d6386f9a4c08192767b78ebe77524f9a1a6"
+    },
+    "platform/brand/share/share-card-notifications.png": {
+      "sha256": "666addf8b89481deb8647ff7a0d7be1a2692064964d50bff07c36a3eb19d8f70"
+    },
+    "platform/brand/share/share-card-status.png": {
+      "sha256": "8f17b09262df4ed1126c5d00d0123a00c25c2d00e9ec5b3e4532f67d4f8e6014"
+    },
+    "platform/brand/share/share-card.png": {
+      "sha256": "fdebba84476ed96997bc65a8ceff902e7a40c415cdde1933bec1c028ff988cf3"
+    },
     "platform/components/README.md": {
-      "sha256": "933c52abd1b55a6a628169eb53e34fde09abfbe850d54c23c833c88bfaca4066"
+      "sha256": "dd7540a3fd5eb867e1e66afd0e236a46a605227bac3e0fac692d5724052ccace"
     },
     "platform/components/banner-card.tsx": {
       "sha256": "86e7f7126a11d19f9bc60d5d433ca778193e2d2502ddf19cf8800a1513782516"
@@ -570,7 +723,7 @@
       "sha256": "97df5ed973f01021f36abc12373631a16e08aa73ac1222facbeaf4bbf8a00d17"
     },
     "platform/components/logo.tsx": {
-      "sha256": "2cd45edb29502efa950519f20b0c55279f65ebeaebe63d4c936d605ebf2e8b40"
+      "sha256": "abd64fd9f262e9e3cb8dc750af7cec4203bc8391bee44bd338688c4b03ada5d3"
     },
     "platform/components/main.tsx": {
       "sha256": "95738888bcc5b4f64f553ea74cb15f1ce1491226323a9efb575dc38b5baed9aa"
@@ -579,13 +732,13 @@
       "sha256": "c6700bbade4b20016f59b893bc805d37b3a9ce4db795d82db99436ca36ad9bd3"
     },
     "platform/components/plan-picker.tsx": {
-      "sha256": "41565a42a70763bee428b93ef7efda4471a8917c14351c9b38459e5ee1be2545"
+      "sha256": "051cddb0fa97a5686a3f822fbcdf9a71d467134d4f662ee56506479941d717a0"
     },
     "platform/components/pricing-table.tsx": {
       "sha256": "6eb60d9f30aebbabe3dabd369cf02cca3c336e1a94ef62cf177132981789a23f"
     },
     "platform/components/site-footer.tsx": {
-      "sha256": "c403d2aff0e2cbe3bf6167d9f8cf6c3b8f7bbb0118c9986d77aa89f6d1675e0f"
+      "sha256": "664dd012ff9a62ee47282b7740f37f5eafa9e2b3e7f42afa3ec0c7c77847e497"
     },
     "platform/components/site-header.tsx": {
       "sha256": "2cb31fb8dc115f6659858b9ffb38b672bc330b598144d7b45d2ec1872c613134"
@@ -603,7 +756,7 @@
       "sha256": "23c855efff7fe17327da1a591c92dab96c2ad3f27a14bcc84bba5e43b1ab886b"
     },
     "platform/email/README.md": {
-      "sha256": "0153782b3adff4e09b3126a6a0b60ad097c6236b465ebd0dd2b494376b592e8d"
+      "sha256": "481545524a27c1d590b68fdcb5771092f2edf0bfb32b02f6fc52b3213d121015"
     },
     "platform/email/brand.ts": {
       "sha256": "38b8229f33e1e020672505f0f742ffcbe55037cba0a190ac258372fa1ed2b82b"
@@ -618,7 +771,7 @@
       "sha256": "56fc40c13c77dce12fddf21d2d71bc22f11e9f1f0f6e6bdcee798a49a39bb6a2"
     },
     "platform/email/frame.ts": {
-      "sha256": "49958201fa8b7cba1df61e9da0b5894d8a0c9691443e8f730da34efad5861575"
+      "sha256": "f95edd5cd4f30d5477b0098d29916d83fd685a3480ce32357d283e65db7bc39e"
     },
     "platform/email/index.ts": {
       "sha256": "60ce1f4a5a1539e15ef7256986378bca338cc187114ef0501752dd1326862744"
@@ -627,19 +780,19 @@
       "sha256": "66eb3587192deb2dfd0818c27dc66ce8fe94e77254b4067526babc6096191ad9"
     },
     "platform/email/parts.ts": {
-      "sha256": "e7c5986b4629822bf6ddc5b87f75acdfb11bdef91207da4894d65a189320c646"
+      "sha256": "e13b4a6b3cf7fe06cf74d9896de3077dfd83899f396617f61229ab70f8f2827a"
     },
     "platform/email/sample.html": {
-      "sha256": "65f1c804a90ad7306a193cae31eb47e3a01e4d78d78825e87fa7d1d1e151a250"
+      "sha256": "1055830a29c72973f45e450f4354f05800575a275917ec245b47353f012af9e0"
     },
     "platform/email/text.ts": {
       "sha256": "b075352eb7f139d36eb81d7bd3f6badd22f68d957783423cd21914c67b46c83f"
     },
     "platform/email/tokens.ts": {
-      "sha256": "ddb10ef73f07cc26da97463ebb9a0c004ef50f9048913ca2a4b963ffceece57e"
+      "sha256": "8d2657b5277eb15b0cdc6431cbf580205b1b5917b71ed4195fff89368f726675"
     },
     "platform/email/words.ts": {
-      "sha256": "cf80c2f622130a78c67a938bc6fe687f1ad3304203300c1919134c873ffb0302"
+      "sha256": "387fee436dbf1e90907a884fd6a1812ea70212b8dde8299d580945d2fddf8f33"
     },
     "platform/eslint.mjs": {
       "sha256": "18d274b790754fc0c1e5f16a680d16f7b44241c7c9cbda5184d8e697d2dd68f2"
@@ -705,25 +858,28 @@
       "sha256": "5ed563c1b55c48ee9d0cab63ab3d7b756b830d971e24b1dfcc320299129a5baf"
     },
     "platform/og/README.md": {
-      "sha256": "c90fd0a832d264b0038a3894cef3a034943a2ccfe42354076a3dad0cbe680dfe"
+      "sha256": "7b1803ffbaec28b6d429133962e8db6fe5e84871a82ba141f322bfeb4de69842"
     },
     "platform/og/assets.ts": {
-      "sha256": "d0c3e103398821aa98846245c511ef95dfa78145a91b3f8f296f20a2ae016edb"
+      "sha256": "23d8297ac8598277557cbaf915df2a1bebcd69feb0db2795e6a6f563cc871d78"
     },
     "platform/og/card.tsx": {
-      "sha256": "70d0b0b55941744abb86d151963368c14c9ccab9b53c14553baa960efbfb2022"
+      "sha256": "7010ca705ff5cdc8c9fdb8fb09dbefc8606e4b0cde35dea0caabb279e4b7f96c"
     },
     "platform/og/index.ts": {
       "sha256": "e0f8aae5127f63e9b525e5f522d0bfb379913ecd194be6bf9245853b1b83083b"
+    },
+    "platform/og/look.mjs": {
+      "sha256": "3bf3677376bd429edaa5001565b50c41234fa6022437ee75de6d37ce212ee023"
     },
     "platform/og/route.ts": {
       "sha256": "fd6294f17772d562b24ccc835ed938afccc06eb6f8b125cdec3bc6287c2dce3d"
     },
     "platform/og/share-path.ts": {
-      "sha256": "a11df874b540d9b639193961f07c71b146d6ee9d11e83a456b1db3a735169c33"
+      "sha256": "e14cb847db33235b747502b1fb788755f47b3bc080aa1a9cfe2678b740b62505"
     },
     "platform/og/slogan-card.mjs": {
-      "sha256": "85af84306b3bbc1e31f600d9b92c32ff77f29d16446e8894025e26d548430c00"
+      "sha256": "f7c7894320578912db9944e6798228841f150ff1700f45561bd4aec6014c416e"
     },
     "platform/og/text.ts": {
       "sha256": "04b9201a4c7c6635b2ffda1933d3fc23512a531ce6c5a311a32edbfcb732f327"
@@ -803,6 +959,9 @@
     "platform/tools/audit-signatures.mjs": {
       "sha256": "51e060fd30c80ab3c199e75175e7521acb3e8882922dc6ba971f09d3a68770a1"
     },
+    "platform/tools/brand-zip.mjs": {
+      "sha256": "b0a15d65778fb63530c0d21675d425a0ae5d71f7b784fcc12ecbd535f5ac196c"
+    },
     "platform/tools/check.mjs": {
       "sha256": "50f6cd3d2bf93bd0fd9327efe25f7ca2dcddd9e0987802525b226a3c848aba37"
     },
@@ -816,7 +975,7 @@
       "sha256": "be017a910fa56659cb7a43696f002154258ade57bc8f9ff2decf9000e31937cc"
     },
     "platform/tools/share-cards.mjs": {
-      "sha256": "ed4590c7f6a61f8d6005ec210e86a5ddf84c75f4f699eb3dcf96430049d28e6e"
+      "sha256": "96242e922e3b2666c93ab61efcebae722dd9994b6f9c53c08211dae2a5bc6e8d"
     },
     "platform/tools/sync.mjs": {
       "sha256": "ce213162f878f2d14e6808e6e7511f7e3efc1eabd2ff29e9bf1df0871c2db0b8"
