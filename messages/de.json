@@ -12,7 +12,8 @@
     "clientPanels": "Kundenpanels",
     "language": "Sprache",
     "chooseLanguage": "Sprache auswählen",
-    "reviewNote": "Neue Konten prüft ein Mensch, meistens noch am selben Tag."
+    "reviewNote": "Neue Konten prüft ein Mensch, meistens noch am selben Tag.",
+    "theme": "Farbschema wechseln"
   },
   "nav": {
     "pricing": "Preise",

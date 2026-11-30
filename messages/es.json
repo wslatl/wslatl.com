@@ -12,7 +12,8 @@
     "clientPanels": "Paneles de cliente",
     "language": "Idioma",
     "chooseLanguage": "Elige un idioma",
-    "reviewNote": "Una persona revisa cada cuenta nueva, normalmente el mismo día."
+    "reviewNote": "Una persona revisa cada cuenta nueva, normalmente el mismo día.",
+    "theme": "Cambiar de tema"
   },
   "nav": {
     "pricing": "Precios",

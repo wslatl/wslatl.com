@@ -12,7 +12,8 @@
     "clientPanels": "Client panels",
     "language": "Language",
     "chooseLanguage": "Choose a language",
-    "reviewNote": "New accounts are reviewed by a person, usually the same day."
+    "reviewNote": "New accounts are reviewed by a person, usually the same day.",
+    "theme": "Switch theme"
   },
   "nav": {
     "pricing": "Pricing",

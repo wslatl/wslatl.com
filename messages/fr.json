@@ -12,7 +12,8 @@
     "clientPanels": "Espaces client",
     "language": "Langue",
     "chooseLanguage": "Choisir une langue",
-    "reviewNote": "Chaque nouveau compte est examiné par une personne, en général le jour même."
+    "reviewNote": "Chaque nouveau compte est examiné par une personne, en général le jour même.",
+    "theme": "Changer de thème"
   },
   "nav": {
     "pricing": "Tarifs",

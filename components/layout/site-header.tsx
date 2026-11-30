@@ -30,6 +30,7 @@ export function SiteHeader() {
         ...mainNav(t, locale),
         { label: t('footer.links.discord'), href: siteConfig.links.discord, external: true, mobileOnly: true },
       ]}
+      themeLabel={labels('theme')}
       navLabel={labels('mainNav')}
       newTabLabel={labels('newTab')}
       openMenuLabel={labels('openMenu')}

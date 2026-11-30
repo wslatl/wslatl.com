@@ -12,7 +12,8 @@
     "clientPanels": "Painéis do cliente",
     "language": "Idioma",
     "chooseLanguage": "Escolha um idioma",
-    "reviewNote": "Contas novas são revisadas por uma pessoa, normalmente no mesmo dia."
+    "reviewNote": "Contas novas são revisadas por uma pessoa, normalmente no mesmo dia.",
+    "theme": "Alternar o tema"
   },
   "nav": {
     "pricing": "Preços",
