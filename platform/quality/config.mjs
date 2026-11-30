@@ -55,6 +55,7 @@ export const CONFIG_FILE = 'quality.config.mjs'
  * @property {number} lcpMs
  * @property {number} tbtMs
  * @property {number | null} totalByteWeight the most bytes a page may transfer, or null for no limit
+ * @property {boolean} performance false leaves Lighthouse's performance score and its timing, layout shift and weight limits out
  */
 
 /**
@@ -63,7 +64,7 @@ export const CONFIG_FILE = 'quality.config.mjs'
  * @property {string} [base] defaults to http://localhost:3100, or QUALITY_URL
  * @property {(string | { path: string, status?: number })[]} pages
  * @property {{ firstLoadJs?: Record<string, number> }} [bundle]
- * @property {{ cls?: number, lcpMs?: number, tbtMs?: number, totalByteWeight?: number }} [lighthouse] tighter limits than STANDARD, and the page weight
+ * @property {{ cls?: number, lcpMs?: number, tbtMs?: number, totalByteWeight?: number, performance?: boolean }} [lighthouse] tighter limits than STANDARD, the page weight, and performance: false to leave performance to another tool
  */
 
 /**
@@ -111,7 +112,9 @@ export function normalizeQuality(input, env = process.env) {
   const weight = own.totalByteWeight
   if (weight !== undefined && (!Number.isFinite(weight) || weight <= 0)) throw new Error(`${CONFIG_FILE}: lighthouse.totalByteWeight must be a number of bytes above 0`)
 
-  return { base, pages, firstLoadJs, cls: limit('cls'), lcpMs: limit('lcpMs'), tbtMs: limit('tbtMs'), totalByteWeight: weight ?? null }
+  if (own.performance !== undefined && typeof own.performance !== 'boolean') throw new Error(`${CONFIG_FILE}: lighthouse.performance must be true or false`)
+
+  return { base, pages, firstLoadJs, cls: limit('cls'), lcpMs: limit('lcpMs'), tbtMs: limit('tbtMs'), totalByteWeight: weight ?? null, performance: own.performance ?? true }
 }
 
 /**

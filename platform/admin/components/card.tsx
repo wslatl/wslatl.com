@@ -11,7 +11,7 @@ export function AdminCard({ centered = false, children }: { centered?: boolean; 
     <main className="grid min-h-dvh place-items-center px-4 py-12">
       <div
         className={cn(
-          'w-full max-w-sm overflow-hidden rounded-xl border bg-card shadow-2xl shadow-black/50',
+          'card w-full max-w-sm overflow-hidden shadow-raised',
           centered && 'text-center',
         )}
       >

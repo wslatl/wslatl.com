@@ -8,6 +8,7 @@ import { cn } from '../../lib/cn'
 import { activeHref, type NavSection } from '../nav'
 import { AdminNav, rowClass, rowState } from './admin-nav'
 import { useAdminText } from './admin-text'
+import { ThemeToggle } from '../../theme/theme-toggle'
 import { LanguageMenu } from './language-menu'
 import { MENU_ID } from './menu-id'
 import { SignOut } from './sign-out'
@@ -86,6 +87,9 @@ export function SidebarBody({
         </nav>
         <div className="space-y-0.5">
           <LanguageMenu variant="inline" />
+          <ThemeToggle label={t('shell.theme')} className={cn(rowClass, rowState(false))}>
+            {t('shell.theme')}
+          </ThemeToggle>
           <SignOut action={signOutPath} then={signInPath} className="h-auto w-full justify-start px-3 py-2.5 text-sm font-medium lg:py-2" />
         </div>
         {version != null && <p className="px-3 text-xs text-muted-foreground">{version}</p>}

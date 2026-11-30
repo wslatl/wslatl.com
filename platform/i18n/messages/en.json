@@ -25,6 +25,9 @@
     "copied": "Copied",
     "copyFailed": "The text is selected. Copy it with your keyboard or menu."
   },
+  "theme": {
+    "switch": "Switch theme"
+  },
   "status": {
     "noData": "No data"
   },
@@ -66,7 +69,8 @@
       "menu": "Menu",
       "closeMenu": "Close menu",
       "badge": "{count, plural, one {# item needs attention} other {# items need attention}}",
-      "account": "Site and account"
+      "account": "Site and account",
+      "theme": "Theme"
     },
     "language": {
       "group": "Language",
@@ -279,6 +283,434 @@
       "copyNoRelease": "No release is installed, so there is no new updater to copy.",
       "copyNoBuild": "The build of {tag} is not there any more, so there is no updater to copy from it.",
       "copyFailed": "Could not copy the updater: {reason}"
+    },
+    "ui": {
+      "notSet": "Not set",
+      "noData": "No data",
+      "loading": "Loading {what}",
+      "loadingPage": "Loading the page",
+      "breadcrumb": "Breadcrumb",
+      "copy": "Copy",
+      "copyNamed": "Copy {name}",
+      "copied": "Copied",
+      "copyFailed": "The text is selected. Copy it with your keyboard or menu.",
+      "dismiss": "Dismiss",
+      "activeFilters": "Active filters",
+      "clearFilters": "Clear filters",
+      "removeFilter": "Remove the filter {label}",
+      "notTranslated": "This page is not in {language} yet, so it is in English.",
+      "tone": {
+        "info": "Note:",
+        "success": "Done:",
+        "warning": "Warning:",
+        "danger": "Error:"
+      },
+      "stat": {
+        "withUnit": "{value} {unit}",
+        "name": "{label}: {value}",
+        "nameStatus": "{label}: {value}, {status}",
+        "delta": "{change} {period}",
+        "better": "better",
+        "worse": "worse",
+        "same": "no change"
+      },
+      "time": {
+        "spoken": "{at, date, adminSpoken} Central Time"
+      },
+      "needs": {
+        "title": "This page needs settings that are missing",
+        "body": "Until these settings are right, this page cannot work:",
+        "fixEnvPanel": "{count, plural, one {Set it in <code>.env</code>, then stop and start the server in the hosting panel.} other {Set them in <code>.env</code>, then stop and start the server in the hosting panel.}}",
+        "fixEnvCompose": "{count, plural, one {Set it in <code>.env</code>, then run <code>docker compose up -d</code> on the server.} other {Set them in <code>.env</code>, then run <code>docker compose up -d</code> on the server.}}",
+        "help": "{count, plural, one {Read how to set it} other {Read how to set them}}",
+        "checkFailed": "These settings could not be checked, so this page stays closed. The server log says why.",
+        "row": "needs settings"
+      },
+      "optional": "(optional)",
+      "default": "Default: {value}",
+      "errorPrefix": "Error:",
+      "onThisPage": "On this page",
+      "field": {
+        "helpLink": "What this means"
+      },
+      "settings": {
+        "tighten": "From here you can only make this stricter. Looser values go in <code>.env</code>."
+      },
+      "source": {
+        "default": "Default: {value}.",
+        "defaultPlain": "Uses the default.",
+        "env": "From <code>.env</code> (<code>{name}</code>).",
+        "panel": "From the panel's startup variables (<code>{name}</code>).",
+        "compose": "From <code>docker-compose.yml</code> (<code>{name}</code>, for {service}).",
+        "secretFile": "From the secret file <code>{path}</code>.",
+        "savedBy": "{actor, select, shared {Saved here on {date} with the shared password, from {ip}.} other {Saved here on {date} by {who}.}}",
+        "stored": "Saved here.",
+        "overridesEnv": "Takes the place of <code>{name}</code> in <code>.env</code>.",
+        "overridesPanel": "Takes the place of <code>{name}</code> in the panel's startup variables.",
+        "overridesCompose": "Takes the place of <code>{name}</code> in <code>docker-compose.yml</code>.",
+        "lockedEnv": "Set in <code>.env</code> as <code>{name}</code>.",
+        "lockedPanel": "Set in the panel's startup variables as <code>{name}</code>.",
+        "lockedCompose": "Set in <code>docker-compose.yml</code> as <code>{name}</code>, for {service}.",
+        "lockedFile": "Set in the secret file <code>{path}</code>."
+      },
+      "applies": {
+        "now": "Applies at once.",
+        "nextUpdate": "Applies at the next update.",
+        "nextBuild": "Applies at the next build; the running site does not change.",
+        "restartPanel": "Applies after a full restart: stop and start the server in the hosting panel.",
+        "restartCompose": "Applies after a restart: run <code>docker compose up -d</code> on the server."
+      },
+      "count": {
+        "of": "{count, number} of {max, number} characters",
+        "over": "{over, plural, one {# character too many} other {# characters too many}}"
+      },
+      "check": {
+        "required": "Fill in this field.",
+        "choose": "Choose one.",
+        "chooseSome": "Choose at least one.",
+        "addOne": "Add at least one.",
+        "range": "Enter a number from {min} to {max}.",
+        "min": "Enter a number of {min} or more.",
+        "max": "Enter a number of {max} or less.",
+        "whole": "Enter a whole number.",
+        "number": "Enter a number, such as 2.5.",
+        "url": "Enter an address that starts with https://.",
+        "email": "Enter an email address, such as name@example.com.",
+        "tooLong": "Use {max} characters or fewer.",
+        "tooShort": "Use at least {min} characters.",
+        "pattern": "Write it the way the help describes."
+      },
+      "form": {
+        "unsaved": "{count, plural, one {# unsaved change} other {# unsaved changes}}",
+        "region": "Unsaved changes",
+        "save": "Save changes",
+        "saving": "Saving",
+        "saved": "Saved",
+        "discard": "Discard",
+        "problems": "{count, plural, one {Fix this problem before saving} other {Fix # problems before saving}}",
+        "problem": "{label}: {message}",
+        "notSaved": "Not saved.",
+        "notSavedFix": "{count, plural, one {Not saved. Fix # problem.} other {Not saved. Fix # problems.}}",
+        "conflict": "Someone else saved this after you opened it.",
+        "conflictBody": "Reload the page to see what they saved. What you typed here stays until you do.",
+        "reload": "Reload",
+        "sessionEnded": "Your session ran out. Sign in again in another tab, then save.",
+        "signIn": "Sign in again",
+        "unreachable": "Could not reach the server. Check the connection and save again.",
+        "answered": "The server answered {status}.",
+        "tooLarge": "This is more than the form can send at once. Shorten some of the values, then save again."
+      },
+      "leave": {
+        "title": "Leave without saving?",
+        "body": "{count, plural, one {You have # unsaved change on this page. It will be lost.} other {You have # unsaved changes on this page. They will be lost.}}",
+        "stay": "Stay on this page",
+        "go": "Leave without saving"
+      },
+      "stepUp": {
+        "title": "{auth, select, account {Enter your password to save this} other {Enter the admin password to save this}}",
+        "reasons": "These changes need it:",
+        "password": "Password",
+        "show": "Show password",
+        "capsLock": "Caps Lock is on",
+        "code": "Code from your authenticator app",
+        "wrong": "That password is not right.",
+        "tooMany": "Too many attempts. Try again in a few minutes.",
+        "noNotice": "No notice can be sent: {reason}",
+        "notice": "A notice went to {where}."
+      },
+      "verify": {
+        "title": "Check the new login",
+        "body": "We sent a code to {address} through the new login. Type it here to save.",
+        "code": "Code",
+        "until": "The code works until {time}.",
+        "resend": "Send a new code",
+        "wait": "A new code can be sent once a minute.",
+        "wrong": "That code is not right.",
+        "expired": "This code ran out. Send a new one."
+      },
+      "dialog": {
+        "close": "Close",
+        "cancel": "Cancel",
+        "discardTitle": "Discard your changes?",
+        "discardBody": "{count, plural, one {You have # unsaved change here. It will be lost.} other {You have # unsaved changes here. They will be lost.}}",
+        "keepEditing": "Keep editing",
+        "discard": "Discard changes"
+      },
+      "secret": {
+        "notSet": "Not set.",
+        "keep": "Leave blank to keep the current value.",
+        "replace": "Replace",
+        "keepCurrent": "Keep the current value",
+        "savedHere": "{actor, select, shared {Saved here, changed {when} with the shared password, from {ip}} other {Saved here, changed {when} by {who}}}",
+        "savedHereWhen": "Saved here, changed {when}",
+        "savedHereNoDate": "Saved here",
+        "savedNow": "Saved just now",
+        "clearedNow": "Cleared just now. Nothing is used until a new value is saved.",
+        "fromEnv": "Set in <code>.env</code> as <code>{name}</code>",
+        "fromPanel": "Set in the panel's startup variables as <code>{name}</code>",
+        "enterHere": "Enter a value here",
+        "clear": "Clear the saved value",
+        "willClear": "Will be cleared when you save.",
+        "cleared": "{actor, select, shared {Cleared here on {date} with the shared password, from {ip}.} other {Cleared here on {date} by {who}.}}",
+        "envStill": "<code>.env</code> still has <code>{name}</code>, which is not used.",
+        "boundEnv": "Sent only to <code>{host}</code>. If <code>{name}</code> changes in <code>.env</code>, this key stops working until you enter it again.",
+        "boundHere": "Sent only to <code>{host}</code>. Changing {field} here clears this password unless you enter it again.",
+        "boundChanged": "{field} changed, so this password will be cleared unless you enter it again.",
+        "off": "Secrets cannot be read: {reason}",
+        "show": "Show the value"
+      },
+      "combo": {
+        "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
+        "capped": "Showing {shown} of {total}. Type to narrow the list.",
+        "searching": "Searching",
+        "failed": "Could not search.",
+        "retry": "Try again",
+        "empty": "Nothing matches.",
+        "emptyHint": "Check the spelling, or clear the search.",
+        "clear": "Clear the search",
+        "clearNamed": "Clear {label}",
+        "fromList": "Choose one from the list.",
+        "default": "Default",
+        "defaultMoved": "{label} is the default now.",
+        "remove": "Remove {label}",
+        "removed": "Removed {label}",
+        "chosen": "Chosen: {label}",
+        "max": "You can choose up to {max}.",
+        "done": "{count, plural, =0 {Done} other {Done, # chosen}}"
+      },
+      "rows": {
+        "cell": "{label}, row {row}",
+        "remove": "Remove row {row}",
+        "removeNamed": "Remove row {row}, {name}",
+        "added": "Row added",
+        "removed": "Row removed",
+        "max": "You can add up to {max}.",
+        "duplicate": "This name is already in row {row}.",
+        "pattern": "Row {row} is not written the way the help describes.",
+        "patternHere": "This is not written the way the help describes.",
+        "empty": "Nothing added yet.",
+        "secretKeep": "A blank value keeps the one already saved.",
+        "show": "Show the value in row {row}"
+      },
+      "test": {
+        "usesForm": "Uses this section's values, saved or not.",
+        "usesSaved": "Uses the saved values.",
+        "changed": "The values changed after this test.",
+        "running": "Testing",
+        "passed": "It works.",
+        "unreachable": "Could not reach the server. Check the connection and test again.",
+        "sessionEnded": "Your session ran out. Sign in again in another tab, then test again."
+      },
+      "switch": {
+        "why": "Why",
+        "turnOn": "Turn on {label}?",
+        "turnOff": "Turn off {label}?",
+        "confirmOn": "Turn on",
+        "confirmOff": "Turn off",
+        "suggestions": "Suggestions",
+        "notChanged": "Not changed. {reason}"
+      },
+      "reveal": {
+        "warning": "Copy it now. It will not be shown again.",
+        "clipboard": "It is still on your clipboard until you copy something else.",
+        "copyAll": "Copy all",
+        "saved": "I've saved it somewhere safe",
+        "done": "Done",
+        "copyFirst": "Copy it first. It will not be shown again.",
+        "leave": "Leave without saving it? It will not be shown again."
+      },
+      "unit": {
+        "env": "All of these come from <code>.env</code>, as one unit.",
+        "stored": "All of these are saved here, as one unit, since {date}.",
+        "storedNoDate": "All of these are saved here, as one unit.",
+        "fellBack": "Some saved values could not be used, so all of these come from <code>.env</code> until they are saved again."
+      },
+      "none": "None",
+      "apply": "Apply",
+      "clearAll": "Clear all",
+      "filters": "{count, plural, =0 {Filters} other {Filters (#)}}",
+      "actionsFor": "Actions for {name}",
+      "moreActions": "More actions",
+      "select": "Select {name}",
+      "selectAll": "Select all on this page",
+      "selected": "{count, plural, other {# selected}}",
+      "allMatchingSelected": "{count, plural, one {The # row that matches is selected} other {All # rows that match are selected}}",
+      "selectAllMatching": "{count, plural, other {Select all # that match}}",
+      "clearSelection": "Clear selection",
+      "selectionCleared": "Selection cleared",
+      "toast": {
+        "region": "Messages",
+        "dismiss": "Dismiss",
+        "undo": "Undo"
+      },
+      "action": {
+        "working": "Working on it",
+        "done": "Done.",
+        "unreachable": "Could not reach the server. Check the connection and try again.",
+        "sessionEnded": "Your session ran out. Sign in again in another tab, then try again.",
+        "failed": "{action} did not work.",
+        "failedFor": "{action} did not work for {name}."
+      },
+      "confirm": {
+        "type": "Type <code>{name}</code> to confirm"
+      },
+      "drawer": {
+        "first": "First on this page.",
+        "last": "Last on this page.",
+        "fullPage": "Open full page",
+        "backToList": "Back to the list",
+        "gone": "It is no longer in this list."
+      },
+      "table": {
+        "bulk": "Selected rows",
+        "columns": "Columns",
+        "resetColumns": "Reset columns",
+        "showDetails": "Show details for {name}",
+        "details": "Details",
+        "actions": "Actions",
+        "searchChip": "Search: {q}",
+        "chip": "{label}: {value}",
+        "range": "{from} to {to}",
+        "since": "From {from}",
+        "until": "Until {to}",
+        "abbr": "{short} means {long}.",
+        "noResults": "Nothing matches",
+        "tryAgain": "Try again",
+        "all": "All",
+        "chosen": "{count, plural, other {# chosen}}",
+        "from": "From",
+        "to": "To",
+        "last24Hours": "Last 24 hours",
+        "last7Days": "Last 7 days",
+        "last30Days": "Last 30 days"
+      },
+      "pagination": {
+        "label": "Pagination",
+        "previous": "Previous",
+        "next": "Next",
+        "newer": "Newer",
+        "older": "Older",
+        "range": "Showing {from} to {to} of {total}",
+        "page": "Page {page} of {pages}",
+        "size": "Rows per page",
+        "goTo": "Page {page}"
+      },
+      "tabs": {
+        "problems": "{label}, {count, plural, one {# problem} other {# problems}}"
+      },
+      "timeline": {
+        "by": "by {actor}",
+        "actionsFor": "Actions for the entry of {time}"
+      },
+      "steps": {
+        "pending": "Waiting",
+        "running": "Running",
+        "done": "Done",
+        "failed": "Failed",
+        "skipped": "Skipped"
+      },
+      "log": {
+        "zone": "times in Central Time",
+        "wrap": "Wrap lines",
+        "copy": "Copy log",
+        "newest": "Jump to newest",
+        "level": "Level",
+        "allLevels": "All levels",
+        "atLeast": "{level} and above",
+        "levels": {
+          "debug": "Debug",
+          "info": "Info",
+          "warn": "Warning",
+          "error": "Error"
+        },
+        "newLines": "{count, plural, one {# new line} other {# new lines}}",
+        "empty": "Nothing logged yet."
+      },
+      "job": {
+        "status": {
+          "queued": "Queued",
+          "running": "Running",
+          "done": "Done",
+          "failed": "Failed",
+          "cancelled": "Stopped",
+          "rolledBack": "Rolled back"
+        },
+        "elapsed": "Running for {duration}",
+        "expected": "Usually {duration}",
+        "leave": "You can leave this page. It keeps running, and the Overview tells you when it is done.",
+        "steps": "Steps",
+        "log": "Log",
+        "keptUntil": "Kept until {time}",
+        "gone": "This result is no longer kept.",
+        "goneRestart": "This result is no longer kept, because the server restarted.",
+        "restarting": "The site is restarting. Waiting for it to answer.",
+        "sessionEnded": "Your session ran out. Sign in again to see how it went.",
+        "stepNow": "{step}: {state}"
+      },
+      "diff": {
+        "added": "Added:",
+        "removed": "Removed:",
+        "unchanged": "{count, plural, one {Show # unchanged line} other {Show # unchanged lines}}",
+        "keepMine": "Keep mine",
+        "takeTheirs": "Take theirs",
+        "keepBoth": "Keep both",
+        "decided": "{done, number} of {total, plural, one {# change decided} other {# changes decided}}",
+        "decideAll": "Decide every change first.",
+        "use": "Use this text",
+        "used": "The text is in place. Save to keep it.",
+        "sides": "Yours: {mine}. Theirs: {theirs}.",
+        "changeAt": "Change at line {line}",
+        "tooLarge": "Too large to show here.",
+        "more": "See it on GitHub",
+        "noChanges": "No changes.",
+        "counts": "{added, plural, one {# line added} other {# lines added}}, {removed, plural, one {# removed} other {# removed}}",
+        "lineBefore": "Line before",
+        "lineAfter": "Line after",
+        "line": "Line",
+        "change": "Change",
+        "text": "Text",
+        "textBefore": "Before",
+        "textAfter": "After",
+        "changesTo": "Changes to {path}",
+        "renamedFrom": "Renamed from <code>{path}</code>",
+        "status": {
+          "added": "Added",
+          "changed": "Changed",
+          "removed": "Removed",
+          "renamed": "Renamed"
+        }
+      },
+      "editor": {
+        "write": "Write",
+        "preview": "Preview",
+        "details": "Details",
+        "hideDetails": "Hide details",
+        "showDetails": "Show details",
+        "sideBySide": "Side by side",
+        "tabs": "Tabs",
+        "panes": "Text and preview",
+        "split": "Width of the text beside the preview",
+        "save": "Save",
+        "unsaved": "Unsaved changes",
+        "notYet": "Not saved yet",
+        "savedAt": "Saved {when}",
+        "lastSaved": "Last saved {when}",
+        "problems": "{count, plural, one {# problem stops saving} other {# problems stop saving}}"
+      },
+      "keys": {
+        "mod": "Ctrl",
+        "modSpoken": "Control",
+        "modApple": "⌘",
+        "modAppleSpoken": "Command",
+        "shift": "Shift",
+        "shiftSpoken": "Shift",
+        "alt": "Alt",
+        "altSpoken": "Alt",
+        "enter": "Enter",
+        "enterSpoken": "Enter",
+        "escape": "Esc",
+        "escapeSpoken": "Escape"
+      }
     }
   }
 }

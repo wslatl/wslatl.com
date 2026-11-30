@@ -3,9 +3,13 @@ import { Logo } from '../../components/logo'
 import type { Locale } from '../../i18n/config'
 import { sectionsOf, type ShellEntry } from '../nav'
 import { adminText } from '../server/text'
+import { space } from '../ui/space'
 import { SidebarBody } from './admin-sidebar'
 import { MobileMenu } from './mobile-menu'
+import { ShellNavProvider, type ShellPage } from './shell-nav'
 import { hidden } from './tags'
+import { TooltipEscape } from './tooltip-escape'
+import { Toaster } from '../ui/toast'
 
 export type AdminShellProps = {
   /** What a screen reader hears before "Admin", such as "WSLATL". */
@@ -19,7 +23,7 @@ export type AdminShellProps = {
    * pages of its own, as on the main website.
    */
   nav?: readonly ShellEntry[]
-  /** 72rem wide instead of 56rem, for an admin with tables. */
+  /** Pages the whole content area wide unless they choose a width with <Page>, for an admin with tables. */
   wide?: boolean
   /** Where Sign out posts, and where it goes after. */
   signOutPath?: string
@@ -41,11 +45,21 @@ const UPDATES = '/admin/updates'
  * in their groups under that, and under them, apart, Updates, View site, the
  * language menu, Sign out and the app's version. The mark once, on the
  * solid surface, with the gradient only as the thin rule along the top.
+ *
+ * The page area is left-aligned, one gutter from the sidebar at every
+ * width, so titles and actions sit in the same place on every page; each
+ * page chooses how wide it grows with <Page width>. The sidebar's pages are
+ * handed to the page area too, so a loading page can show the name of the
+ * row being opened before the server answers.
  */
 export function AdminShell({ brand, name, nav = [], wide = false, signOutPath, signInPath, locale = 'en', version, children }: AdminShellProps) {
   const t = adminText(locale)
   const sections = sectionsOf(nav)
   const listsUpdates = sections.some((section) => section.items.some((item) => item.href === UPDATES))
+  const pages: ShellPage[] = [
+    ...sections.flatMap((section) => section.items.map(({ href, label, exact }) => ({ href, label, ...(exact === undefined ? {} : { exact }) }))),
+    ...(listsUpdates ? [] : [{ href: UPDATES, label: t('updates.title') }]),
+  ]
   const body = (idPrefix: string, inMenu: boolean) => (
     <SidebarBody
       sections={sections}
@@ -86,9 +100,12 @@ export function AdminShell({ brand, name, nav = [], wide = false, signOutPath, s
           {title}
           <MobileMenu>{body('menu', true)}</MobileMenu>
         </header>
-        <main id="main" className={cn('mx-auto w-full space-y-6 px-4 py-8 sm:px-6 sm:py-10', wide ? 'max-w-6xl' : 'max-w-4xl')}>
-          {children}
+        <main id="main" data-wide={wide ? '' : undefined} className={cn('w-full min-w-0 space-y-6', space.gutter, space.pageTop, space.pageBottom)}>
+          <ShellNavProvider pages={pages}>{children}</ShellNavProvider>
         </main>
+        <TooltipEscape />
+        {/* The toasts, in the shell, so one raised before a move to another admin page shows on the next one (the admin UI spec, 4.28). */}
+        <Toaster />
       </div>
     </div>
   )

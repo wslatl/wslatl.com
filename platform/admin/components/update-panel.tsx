@@ -262,7 +262,7 @@ export function UpdatePanel({
     state && state.message && !busy ? { ...outcome(state.status, t), message: state.message, at: formatWhen(state.finishedAt, t) } : null
 
   return (
-    <section aria-labelledby="update-heading" className="rounded-xl border bg-card p-5 sm:p-6">
+    <section aria-labelledby="update-heading" className="card card-pad">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
         <div className="min-w-0 flex-1 basis-64">
           <h2 id="update-heading" className="text-base font-semibold">

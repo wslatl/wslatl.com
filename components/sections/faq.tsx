@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { JsonLd } from '@/components/seo/json-ld'
 import { siteConfig } from '@/config/site'
 import { SectionHeader } from '@/components/ui/section-header'
@@ -30,14 +30,14 @@ export function FaqList({ faqs, className }: { faqs: Faq[]; className?: string }
     <div className={cn('divide-y border-y', className)}>
       {faqs.map((faq) => (
         <details key={faq.question} className="faq-item group">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-medium text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-md py-[1.125rem] font-semibold text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
             {faq.question}
-            <Plus
+            <ChevronDown
               aria-hidden="true"
-              className="mt-0.5 size-5 shrink-0 text-link transition-transform duration-200 group-open:rotate-45"
+              className="mt-0.5 size-[1.125rem] shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
             />
           </summary>
-          <p className="max-w-3xl pb-6 leading-relaxed text-muted-foreground">{faq.answer}</p>
+          <p className="max-w-3xl pb-5 leading-[1.7] text-muted-foreground">{faq.answer}</p>
         </details>
       ))}
     </div>
@@ -49,8 +49,8 @@ export function FAQ({ faqs }: { faqs: Faq[] }) {
   const t = words()
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="py-20 md:py-28">
-      <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <section id="faq" aria-labelledby="faq-heading" className="border-t py-18 md:py-24">
+      <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-16">
         <SectionHeader id="faq-heading" title={t('home.faq.heading')}>
           <p>
             {t('home.faq.stillNotSure')}{' '}
@@ -58,7 +58,7 @@ export function FAQ({ faqs }: { faqs: Faq[] }) {
               href={siteConfig.links.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-link underline underline-offset-4 hover:text-foreground"
+              className="text-link underline underline-offset-4 hover:text-foreground"
             >
               {t('home.faq.askOnDiscord')}
               <span className="sr-only">{t('header.newTab')}</span>

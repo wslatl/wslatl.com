@@ -85,8 +85,8 @@ export function BannerCard({
     <article
       aria-labelledby={headingId}
       className={cn(
-        'flex h-full min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border bg-card/20',
-        featured && 'border-primary/40 bg-primary/[0.04]',
+        'card flex h-full min-w-0 max-w-full flex-col overflow-hidden',
+        featured && 'border-primary/40',
         className,
       )}
     >

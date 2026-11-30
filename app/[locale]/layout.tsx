@@ -7,6 +7,7 @@ import { words } from '@/i18n/words'
 import { ogImage } from '@/lib/metadata'
 import { SkipLink } from '@/platform/components/main'
 import { fontClassNames } from '@/platform/fonts'
+import { ThemeScript } from '@/platform/theme'
 import '../globals.css'
 
 // Only a fallback: every page sets its own title and description.
@@ -96,7 +97,7 @@ export const viewport: Viewport = {
   // down the side of a shared link with this, so near-black read as a fault
   // rather than as a choice.
   themeColor: siteConfig.themeColor,
-  colorScheme: 'dark',
+  colorScheme: 'light dark',
   width: 'device-width',
   initialScale: 1,
 }
@@ -123,14 +124,12 @@ export default async function RootLayout({
   return (
     // The kit's three typefaces (Geist, Geist Mono and Instrument Serif), by
     // the names its stylesheet reads.
-    <html lang={locale} className={fontClassNames}>
-      <body className="relative isolate min-h-dvh font-sans antialiased">
+    <html lang={locale} suppressHydrationWarning className={fontClassNames}>
+      <head>
+        <ThemeScript />
+      </head>
+      <body className="min-h-dvh font-sans antialiased">
         <SkipLink>{t('header.skipToContent')}</SkipLink>
-        {/* The blue wash at the top of every page. Static, so it costs nothing to scroll. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] bg-[radial-gradient(60%_60%_at_50%_0%,rgb(0_121_206/0.13)_0%,transparent_70%)]"
-        />
         {children}
       </body>
     </html>

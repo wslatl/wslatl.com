@@ -19,31 +19,6 @@
   mask-image: linear-gradient(to bottom, transparent, black 2rem, black calc(100% - 2.5rem), transparent);
 }
 
-/* ----- Hero entrance: the one orchestrated motion on the site ----- */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-.animate-rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, oklch(0.78 0.16 235) 0%, oklch(0.6 0.22 268) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  /* The gradient only paints inside the element's box, and italic letters
-     lean past it (the tail of the y in "actually" was cut off). Padding widens
-     the painted area; the negative margin keeps the layout where it was. */
-  padding: 0 0.2em 0.15em;
-  margin-inline: -0.2em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 /* The "Show email address" placeholder (components/ui/email-link.tsx). In the
    components layer, so a className passed in (footer, legal meta) wins. */
 @layer components {
@@ -60,65 +35,42 @@
 }
 
 /* ----- Partner placeholders: the "This could be you" card's banner ----- */
-/* A wash of the brand blue over faint stripes, so the empty seat reads as
-   waiting for someone rather than as a picture that failed to load. It
-   brightens when the card is pointed at or focused. */
+/* Faint stripes on the card's own secondary colour, so the empty seat reads as
+   waiting for someone rather than as a picture that failed to load. */
 .partner-placeholder {
-  background-color: transparent;
-  background-image:
-    radial-gradient(90% 140% at 50% 0%, color-mix(in oklch, var(--primary) 30%, transparent), transparent 75%),
-    repeating-linear-gradient(
-      135deg,
-      transparent 0 12px,
-      color-mix(in oklch, var(--foreground) 5%, transparent) 12px 24px
-    );
+  background-color: var(--secondary);
+  background-image: repeating-linear-gradient(135deg, transparent 0 12px, color-mix(in oklch, var(--foreground) 5%, transparent) 12px 24px);
   transition: background-color 150ms ease;
 }
 
 .group:hover > .partner-placeholder,
 .group:focus-visible > .partner-placeholder {
-  background-color: color-mix(in oklch, var(--primary) 12%, transparent);
+  background-color: var(--accent);
 }
 
-/* ----- Client logo marquee ----- */
-.marquee-viewport {
-  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+/* ----- Client logos ----- */
+/* Greyscale, in colour on hover. The files are drawn for a dark page (white
+   artwork), so on a white page they are inverted to dark greys and stay that
+   way on hover. "Light" is the saved choice, or the system's with none saved. */
+.client-logos img {
+  filter: grayscale(1);
+  opacity: 0.85;
+  transition:
+    filter 160ms var(--ease, ease),
+    opacity 160ms var(--ease, ease);
 }
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
+.client-logos img:hover {
+  filter: none;
+  opacity: 1;
 }
-.marquee-track {
-  animation: marquee 45s linear infinite;
+:root[data-theme='light'] .client-logos img,
+:root[data-theme='light'] .client-logos img:hover {
+  filter: grayscale(1) invert(1);
 }
-.marquee-viewport:hover .marquee-track,
-.marquee:has(.marquee-toggle input:checked) .marquee-track {
-  animation-play-state: paused;
-}
-.marquee:has(.marquee-toggle input:checked) .marquee-toggle {
-  color: var(--foreground);
-}
-/* Reduced motion: no loop, just the logos once, centered and wrapping. */
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none !important;
-    width: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 1.5rem;
-  }
-  .marquee-track > div {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 1.5rem;
-  }
-  .marquee-viewport {
-    mask-image: none;
-  }
-  .marquee-dup,
-  .marquee-toggle {
-    display: none;
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .client-logos img,
+  :root:not([data-theme]) .client-logos img:hover {
+    filter: grayscale(1) invert(1);
   }
 }
 
@@ -189,7 +141,7 @@
 }
 .legal-table tbody td {
   padding: 0.75rem 1rem;
-  color: oklch(0.85 0.005 0);
+  color: var(--foreground);
   border-bottom: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
   vertical-align: top;
 }
@@ -203,13 +155,13 @@
   --tone: var(--link);
 }
 [data-tone='good'] {
-  --tone: oklch(0.78 0.15 155);
+  --tone: var(--success);
 }
 [data-tone='caution'] {
-  --tone: oklch(0.83 0.14 85);
+  --tone: var(--warning);
 }
 [data-tone='critical'] {
-  --tone: oklch(0.7 0.19 25);
+  --tone: var(--danger);
 }
 
 .legal-callout {
@@ -235,16 +187,12 @@
   color: var(--foreground);
 }
 
-/* A details card. The hairline along the top is the same brand accent the
-   rest of the site's cards use. */
+/* A details card: the one card colour, a 1px edge. */
 .legal-card {
   padding: 1.25rem;
   border-radius: 0.75rem;
-  border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
-  background:
-    linear-gradient(to right, color-mix(in oklch, var(--primary) 50%, transparent), transparent 50%) top / 100% 1px
-      no-repeat,
-    color-mix(in oklch, var(--card) 30%, transparent);
+  border: 1px solid var(--border);
+  background: var(--card);
   font-size: 0.875rem;
   line-height: 1.65;
 }

@@ -20,6 +20,13 @@ import { i18nProblems } from '../config.mjs'
  * - an empty message;
  * - an em dash, an en dash or a middle dot, which the brand never uses.
  *
+ * The app's own admin words, in messages/admin/<locale>.json beside its
+ * messages, are checked the same way, in the languages admin.languages
+ * lists alone: each of those needs every key English has, and a language
+ * it does not list has no file, since its pages are in English until it is
+ * written. An app's public messages may not use the top-level names
+ * "platform" (the kit's own) and "admin" (where the admin words go).
+ *
  * And for each folder of long pages that platform.config.mjs names
  * (i18n.pages): a page with no file in a language, and the same three
  * characters in any page. A page is a file a page is written in (Markdown,
@@ -424,10 +431,10 @@ async function exists(path) {
 
 /**
  * One folder of <locale>.json files, against English.
- * @param {{ root: string, folder: string, app: boolean }} folder app is true for the app's own, which may not use the kit's `platform` key
+ * @param {{ root: string, folder: string, app: boolean, admin?: boolean, languages?: readonly string[] }} folder app is true for the app's own, which may not use the kit's `platform` key, nor `admin` in its public messages; admin is true for its admin words, which are written in `languages` alone
  * @param {{ problems: string[], warnings: string[], summary: string[] }} report
  */
-async function checkMessages({ root, folder, app }, report) {
+async function checkMessages({ root, folder, app, admin = false, languages = locales }, report) {
   const where = printable(shown(relative(root, folder)) || '.')
   // The kit's own folder is beside this tool; the app's must be inside the app.
   const problem = app ? await folderProblem(root, folder, where) : null
@@ -439,6 +446,12 @@ async function checkMessages({ root, folder, app }, report) {
   const files = new Map()
   for (const locale of locales) {
     const file = `${where}/${locale}.json`
+    if (!languages.includes(locale)) {
+      if (await exists(join(folder, `${locale}.json`))) {
+        report.problems.push(`${file} is there, but admin.languages in platform.config.mjs does not list ${languageNames[locale]}. List it once every key is written, or remove the file.`)
+      }
+      continue
+    }
     let text
     try {
       text = await readFile(join(folder, `${locale}.json`), 'utf8')
@@ -458,6 +471,9 @@ async function checkMessages({ root, folder, app }, report) {
       continue
     }
     if (app && 'platform' in parsed) report.problems.push(`${file} has a top-level "platform" key, which is the kit's own messages. Give it another name.`)
+    if (app && !admin && 'admin' in parsed) {
+      report.problems.push(`${file} has a top-level "admin" key, which is where the app's admin words go. Move them to ${where}/admin/${locale}.json.`)
+    }
     const messages = new Map()
     flatten(parsed, '', messages, report.problems, file)
     files.set(locale, messages)
@@ -507,7 +523,7 @@ async function checkMessages({ root, folder, app }, report) {
       }
     }
   }
-  if (english) report.summary.push(`${where}: ${files.size} of ${locales.length} languages, ${english.size} messages in English`)
+  if (english) report.summary.push(`${where}: ${files.size} of ${languages.length} languages, ${english.size} messages in English`)
 }
 
 /** @param {string} message */
@@ -689,13 +705,13 @@ async function checkPages({ root, folder, layout = 'folder', missing = 'fail' },
  * Checks folders of messages and of long pages. Paths in the report are
  * relative to root. `problems` are ones found before, with the settings,
  * which the report starts with.
- * @param {{ root: string, messages: { folder: string, app?: boolean }[], pages?: (string | PagesFolder)[], problems?: string[] }} options
+ * @param {{ root: string, messages: { folder: string, app?: boolean, admin?: boolean, languages?: readonly string[] }[], pages?: (string | PagesFolder)[], problems?: string[] }} options
  * @returns {Promise<I18nReport>}
  */
 export async function checkI18n({ root, messages, pages = [], problems = [] }) {
   /** @type {I18nReport} */
   const report = { problems: [...problems], warnings: [], summary: [] }
-  for (const { folder, app = true } of messages) await checkMessages({ root, folder, app }, report)
+  for (const { folder, app = true, admin, languages } of messages) await checkMessages({ root, folder, app, admin, languages }, report)
   for (const entry of pages) await checkPages({ root, ...(typeof entry === 'string' ? { folder: entry } : entry) }, report)
   return report
 }
@@ -745,10 +761,18 @@ export async function appFolders(root) {
   const problems = i18nProblems(config?.i18n).map((problem) => `platform.config.mjs: ${problem}`)
   if (problems.length > 0) return { root, messages: kitOnly, pages: [], problems }
   const settings = config?.i18n ?? {}
-  /** @type {{ folder: string, app?: boolean }[]} */
+  /** @type {{ folder: string, app?: boolean, admin?: boolean, languages?: readonly string[] }[]} */
   const messages = [...kitOnly]
   const appMessages = join(root, ...(settings.messages ?? 'messages').split('/'))
   if (settings.messages !== undefined || (await exists(appMessages))) messages.push({ folder: appMessages })
+  // The app's own admin words, beside its messages, in the languages it says they are written in.
+  const adminWords = join(appMessages, 'admin')
+  if (await exists(adminWords)) {
+    const listed = config?.admin?.languages
+    // English is always checked: it is the source the others are written from.
+    const languages = Array.isArray(listed) ? locales.filter((locale) => locale === 'en' || listed.includes(locale)) : locales
+    messages.push({ folder: adminWords, admin: true, languages })
+  }
   /** @type {PagesFolder[]} */
   const pages = (settings.pages ?? []).map((/** @type {string | PagesFolder} */ entry) => {
     const { folder, ...rest } = typeof entry === 'string' ? { folder: entry } : entry

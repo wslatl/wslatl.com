@@ -61,9 +61,11 @@ describe('the trusted clients strip', () => {
     expect(names(strip)).toEqual(['A', 'THREE', 'B', 'ONE', 'TWO', 'FOUR'])
   })
 
-  it('shows each partner on the page as their picture and name, and lists every name for screen readers', () => {
+  it('shows every client as a logo and every partner as their picture and name, in one still list', () => {
     const html = renderToStaticMarkup(createElement(Clients))
-    for (const entry of clientStrip()) expect(html).toContain(`<li>${stripName(entry)}</li>`)
+    // A client's name is its logo's alt text, a partner's is written beside their picture.
+    for (const entry of clientStrip()) expect(html).toContain(entry.kind === 'client' ? `alt="${stripName(entry)}"` : `>${stripName(entry)}</span>`)
+    expect(html).not.toContain('marquee')
     // The small copy, never the full picture. Under the tests the picture's
     // address is encoded into /_next/image; the site serves it as it is.
     const pictured = partners.filter((each) => each.avatar && !clients.some((c) => c.partner === each.slug))

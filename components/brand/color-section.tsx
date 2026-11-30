@@ -20,10 +20,10 @@ const rgbText = (rgb: readonly number[]) => `RGB ${rgb.join(', ')}`
 function SwatchCard({ swatch, use, labels }: { swatch: Swatch; use: string; labels: CopyButtonLabels }) {
   return (
     <li className="flex gap-4 rounded-xl border bg-card/30 p-3 sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
-      {/* The ring keeps the near-black swatches from melting into the page. */}
+      {/* The ring keeps a swatch near the page colour, black or white, from melting into it. */}
       <div
         aria-hidden="true"
-        className="size-16 shrink-0 rounded-lg ring-1 ring-white/20 ring-inset sm:h-24 sm:w-full sm:rounded-none"
+        className="size-16 shrink-0 rounded-lg ring-1 ring-border-strong ring-inset sm:h-24 sm:w-full sm:rounded-none"
         style={{ backgroundColor: swatch.hex }}
       />
       <div className="min-w-0 flex-1 sm:p-4">

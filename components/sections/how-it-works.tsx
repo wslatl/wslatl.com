@@ -15,49 +15,38 @@ export function HowItWorks({ compact = false }: HowItWorksProps) {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className={cn(!compact && 'py-20 md:py-28')}
+      className={cn(!compact && 'border-t py-18 md:py-24')}
     >
       <div className={cn(!compact && 'shell')}>
         <SectionHeader id="how-it-works-heading" title={t('heading')}>
           {!compact && <p>{t('intro')}</p>}
         </SectionHeader>
 
-        {/* A real sequence, so numbered nodes joined by a rule: vertical on
-            phones, horizontal from md up. */}
-        <ol className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+        <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
           {steps.map((step, idx) => (
-            <li
-              key={step.title}
-              className={cn(
-                'relative grid grid-cols-[2.5rem_1fr] gap-x-4 md:block',
-                idx < steps.length - 1 &&
-                  'before:absolute before:top-12 before:bottom-[-2rem] before:left-5 before:w-px before:bg-border md:before:top-5 md:before:right-[-1.5rem] md:before:bottom-auto md:before:left-14 md:before:h-px md:before:w-auto',
-              )}
-            >
+            <li key={step.title} className="border-t pt-6">
               <span
                 aria-hidden="true"
-                className="flex size-10 items-center justify-center rounded-full border border-primary/60 bg-background text-sm font-semibold text-link tabular-nums"
+                className="grid size-8 place-items-center rounded-full border border-icon/55 font-mono text-sm font-semibold text-icon tabular-nums"
               >
                 {idx + 1}
               </span>
-              <div className="md:mt-6">
-                <h3 className="text-lg font-semibold tracking-tight text-foreground">
-                  <span className="sr-only">{t('step', { n: String(idx + 1) })}</span>
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
-              </div>
+              <h3 className="t-h3 mt-4">
+                <span className="sr-only">{t('step', { n: String(idx + 1) })}</span>
+                {step.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{step.description}</p>
             </li>
           ))}
         </ol>
 
-        <p className="mt-10 text-sm text-muted-foreground">
+        <p className="mt-8 text-[15px] text-muted-foreground">
           {t('readyPrefix')}{' '}
           <a
             href={siteConfig.links.register}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-link underline underline-offset-4 hover:text-foreground"
+            className="text-link underline underline-offset-4 hover:text-foreground"
           >
             {t('requestAccess')}
             <span className="sr-only">{words()('header.newTab')}</span>
@@ -67,7 +56,7 @@ export function HowItWorks({ compact = false }: HowItWorksProps) {
             href={siteConfig.links.discord}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-link underline underline-offset-4 hover:text-foreground"
+            className="text-link underline underline-offset-4 hover:text-foreground"
           >
             {t('askOnDiscord')}
             <span className="sr-only">{words()('header.newTab')}</span>

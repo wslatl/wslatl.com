@@ -11,12 +11,12 @@ export type AdminNavItem = { href: string; label: string }
 
 /** What every row of the sidebar looks like: a page, Updates, View site. */
 export const rowClass =
-  'relative flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:py-2'
+  'relative flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium transition-control focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:py-2'
 
 /** A row that is the page being looked at, or one that is not. */
 export const rowState = (active: boolean) =>
   active
-    ? "bg-secondary text-foreground before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-link before:content-['']"
+    ? "bg-selected text-foreground before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-link before:content-['']"
     : 'text-muted-foreground hover:bg-accent hover:text-foreground'
 
 /**

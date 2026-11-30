@@ -1,47 +1,740 @@
 /*
- * The admin's colours: the brand kit's own palette, the same values the
- * main website's admin has always used, a step lighter than the public
- * pages so cards stand off the page. The admin's root layout puts the admin
- * class on <html>, and every rule here sits under it, so no public page can
- * change because of this file.
- * The values are named --admin-*, not --muted, --border and so on: the
- * kit's colour utilities read an --admin-* name first and the plain one
- * after it (styles/tokens.css), so the admin looks as it does here while an
- * app's own --muted, --accent, --border, --link, --input and --ring stay
- * what the app says they are. Ratios are against Surface, #1a1416, which
- * the cards are drawn in.
+ * The few rules the admin's parts need that Tailwind classes cannot write.
+ * The admin's root layout puts the admin class on <html>, and every rule
+ * here sits under it, so no public page can change because of this file.
+ *
+ * The admin has no colours of its own: it reads the kit's tokens
+ * (styles/tokens.css) in both themes, the same values as every public page,
+ * which are the admin UI spec's measured ones in dark (section 2.1) and the
+ * design direction's in light. tests/styles/tokens.test.ts measures them.
  */
+
+/* The scrollbar's gutter is always reserved, so a dialog, drawer or menu
+   sheet that locks the page's scroll never widens it, and nothing behind it
+   jumps sideways. The page widths count it. */
 :root.admin {
-  /* Ink for the page, Surface for cards and bars, Surface alt for borders and fills. */
-  --admin-background: #0f090b;
-  --admin-card: #1a1416;
-  --admin-popover: #1a1416;
-  --admin-secondary: #262021;
-  --admin-muted: #262021;
-  --admin-accent: #262021;
-  --admin-border: #262021;
-  /* Paper for text, 15.6:1. Muted for secondary text, 5.5:1. */
-  --admin-foreground: #f1edee;
-  --admin-card-foreground: #f1edee;
-  --admin-popover-foreground: #f1edee;
-  --admin-secondary-foreground: #f1edee;
-  --admin-accent-foreground: #f1edee;
-  --admin-muted-foreground: #9a8a8f;
-  /* Primary for buttons, white on it 4.5:1. Links and focus rings take the
-     light accent, 9.3:1: a ring in the button's own blue would disappear
-     against the button. */
-  --admin-primary: #0079ce;
-  --admin-primary-foreground: #ffffff;
-  --admin-link: #48c5ff;
-  --admin-ring: #48c5ff;
-  /* A field's outline needs 3:1 against the card: Muted, mixed a third of
-     the way back to the card, is 3.1:1. */
-  --admin-input: color-mix(in srgb, #9a8a8f 65%, #1a1416);
+  scrollbar-gutter: stable;
 }
 
-/* The brand gradient, only ever as this thin bar along a top edge: never
-   behind the logo or any text. */
-:root.admin .brand-bar {
+/* Sticky bottom bars sit above iOS's on-screen keyboard: the form's island
+   writes the covered height through the CSSOM. */
+:root.admin .admin-bottom-bar {
+  bottom: calc(16px + env(safe-area-inset-bottom) + var(--admin-keyboard, 0px));
+}
+
+/* A page that does not choose its width with <Page> (an app's page from
+   before kit v0.4.0) keeps to the default width, or to the whole content
+   area when admin.wide says so. */
+:root.admin #main > :not([data-admin-page]) {
+  max-width: 75rem;
+}
+:root.admin #main[data-wide] > :not([data-admin-page]) {
+  max-width: none;
+}
+
+/* ----- Tooltips ----- */
+/* A label in a small bubble under its trigger: after 400ms of hover, at
+   once on keyboard focus, never on touch. The bubble sits inside the host
+   with its gap as padding, so the pointer can move onto it without it
+   going (WCAG 1.4.13). Escape hides every open one until the pointer moves
+   or focus changes: the shell's one listener sets data-tips-hidden. */
+:root.admin .admin-tip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 50;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 280px;
+  padding-top: 6px;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 120ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear 120ms;
+}
+:root.admin .admin-tip-host:hover > .admin-tip {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 120ms cubic-bezier(0.2, 0, 0, 1) 400ms,
+    visibility 0s linear 400ms;
+}
+:root.admin .admin-tip-host:has(> :focus-visible) > .admin-tip {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+@media (hover: none) {
+  :root.admin .admin-tip-host:hover:not(:has(> :focus-visible)) > .admin-tip {
+    visibility: hidden;
+  }
+}
+:root.admin[data-tips-hidden] .admin-tip {
+  visibility: hidden;
+}
+
+/* ----- Skeletons ----- */
+/* The grey blocks appear after 300ms, so a fast load never flashes them,
+   then shimmer slowly. With reduced motion they still wait, and stay still. */
+:root.admin .admin-skeleton {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: admin-skeleton-show 120ms cubic-bezier(0.2, 0, 0, 1) 300ms forwards;
+}
+:root.admin .admin-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  translate: -100% 0;
+  background-image: linear-gradient(90deg, transparent, var(--skeleton-sheen), transparent);
+  animation: admin-skeleton-shimmer 1.6s ease-in-out 300ms infinite;
+}
+@keyframes admin-skeleton-show {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes admin-skeleton-shimmer {
+  to {
+    translate: 100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* base.css cuts every animation's delay to nothing; the wait is no motion, so it stays. */
+  :root.admin .admin-skeleton {
+    animation-delay: 300ms !important;
+  }
+  :root.admin .admin-skeleton::after {
+    display: none;
+  }
+}
+
+/* ----- Dialogs ----- */
+/* A native dialog over a dimmed page that does not scroll behind it, and
+   does not move sideways either, since the root keeps the scrollbar's
+   gutter. It eases in over 260ms; reduced motion cuts that (base.css). */
+:root.admin:has(dialog[data-admin-modal][open]) {
+  overflow: hidden;
+}
+:root.admin dialog[data-admin-modal]::backdrop {
+  background: var(--backdrop);
+}
+:root.admin dialog[data-admin-modal][open] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 260ms cubic-bezier(0.2, 0, 0, 1),
+    translate 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+@starting-style {
+  :root.admin dialog[data-admin-modal][open] {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+/* A Drawer comes in from the right. */
+@starting-style {
+  :root.admin dialog[data-admin-modal][data-side='end'][open] {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+
+/* ----- A table row's drawer ----- */
+/* The server draws it open in the page. Without script it is a plain
+   section at the top of the page; with script, until it starts, it already
+   sits where it will be, then it becomes modal. */
+:root.admin dialog[data-row-drawer]:not(:modal) {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 40;
+}
+@media (scripting: none) {
+  :root.admin dialog[data-row-drawer] {
+    position: static;
+    height: auto;
+    max-width: none;
+    margin: 0 0 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: none;
+  }
+}
+
+/* ----- Menus ----- */
+/* A native popover under its button: placed by CSS anchor positioning where
+   the browser has it (the Menu's island names the anchor through the
+   CSSOM), else from the button's box. On a phone, a sheet along the bottom
+   with 44px rows. It eases in, and reduced motion cuts that (base.css). */
+:root.admin [data-admin-menu]:popover-open {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 200ms cubic-bezier(0.2, 0, 0, 1),
+    translate 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+@starting-style {
+  :root.admin [data-admin-menu]:popover-open {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@supports (anchor-name: --a) {
+  :root.admin [data-admin-menu][data-placement='bottom-end'] {
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline;
+    margin-block: 4px;
+  }
+  :root.admin [data-admin-menu][data-placement='top-start'] {
+    position-area: block-start span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+    margin-block: 4px;
+  }
+}
+@media (max-width: 639.98px) {
+  :root.admin [data-admin-menu] {
+    inset: auto 0 0 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 80dvh;
+    margin: 0 !important;
+    overflow-y: auto;
+    border-radius: 16px 16px 0 0 !important;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    position-area: none;
+  }
+  :root.admin [data-admin-menu] [data-menu-item] {
+    min-height: 44px;
+  }
+}
+/* A button's tooltip never covers the menu it opened. */
+:root.admin .admin-tip-host:has(> [aria-expanded='true']) > .admin-tip {
+  visibility: hidden;
+}
+
+/* ----- Toasts ----- */
+/* Above the save bar while one shows, so a toast never covers Save. */
+:root.admin:has(form .admin-bottom-bar:not([hidden])) .admin-toaster {
+  bottom: 6.5rem;
+}
+:root.admin .admin-toast {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 200ms cubic-bezier(0.2, 0, 0, 1),
+    translate 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+@starting-style {
+  :root.admin .admin-toast {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* ----- Faded edges ----- */
+/* A row of tabs that does not fit scrolls sideways, its edges faded where
+   there is more, and never wraps into a second row. Where scroll-driven
+   animations are missing it simply scrolls. */
+@supports (animation-timeline: scroll(x self)) {
+  :root.admin .admin-fade-x {
+    animation: admin-fade-x linear both;
+    animation-timeline: scroll(x self);
+  }
+  @keyframes admin-fade-x {
+    0% {
+      mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    }
+    1%,
+    99% {
+      mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+    }
+    100% {
+      mask-image: linear-gradient(to right, transparent, #000 24px);
+    }
+  }
+}
+
+/* ----- Tables ----- */
+/* The head stays at the top of the window while the table scrolls with
+   the page; the frame clips with overflow: clip, which is no scroll
+   container, so the head can stick. A table that scrolls sideways in its
+   frame keeps its head in place. */
+:root.admin [data-table-frame] .admin-table-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  vertical-align: bottom;
+}
+:root.admin [data-table-frame] table[data-phone='scroll'] .admin-table-head {
+  position: static;
+}
+/* The key column's link covers its row: one large target, one tab stop.
+   The row draws the ring while its link has focus; checkboxes and actions
+   sit above the link. */
+:root.admin [data-table-frame] .admin-row-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+:root.admin [data-table-frame] .admin-row-link:hover {
+  text-decoration: underline;
+}
+:root.admin [data-table-frame] .admin-row-link:focus-visible {
+  outline: none;
+}
+:root.admin [data-table-frame] tr[data-row]:has(.admin-row-link:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+:root.admin [data-table-frame] tr[data-row]:has([data-card='check'] input:checked) {
+  background: var(--row-selected);
+}
+:root.admin [data-table-frame] tbody:last-child > tr:last-child > * {
+  border-bottom-width: 0;
+}
+/* Refreshing: the old rows at 60% under a progress line along the frame's top. */
+:root.admin [data-table-frame][data-busy] [data-table-scroll] {
+  opacity: 0.6;
+  transition: opacity 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+:root.admin .admin-table-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  width: 100%;
   height: 2px;
-  background-image: linear-gradient(90deg, #7879f2, #23c7e5);
+  border: 0;
+  appearance: none;
+  background-color: transparent;
+  background-image: linear-gradient(90deg, transparent, var(--link), transparent);
+  background-repeat: no-repeat;
+  background-size: 40% 100%;
+  animation: admin-progress 1.2s linear infinite;
+}
+:root.admin .admin-table-progress::-webkit-progress-bar {
+  background: transparent;
+}
+:root.admin .admin-table-progress::-moz-progress-bar {
+  background: transparent;
+}
+@keyframes admin-progress {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.admin .admin-table-progress {
+    animation: none;
+    background-image: none;
+    background-color: var(--link);
+  }
+}
+/* While rows are ticked, the bulk bar takes the toolbar's place. */
+:root.admin [data-table-frame][data-selecting] [data-table-toolbar] {
+  display: none;
+}
+/* Apply shows while keyboard focus is in the toolbar, and always before the script runs. */
+:root.admin form[data-list-toolbar][data-scripted] .admin-apply {
+  display: none;
+}
+:root.admin form[data-list-toolbar][data-scripted]:has(:focus-visible) .admin-apply {
+  display: inline-flex;
+}
+:root.admin .admin-filter-toggle {
+  display: none;
+}
+/* Under a 640px table: the filters fold behind "Filters (2)", and each row is a card. */
+@container table (width < 40rem) {
+  :root.admin form[data-list-toolbar][data-scripted] .admin-filter-toggle {
+    display: inline-flex;
+  }
+  :root.admin form[data-list-toolbar][data-scripted] [data-filters]:not([data-open]) {
+    display: none;
+  }
+  :root.admin form[data-list-toolbar] [data-filters] {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  :root.admin table[data-phone='cards'],
+  :root.admin table[data-phone='cards'] > tbody {
+    display: block;
+  }
+  /* The head stays in the accessibility tree, out of sight. */
+  :root.admin table[data-phone='cards'] > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :root.admin table[data-phone='cards'] tr[data-row] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: start;
+    gap: 4px 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  :root.admin table[data-phone='cards'] tr[data-row] > * {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: start;
+  }
+  :root.admin table[data-phone='cards'] [data-card='check'] {
+    grid-area: 1 / 1;
+  }
+  :root.admin table[data-phone='cards'] [data-card='expand'] {
+    grid-area: 2 / 1;
+  }
+  :root.admin table[data-phone='cards'] [data-card='title'] {
+    grid-area: 1 / 2;
+  }
+  :root.admin table[data-phone='cards'] [data-card='badge'] {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+  :root.admin table[data-phone='cards'] [data-card='actions'] {
+    grid-area: 1 / 4;
+  }
+  :root.admin table[data-phone='cards'] :is([data-card='subtitle'], [data-card='meta']) {
+    grid-column: 2 / -1;
+  }
+  :root.admin table[data-phone='cards'] [data-card='meta'] {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 40%) minmax(0, 1fr);
+    gap: 8px;
+  }
+  :root.admin table[data-phone='cards'] [data-card='meta'] [data-card-label] {
+    display: block;
+  }
+  :root.admin table[data-phone='cards'] [data-card='none'] {
+    display: none;
+  }
+  :root.admin table[data-phone='cards'] :is(tr[data-details-row], tr[data-group-row]):not([hidden]),
+  :root.admin table[data-phone='cards'] :is(tr[data-details-row], tr[data-group-row]):not([hidden]) > * {
+    display: block;
+  }
+}
+/* From 640px to 959px a table leaves out its columns of priority 3; from 960px, labelled row actions show. */
+@container table (width >= 40rem) and (width < 60rem) {
+  :root.admin [data-table-frame] [data-priority='3'] {
+    display: none;
+  }
+}
+@container table (width >= 60rem) {
+  :root.admin [data-table-frame] [data-labelled-actions] {
+    display: inline-flex;
+  }
+  :root.admin [data-table-frame] :is([data-wide-hidden], .admin-wide-hidden) {
+    display: none;
+  }
+}
+
+/* ----- Logs ----- */
+/* The level Select leaves out the lines under the level chosen. */
+:root.admin [data-log-well][data-min-level='info'] [data-level='debug'],
+:root.admin [data-log-well][data-min-level='warn'] :is([data-level='debug'], [data-level='info']),
+:root.admin [data-log-well][data-min-level='error'] :is([data-level='debug'], [data-level='info'], [data-level='warn']) {
+  display: none;
+}
+
+/* ----- Diffs ----- */
+/* One column on a phone, with one line-number column; side by side from a
+   960px diff (auto) or a 640px one (split). */
+:root.admin [data-diff] .admin-diff-split,
+:root.admin [data-diff] [data-col='number'] {
+  display: none;
+}
+@container diff (width < 40rem) {
+  :root.admin [data-diff] :is([data-col='before'], [data-col='after']) {
+    display: none;
+  }
+  :root.admin [data-diff] [data-col='number'] {
+    display: table-cell;
+  }
+}
+@container diff (width >= 40rem) {
+  :root.admin [data-diff][data-layout='split'] .admin-diff-split {
+    display: table;
+  }
+  :root.admin [data-diff][data-layout='split'] .admin-diff-unified {
+    display: none;
+  }
+}
+@container diff (width >= 60rem) {
+  :root.admin [data-diff][data-layout='auto'] .admin-diff-split {
+    display: table;
+  }
+  :root.admin [data-diff][data-layout='auto'] .admin-diff-unified {
+    display: none;
+  }
+}
+
+/* ----- The long-form editor ----- */
+/* One DOM, laid out by the editor's own width (the admin UI spec, 4.55):
+   under 880px one column with the details folded and Write and Preview as
+   tabs; from 880px the text and the preview side by side with the details
+   folded to a strip; from 1280px the details column open and sticky. The
+   split is one of nine steps, set as a class from the server; while the
+   separator is dragged the island writes it through the CSSOM. */
+:root.admin [data-editor] {
+  container: editor / inline-size;
+}
+:root.admin [data-editor][data-split='30'] { --admin-split: 30; }
+:root.admin [data-editor][data-split='35'] { --admin-split: 35; }
+:root.admin [data-editor][data-split='40'] { --admin-split: 40; }
+:root.admin [data-editor][data-split='45'] { --admin-split: 45; }
+:root.admin [data-editor][data-split='50'] { --admin-split: 50; }
+:root.admin [data-editor][data-split='55'] { --admin-split: 55; }
+:root.admin [data-editor][data-split='60'] { --admin-split: 60; }
+:root.admin [data-editor][data-split='65'] { --admin-split: 65; }
+:root.admin [data-editor][data-split='70'] { --admin-split: 70; }
+:root.admin [data-editor] .admin-editor-main {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+:root.admin [data-editor] .admin-editor-panes {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+:root.admin [data-editor] :is(.admin-editor-strip, .admin-editor-separator, .admin-editor-pane-label) {
+  display: none;
+}
+:root.admin [data-editor] .admin-editor-grip {
+  display: block;
+  width: 2px;
+  height: 100%;
+  margin: 0 auto;
+  border-radius: 9999px;
+  background: var(--border);
+}
+:root.admin [data-editor] .admin-editor-separator:is(:hover, :focus-visible) .admin-editor-grip {
+  background: var(--link);
+}
+@container editor (width < 55rem) {
+  :root.admin [data-editor] .admin-editor-details {
+    display: contents;
+  }
+  :root.admin [data-editor] .admin-editor-head {
+    order: 1;
+  }
+  :root.admin [data-editor] .admin-editor-fields {
+    order: 2;
+  }
+  :root.admin [data-editor] .admin-editor-panes {
+    order: 3;
+  }
+  :root.admin [data-editor] .admin-editor-issues {
+    order: 4;
+  }
+  :root.admin [data-editor] .admin-editor-extras {
+    order: 5;
+  }
+  :root.admin [data-editor] .admin-editor-bar {
+    order: 6;
+  }
+  :root.admin [data-editor] :is(.admin-editor-save, .admin-editor-mode, .admin-editor-hide, .admin-editor-details-title) {
+    display: none;
+  }
+  :root.admin [data-editor]:not([data-details-open]) .admin-editor-fields,
+  :root.admin [data-editor]:not([data-pane='preview']) .admin-editor-preview,
+  :root.admin [data-editor][data-pane='preview'] .admin-editor-source {
+    display: none;
+  }
+}
+@container editor (width >= 55rem) {
+  :root.admin [data-editor] .admin-editor-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    align-items: start;
+    column-gap: 16px;
+  }
+  :root.admin [data-editor] .admin-editor-panes {
+    grid-area: 1 / 1;
+  }
+  :root.admin [data-editor] :is(.admin-editor-bar, .admin-editor-details-toggle, .admin-editor-details) {
+    display: none;
+  }
+  :root.admin [data-editor] .admin-editor-strip {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    grid-area: 1 / 2;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+  }
+  /* The details over the right of the preview, not modal: typing goes on. */
+  :root.admin [data-editor][data-overlay] .admin-editor-details {
+    position: sticky;
+    top: 24px;
+    z-index: 20;
+    display: flex;
+    width: 320px;
+    max-height: calc(100dvh - 48px);
+    grid-area: 1 / 1;
+    flex-direction: column;
+    align-self: start;
+    justify-self: end;
+    gap: 16px;
+    overflow-y: auto;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--popover);
+    box-shadow: var(--raised-shadow);
+  }
+  :root.admin [data-editor][data-mode='split'] .admin-editor-row {
+    display: flex;
+    min-width: 0;
+    align-items: stretch;
+  }
+  :root.admin [data-editor][data-mode='split'] .admin-editor-source {
+    flex-grow: var(--admin-split, 50);
+    flex-shrink: 1;
+    flex-basis: 0;
+  }
+  :root.admin [data-editor][data-mode='split'] .admin-editor-preview {
+    flex-grow: calc(100 - var(--admin-split, 50));
+    flex-shrink: 1;
+    flex-basis: 0;
+  }
+  :root.admin [data-editor][data-mode='split'] .admin-editor-separator {
+    display: flex;
+    flex: 0 0 12px;
+    align-self: stretch;
+    cursor: col-resize;
+    touch-action: none;
+    border-radius: 8px;
+  }
+  :root.admin [data-editor][data-mode='split'] :is(.admin-editor-tab) {
+    display: none;
+  }
+  :root.admin [data-editor][data-mode='split'] .admin-editor-pane-label {
+    display: block;
+  }
+  :root.admin [data-editor][data-mode='tabs']:not([data-pane='preview']) .admin-editor-preview,
+  :root.admin [data-editor][data-mode='tabs'][data-pane='preview'] .admin-editor-source {
+    display: none;
+  }
+}
+@container editor (width >= 80rem) {
+  :root.admin [data-editor]:not([data-folded]) .admin-editor-main {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  :root.admin [data-editor]:not([data-folded]) .admin-editor-strip {
+    display: none;
+  }
+  /* The column open beside the panes, sticky and scrolling on its own, so Save never scrolls away. */
+  :root.admin [data-editor]:not([data-folded]) .admin-editor-details {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    max-height: calc(100dvh - 48px);
+    grid-area: 1 / 2;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+  }
+}
+
+/* ----- High contrast ----- */
+@media (prefers-contrast: more) {
+  /* Each text level, edge and control edge moves toward the text colour, in
+     whichever theme is showing. html:root.admin outranks the theme's own set. */
+  html:root.admin {
+    --muted-foreground: color-mix(in srgb, var(--foreground) 88%, var(--background));
+    --subtle-foreground: color-mix(in srgb, var(--foreground) 74%, var(--background));
+    --border: color-mix(in srgb, var(--foreground) 36%, var(--background));
+    --input: color-mix(in srgb, var(--foreground) 62%, var(--background));
+  }
+  :root.admin :focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* ----- Forced colours (Windows high contrast) ----- */
+/* Every control keeps a 1px transparent border, which the system draws.
+   Focus and the current page take the system's highlight; status keeps its
+   icon and word; nothing shimmers. */
+@media (forced-colors: active) {
+  :root.admin :focus-visible {
+    outline-color: Highlight;
+  }
+  :root.admin nav a[aria-current='page'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  :root.admin .admin-skeleton::after {
+    display: none;
+  }
+  /* A switch keeps its shape in the system's colours: an edge round the
+     track, the thumb in the text colour, the track filled when on. */
+  :root.admin [data-switch-track] {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    background: Canvas;
+  }
+  :root.admin [role='switch']:checked + [data-switch-track] {
+    background: Highlight;
+  }
+  :root.admin [data-switch-thumb] {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  :root.admin [role='switch']:checked ~ [data-switch-thumb] {
+    background: HighlightText;
+  }
+}
+
+/* ----- Print ----- */
+/* White paper and black text; the sidebar, the phone bar and every action
+   are hidden by their print:hidden classes. Table headers repeat on each page. */
+@media print {
+  html:root.admin {
+    color-scheme: light;
+    --background: #ffffff;
+    --card: #ffffff;
+    --popover: #ffffff;
+    --muted: #ffffff;
+    --secondary: #ffffff;
+    --field: #ffffff;
+    --border: #999999;
+    --input: #999999;
+    --foreground: #000000;
+    --card-foreground: #000000;
+    --popover-foreground: #000000;
+    --muted-foreground: #333333;
+    --subtle-foreground: #555555;
+    --link: #000000;
+    --card-shadow: none;
+  }
+  :root.admin thead {
+    display: table-header-group;
+  }
+  :root.admin .admin-skeleton,
+  :root.admin .admin-tip,
+  :root.admin .admin-bottom-bar {
+    display: none;
+  }
 }

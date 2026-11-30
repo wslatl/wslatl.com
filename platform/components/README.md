@@ -13,7 +13,7 @@ The shared look: the pieces every WSLATL app uses, so the four apps read as one.
    @source '../platform';
    ```
 
-   `@source '../platform'` makes Tailwind read the classes the kit's components use. `base.css` brings the base layer, selection, focus ring, scrollbars and the few rules the header, mobile menu and skip link need.
+   `@source '../platform'` makes Tailwind read the classes the kit's components use. `base.css` brings the base layer, selection, focus ring, scrollbars, the few rules the header, mobile menu and skip link need, and `surfaces.css` (the hero background, the separators and the cards).
 
 2. **Fonts.** In the root layout, put the kit's class names on `<html>`. They set `--font-sans`, `--font-mono` and `--font-serif`, which `tokens.css` reads:
 
@@ -32,9 +32,34 @@ The shared look: the pieces every WSLATL app uses, so the four apps read as one.
    }
    ```
 
-3. **Components.** Import from `../platform/components` (or from a single file in it). Only the scripts that render nothing (`HeaderBehavior`, `CopyBehavior`), `useCopyText` and `LanguagePicker` (from `../i18n`) run in the browser; everything else, `SiteHeader` and `CopyButton` included, renders on the server.
+3. **Components.** Import from `../platform/components` (or from a single file in it). Only the scripts that render nothing (`HeaderBehavior`, `CopyBehavior`), `useCopyText`, `ThemeToggle` and `LanguagePicker` (from `../i18n`) run in the browser; everything else, `SiteHeader` and `CopyButton` included, renders on the server.
 
 The mark files are in `platform/assets/brand/`. They are the brand kit's own PNGs, as shipped, and `Logo` imports them, so the app copies nothing into `public/`.
+
+## The look: two themes, plain pages, the cards
+
+The design direction (`plan-notes/design-direction`) is in the kit as `tokens.css` (the values), `surfaces.css` (the card frame and the brand rule, pulled in by `base.css`), and the components below. Nothing here needs a new import.
+
+**Two themes.** Dark is a black page with near-black cards; light is a white page with white cards, told apart by their edge and a small shadow. The greys are plain neutrals, and the brand blue is the one accent. The page follows the system setting, and the toggle (`ThemeToggle`, or `themeLabel` on `SiteHeader`; in the admin it is a row in the sidebar) saves the visitor's choice in this browser's `localStorage` under `theme` and puts `data-theme="dark"` or `"light"` on `<html>`. The token names are unchanged (`bg-card`, `text-link`, `border-border`), and the direction adds `border-border-strong` (the hover edge), `text-icon` (the blue of icons, as `link` is the blue of text), `gradient-from` and `gradient-to` (the slogan's "actually", nothing else) and the per-theme depth (`shadow-card`, `shadow-card-hover`, `shadow-raised`, `shadow-overlay`). `tests/styles/tokens.test.ts` measures every pair in both themes (text 4.5:1, control edges and the focus ring 3:1) and fails below that.
+
+**No flash of the wrong theme.** Put `ThemeScript` first in the root layout's `<head>`, and `suppressHydrationWarning` on `<html>`, since the script may set `data-theme` on it:
+
+```tsx
+<html lang={locale} suppressHydrationWarning className={fontClassNames}>
+  <head>
+    <ThemeScript />
+  </head>
+  <body className="min-h-dvh font-sans antialiased">
+    <SiteHeader … themeLabel={t('platform.theme.switch')} />
+```
+
+The script is one constant line of the kit's own (`platform/theme/init-script.mjs`) that reads the saved choice and sets `data-theme`; with no saved choice it does nothing, and `tokens.css` follows the system by itself, live. Without script the page is the system's theme. It fits a Content Security Policy without loosening it: the admin's policy gives every script the request's nonce, and `ThemeScript` takes it (`pageNonce()` from `platform/theme/nonce` reads it in the admin's layout, which is already dynamic); a public policy that allows inline script (the apps' `'unsafe-inline'`, which Next's own bootstrap needs) runs it as it is, and one that names scripts by hash adds `themeScriptSource` from `platform/theme/hash.mjs`. Do not call `pageNonce()` from a public layout: it makes the page dynamic.
+
+**No background.** A page is its plain colour, black or white, from top to bottom: no grid, no coloured lights, no grain, no blurred header, and the admin's content area is the same. That is on purpose: those are the patterns that make a page read as a template. Where two sections need a line between them, it is a plain `border-t`.
+
+**Cards.** One frame, `.card` (the card colour, a 1px border, 8px corners, the theme's depth; `card-pad` is 20px, 24px from 640px). `Card`, `PlanCard`, `FeatureCard` and `StatCard` are on it. A card that leads somewhere is `interactive`, with one link carrying `card-link` that covers it: it lifts 2px on hover (not under reduced motion), its border steps to `border-strong`, and the whole card takes the focus ring. `PlanCard popular badge="Popular"` has a 1px edge in the primary blue and the filled badge, nothing else filled, the only accent on any card, because it says something: the plan most people pick; the app passes the word, the price, the specs and the button (filled for the popular plan, outline for the others), and the kit holds none of them. `FeatureCard` is a title and text, with an optional `icon` (a lucide icon in the icon blue, `text-icon`, with no tile behind it), and `StatCard` has no accent edge; on a marketing page, prefer a sentence to a big number. `LinkArrow` is a card's way onward: a semibold link-blue link with an arrow (give it `card-link` on an interactive card). The admin's `Card`, `Stat` and table frames use the same `.card`. Corners are small on purpose: 6px for controls, 8px for cards, 10px for menus and dialogs.
+
+**Type.** `t-display` (the slogan only), `t-h1`, `t-h2`, `t-h3`, `t-lead`, `t-body`, and `t-small` are the direction's scale; there is no eyebrow label over a title. The italic serif has two jobs: the slogan's "actually" (`serif-accent gradient-text`) and a whole page title (`PageStart`, and the admin's `type.title`), never one word inside a sans title.
 
 ## Components
 
@@ -48,7 +73,7 @@ All text below is an example. The app passes its own, in the page's language.
 </Button>
 ```
 
-**SiteHeader** shows the mark (32px, the same everywhere) and the app's `appName` in small text beside it on the smaller apps. `nav` fills the bar and the mobile menu; `actions` is the right-hand area; `mobileFooter` goes under the links in the menu (a tap on any link in the menu closes it; a function gets the close callback, which only a Client Component can pass); `switcher` is the small Website, Guides, Status menu with addresses from the app. Give `localePrefixes` if the app puts the language in the path, and `languages` for the language picker (`../i18n/README.md`), which then sits in the bar from 40rem up, before `actions`, and at the end of the mobile menu below that. The kit's own words for every label here, in five languages, are under `platform.header` in the app's messages.
+**SiteHeader** shows the mark (32px, the same everywhere). On the main website the mark stands alone; the smaller apps give `appName`, which follows the mark after a thin divider. `nav` fills the bar and the mobile menu; `actions` is the right-hand area; `mobileFooter` goes under the links in the menu (a tap on any link in the menu closes it; a function gets the close callback, which only a Client Component can pass); `switcher` is the small Website, Guides, Status menu with addresses from the app. Give `localePrefixes` if the app puts the language in the path, and `languages` for the language picker (`../i18n/README.md`), which then sits in the bar from 40rem up, before `actions`, and at the end of the mobile menu below that. The kit's own words for every label here, in five languages, are under `platform.header` in the app's messages.
 
 The header is a Server Component, so none of the code that builds its class names (class merging, button variants, icons) reaches the browser. Its one script is `HeaderBehavior`, which imports none of those: it marks the current page (`aria-current="page"`, from the router, on the links the server tagged `data-nav-link`), closes the menu after a navigation, a tap on a link or a Tab out of it, and handles Escape and a move of focus out of any `<details data-header-menu>` in the bar. Put that attribute on a menu of your own in `actions` (a Login menu, say) to get the same without a script of your own. Without script the menu still opens and closes and every link works; only the current-page mark waits, unless the app passes `currentPath`, which the server then marks itself. Keep what you pass as `actions` free of class merging and a variants library if it is a Client Component, or it ships to every page.
 
@@ -77,15 +102,47 @@ The header is a Server Component, so none of the code that builds its class name
 />
 ```
 
-**SiteFooter** takes `columns` (a `title` and `links` each; the grid is built for four), an `about` block, a `legal` line and an optional `credit` link.
+**SiteFooter** is the main website's footer: four link columns on the right, and on the left the lockup (`lockupLabel`, its accessible name) above an `about` sentence. It takes `columns` (a `title` and `links` each; the grid is built for four), a `legal` line and an optional `credit` link. The other apps use **MiniFooter** instead: one `legal` line and a few `links` (`label` names the list), as in the knowledge base and the status page.
 
 ```tsx
 <SiteFooter
   columns={[{ title: 'Company', links: [{ label: 'About', href: '/about' }] }]}
   newTabLabel=" (opens in a new tab)"
-  about={<p className="text-sm leading-relaxed text-muted-foreground">Small hosting company in Missouri.</p>}
+  lockupLabel="WSLATL"
+  about="Private hosting run by a small team in Missouri, USA."
   legal="2026 WSLATL LLC. All rights reserved."
   credit={{ label: 'Credits', href: '/credits' }}
+/>
+
+<MiniFooter
+  legal="2026 WSLATL LLC. Private hosting run by a small team in Missouri."
+  links={[{ label: 'wslatl.com', href: 'https://wslatl.com' }, { label: 'Privacy Policy', href: '/privacy' }]}
+  label="Footer"
+  newTabLabel=" (opens in a new tab)"
+/>
+```
+
+**PlanPicker** is the hero's plan picker: product tabs, a tier choice, the plans as radio buttons, the chosen plan's price and a Continue button, in one form. It is a Client Component. The app passes `products` (each with `tiers`, each with `plans`: `id`, `name`, `spec`, `price` as already formatted, `popular`), the form's `action` and `method` (the chosen plan is sent as `plan`, the tier as `tier`) or `continueHref` instead (below), `labels` (the form's, tablist's, tiers' and plans' names, the popular badge's word, and the button's text with `{plan}` where the name goes), `per` and a `note`. The kit holds no plans and no prices. The tabs are a tablist (arrow keys, Home and End move and choose), the tiers and plans are native radio groups, and everything takes the focus ring. The first product's plans are in the server's markup, so the form works before the script loads; the other tabs wait for it. **When the order page is on another site, or behind a redirect, use `continueHref`**, not `action`: Continue becomes a link to that address with `tier` and `plan` added. Browsers apply a page's `form-action` to every redirect a form submission follows, so a form posting to a short link that redirects to billing is blocked under `form-action 'self'`, and a link is not a form submission. A product with one tier shows no tier choice.
+
+```tsx
+<PlanPicker
+  action="/order"
+  labels={{ form: 'Choose a plan', products: 'Product', tiers: 'Hardware', plans: 'Plan', popular: 'Popular', continue: 'Continue with {plan}' }}
+  per="/mo, billed monthly"
+  note="A person reads every application."
+  products={[{ id: 'vps', label: 'VPS', tiers: [{ id: 'budget', label: 'Budget', detail: 'New York', plans: [{ id: 'b-8', name: 'B-NYC-8', spec: '4 vCPU, 8 GB', price: '$16.82', popular: true }] }] }]}
+/>
+```
+
+**PricingTable** is a plan table in a card, for the pricing page. `columns` are the spec headings between Plan and Price, and each row in `rows` has a `name`, one `specs` value per column, a `price`, an `href` for Order and `popular`. `labels` holds the words (plan, price, per, order, popular), `caption` names the table for a screen reader, and `newTabLabel` goes after an Order link that leaves the site. On a phone the table scrolls sideways inside the card (the card takes focus, so a keyboard can scroll it). The plan's name is the row's header cell; the popular row has the badge and the filled Order button, and the others have outline ones, each read as "Order B-NYC-8". It is a server component and holds no plans, prices or words.
+
+```tsx
+<PricingTable
+  caption="Budget VPS plans"
+  columns={['vCPU', 'RAM', 'Storage']}
+  labels={{ plan: 'Plan', price: 'Price', per: '/mo', order: 'Order', popular: 'Popular' }}
+  newTabLabel=" (opens in a new tab)"
+  rows={[{ name: 'B-NYC-8', specs: ['4', '8 GB', '120 GB'], price: '$16.82', href: '/order/b-nyc-8', popular: true }]}
 />
 ```
 
@@ -125,7 +182,7 @@ The header is a Server Component, so none of the code that builds its class name
 </Field>
 ```
 
-**StatusBadge** takes `tone` (`success`, `warning`, `danger`, `info`, `neutral`) and the word to show. It always has an icon and a word, never colour alone. `neutral` is grey with a dashed circle, for a state with nothing to say yet, such as a location with no live data; its usual word is `platform.status.noData` ("No data") in the app's messages.
+**StatusBadge** takes `tone` (`success`, `warning`, `danger`, `info`, `neutral`) and the word to show, and, for a set of states told apart by shape, an `icon` of their own and `size="md"`, as the admin's do. It always has an icon and a word, never colour alone. `neutral` is grey with a dashed circle, for a state with nothing to say yet, such as a location with no live data; its usual word is `platform.status.noData` ("No data") in the app's messages.
 
 ```tsx
 <StatusBadge tone="success">Operational</StatusBadge>

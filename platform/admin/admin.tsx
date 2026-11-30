@@ -3,10 +3,13 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { connection } from 'next/server'
+import { createTranslator } from 'next-intl'
 import { cache } from 'react'
 import { navProblems, type PlatformConfig } from '../config.mjs'
+import { appAdminWords } from '../i18n/admin-words'
 import { textIn, type Locale, type LocalizedText } from '../i18n/config'
 import { adminMessages } from '../i18n/messages'
+import { AdminSetupProvider } from './components/admin-setup'
 import { AdminShell } from './components/admin-shell'
 import { AdminTextProvider } from './components/admin-text'
 import { AdminCard } from './components/card'
@@ -20,9 +23,12 @@ import { navIn, type NavEntry } from './nav'
 import { adminCore, linksIn, type AdminCore, type AdminSettings, type SignedIn } from './server/core'
 import { chooseAdminLocale, cookieLocale, requestLocale } from './server/locale'
 import { adminLog, bare, checkPost, checkRead, signInAgain } from './server/request'
+import { contentLocaleFor, isKitPage, setPageRequest } from './server/page-language'
 import { adminRoutes, type AdminRoutes } from './server/routes'
 import type { Env } from './server/settings'
 import { adminText } from './server/text'
+import { NeedsSettings } from './ui/needs-settings'
+import { Page } from './ui/page'
 
 /**
  * One app's admin: its settings and check, its JSON routes, and the pages
@@ -44,12 +50,24 @@ export type Admin = AdminCore & {
    */
   locale(): Promise<Locale>
   /**
+   * The language the page being rendered is in: the admin's on the kit's
+   * own pages and on the app's pages whose words are in it (admin.languages),
+   * else English. The kit's own components inside a page take it; the app's
+   * words take it too: getTranslations({ locale: await admin.contentLocale(),
+   * namespace: 'admin.guides' }).
+   */
+  contentLocale(): Promise<Locale>
+  /**
    * For any page that needs someone signed in, first thing: a 404 while the
    * admin is off, the sign-in page when nobody is signed in, and otherwise
    * who it is and the admin's language. Each page calls it, since moving
    * between pages does not run their layout again.
+   *
+   * featureOff(name) is for a page that needs one of the app's features
+   * (createAdmin's features): null while its settings are right, and the
+   * NeedsSettings panel, for the page to return, while they are not.
    */
-  signedInPage(): Promise<{ user: SignedIn; settings: AdminSettings; locale: Locale }>
+  signedInPage(): Promise<{ user: SignedIn; settings: AdminSettings; locale: Locale; featureOff: FeatureOff }>
   /**
    * The same for one of the app's own JSON routes that reads (a GET): who
    * it is, or the answer to send instead, in this order: a 404 while the
@@ -95,6 +113,34 @@ export type Admin = AdminCore & {
  */
 export type NavContext = { user: SignedIn; env: Env }
 
+/**
+ * A part of the app that needs settings of its own beyond signing in, such
+ * as the knowledge base's GitHub settings. While they are missing or wrong,
+ * each page that needs the feature shows why, inside the shell, rather than
+ * a bare 404 (NeedsSettings), and its JSON routes keep answering 404.
+ */
+export type AdminFeature = {
+  /**
+   * What the feature does, in one sentence: a key in the app's admin
+   * messages (messages/admin/<locale>.json, which createRequestConfig puts
+   * under admin), such as "features.github.label" for "Guides are read and
+   * saved through GitHub.". A key the messages do not have is shown as it is.
+   */
+  label: string
+  /**
+   * What is wrong with its settings: one sentence for each, by the
+   * setting's name and never its value ("GITHUB_TOKEN is not set."), in the
+   * language asked for, from the app's own messages. None when all is right.
+   * Kept quick: it runs whenever a page that needs the feature is drawn.
+   */
+  check: (context: { env: Env; locale: Locale }) => readonly string[] | Promise<readonly string[]>
+  /** The app's Help topic for these settings, such as "/admin/help/settings#github". */
+  help?: string
+}
+
+/** null while the feature's settings are right; the NeedsSettings panel for the page to return while they are not. title is the page's own, left out for the sidebar row's. */
+export type FeatureOff = (feature: string, title?: string) => Promise<React.JSX.Element | null>
+
 export type CreateAdminOptions = {
   config: PlatformConfig
   auth: AdminAuth | null
@@ -110,9 +156,11 @@ export type CreateAdminOptions = {
   navFor?: (context: NavContext) => readonly NavEntry[] | Promise<readonly NavEntry[]>
   /** The app's version, at the foot of the sidebar, such as "v1.4.2": text, or a function that gives it. */
   version?: string | (() => string | null | Promise<string | null>)
+  /** The parts of the app that need settings of their own, by name, for featureOff (AdminFeature). */
+  features?: Readonly<Record<string, AdminFeature>>
 }
 
-export function createAdmin({ config, auth, navFor, version }: CreateAdminOptions): Admin {
+export function createAdmin({ config, auth, navFor, version, features = {} }: CreateAdminOptions): Admin {
   const core = adminCore(config, auth)
   const { app } = core
 
@@ -130,6 +178,39 @@ export function createAdmin({ config, auth, navFor, version }: CreateAdminOption
   // Once per request, however many of the layouts, pages and titles ask.
   const locale = cache(async () => localeFor(await headers()))
 
+  /** What the page being rendered needs to know about its language, for the kit's components inside it. */
+  const pageRequest = (language: Locale) => setPageRequest({ admin: language, languages: app.adminLanguages, wide: app.wide })
+
+  /**
+   * The feature's panel while its settings are wrong. Its words are in the
+   * page's language, and its check is asked in that language too. A check
+   * that throws keeps the page closed, since nobody can say its settings
+   * are right; the log says why, and the page says the log has it.
+   */
+  async function featureOff(name: string, title: string | undefined, content: Locale): Promise<React.JSX.Element | null> {
+    const feature = Object.hasOwn(features, name) ? features[name] : undefined
+    if (!feature) throw new Error(`featureOff("${name}"): createAdmin was given no feature by that name.`)
+    let problems: string[] = []
+    let failed = false
+    try {
+      const found: unknown = await feature.check({ env: process.env, locale: content })
+      problems = Array.isArray(found) ? found.filter((problem): problem is string => typeof problem === 'string' && problem.trim() !== '') : []
+    } catch (error) {
+      failed = true
+      adminLog(`the check for the "${name}" feature failed (${error instanceof Error ? error.message : 'no reason given'}), so its pages stay closed.`)
+    }
+    if (!failed && problems.length === 0) return null
+    // The app's own words, as its request config gives them under admin:
+    // loose keys, since the kit cannot know the app's messages.
+    const words = await appAdminWords(content)
+    const translate = createTranslator({ locale: content, messages: (words ?? {}) as never, onError: () => {} }) as unknown as {
+      (key: string): string
+      has(key: string): boolean
+    }
+    const about = words && translate.has(feature.label) ? translate(feature.label) : feature.label
+    return <NeedsSettings title={title} about={about} problems={problems} help={feature.help} restartHow={app.restartHow} failed={failed} />
+  }
+
   async function signedInPage() {
     // Rendered per request, always: .env is read now, never at build time.
     await connection()
@@ -138,7 +219,11 @@ export function createAdmin({ config, auth, navFor, version }: CreateAdminOption
     const requestHeaders = await headers()
     const user = await core.user(requestHeaders)
     if (!user) redirect(core.signInPath)
-    return { user, settings, locale: chooseAdminLocale(user.locale, cookieLocale(requestHeaders)) }
+    const language = chooseAdminLocale(user.locale, cookieLocale(requestHeaders))
+    pageRequest(language)
+    // The feature's panel is the app's page, so it is in the language the app's words are in.
+    const content = contentLocaleFor(language, app.adminLanguages, false)
+    return { user, settings, locale: language, featureOff: (name: string, title?: string) => featureOff(name, title, content) }
   }
 
   /** The pages for this request: the app's navFor, or admin.nav, which is also what stands in for a navFor that fails. */
@@ -172,6 +257,11 @@ export function createAdmin({ config, auth, navFor, version }: CreateAdminOption
     ...core,
     routes: adminRoutes(core),
     locale,
+    async contentLocale() {
+      const language = await locale()
+      pageRequest(language)
+      return contentLocaleFor(language, app.adminLanguages, isKitPage())
+    },
     signedInPage,
     titled: (title) => titled(title, isOn),
 
@@ -201,20 +291,25 @@ export function createAdmin({ config, auth, navFor, version }: CreateAdminOption
       const shown = typeof version === 'function' ? await version() : version
       // Its own words for its client components, in the language just
       // chosen, whatever the root layout around it chose.
+      // And how the app runs, so a setting's restart sentence and the
+      // password asked again are worded for it on every page.
+      const setup = { restartHow: app.restartHow, signIn: auth?.kind === 'custom' ? 'account' : 'shared', signInPath: core.signInPath } as const
       return (
         <AdminTextProvider locale={language} messages={adminMessages(language)}>
-          <AdminShell
-            brand={app.brand}
-            name={app.name}
-            nav={pages}
-            version={shown}
-            wide={app.wide}
-            signOutPath={core.signOutPath}
-            signInPath={core.signInPath}
-            locale={language}
-          >
-            {children}
-          </AdminShell>
+          <AdminSetupProvider value={setup}>
+            <AdminShell
+              brand={app.brand}
+              name={app.name}
+              nav={pages}
+              version={shown}
+              wide={app.wide}
+              signOutPath={core.signOutPath}
+              signInPath={core.signInPath}
+              locale={language}
+            >
+              {children}
+            </AdminShell>
+          </AdminSetupProvider>
         </AdminTextProvider>
       )
     },
@@ -224,13 +319,15 @@ export function createAdmin({ config, auth, navFor, version }: CreateAdminOption
       // The reasons in the admin's language; the log has them in English.
       const updatesOff = settings.github ? [] : core.updatesOffIn(language)
       return (
-        <Updates
-          github={settings.github}
-          updatesOff={updatesOff}
-          mayUpdate={user.mayUpdate}
-          links={linksIn(app.updateLinks, language)}
-          locale={language}
-        />
+        <Page source="kit">
+          <Updates
+            github={settings.github}
+            updatesOff={updatesOff}
+            mayUpdate={user.mayUpdate}
+            links={linksIn(app.updateLinks, language)}
+            locale={language}
+          />
+        </Page>
       )
     },
     updatesMetadata: titled((t) => t('updates.title'), isOn),

@@ -34,7 +34,7 @@ export function LoginMenu({ portals, requestAccess, labels }: LoginMenuProps) {
         <ChevronDown aria-hidden="true" className="size-3.5 opacity-70 transition-transform group-open:rotate-180" />
       </summary>
       {/* On a phone the panel is as wide as the screen allows, under the bar, so it never runs off the left edge. */}
-      <div className="absolute top-full right-0 z-50 mt-1.5 w-72 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-xl shadow-black/50 max-sm:fixed max-sm:top-[4.25rem] max-sm:right-4 max-sm:left-4 max-sm:w-auto">
+      <div className="absolute top-full right-0 z-50 mt-1.5 w-72 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-overlay max-sm:fixed max-sm:top-[4.25rem] max-sm:right-4 max-sm:left-4 max-sm:w-auto">
         <p className="px-2.5 pt-1.5 pb-1 text-xs font-medium text-muted-foreground">{labels.clientPanels}</p>
         <ul>
           {portals.map((link) => (

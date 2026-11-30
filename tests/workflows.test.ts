@@ -44,6 +44,11 @@ describe('the workflows', () => {
     expect(asking).toEqual(['browsers.yml'])
   })
 
+  it('check the Content-Security-Policy of the build that ships, and never in the browser check', () => {
+    const running = workflows.filter(({ lines }) => lines.some((line) => line.includes('quality -- csp'))).map(({ name }) => name)
+    expect(running).toEqual(['security.yml'])
+  })
+
   it('are all here to be checked', () => {
     expect(workflows.length).toBeGreaterThan(10)
     for (const { name, lines } of workflows) expect(jobsOf(lines).length, name).toBeGreaterThan(0)

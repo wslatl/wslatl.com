@@ -9,6 +9,7 @@ import { SiteLink, isExternal } from './site-link'
 import { cn } from '../lib/cn'
 import { stripLocale } from '../i18n/config'
 import { LanguagePicker, type LanguagePickerProps } from '../i18n/language-picker'
+import { ThemeToggle } from '../theme/theme-toggle'
 
 export interface NavItem {
   label: string
@@ -34,7 +35,7 @@ export interface SiteHeaderProps {
   homeHref: string
   /** The mark link's accessible name, for example "WSLATL, home". */
   homeLabel: string
-  /** The app's name in small text beside the mark. Left out on the main website. */
+  /** The app's name beside the mark, after a thin divider. Left out on the main website, where the mark stands alone. */
   appName?: string
   /** The page links, in the bar on large screens and in the menu on small ones. */
   nav: NavItem[]
@@ -66,6 +67,12 @@ export interface SiteHeaderProps {
    * language.
    */
   languages?: Omit<LanguagePickerProps, 'variant' | 'className'>
+  /**
+   * The theme toggle's accessible name, such as "Switch theme" (platform.theme.switch).
+   * Given, the bar has the toggle beside the language picker; leave out for
+   * an app that has no light theme. The page's <ThemeScript /> goes with it.
+   */
+  themeLabel?: string
 }
 
 /** A link that can be the current page: on this site, and not an anchor within a page. */
@@ -74,7 +81,8 @@ function canBeCurrent(item: NavItem) {
 }
 
 /**
- * The header: the mark, the app's name on the smaller apps, the page links,
+ * The header: the mark (alone on the main website; on the smaller apps a
+ * divider and the app's name follow it), the page links,
  * the app switcher, and whatever the app puts on the right. Below 64rem the
  * links move into a menu.
  *
@@ -100,6 +108,7 @@ export function SiteHeader({
   localePrefixes = [],
   currentPath,
   languages,
+  themeLabel,
 }: SiteHeaderProps) {
   // The mobile menu is a native popover: the browser opens and closes it
   // (button, Escape, tap outside) with or without JavaScript. Script is only
@@ -118,11 +127,11 @@ export function SiteHeader({
       <div className="shell flex h-16 items-center gap-3 lg:gap-6">
         <Link
           href={homeHref}
-          className={cn('-m-1 flex shrink-0 items-center rounded-md p-1', appName && 'gap-2.5')}
+          className={cn('-m-1 flex shrink-0 items-center rounded-md p-1', appName && 'gap-3')}
           aria-label={homeLabel}
         >
           <Logo />
-          {appName && <span className="text-sm font-semibold text-foreground">{appName}</span>}
+          {appName && <span className="border-l py-1 pl-3 text-sm font-semibold text-foreground">{appName}</span>}
         </Link>
 
         <nav aria-label={navLabel} className="hidden lg:block">
@@ -180,6 +189,7 @@ export function SiteHeader({
             </details>
           )}
           {languages && <LanguagePicker {...languages} path={languagePath} className="hidden sm:block" />}
+          {themeLabel && <ThemeToggle label={themeLabel} />}
           {actions}
           <Button
             type="button"

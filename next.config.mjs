@@ -2,6 +2,7 @@ import createNextIntlPlugin from 'next-intl/plugin'
 import shortLinks from './config/links.json' with { type: 'json' }
 import { publicPolicy, securityHeaders } from './config/security-headers.mjs'
 import { adminHeaders, buildInfoEnv } from './platform/admin/next.mjs'
+import { withoutUpgrade } from './platform/quality/plain-http.mjs'
 
 const legalSlugs = [
   'privacy',
@@ -84,14 +85,14 @@ const nextConfig = {
       // stricter one with a nonce of their own from the kit's proxy
       // (proxy.ts). Two policies on one page would both apply, and the scan
       // would rightly flag the looser one.
-      // plainHttp (no upgrade-insecure-requests) only for the browser check's build in
-      // GitHub Actions, which serves over plain HTTP on localhost. It needs both CI
-      // and QUALITY_PLAIN_HTTP, so no server build can get the looser policy.
+      // The kit's withoutUpgrade leaves upgrade-insecure-requests out only for the browser
+      // check's build in GitHub Actions, which serves plain HTTP on localhost. No server
+      // build gets it, and npm run quality -- csp checks that.
       // Not on /sitemap.xml, which keeps the policy of its own (below): a header
       // from here would beat the route's, and the stylesheet it loads needs it.
       {
         source: '/((?!admin(?:/|$)|sitemap[.]xml$).*)',
-        headers: [{ key: 'Content-Security-Policy', value: publicPolicy({ dev: isDev, plainHttp: process.env.CI === 'true' && process.env.QUALITY_PLAIN_HTTP === '1' }) }],
+        headers: [{ key: 'Content-Security-Policy', value: withoutUpgrade(publicPolicy({ dev: isDev })) }],
       },
       // The styled sitemap's policy, the kit's SITEMAP_CSP written out, since this
       // file can't import the kit's TypeScript; tests/seo.test.ts keeps the two equal.

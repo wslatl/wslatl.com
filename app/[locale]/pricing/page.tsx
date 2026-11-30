@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowDown, Check, Gamepad2, Server } from 'lucide-react'
+import { Check, ChevronDown, Gamepad2, Server } from 'lucide-react'
 import { SiteHeader } from '@/components/layout/site-header'
 import { Footer } from '@/components/layout/footer'
 import { PageHeader } from '@/components/layout/page-header'
@@ -8,6 +8,7 @@ import { SectionNav } from '@/components/pricing/section-nav'
 import { PricingJsonLd } from '@/components/seo/pricing-json-ld'
 import { ShareLineAd } from '@/components/share/ads'
 import { Button } from '@/platform/components/button'
+import { sectionHeadingClass } from '@/components/ui/section-header'
 import { siteConfig } from '@/config/site'
 import { HowItWorks } from '@/components/sections/how-it-works'
 import type { ProductLine } from '@/data/pricing'
@@ -43,19 +44,16 @@ function LineOverview({ line }: { line: ProductLine }) {
   const Icon = lineIcons[line.id]
   const ranges = specRanges(line.id)
   return (
-    <a href={`#${line.anchor}`} className="group flex h-full flex-col bg-background p-6 transition-colors hover:bg-card/50 sm:p-8">
-      <span className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground">
-        <Icon aria-hidden="true" className="size-5 text-link" strokeWidth={1.75} />
+    <li className="card card-interactive card-pad">
+      <p className="flex items-center gap-2.5 font-semibold">
+        <Icon aria-hidden="true" className="size-5 text-icon" />
         {t(`lines.${line.id}`)}
-      </span>
-      <span className="mt-4 text-sm text-muted-foreground tabular-nums">
-        {t('from')}{' '}
-        <span className="text-4xl font-bold tracking-[-0.03em] text-foreground">
-          {formatPrice(startingPrice(line.id))}
-        </span>
+      </p>
+      <p className="mt-4 flex items-baseline gap-1 text-sm text-muted-foreground tabular-nums">
+        {t('from')} <b className="text-[2rem] leading-none font-bold tracking-[-0.02em] text-foreground">{formatPrice(startingPrice(line.id))}</b>
         {t('perMonth')}
-      </span>
-      <span className="mt-3 text-sm leading-relaxed text-muted-foreground tabular-nums">
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground tabular-nums">
         {t('lineSummary', {
           plans: String(line.groups.reduce((n, g) => n + g.plans.length, 0)),
           ramMin: String(ranges.ramGb.min),
@@ -66,12 +64,12 @@ function LineOverview({ line }: { line: ProductLine }) {
           // "NVMe or SATA SSD", in the page's own word for "or".
           storage: new Intl.ListFormat(languageTag(getLocale()), { type: 'disjunction' }).format(storageTypes(line.id)),
         })}
-      </span>
-      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-link group-hover:text-foreground">
+      </p>
+      <a href={`#${line.anchor}`} className="card-link group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-link underline-offset-[3px] hover:underline">
         {t('seePlans', { line: t(`lines.${line.id}`) })}
-        <ArrowDown aria-hidden="true" className="size-4 transition-transform group-hover:translate-y-0.5" />
-      </span>
-    </a>
+        <ChevronDown aria-hidden="true" className="size-3.5" />
+      </a>
+    </li>
   )
 }
 
@@ -97,11 +95,9 @@ export default async function PricingPage({ params }: PageProps) {
             </p>
           </PageHeader>
 
-          <ul className="mb-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
+          <ul className="mb-14 grid gap-4 md:grid-cols-2">
             {productLines.map((line) => (
-              <li key={line.id}>
-                <LineOverview line={line} />
-              </li>
+              <LineOverview key={line.id} line={line} />
             ))}
           </ul>
 
@@ -115,21 +111,21 @@ export default async function PricingPage({ params }: PageProps) {
           />
 
           {productLines.map((line) => (
-            <section key={line.id} id={line.anchor} aria-labelledby={`${line.anchor}-heading`} className="scroll-mt-14 pt-14 md:pt-20">
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+            <section key={line.id} id={line.anchor} aria-labelledby={`${line.anchor}-heading`} className="scroll-mt-32 border-t pt-14 mt-14 first-of-type:mt-0 md:pt-20">
+              <div className="mb-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-16">
                 <div>
-                  <h2 id={`${line.anchor}-heading`} className="text-3xl font-bold tracking-[-0.03em] text-foreground md:text-4xl">
+                  <h2 id={`${line.anchor}-heading`} className={sectionHeadingClass}>
                     {t(`lines.${line.id}`)}
                   </h2>
-                  <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{line.intro}</p>
+                  <p className="mt-3.5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground">{line.intro}</p>
                   <ShareLineAd line={line} className="mt-5" />
                 </div>
-                <div className="self-start rounded-xl border bg-card/30 p-5">
-                  <h3 className="text-sm font-semibold text-foreground">{t('included')}</h3>
-                  <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                <div className="card px-6 pt-5 pb-6">
+                  <h3 className="text-[15px] font-semibold">{t('included')}</h3>
+                  <ul className="mt-3.5 grid gap-2 text-sm text-muted-foreground">
                     {[...line.included, t('uptimeIncluded', { target: uptimeTarget(line.id) })].map((item) => (
-                      <li key={item} className="flex gap-2.5">
-                        <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-link" />
+                      <li key={item} className="flex items-start gap-2">
+                        <Check aria-hidden="true" className="mt-[3px] size-4 shrink-0 text-link" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -137,7 +133,7 @@ export default async function PricingPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <div className="mt-10 space-y-12">
+              <div className="space-y-14">
                 {line.groups.map((group) => (
                   <PlanGroupTable key={group.id} line={line} group={group} />
                 ))}
@@ -145,12 +141,12 @@ export default async function PricingPage({ params }: PageProps) {
             </section>
           ))}
 
-          <section aria-labelledby="custom-heading" className="mt-20 grid grid-cols-1 gap-6 rounded-2xl border bg-card/30 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+          <section aria-labelledby="custom-heading" className="card card-pad mt-20 grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
             <div>
-              <h2 id="custom-heading" className="text-xl font-semibold tracking-tight text-foreground">
+              <h2 id="custom-heading" className="t-h3 text-foreground">
                 {t('custom.heading')}
               </h2>
-              <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">{t('custom.body')}</p>
+              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{t('custom.body')}</p>
             </div>
             <Button asChild variant="outline" size="lg">
               <Link href={localePath(locale, siteConfig.paths.contact)}>{t('custom.cta')}</Link>

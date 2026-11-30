@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { sectionHeadingClass } from '@/components/ui/section-header'
 import { listOf, words } from '@/i18n/words'
 import { localizedTeam } from '@/i18n/content'
 
@@ -8,50 +7,44 @@ export function About() {
   const team = localizedTeam()
 
   return (
-    <section id="about" aria-labelledby="about-heading" className="py-20 md:py-28">
-      <div className="shell">
-        <h2 id="about-heading" className={`${sectionHeadingClass} max-w-4xl`}>
+    <section id="about" aria-labelledby="about-heading" className="border-t py-18 md:py-24">
+      <div className="shell grid gap-8 lg:grid-cols-[24rem_minmax(0,1fr)] lg:items-start lg:gap-16">
+        <h2 id="about-heading" className="text-[clamp(1.5rem,2.4vw,1.875rem)] leading-tight font-bold tracking-[-0.025em] text-balance text-foreground">
           {t('heading')}
         </h2>
 
-        <div className="mt-12 grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-          <div>
-            <div className="space-y-4 leading-relaxed text-muted-foreground">
-              {listOf('home.about.paragraphs').map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <p className="font-medium text-foreground">{t('closing')}</p>
-            </div>
-
-            <figure className="mt-10 border-l-2 border-primary/60 pl-6">
-              <blockquote className="font-serif text-2xl leading-snug text-foreground italic md:text-[1.7rem]">
-                &ldquo;{t('quote')}&rdquo;
-              </blockquote>
-              <figcaption className="mt-4 text-sm text-muted-foreground">{t('quoteAttribution')}</figcaption>
-            </figure>
+        <div>
+          <div className="space-y-4 text-[1.0625rem] leading-[1.7] text-muted-foreground">
+            {listOf('home.about.paragraphs').map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p className="font-medium text-foreground">{t('closing')}</p>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">{t('teamHeading')}</h3>
-            <ul className="mt-5 divide-y border-y">
-              {team.map((member) => (
-                <li key={member.name} className="flex gap-4 py-6">
-                  <Image
-                    src={member.photo}
-                    alt=""
-                    width={64}
-                    height={64}
-                    className="size-16 shrink-0 rounded-full object-cover ring-1 ring-border"
-                  />
-                  <div>
-                    <p className="font-semibold text-foreground">{member.name}</p>
-                    <p className="text-sm text-link">{member.role}</p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <figure className="mt-8 border-l-2 border-border-strong pl-5">
+            <blockquote className="text-lg leading-snug font-medium text-foreground">&ldquo;{t('quote')}&rdquo;</blockquote>
+            <figcaption className="mt-3 text-sm text-muted-foreground">{t('quoteAttribution')}</figcaption>
+          </figure>
+
+          <h3 className="mt-10 text-sm font-semibold">{t('teamHeading')}</h3>
+          <ul className="mt-4 grid gap-6 sm:grid-cols-2">
+            {team.map((member) => (
+              <li key={member.name} className="flex items-start gap-3.5">
+                <Image
+                  src={member.photo}
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="size-14 shrink-0 rounded-full border object-cover"
+                />
+                <div>
+                  <p className="font-semibold">{member.name}</p>
+                  <p className="text-sm text-muted-foreground">{member.role}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

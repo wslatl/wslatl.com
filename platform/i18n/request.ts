@@ -1,10 +1,14 @@
 import { getRequestConfig, type GetRequestConfigParams, type RequestConfig } from 'next-intl/server'
 import { adminLocale as adminCookieLocale } from './admin-locale'
-import { defaultLocale, isLocale, type Locale } from './config'
+import { provideAdminWords } from './admin-words'
+import { defaultLocale, isLocale, locales, type Locale } from './config'
 import { platformMessages } from './messages'
 
 /** One language's messages, as the app keeps them in messages/<locale>.json. */
 export type AppMessages = Record<string, unknown>
+
+/** A loader of one language's messages: a module, as a dynamic import gives it, or the object itself. */
+type MessagesLoader = (locale: Locale) => AppMessages | { default: AppMessages } | Promise<AppMessages | { default: AppMessages }>
 
 export type RequestConfigOptions = {
   /**
@@ -14,7 +18,19 @@ export type RequestConfigOptions = {
    *
    *   messages: (locale) => ({ en: () => import('../messages/en.json'), ... })[locale]()
    */
-  messages: (locale: Locale) => AppMessages | { default: AppMessages } | Promise<AppMessages | { default: AppMessages }>
+  messages: MessagesLoader
+  /**
+   * The app's own admin words in one language: its messages/admin/<locale>.json,
+   * added under the top-level name `admin` on the admin's pages (a page with
+   * no [locale]) and in route handlers, and never on a public page, so no
+   * public page carries the admin's words. Read with
+   * getTranslations({ locale: await admin.contentLocale(), namespace: 'admin.guides' }).
+   * A language the app's admin words are not written in yet (adminLanguages)
+   * is not loaded at all: its pages are in English.
+   */
+  adminMessages?: MessagesLoader
+  /** The languages messages/admin/<locale>.json is written in: admin.languages from platform.config.mjs. All five unless given. */
+  adminLanguages?: readonly Locale[]
   /**
    * The page's [locale] root param, from next/root-params, passed as it is:
    * `import { locale } from 'next/root-params'`. With it, the request's
@@ -46,12 +62,49 @@ function overEnglish(english: Record<string, unknown>, language: Record<string, 
   return merged
 }
 
-async function load(options: RequestConfigOptions, locale: Locale): Promise<Record<string, unknown>> {
-  const loaded = await options.messages(locale)
+/** One language's messages from a loader, as an object. */
+async function loadFrom(loader: MessagesLoader, locale: Locale, file: string): Promise<Record<string, unknown>> {
+  const loaded = await loader(locale)
   const messages = isObject(loaded) && isObject(loaded.default) ? loaded.default : loaded
-  if (!isObject(messages)) throw new Error(`messages/${locale}.json must hold an object of messages.`)
-  if ('platform' in messages) throw new Error(`messages/${locale}.json has a top-level "platform" key. It is the kit's own: give those messages another name.`)
+  if (!isObject(messages)) throw new Error(`${file} must hold an object of messages.`)
   return messages
+}
+
+async function load(options: RequestConfigOptions, locale: Locale): Promise<Record<string, unknown>> {
+  const messages = await loadFrom(options.messages, locale, `messages/${locale}.json`)
+  if ('platform' in messages) throw new Error(`messages/${locale}.json has a top-level "platform" key. It is the kit's own: give those messages another name.`)
+  if ('admin' in messages) {
+    throw new Error(`messages/${locale}.json has a top-level "admin" key. It is where the app's admin words go: move them to messages/admin/${locale}.json, which createRequestConfig's adminMessages adds on the admin's pages alone.`)
+  }
+  return messages
+}
+
+/**
+ * Where the messages are asked for: a public page (it has a [locale]), the
+ * admin's pages (no [locale]), or a route handler, which root params never
+ * reach. Without rootLocale there is no telling, and the admin's words stay out.
+ */
+async function placeOf(options: RequestConfigOptions): Promise<'public' | 'admin' | 'route' | 'unknown'> {
+  if (!options.rootLocale) return 'unknown'
+  try {
+    return (await options.rootLocale()) === undefined ? 'admin' : 'public'
+  } catch {
+    return 'route'
+  }
+}
+
+/**
+ * The app's admin words in a language, over its English ones, so a key a
+ * language is still missing shows the English until it is written. A
+ * language the app's admin words are not in yet gets the English alone, and
+ * its file is never asked for.
+ */
+async function loadAdmin(options: RequestConfigOptions, locale: Locale): Promise<Record<string, unknown>> {
+  const loader = options.adminMessages as MessagesLoader
+  const written = options.adminLanguages ?? locales
+  const english = await loadFrom(loader, defaultLocale, `messages/admin/${defaultLocale}.json`)
+  if (locale === defaultLocale || !written.includes(locale)) return english
+  return overEnglish(english, await loadFrom(loader, locale, `messages/admin/${locale}.json`))
 }
 
 /**
@@ -87,24 +140,30 @@ async function chooseLocale(params: GetRequestConfigParams, options: RequestConf
 /**
  * What getRequestConfig is given: the language of the request, the app's
  * messages in it over the English ones, and the kit's own words for public
- * pages under `platform`, the one top-level name an app's messages may not
- * use. The admin's words stay out: the admin has its own, and nothing
- * public carries them. createRequestConfig wraps this; it is apart so a
- * test can call it outside Next.
+ * pages under `platform`. On the admin's pages and in route handlers, the
+ * app's own admin words too, under `admin`, when it gives adminMessages.
+ * `platform` and `admin` are the two top-level names an app's messages may
+ * not use. The kit's admin words stay out: the admin has its own, and
+ * nothing public carries them. createRequestConfig wraps this; it is apart
+ * so a test can call it outside Next.
  */
 export function requestConfig(options: RequestConfigOptions): (params: GetRequestConfigParams) => Promise<RequestConfig> {
   const { timeZone = 'UTC', formats, onError, getMessageFallback } = options
+  // The admin reads the app's admin words for the few it shows itself, without next-intl (./admin-words.ts).
+  provideAdminWords(options.adminMessages ? (locale) => loadAdmin(options, locale) : null)
   return async (params) => {
     const locale = await chooseLocale(params, options)
     const own = await load(options, locale)
     const messages = locale === defaultLocale ? own : overEnglish(await load(options, defaultLocale), own)
+    const place = options.adminMessages ? await placeOf(options) : 'public'
+    const admin = place === 'admin' || place === 'route' ? { admin: await loadAdmin(options, locale) } : {}
     return {
       locale,
       timeZone,
       ...(formats !== undefined && { formats }),
       ...(onError !== undefined && { onError }),
       ...(getMessageFallback !== undefined && { getMessageFallback }),
-      messages: { ...messages, platform: platformMessages(locale) } as unknown as RequestConfig['messages'],
+      messages: { ...messages, platform: platformMessages(locale), ...admin } as unknown as RequestConfig['messages'],
     }
   }
 }

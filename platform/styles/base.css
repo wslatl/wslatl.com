@@ -9,9 +9,12 @@
  *   @source '../platform';
  *
  * It also pulls in components.css, the few rules the kit's header, mobile
- * menu and skip link need that Tailwind classes cannot express.
+ * menu and skip link need that Tailwind classes cannot express, and
+ * surfaces.css: the hero's background, the section separators and the card
+ * frame.
  */
 @import './components.css';
+@import './surfaces.css';
 
 @layer base {
   * {
@@ -55,7 +58,7 @@
   }
   /* Outline rather than box-shadow so focus survives Windows high contrast mode. */
   :focus-visible {
-    outline: 2px solid var(--admin-ring, var(--ring));
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
   .font-serif {
@@ -63,13 +66,13 @@
   }
 }
 
-/* ----- Scrollbars: slim and dark, with the brand blue on hover ----- */
-/* Covers the page and every inner scroll area. The thumb keeps 3.5:1 against
-   the track so it stays easy to find. */
+/* ----- Scrollbars: slim, with the brand blue on hover ----- */
+/* Covers the page and every inner scroll area. The thumb is the control edge,
+   which keeps 3:1 against the page in both themes, so it stays easy to find. */
 :root {
-  --scrollbar-track: var(--admin-background, var(--background));
-  --scrollbar-thumb: oklch(0.5 0.01 0);
-  --scrollbar-thumb-hover: var(--admin-link, var(--link));
+  --scrollbar-track: var(--background);
+  --scrollbar-thumb: var(--input);
+  --scrollbar-thumb-hover: var(--link);
 }
 /* Chrome, Edge, and Safari: rounded thumb with a hover state. */
 ::-webkit-scrollbar {
