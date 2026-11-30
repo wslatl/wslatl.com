@@ -152,7 +152,6 @@ export const size = freeze({
     logoMaxWidth: 200,
     mark: 32,
     markGap: 10,
-    markRadius: 6,
     name: { size: 15, line: 20, weight: 800, tracking: '-0.01em' },
     label: { size: 12, line: 16, weight: 600, tracking: '.04em' },
   },
@@ -185,6 +184,8 @@ export const size = freeze({
   },
   button: {
     space: 20,
+    /** The space above, as billing's margin gives it. */
+    top: 8,
     radius: 8,
     padding: '14px 28px',
     size: 16,
@@ -222,6 +223,7 @@ export const size = freeze({
   },
   summary: {
     space: 24,
+    top: 8,
     radius: 10,
     border: 1,
     padding: '14px 20px',
@@ -244,6 +246,7 @@ export const size = freeze({
   },
   highlight: {
     space: 24,
+    top: 4,
     radius: 10,
     border: 1,
     padding: '16px 20px',

@@ -4,7 +4,7 @@
  * a new address is the only way to make them draw it again. The route
  * ignores `v`.
  */
-export const SHARE_CARD_VERSION = '2'
+export const SHARE_CARD_VERSION = '3'
 
 /** `/og?path=/pricing&locale=es&v=2`: apps build card addresses with this, never by hand. */
 export function shareCardPath(path: string, locale: string): string {

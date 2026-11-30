@@ -28,7 +28,7 @@ const read = [
   'platform/assets/fonts/Geist-400.ttf',
   'platform/assets/fonts/Geist-700.ttf',
   'platform/assets/fonts/InstrumentSerif-Italic.ttf',
-  'platform/assets/brand/wslatl-lockup.png',
+  'platform/brand/lockup/wslatl-lockup.png',
   'node_modules/next/package.json',
   'scripts/serve.mjs',
   'scripts/updater/lib.mjs',

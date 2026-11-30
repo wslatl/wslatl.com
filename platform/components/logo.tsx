@@ -1,6 +1,6 @@
 /// <reference types="next/image-types/global" />
-import mark32 from '../assets/brand/wslatl-mark-32.png'
-import mark64 from '../assets/brand/wslatl-mark-64.png'
+import mark32 from '../brand/lockup/wslatl-mark-32.png'
+import mark64 from '../brand/lockup/wslatl-mark-64.png'
 import { cn } from '../lib/cn'
 
 /** A bundler gives an image import as an object with `src`; a test runner gives the address itself. */

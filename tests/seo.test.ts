@@ -46,11 +46,11 @@ describe('the icons search results and browsers show', () => {
     expect(icoSizes(publicFile('favicon.ico')).toSorted((a, b) => a - b)).toEqual([16, 32, 48])
   })
 
-  it('puts the mark on a solid tile where a transparent icon would not work', () => {
-    // iOS fills transparency with black, and a maskable icon must fill its
-    // square, so these two are RGB with no alpha channel: PNG colour type 2.
+  it('uses the kit plain profile logo for the cropped icons (RGBA)', () => {
+    // The owner's rule: anything cropped or round is the plain profile logo,
+    // never an ink version. The kit's files are PNG colour type 6, RGBA.
     for (const name of ['apple-icon.png', 'icon-maskable-512.png']) {
-      expect(publicFile(name).readUInt8(25), name).toBe(2)
+      expect(publicFile(name).readUInt8(25), name).toBe(6)
     }
   })
 

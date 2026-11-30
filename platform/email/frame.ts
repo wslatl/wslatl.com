@@ -28,9 +28,6 @@ export function forceDark(html: string): string {
 /** The frame's style block: the resets, the button's hover, the phone rules and the dark version, aimed at wm-* classes. */
 const each = (rule: (t: (typeof TONES)[number]) => string) => TONES.map((t) => `  ${rule(t)}`)
 
-/** The colour of a box's top, right and bottom sides, leaving its left side to a rule of its own. */
-const sides = (value: string) => `border-top-color: ${value} !important; border-right-color: ${value} !important; border-bottom-color: ${value} !important;`
-
 export function styleBlock(theme: Theme): string {
   return [
     ':root { color-scheme: light dark; supported-color-schemes: light dark; }',
@@ -59,20 +56,13 @@ export function styleBlock(theme: Theme): string {
     `  .wm-muted, .wm-footer-link { color: ${dark.muted} !important; }`,
     `  .wm-sep { color: ${dark.separator} !important; }`,
     `  .wm-box { background-color: ${dark.box} !important; border-color: ${dark.border} !important; }`,
-    // A part with a bar down its left side gets its other three sides and
-    // its bar set apart: border-color would turn the bar the dim border too.
-    `  .wm-quote { background-color: ${dark.box} !important; ${sides(dark.border)} border-left-color: ${theme.brand} !important; }`,
     `  .wm-divider { background-color: ${dark.divider} !important; }`,
     `  .wm-link { color: ${dark.link} !important; }`,
-    ...each((t) => `.wm-callout-${t} { background-color: ${darkTone[t].background} !important; ${sides(darkTone[t].border)} border-left-color: ${darkTone[t].text} !important; }`),
+    ...each((t) => `.wm-callout-${t} { background-color: ${darkTone[t].background} !important; border-color: ${darkTone[t].border} !important; }`),
     ...each((t) => `.wm-highlight-${t} { background-color: ${darkTone[t].background} !important; border-color: ${darkTone[t].border} !important; }`),
     ...each((t) => `.wm-callout-title-${t} { color: ${darkTone[t].text} !important; }`),
     ...each((t) => `.wm-pill-${t} { background-color: ${darkTone[t].background} !important; border-color: ${darkTone[t].border} !important; color: ${darkTone[t].text} !important; }`),
     `  .wm-step-todo, .wm-step-now { background-color: ${dark.step} !important; }`,
-    // The steps' numbers sit on the inside of a step, which is dark now: the
-    // brand colour and the light version's grey are too dim on it to read.
-    `  .wm-step-now { color: ${dark.heading} !important; }`,
-    `  .wm-step-todo { color: ${dark.muted} !important; }`,
     // A toned value (a red "declined", a green "paid") keeps its meaning.
     ...each((t) => `.wm-tone-${t} { color: ${darkTone[t].text} !important; }`),
     '}',
@@ -126,7 +116,7 @@ function headerCells(header: FrameHeader): string {
     cells = `<td valign="middle">\n${header.href ? `<a href="${e(header.href)}" style="text-decoration:none;">${img}</a>` : img}\n</td>`
   } else {
     const mark = header.markUrl
-      ? `<td valign="middle" width="${h.mark + h.markGap}" style="width:${h.mark + h.markGap}px;padding-right:${h.markGap}px;">\n<img src="${e(header.markUrl)}" width="${h.mark}" height="${h.mark}" alt="" style="display:block;width:${h.mark}px;height:${h.mark}px;border:0;border-radius:${h.markRadius}px;outline:none;text-decoration:none;">\n</td>\n`
+      ? `<td valign="middle" width="${h.mark + h.markGap}" style="width:${h.mark + h.markGap}px;padding-right:${h.markGap}px;">\n<img src="${e(header.markUrl)}" width="${h.mark}" height="${h.mark}" alt="" style="display:block;width:${h.mark}px;height:${h.mark}px;border:0;outline:none;text-decoration:none;">\n</td>\n`
       : ''
     cells = `${mark}<td valign="middle" style="${brandText}line-height:${h.name.line}px;letter-spacing:${h.name.tracking};">${e(header.name)}</td>`
   }

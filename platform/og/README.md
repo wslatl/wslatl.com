@@ -1,6 +1,6 @@
 # Share cards
 
-The 1200 by 630 picture a link to one of WSLATL's pages shows when it is shared on Discord, X, Slack and the rest. The design is the one wslatl.com, the knowledge base and billing already share: the lockup top left on the pages' black (`#000000`), the title in `#EDEDED`, the description in `#A1A1A1`, the kicker in the link blue (`#26A9F1`), the brand gradient as a bar along the bottom edge.
+The 1200 by 630 picture a link to one of WSLATL's pages shows when it is shared on Discord, X, Slack and the rest. The design is the owner's own, for every WSLATL card (the home card, every page's card, and the app cards for the knowledge base, status, notifications and billing): the pages' black (`#000000`) with a cyan light in the top-right corner and a stronger violet one in the bottom right, the full lockup top left, the title in `#EDEDED`, the description in `#A1A1A1`, the kicker in the link blue (`#26A9F1`), and the brand gradient as a bar along the bottom edge. No grid, no grain. Its values are in `look.mjs`, which both cards read, so the lights are the same on every card.
 
 ## In an app
 
@@ -31,7 +31,7 @@ Build every card address with `shareCardPath(path, locale)`, never by hand: it g
 
 ## The slogan card
 
-`kit/og/slogan-card.mjs` is plain Node, so a build script can import it without TSX. `drawSloganCard({ appName?, address, assetsDir })` returns an `ImageResponse` of the slogan card: the same black, lockup, fonts and gradient bar, with "actually" in the gradient. `appName` (Billing, Knowledge Base, Status, Notifications) is set beside the lockup after a thin divider. `assetsDir` holds `brand/` and `fonts/`: `platform/assets` in an app. It needs `next` and `react`; flatten the result on `#000000` with sharp, as wslatl.com's `scripts/home-card.mjs` does.
+`kit/og/slogan-card.mjs` is plain Node, so a build script can import it without TSX. `drawSloganCard({ appName?, address, assetsDir })` returns an `ImageResponse` of the slogan card: the same look (`look.mjs`), with "actually" in the gradient and both sub-lines in the muted grey. `appName` (Billing, Knowledge Base, Status, Notifications) is set beside the lockup after a thin divider. `assetsDir` holds `fonts/`: `platform/assets` in an app. The lockup is read from `brand/lockup/` beside it (`platform/brand`), or from `brandDir` when given. It needs `next` and `react`; flatten the result on `#000000` with sharp, as wslatl.com's `scripts/home-card.mjs` does.
 
 `node platform/tools/share-cards.mjs <outDir>` writes the five cards (`share-card.png`, `share-card-billing.png`, `share-card-kb.png`, `share-card-status.png`, `share-card-notifications.png`) for a release. Run it from an app with the kit synced and `sharp` installed.
 
@@ -57,4 +57,4 @@ const image = drawShareCard({
 
 ## Files
 
-The three fonts and the lockup are in `kit/assets/`. In an app they are read from `platform/assets/` the first time a card is drawn. Geist and Instrument Serif are under the SIL Open Font Licence, and are static instances because Satori cannot read the variable Geist.
+The three fonts are in `kit/assets/` and the lockup in `kit/brand/lockup/`. In an app they are read from `platform/assets/` and `platform/brand/lockup/` the first time a card is drawn. Geist and Instrument Serif are under the SIL Open Font Licence, and are static instances because Satori cannot read the variable Geist.

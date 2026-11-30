@@ -1,5 +1,5 @@
 /// <reference types="next/image-types/global" />
-import lockup from '../assets/brand/wslatl-lockup.png'
+import lockup from '../brand/lockup/wslatl-lockup.png'
 import { SiteLink } from './site-link'
 import { cn } from '../lib/cn'
 

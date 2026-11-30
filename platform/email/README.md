@@ -80,7 +80,7 @@ Nothing about the company is built in: an app that leaves out its address or pho
 - `preheader` is the line an inbox shows beside the subject. Say the fact here, not a greeting. It is hidden in the email and left out of the text.
 - `label` is the small uppercase word at the right of the header: Billing, Security, Status.
 - `audience` (customer, marketing, staff or guest) picks the footer's reason line. `optional: true` tells a customer they can choose not to get this kind of email. `reason` replaces the line for this message.
-- `unsubscribeUrl` is a signed unsubscribe link of the app's own. It also comes back as `headers['List-Unsubscribe']`, and with `unsubscribeOneClick: true` (the address takes a POST of `List-Unsubscribe=One-Click` and unsubscribes at once, RFC 8058) as `List-Unsubscribe-Post` too. Send `headers` with the email. One click needs an https address. For marketing it reads "Unsubscribe from marketing email. You will still get email about your account."
+- `unsubscribeUrl` is a signed unsubscribe link of the app's own. It also comes back as `headers['List-Unsubscribe']`, and with `unsubscribeOneClick: true` (the address takes a POST of `List-Unsubscribe=One-Click` and unsubscribes at once, RFC 8058) as `List-Unsubscribe-Post` too. Send `headers` with the email. One click needs an https address. For marketing it reads "Unsubscribe from marketing email. You will still get invoices, service notices and security email about your account."
 - The footer always ends with `<!--WSLATL:UNSUBSCRIBE-->`, which the mail gateway fills with its own links, unless the brand turns it off. The comment is only in the HTML: the gateway adds its own unsubscribe lines to the end of the text version.
 - The bars between the footer's links are hidden from screen readers, and a line may break after each, so a long row wraps on a phone in any language.
 
@@ -106,7 +106,7 @@ Each part is a function that returns the part: a frozen object with its `html` a
 | `links(items)` | A row of links, separated by a spaced bar. Each link stays whole and a line may break after a bar, so a long row wraps on a phone. |
 | `help({ lead?, reference?, replyable? })` | The one help line at the end: the support address, or the help centre. |
 
-Every part drawn as a table (the button, the callout, the pill, the summary, the steps, the highlight, the quote, the list) has the space under it as the padding of a cell around it, never as a margin on the table, which Outlook for Windows does not draw. Codes and IDs (`mono`) carry the class `wm-mono`, which keeps them in Consolas in Outlook for Windows, where everything else is made Segoe UI.
+Every part drawn as a table (the button, the callout, the pill, the summary, the steps, the highlight, the quote, the list) has the space under it as the padding of a cell around it, never as a margin on the table, which Outlook for Windows does not draw. A button and a summary also take 8px above them, and a highlight 4px, as billing's margins give. Codes and IDs (`mono`) carry the class `wm-mono`, which keeps them in Consolas in Outlook for Windows, where everything else is made Segoe UI.
 
 Every address a part or the brand takes must be a full `https:` or `http:` one. Anything else (`javascript:`, `data:`, `mailto:`, a relative address, one with a password, white space or a control character in it) throws an `EmailLinkError`, so the mistake shows in a test and not in an inbox. The support address in the footer and the help line is the brand's, checked as a plain email address.
 

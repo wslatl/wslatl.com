@@ -1,25 +1,32 @@
 import { ImageResponse } from 'next/og'
 import { cardAssets } from './assets'
 import { cardAddress, clampText, oneLine, tieEnd } from './text'
+import {
+  CARD_BACKGROUND,
+  CARD_BAR,
+  CARD_BAR_HEIGHT,
+  CARD_DESCRIPTION,
+  CARD_HEIGHT,
+  CARD_KICKER,
+  CARD_LIGHTS,
+  CARD_LOCKUP_HEIGHT,
+  CARD_LOCKUP_WIDTH,
+  CARD_TITLE,
+  CARD_WIDTH,
+} from './look.mjs'
 
 /**
  * The share card: the picture a link to one of WSLATL's pages shows when it
  * is shared on Discord, X, Slack and the rest. wslatl.com, the knowledge
  * base, status and notification all draw it from here, so they look alike.
  *
- * It is drawn on the same black the pages are: the full lockup top left on
- * solid black with nothing behind it, the title in the page's text colour,
- * the description in its muted grey, the kicker in the link blue, and the
- * brand gradient only as a bar along the very bottom edge.
+ * It is the owner's own design (look.mjs, shared with the slogan card): the
+ * full lockup top left on black, a cyan light in the top-right corner and a
+ * violet one in the bottom right, the title in the page's text colour, the
+ * description in its muted grey, the kicker in the link blue, and the brand
+ * gradient as a bar along the bottom edge.
  */
-export const CARD_BACKGROUND = '#000000'
-export const CARD_TITLE = '#EDEDED'
-export const CARD_DESCRIPTION = '#A1A1A1'
-export const CARD_KICKER = '#26A9F1'
-const GRADIENT = 'linear-gradient(90deg, #7879F2, #23C7E5)'
-
-export const CARD_WIDTH = 1200
-export const CARD_HEIGHT = 630
+export { CARD_BACKGROUND, CARD_DESCRIPTION, CARD_HEIGHT, CARD_KICKER, CARD_TITLE, CARD_WIDTH }
 
 export interface ShareCardInput {
   /** What the page is called. */
@@ -65,12 +72,13 @@ export function drawShareCard(input: ShareCardInput): ImageResponse {
           flexDirection: 'column',
           justifyContent: 'space-between',
           backgroundColor: CARD_BACKGROUND,
-          padding: '60px 88px 74px',
+          backgroundImage: CARD_LIGHTS,
+          padding: '56px 80px 70px',
           fontFamily: 'Geist',
         }}
       >
         {/* oxlint-disable-next-line nextjs/no-img-element -- ImageResponse draws plain elements, so next/image does not apply */}
-        <img src={assets.lockup} width={224} height={64} alt={`WSLATL ${appName}`} />
+        <img src={assets.lockup} width={CARD_LOCKUP_WIDTH} height={CARD_LOCKUP_HEIGHT} alt={`WSLATL ${appName}`} />
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {kicker ? (
@@ -116,8 +124,8 @@ export function drawShareCard(input: ShareCardInput): ImageResponse {
             left: 0,
             bottom: 0,
             width: CARD_WIDTH,
-            height: 8,
-            backgroundImage: GRADIENT,
+            height: CARD_BAR_HEIGHT,
+            backgroundImage: CARD_BAR,
           }}
         />
       </div>

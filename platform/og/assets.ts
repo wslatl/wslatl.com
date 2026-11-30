@@ -13,7 +13,9 @@ import { join } from 'node:path'
  * variable Geist and the route answers 500 with a TypeError deep in the font
  * parser. Each path is written out in full inside a plain file read: built
  * from a spread of parts, the build cannot tell which files are read and
- * traces the whole project into the server output.
+ * traces the whole project into the server output. That is why the lockup's
+ * path is not read through `brandFile`; tests/brand.test.ts checks it is the
+ * manifest's.
  */
 export interface CardAssets {
   geistRegular: Buffer
@@ -41,8 +43,8 @@ export function cardAssets(): CardAssets {
   if (loaded) return loaded
   const cwd = process.cwd()
   const lockup = firstThatReads(
-    () => readFileSync(join(cwd, 'platform', 'assets', 'brand', 'wslatl-lockup.png')),
-    () => readFileSync(join(cwd, 'kit', 'assets', 'brand', 'wslatl-lockup.png')),
+    () => readFileSync(join(cwd, 'platform', 'brand', 'lockup', 'wslatl-lockup.png')),
+    () => readFileSync(join(cwd, 'kit', 'brand', 'lockup', 'wslatl-lockup.png')),
   )
   loaded = {
     geistRegular: firstThatReads(
