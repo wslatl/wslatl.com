@@ -20,7 +20,7 @@ export function Footer() {
     <SiteFooter
       columns={footerColumns(t, locale, localizedLegalPages())}
       newTabLabel={t('header.newTab')}
-      // No logo here: the brand kit shows the mark once per page, in the header.
+      lockupLabel={siteConfig.brand}
       about={
         <>
           <p className="text-sm leading-relaxed text-muted-foreground">

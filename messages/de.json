@@ -95,7 +95,29 @@
         "other": "Dedicated Server und Webhosting"
       },
       "from": "ab {price}/Monat",
-      "quoted": "Angebot für dein Setup"
+      "quoted": "Angebot für dein Setup",
+      "facts": {
+        "sameDay": "Die meisten Server sind am selben Tag online",
+        "ddos": "DDoS-Schutz auf jedem Gameserver",
+        "notice": "30 Tage Vorankündigung vor jeder Preisänderung"
+      },
+      "picker": {
+        "form": "Tarif wählen",
+        "products": "Produkt",
+        "tiers": "Hardware",
+        "plans": "Tarif",
+        "continue": "Weiter mit {plan}",
+        "per": "/Monat, monatlich abgerechnet",
+        "note": "Nur auf Antrag. Ein Mensch liest jeden Antrag, und die meisten werden am selben Tag genehmigt.",
+        "budget": {
+          "label": "Budget",
+          "detail": "New York, i7-6700K"
+        },
+        "premium": {
+          "label": "Premium",
+          "detail": "Los Angeles, Ryzen 9"
+        }
+      }
     },
     "clients": {
       "heading": "Unsere Kunden und Partner vertrauen uns",

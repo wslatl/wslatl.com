@@ -95,7 +95,29 @@
         "other": "Dedicados e hospedagem de sites"
       },
       "from": "a partir de {price}/mês",
-      "quoted": "Orçamento para a sua configuração"
+      "quoted": "Orçamento para a sua configuração",
+      "facts": {
+        "sameDay": "A maioria dos servidores entra no ar no mesmo dia",
+        "ddos": "Proteção DDoS em todos os servidores de jogos",
+        "notice": "30 dias de aviso antes de qualquer mudança de preço"
+      },
+      "picker": {
+        "form": "Escolha um plano",
+        "products": "Produto",
+        "tiers": "Hardware",
+        "plans": "Plano",
+        "continue": "Continuar com {plan}",
+        "per": "/mês, cobrado mensalmente",
+        "note": "Somente por solicitação. Uma pessoa lê cada solicitação, e a maioria é aprovada no mesmo dia.",
+        "budget": {
+          "label": "Budget",
+          "detail": "Nova York, i7-6700K"
+        },
+        "premium": {
+          "label": "Premium",
+          "detail": "Los Angeles, Ryzen 9"
+        }
+      }
     },
     "clients": {
       "heading": "Com a confiança dos nossos clientes e parceiros",

@@ -95,7 +95,29 @@
         "other": "Serveurs dédiés et hébergement web"
       },
       "from": "à partir de {price}/mois",
-      "quoted": "Sur devis, selon votre configuration"
+      "quoted": "Sur devis, selon votre configuration",
+      "facts": {
+        "sameDay": "La plupart des serveurs sont en ligne le jour même",
+        "ddos": "Protection DDoS sur chaque serveur de jeu",
+        "notice": "30 jours de préavis avant toute hausse de prix"
+      },
+      "picker": {
+        "form": "Choisir une offre",
+        "products": "Produit",
+        "tiers": "Matériel",
+        "plans": "Offre",
+        "continue": "Continuer avec {plan}",
+        "per": "/mois, facturé mensuellement",
+        "note": "Sur candidature uniquement. Une personne lit chaque demande, et la plupart sont approuvées le jour même.",
+        "budget": {
+          "label": "Budget",
+          "detail": "New York, i7-6700K"
+        },
+        "premium": {
+          "label": "Premium",
+          "detail": "Los Angeles, Ryzen 9"
+        }
+      }
     },
     "clients": {
       "heading": "Ils nous font confiance",

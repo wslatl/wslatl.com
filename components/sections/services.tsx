@@ -1,6 +1,6 @@
-import Link from 'next/link'
-import { ArrowRight, Check, Gamepad2, Globe, HardDrive, Server, type LucideIcon } from 'lucide-react'
+import { Check, Cpu, Gamepad2, Globe, Server, type LucideIcon } from 'lucide-react'
 import { SectionHeader } from '@/components/ui/section-header'
+import { LinkArrow } from '@/platform/components/cards'
 import { siteConfig } from '@/config/site'
 import type { Service } from '@/data/services'
 import { formatPrice, pricingHref, specRanges, startingPrice } from '@/lib/pricing'
@@ -12,7 +12,7 @@ import { localizedProductLine, localizedServices } from '@/i18n/content'
 const icons: Record<string, LucideIcon> = {
   vps: Server,
   game: Gamepad2,
-  dedicated: HardDrive,
+  dedicated: Cpu,
   web: Globe,
 }
 
@@ -34,34 +34,23 @@ function specSummary(id: NonNullable<Service['pricing']>) {
 function ServiceCtas({ service }: { service: Service }) {
   const t = words('home.services')
   const locale = getLocale()
-  const linkClass =
-    'group inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:text-foreground'
-  const arrow = <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
+  const newTab = words()('header.newTab')
+  const link = (href: string, label: string) => (
+    <LinkArrow key={href} href={localePath(locale, href)} newTabLabel={newTab}>
+      {label}
+    </LinkArrow>
+  )
 
-  if (service.pricing === 'vps') {
-    return (
-      <Link href={localePath(locale, pricingHref('vps'))} className={linkClass}>
-        {t('compareVps')} {arrow}
-      </Link>
-    )
-  }
+  if (service.pricing === 'vps') return link(pricingHref('vps'), t('compareVps'))
   if (service.pricing === 'game') {
     return (
-      <div className="flex flex-wrap gap-x-6 gap-y-2">
-        <Link href={localePath(locale, pricingHref('game'))} className={linkClass}>
-          {t('compareGame')} {arrow}
-        </Link>
-        <Link href={localePath(locale, '/games')} className={linkClass}>
-          {t('findGame')} {arrow}
-        </Link>
+      <div className="flex flex-col items-start gap-2">
+        {link(pricingHref('game'), t('compareGame'))}
+        {link('/games', t('findGame'))}
       </div>
     )
   }
-  return (
-    <Link href={localePath(locale, siteConfig.paths.contact)} className={linkClass}>
-      {t('getQuote')} {arrow}
-    </Link>
-  )
+  return link(siteConfig.paths.contact, t('getQuote'))
 }
 
 export function Services() {
@@ -69,51 +58,47 @@ export function Services() {
   const services = localizedServices()
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="py-20 md:py-28">
+    <section id="services" aria-labelledby="services-heading" className="border-t py-18 md:py-24">
       <div className="shell">
         <SectionHeader id="services-heading" title={t('heading')}>
           <p>{t('intro')}</p>
         </SectionHeader>
 
-        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
+        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 min-[72rem]:grid-cols-4">
           {services.map((service) => {
             const Icon = icons[service.id] ?? Server
             return (
-            <article key={service.id} className="flex flex-col bg-background p-6 sm:p-8">
-              <Icon aria-hidden="true" className="size-6 text-link" strokeWidth={1.75} />
-              <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="text-xl font-semibold tracking-tight text-foreground">{service.title}</h3>
-                {service.pricing ? (
-                  <p className="text-sm text-muted-foreground tabular-nums">
-                    {t('from')}{' '}
-                    <span className="text-2xl font-bold tracking-tight text-foreground">
-                      {formatPrice(startingPrice(service.pricing))}
-                    </span>
-                    {t('perMonth')}
-                  </p>
-                ) : (
-                  <p className="text-sm text-muted-foreground">{t('quoted')}</p>
-                )}
-              </div>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{service.description}</p>
-              <ul className="mt-5 space-y-2 text-sm text-foreground/90">
-                {service.features.map((feature) => (
-                  <li key={feature} className="flex gap-2.5">
-                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-link" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              {service.pricing && (
-                <p className="mt-5 text-sm text-muted-foreground">{specSummary(service.pricing)}</p>
-              )}
-              <div className="mt-auto pt-7">
-                <ServiceCtas service={service} />
-              </div>
-            </article>
+              <li key={service.id} className="card card-pad flex flex-col">
+                <Icon aria-hidden="true" className="size-6 text-icon" />
+                <h3 className="t-h3 mt-4">{service.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{service.description}</p>
+                <ul className="mt-4 grid gap-2 text-sm">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2">
+                      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-link" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                {service.pricing && <p className="mt-4 text-[13px] leading-snug text-subtle-foreground">{specSummary(service.pricing)}</p>}
+                <div className="mt-auto">
+                  <div className="my-5 border-t" />
+                  {service.pricing ? (
+                    <p className="flex min-h-[1.875rem] items-baseline gap-1 text-sm text-muted-foreground tabular-nums">
+                      {t('from')} <b className="text-xl font-bold tracking-[-0.02em] text-foreground">{formatPrice(startingPrice(service.pricing))}</b>
+                      {t('perMonth')}
+                    </p>
+                  ) : (
+                    <p className="flex min-h-[1.875rem] items-baseline text-[15px] font-semibold">{t('quoted')}</p>
+                  )}
+                  <div className="mt-2.5">
+                    <ServiceCtas service={service} />
+                  </div>
+                </div>
+              </li>
             )
           })}
-        </div>
+        </ul>
       </div>
     </section>
   )

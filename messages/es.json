@@ -95,7 +95,29 @@
         "other": "Dedicados y hosting web"
       },
       "from": "desde {price}/mes",
-      "quoted": "Presupuesto según tu configuración"
+      "quoted": "Presupuesto según tu configuración",
+      "facts": {
+        "sameDay": "La mayoría de los servidores se activan el mismo día",
+        "ddos": "Protección DDoS en todos los servidores de juegos",
+        "notice": "30 días de aviso antes de cualquier cambio de precio"
+      },
+      "picker": {
+        "form": "Elige un plan",
+        "products": "Producto",
+        "tiers": "Hardware",
+        "plans": "Plan",
+        "continue": "Continuar con {plan}",
+        "per": "/mes, facturado mensualmente",
+        "note": "Solo con solicitud. Una persona lee cada solicitud y la mayoría se aprueba el mismo día.",
+        "budget": {
+          "label": "Budget",
+          "detail": "Nueva York, i7-6700K"
+        },
+        "premium": {
+          "label": "Premium",
+          "detail": "Los Ángeles, Ryzen 9"
+        }
+      }
     },
     "clients": {
       "heading": "Nuestros clientes y socios confían en nosotros",

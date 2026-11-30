@@ -95,7 +95,29 @@
         "other": "Dedicated and web hosting"
       },
       "from": "from {price}/mo",
-      "quoted": "Quoted for your build"
+      "quoted": "Quoted for your build",
+      "facts": {
+        "sameDay": "Most servers go live the same day",
+        "ddos": "DDoS protection on every game server",
+        "notice": "30 days' notice before any price change"
+      },
+      "picker": {
+        "form": "Choose a plan",
+        "products": "Product",
+        "tiers": "Hardware",
+        "plans": "Plan",
+        "continue": "Continue with {plan}",
+        "per": "/mo, billed monthly",
+        "note": "Application-only. A person reads every application, and most are approved the same day.",
+        "budget": {
+          "label": "Budget",
+          "detail": "New York, i7-6700K"
+        },
+        "premium": {
+          "label": "Premium",
+          "detail": "Los Angeles, Ryzen 9"
+        }
+      }
     },
     "clients": {
       "heading": "Trusted by our clients and partners",
