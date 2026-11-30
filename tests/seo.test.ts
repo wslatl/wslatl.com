@@ -7,7 +7,7 @@ import { generateMetadata as gameMetadata } from '@/app/[locale]/games/[slug]/pa
 import { generateMetadata as partnerMetadata } from '@/app/[locale]/partners/[slug]/page'
 import manifest from '@/app/manifest'
 import robots from '@/app/robots'
-import sitemap from '@/app/sitemap'
+import sitemap from '@/lib/sitemap-entries'
 import { siteConfig } from '@/config/site'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -205,5 +205,28 @@ describe('the admin, which search engines must leave alone', () => {
       const rule = rules.find((r) => r.source === source)
       expect(rule?.headers, source).toContainEqual({ key: 'X-Robots-Tag', value: 'noindex, nofollow' })
     }
+  })
+})
+
+describe('the styled sitemap', () => {
+  it('serves the entries as XML with the stylesheet line, under its own policy, and the stylesheet as CSS', async () => {
+    const { GET } = await import('@/app/sitemap.xml/route')
+    const response = await GET()
+    const xml = await response.text()
+    expect(response.headers.get('content-type')).toMatch(/^application\/xml/)
+    expect(xml).toContain('<?xml-stylesheet type="text/css" href="/sitemap.css"?>')
+    expect((xml.match(/<url>/g) ?? []).length).toBe(sitemap().length)
+    const css = await (await import('@/app/sitemap.css/route')).GET()
+    expect(css.headers.get('content-type')).toMatch(/^text\/css/)
+  })
+
+  it('gets the same policy from next.config as the route sets, and no site-wide one on top', async () => {
+    const { SITEMAP_CSP } = await import('@/platform/sitemap')
+    const { default: config } = await import('../next.config.mjs')
+    const rules = (await config.headers?.()) ?? []
+    const policies = (source: string) =>
+      rules.filter((rule) => new RegExp(`^${rule.source}$`).test(source)).flatMap((rule) => rule.headers.filter((header) => header.key === 'Content-Security-Policy').map((header) => header.value))
+    expect(policies('/sitemap.xml')).toEqual([SITEMAP_CSP])
+    expect(policies('/pricing').length).toBe(1)
   })
 })

@@ -1,0 +1,120 @@
+/*
+ * Styles /sitemap.xml when a person opens it in a browser. Search engines
+ * ignore this file. It is plain CSS on purpose: browsers no longer run XSLT.
+ * One look for every WSLATL app, the one billing's sitemap has: a caption,
+ * then each page as a striped row with its address and its date.
+ *
+ * The sitemap is <urlset><url><loc/><lastmod/><changefreq/><priority/>
+ * <xhtml:link/>...</url>...</urlset>. Each url is a grid: the address, then
+ * whatever dates and hints it has, and below them one line for each language
+ * (the link elements, which browsers hide like any link element, are shown
+ * with their language and address). The only words are the caption, which
+ * an app sets (sitemapCss in platform/sitemap), and the language codes.
+ *
+ * Every pair of colours here is at least 4.5 to 1 (WCAG AA); the sitemap
+ * test measures them.
+ */
+@namespace xhtml url(http://www.w3.org/1999/xhtml);
+
+urlset {
+    --text: #1b1b1f;
+    --page: #ffffff;
+    --stripe: #f5f6f8;
+    --rule: #d9dbe1;
+    --link: #0b5cad;
+    --muted: #55585f;
+    color-scheme: light dark;
+
+    display: block;
+    max-width: 52rem;
+    margin: 2.5rem auto;
+    font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--page);
+}
+
+urlset::before {
+    content: "WSLATL sitemap";
+    display: block;
+    padding: 0 0.75rem 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+url {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    column-gap: 1rem;
+    padding: 0.75rem;
+    border-top: 1px solid var(--rule);
+    overflow-wrap: anywhere;
+}
+
+url:nth-child(even) {
+    background: var(--stripe);
+}
+
+loc {
+    grid-column: 1;
+    grid-row: 1;
+    color: var(--link);
+}
+
+lastmod,
+changefreq,
+priority {
+    grid-row: 1;
+    color: var(--muted);
+    white-space: nowrap;
+    text-align: right;
+}
+
+lastmod {
+    grid-column: 2;
+}
+
+changefreq {
+    grid-column: 3;
+}
+
+priority {
+    grid-column: 4;
+}
+
+xhtml|link {
+    display: block;
+    grid-column: 1 / -1;
+    margin-top: 0.25rem;
+    font: 400 0.875rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--muted);
+}
+
+xhtml|link:first-of-type {
+    margin-top: 0.5rem;
+}
+
+xhtml|link::before {
+    content: attr(hreflang) "  " attr(href);
+    white-space: pre-wrap;
+}
+
+@media (prefers-color-scheme: dark) {
+    urlset {
+        --text: #f1edee;
+        --page: #0f090b;
+        --stripe: #1a1316;
+        --rule: #3a2f33;
+        --link: #48c5ff;
+        --muted: #b5a8ac;
+    }
+}
+
+@media (max-width: 40rem) {
+    urlset {
+        margin: 1rem auto;
+    }
+
+    url {
+        column-gap: 0.5rem;
+    }
+}

@@ -13,7 +13,7 @@ import { generateMetadata as partnersMetadata } from '@/app/[locale]/partners/pa
 import { generateMetadata as partnerMetadata } from '@/app/[locale]/partners/[slug]/page'
 import { generateMetadata as pricingMetadata } from '@/app/[locale]/pricing/page'
 import { GET } from '@/app/og/route'
-import sitemap from '@/app/sitemap'
+import sitemap from '@/lib/sitemap-entries'
 import { defaultLocale, locales, stripLocale, type Locale } from '@/i18n/config'
 import { messagesFor } from '@/i18n/words'
 import { ogImage, shareCardUrl } from '@/lib/metadata'

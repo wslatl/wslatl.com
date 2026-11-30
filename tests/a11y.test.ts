@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import sitemap from '@/app/sitemap'
+import sitemap from '@/lib/sitemap-entries'
 import { defaultLocale, locales } from '@/i18n/config'
 import { axeTags, buildReport, kindOf, missingPath, pagesToCheck } from '../scripts/lib/a11y.mjs'
 

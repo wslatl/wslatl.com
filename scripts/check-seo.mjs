@@ -76,8 +76,14 @@ async function loadSitemap() {
     record('sitemap.xml', false, `status ${res.status}`)
     return []
   }
-  const entries = readSitemap(await res.text())
+  const xml = await res.text()
+  const entries = readSitemap(xml)
   report('sitemap.xml', checkSitemap(entries, { origin }), `${entries.length} pages, each with all five languages and x-default`)
+  // The kit's styled sitemap: the stylesheet line, and the stylesheet it names.
+  const css = await get('/sitemap.css')
+  const styled = xml.includes('<?xml-stylesheet type="text/css" href="/sitemap.css"?>') && css.status === 200 && (css.headers.get('content-type') ?? '').startsWith('text/css')
+  await css.body?.cancel()
+  record('sitemap.xml is styled', styled, styled ? 'names /sitemap.css, which answers as text/css' : 'the stylesheet line or /sitemap.css is missing')
   return entries
 }
 
