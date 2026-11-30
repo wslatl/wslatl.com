@@ -100,6 +100,9 @@ function DocList({ current }: { current: string }) {
           <li key={doc.href}>
             <Link
               href={localePath(locale, doc.href)}
+              // Every legal page is in this list and on screen at once; prefetching them all
+              // cost each legal page about 150 kB that a reader almost never uses.
+              prefetch={false}
               aria-current={active ? 'page' : undefined}
               className={cn(
                 'block py-0.5 transition-colors',
