@@ -35,9 +35,9 @@ export const securityHeaders = [
 
 /**
  * The policy of every page outside the admin.
- * @param {{ dev?: boolean, plainHttp?: boolean }} [options] plainHttp leaves out upgrade-insecure-requests, for the browser check's build
+ * @param {{ dev?: boolean }} [options]
  */
-export function publicPolicy({ dev = false, plainHttp = false } = {}) {
+export function publicPolicy({ dev = false } = {}) {
   return [
     "default-src 'self'",
     "img-src 'self' data: blob:",
@@ -49,9 +49,8 @@ export function publicPolicy({ dev = false, plainHttp = false } = {}) {
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
-    // WebKit, unlike Chromium and Firefox, upgrades the files of http://localhost
-    // too, and then fails them. Only the browser check's build (browsers.yml) asks to
-    // leave it out, to look at pages over plain HTTP; no release build does.
-    ...(plainHttp ? [] : ['upgrade-insecure-requests']),
+    // The browser check's build leaves this out through the kit's withoutUpgrade
+    // (next.config.mjs); nothing here reads the environment.
+    'upgrade-insecure-requests',
   ].join('; ')
 }
