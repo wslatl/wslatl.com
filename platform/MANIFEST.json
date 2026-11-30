@@ -1,6 +1,6 @@
 {
-  "version": "v0.4.2",
-  "commit": "97e3ba46dc576554beff395ff188d6b80f2c65ac",
+  "version": "v0.4.3",
+  "commit": "0903772734e8efc6b835230cf1fc71803c120e5d",
   "files": {
     "platform/README.md": {
       "sha256": "21d356bb3dfa49e0032ad66063e60bb4b7cdc4fc1867d6055402a7491260e67b"
@@ -585,7 +585,7 @@
       "sha256": "6eb60d9f30aebbabe3dabd369cf02cca3c336e1a94ef62cf177132981789a23f"
     },
     "platform/components/site-footer.tsx": {
-      "sha256": "96e9f410ba0306293ac4a70d33e214c00c45357a0a588b277af4c133641d7cde"
+      "sha256": "c403d2aff0e2cbe3bf6167d9f8cf6c3b8f7bbb0118c9986d77aa89f6d1675e0f"
     },
     "platform/components/site-header.tsx": {
       "sha256": "2cb31fb8dc115f6659858b9ffb38b672bc330b598144d7b45d2ec1872c613134"

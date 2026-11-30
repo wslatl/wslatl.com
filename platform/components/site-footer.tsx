@@ -52,8 +52,10 @@ export function SiteFooter({ columns, newTabLabel, lockupLabel, about, legal, cr
           {brand && (
             <div>
               {lockupLabel !== undefined && (
+                // The footer is below the fold on every page, so the lockup waits until it is near:
+                // loaded eagerly, its 39 kB counted against every page's weight and first paint.
                 // oxlint-disable-next-line nextjs/no-img-element -- the file is exported at the size it shows
-                <img src={lockupSrc} alt={lockupLabel} width={224} height={64} className="h-9 w-auto" />
+                <img src={lockupSrc} alt={lockupLabel} width={224} height={64} loading="lazy" decoding="async" className="h-9 w-auto" />
               )}
               {about && <div className={cn('max-w-64 text-sm/relaxed text-muted-foreground', lockupLabel !== undefined && 'mt-4')}>{about}</div>}
             </div>
