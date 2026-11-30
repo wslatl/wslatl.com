@@ -7,14 +7,15 @@ import { cardAddress, clampText, oneLine, tieEnd } from './text'
  * is shared on Discord, X, Slack and the rest. wslatl.com, the knowledge
  * base, status and notification all draw it from here, so they look alike.
  *
- * It is drawn to the brand kit's rules: the full lockup top left on solid
- * Ink with nothing behind it, the title in Paper, the description in Muted,
- * and the brand gradient only as a bar along the very bottom edge.
+ * It is drawn on the same black the pages are: the full lockup top left on
+ * solid black with nothing behind it, the title in the page's text colour,
+ * the description in its muted grey, the kicker in the link blue, and the
+ * brand gradient only as a bar along the very bottom edge.
  */
-const INK = '#0F090B'
-const PAPER = '#F1EDEE'
-const MUTED = '#9A8A8F'
-const LIGHT_ACCENT = '#48C5FF'
+export const CARD_BACKGROUND = '#000000'
+export const CARD_TITLE = '#EDEDED'
+export const CARD_DESCRIPTION = '#A1A1A1'
+export const CARD_KICKER = '#26A9F1'
 const GRADIENT = 'linear-gradient(90deg, #7879F2, #23C7E5)'
 
 export const CARD_WIDTH = 1200
@@ -63,7 +64,7 @@ export function drawShareCard(input: ShareCardInput): ImageResponse {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: INK,
+          backgroundColor: CARD_BACKGROUND,
           padding: '60px 88px 74px',
           fontFamily: 'Geist',
         }}
@@ -79,7 +80,7 @@ export function drawShareCard(input: ShareCardInput): ImageResponse {
                 fontStyle: 'italic',
                 fontSize: 44,
                 lineHeight: 1,
-                color: LIGHT_ACCENT,
+                color: CARD_KICKER,
                 marginBottom: 14,
               }}
             >
@@ -92,7 +93,7 @@ export function drawShareCard(input: ShareCardInput): ImageResponse {
               fontWeight: 700,
               lineHeight: 1.04,
               letterSpacing: -titleSize * 0.03,
-              color: PAPER,
+              color: CARD_TITLE,
             }}
           >
             {title}
@@ -100,10 +101,10 @@ export function drawShareCard(input: ShareCardInput): ImageResponse {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 40 }}>
-          <div style={{ fontSize: 26, lineHeight: 1.4, color: MUTED, maxWidth: 820 }}>{description}</div>
+          <div style={{ fontSize: 26, lineHeight: 1.4, color: CARD_DESCRIPTION, maxWidth: 820 }}>{description}</div>
           {/* The address cannot wrap, so it never shrinks: the description
               gives way. */}
-          <div style={{ fontSize: 26, lineHeight: 1.4, fontWeight: 700, color: PAPER, flexShrink: 0 }}>{address}</div>
+          <div style={{ fontSize: 26, lineHeight: 1.4, fontWeight: 700, color: CARD_TITLE, flexShrink: 0 }}>{address}</div>
         </div>
 
         {/* The brand gradient, as an accent bar and nothing else. Satori needs

@@ -39,6 +39,25 @@ export function lhciConfig(quality, preset, { ci = false } = {}) {
     for (const name of ['categories:performance', 'largest-contentful-paint', 'cumulative-layout-shift', 'total-blocking-time', 'total-byte-weight']) delete assertions[name]
   }
 
+  // A known miss holds its page to a looser LCP or score; every other page keeps the standard.
+  /** @param {string} path */
+  const exactly = (path) => `^${`${quality.base}${path}`.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)}$`
+  const misses = quality.knownMisses
+  const assert =
+    misses.length === 0
+      ? { aggregationMethod: 'median-run', assertions }
+      : {
+          assertMatrix: [
+            { matchingUrlPattern: `^(?!${misses.map(({ path }) => exactly(path).slice(1)).join('|')})`, aggregationMethod: 'median-run', assertions },
+            ...misses.map((miss) => {
+              const own = { ...assertions }
+              if (miss.performance !== undefined && own['categories:performance']) own['categories:performance'] = ['error', { minScore: miss.performance }]
+              if (miss.lcpMs !== undefined && own['largest-contentful-paint']) own['largest-contentful-paint'] = ['error', { maxNumericValue: miss.lcpMs }]
+              return { matchingUrlPattern: exactly(miss.path), aggregationMethod: 'median-run', assertions: own }
+            }),
+          ],
+        }
+
   return {
     ci: {
       collect: {
@@ -51,12 +70,9 @@ export function lhciConfig(quality, preset, { ci = false } = {}) {
           chromeFlags: ci ? '--headless=new --no-sandbox' : '--headless=new',
         },
       },
-      assert: {
-        // The median run of three, not the best one: a page that is only
-        // sometimes fast enough is not fast enough.
-        aggregationMethod: 'median-run',
-        assertions,
-      },
+      // The median run of three, not the best one: a page that is only
+      // sometimes fast enough is not fast enough.
+      assert,
       upload: { target: 'filesystem', outputDir: `lighthouse-reports/${preset}` },
     },
   }

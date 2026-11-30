@@ -43,6 +43,11 @@ export function Breadcrumbs({ trail, current, currentLang, label, className }: B
 export interface PageStartProps {
   /** The page's h1, set in the serif. */
   title: React.ReactNode
+  /**
+   * Draws the title with the brand gradient (`gradient-text`). Off by default, so a page that does not ask keeps its plain
+   * colour: wslatl.com and the knowledge base turn it on, status does not.
+   */
+  gradient?: boolean
   /** The trail before this page, home included. Leave out on a home page. */
   breadcrumbs?: Crumb[]
   /** This page's name in the trail. Needed with `breadcrumbs`. */
@@ -57,14 +62,15 @@ export interface PageStartProps {
 }
 
 /** How every inner page starts: breadcrumb, large serif title, one or two sentences. */
-export function PageStart({ title, breadcrumbs, current, currentLang, breadcrumbLabel, children, className }: PageStartProps) {
+export function PageStart({ title, gradient = false, breadcrumbs, current, currentLang, breadcrumbLabel, children, className }: PageStartProps) {
   return (
     <div className={cn('pt-14 pb-10 md:pt-20 md:pb-14', className)}>
       {breadcrumbs && current && breadcrumbLabel && (
         <Breadcrumbs trail={breadcrumbs} current={current} currentLang={currentLang} label={breadcrumbLabel} />
       )}
       <h1 className="font-serif text-5xl leading-[1.02] tracking-[-0.01em] text-balance break-words hyphens-auto text-foreground italic md:text-6xl">
-        {title}
+        {/* An inline span, so the gradient runs along the words and each line of a long title gets all of it. */}
+        {gradient ? <span className="gradient-text">{title}</span> : title}
       </h1>
       {children && (
         <div className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">{children}</div>

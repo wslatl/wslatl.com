@@ -17,6 +17,7 @@ import sitemap from '@/lib/sitemap-entries'
 import { defaultLocale, locales, stripLocale, type Locale } from '@/i18n/config'
 import { messagesFor } from '@/i18n/words'
 import { ogImage, shareCardUrl } from '@/lib/metadata'
+import { SHARE_CARD_VERSION } from '@/platform/og'
 import { shareCardText } from '@/lib/share-card'
 import { imageSize } from './image-size'
 
@@ -124,7 +125,7 @@ describe('the words on a share card', () => {
 
 describe('the address of a share card', () => {
   it('names the page and its language', () => {
-    expect(shareCardUrl('/games/minecraft', 'es')).toBe('/og?path=%2Fgames%2Fminecraft&locale=es')
+    expect(shareCardUrl('/games/minecraft', 'es')).toBe(`/og?path=%2Fgames%2Fminecraft&locale=es&v=${SHARE_CARD_VERSION}`)
   })
 
   it("is new whenever the home page's picture is, so apps that kept the old one fetch it again", () => {
@@ -137,7 +138,7 @@ describe('the address of a share card', () => {
     for (const { path, locale } of pages) {
       const head = await metadataOf(path, locale)
       const card = shareCardText(path, locale)
-      const own = `/og?path=${encodeURIComponent(path)}&locale=${locale}`
+      const own = `/og?path=${encodeURIComponent(path)}&locale=${locale}&v=${SHARE_CARD_VERSION}`
       const want = path === '/' && locale === defaultLocale ? ogImage.url : own
 
       const images = shareImages(head)

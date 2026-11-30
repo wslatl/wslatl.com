@@ -56,6 +56,19 @@ export const CONFIG_FILE = 'quality.config.mjs'
  * @property {number} tbtMs
  * @property {number | null} totalByteWeight the most bytes a page may transfer, or null for no limit
  * @property {boolean} performance false leaves Lighthouse's performance score and its timing, layout shift and weight limits out
+ * @property {string | null} live the app's public https address, with no trailing slash, for the psi check; null when not set
+ * @property {KnownMiss[]} knownMisses pages held to a looser LCP or performance score until they are fixed
+ */
+
+/**
+ * A key page that misses the standard and is tracked to be fixed. It is held
+ * to these numbers instead, so it cannot get worse unnoticed, and every
+ * other page stays on the standard. At least one of lcpMs and performance.
+ * @typedef {object} KnownMiss
+ * @property {string} path one of the key pages
+ * @property {number} [lcpMs] the most largest contentful paint this page may take, above the standard's and at most twice it
+ * @property {number} [performance] the least performance score, below the standard's and at least 0.5
+ * @property {string} reason what is wrong and where it is tracked
  */
 
 /**
@@ -64,7 +77,8 @@ export const CONFIG_FILE = 'quality.config.mjs'
  * @property {string} [base] defaults to http://localhost:3100, or QUALITY_URL
  * @property {(string | { path: string, status?: number })[]} pages
  * @property {{ firstLoadJs?: Record<string, number> }} [bundle]
- * @property {{ cls?: number, lcpMs?: number, tbtMs?: number, totalByteWeight?: number, performance?: boolean }} [lighthouse] tighter limits than STANDARD, the page weight, and performance: false to leave performance to another tool
+ * @property {string} [live] the public https address of the running app, for the psi check
+ * @property {{ cls?: number, lcpMs?: number, tbtMs?: number, totalByteWeight?: number, performance?: boolean, knownMisses?: KnownMiss[] }} [lighthouse] tighter limits than STANDARD, the page weight, performance: false to leave performance to another tool, and known misses
  */
 
 /**
@@ -114,7 +128,31 @@ export function normalizeQuality(input, env = process.env) {
 
   if (own.performance !== undefined && typeof own.performance !== 'boolean') throw new Error(`${CONFIG_FILE}: lighthouse.performance must be true or false`)
 
-  return { base, pages, firstLoadJs, cls: limit('cls'), lcpMs: limit('lcpMs'), tbtMs: limit('tbtMs'), totalByteWeight: weight ?? null, performance: own.performance ?? true }
+  let live = null
+  if (settings.live !== undefined) {
+    const url = typeof settings.live === 'string' && URL.canParse(settings.live) ? new URL(settings.live) : null
+    if (!url || url.protocol !== 'https:') throw new Error(`${CONFIG_FILE}: live must be an https address such as "https://example.com", not ${JSON.stringify(settings.live)}`)
+    live = settings.live.replace(/\/+$/, '')
+  }
+
+  const knownMisses = (own.knownMisses ?? []).map((miss) => {
+    const where = `${CONFIG_FILE}: lighthouse.knownMisses for ${JSON.stringify(miss?.path)}`
+    if (!paths.includes(miss?.path)) throw new Error(`${where} is not one of the key pages`)
+    if (typeof miss.reason !== 'string' || miss.reason.trim().length < 10) throw new Error(`${where} needs a reason: what is wrong and where it is tracked`)
+    if (miss.lcpMs === undefined && miss.performance === undefined) throw new Error(`${where} needs lcpMs, performance or both`)
+    if (miss.lcpMs !== undefined && (!Number.isFinite(miss.lcpMs) || miss.lcpMs <= STANDARD.lcpMs || miss.lcpMs > 2 * STANDARD.lcpMs)) {
+      throw new Error(`${where}: lcpMs must be above the standard's ${STANDARD.lcpMs} and at most ${2 * STANDARD.lcpMs}`)
+    }
+    if (miss.performance !== undefined && (!Number.isFinite(miss.performance) || miss.performance >= STANDARD.performance || miss.performance < 0.5)) {
+      throw new Error(`${where}: performance must be below the standard's ${STANDARD.performance} and at least 0.5`)
+    }
+    return { path: miss.path, lcpMs: miss.lcpMs, performance: miss.performance, reason: miss.reason }
+  })
+  const missed = knownMisses.map(({ path }) => path)
+  const twice = missed.find((path, index) => missed.indexOf(path) !== index)
+  if (twice) throw new Error(`${CONFIG_FILE}: lighthouse.knownMisses lists ${twice} twice`)
+
+  return { base, pages, firstLoadJs, cls: limit('cls'), lcpMs: limit('lcpMs'), tbtMs: limit('tbtMs'), totalByteWeight: weight ?? null, performance: own.performance ?? true, live, knownMisses }
 }
 
 /**

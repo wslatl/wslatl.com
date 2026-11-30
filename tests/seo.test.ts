@@ -16,6 +16,7 @@ import { games } from '@/data/games'
 import { partners } from '@/data/partners'
 import { locales } from '@/i18n/config'
 import { pageUrl } from '@/lib/metadata'
+import { SHARE_CARD_VERSION } from '@/platform/og'
 import { imageSize } from './image-size'
 import nextConfig from '../next.config.mjs'
 
@@ -112,7 +113,7 @@ describe('what Google reads for the site and its pages', () => {
     for (const locale of locales.filter((other) => other !== 'en')) {
       const metadata = await homeMetadata({ params: Promise.resolve({ locale }) })
       const [image] = shareImages(metadata)
-      expect(image.url, locale).toBe(`/og?path=%2F&locale=${locale}`)
+      expect(image.url, locale).toBe(`/og?path=%2F&locale=${locale}&v=${SHARE_CARD_VERSION}`)
       expect(image.alt, locale).not.toBe(englishImage.alt)
       expect(image, locale).toMatchObject({ width: 1200, height: 630, type: 'image/png' })
     }
@@ -133,7 +134,7 @@ describe('what Google reads for the site and its pages', () => {
       for (const partner of partners) {
         const metadata = await partnerMetadata({ params: Promise.resolve({ locale, slug: partner.slug }) })
         const [image] = shareImages(metadata)
-        expect(image.url, `${locale} ${partner.slug}`).toBe(`/og?path=%2Fpartners%2F${partner.slug}&locale=${locale}`)
+        expect(image.url, `${locale} ${partner.slug}`).toBe(`/og?path=%2Fpartners%2F${partner.slug}&locale=${locale}&v=${SHARE_CARD_VERSION}`)
         expect(image, `${locale} ${partner.slug}`).toMatchObject({ width: 1200, height: 630, type: 'image/png' })
         expect(metadata.description?.length, `${locale} ${partner.slug}`).toBeGreaterThanOrEqual(70)
       }

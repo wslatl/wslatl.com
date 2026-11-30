@@ -6,6 +6,7 @@ import { siteConfig } from '@/config/site'
 import { defaultLocale, locales, type Locale } from '@/i18n/config'
 import { getLocale } from '@/i18n/locale'
 import { createSeo } from '@/platform/i18n/seo'
+import { shareCardPath } from '@/platform/og'
 
 /**
  * Every address, hreflang set and Open Graph locale the site writes, from
@@ -46,7 +47,7 @@ export const ogImage = {
  * cache and the route never draws text that is not on the site.
  */
 export function shareCardUrl(path: string, locale: Locale): string {
-  return `/og?${new URLSearchParams({ path, locale })}`
+  return shareCardPath(path, locale)
 }
 
 /** The full URL of a page in one language: the home page is the bare address, https://wslatl.com. */

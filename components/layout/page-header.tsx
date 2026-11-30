@@ -74,7 +74,7 @@ export function Breadcrumbs({ breadcrumbs, crumbLabel, path, className }: Breadc
 
 /**
  * How every inner page starts, the kit's PageStart: breadcrumb, serif title,
- * intro. This adds the trail's structured data and the site's words for it.
+ * intro, with the title in the brand gradient. This adds the trail's structured data and the site's words for it.
  */
 export function PageHeader({ title, breadcrumbs, crumbLabel, path, children, className }: PageHeaderProps) {
   // The structured data goes first, so the page start keeps the same
@@ -84,6 +84,7 @@ export function PageHeader({ title, breadcrumbs, crumbLabel, path, children, cla
       {breadcrumbs && crumbLabel && <BreadcrumbData breadcrumbs={breadcrumbs} crumbLabel={crumbLabel} path={path} />}
       <PageStart
         title={title}
+        gradient
         breadcrumbs={breadcrumbs && trailOf(breadcrumbs)}
         current={crumbLabel}
         breadcrumbLabel={words()('breadcrumbs.label')}
