@@ -46,9 +46,9 @@ export function SectionNav({ items, label }: { items: SectionNavItem[]; label: s
   return (
     <nav
       aria-label={label}
-      className="sticky top-16 z-30 -mx-4 border-b bg-background/90 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 print:hidden"
+      className="sticky top-16 z-30 -mx-4 border-b bg-background px-4 py-2.5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 print:hidden"
     >
-      <ul className="flex w-fit gap-1 rounded-full border bg-card/40 p-1">
+      <ul className="flex w-fit gap-1 rounded-full border bg-card p-1">
         {items.map((item) => {
           const isActive = active === item.id
           return (

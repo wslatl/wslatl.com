@@ -11,16 +11,16 @@ import { cn } from '@/lib/utils'
 export function ComparisonList({ ids, className }: { ids: ComparisonId[]; className?: string }) {
   if (ids.length === 0) return null
   return (
-    <ul className={cn('max-w-3xl space-y-3', className)}>
+    <ul className={cn('max-w-3xl space-y-4', className)}>
       {ids.map((id) => {
         const comparison = localizedComparison(id)
         return (
-          <li key={id} className="flex gap-2.5">
-            <TrendingDown aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-link" />
+          <li key={id} className="flex gap-3">
+            <TrendingDown aria-hidden="true" className="mt-0.5 size-[1.125rem] shrink-0 text-icon" />
             <div>
-              <p className="text-sm leading-relaxed font-medium text-foreground">{comparison.text}</p>
+              <p className="text-[15px] leading-normal font-semibold text-foreground">{comparison.text}</p>
               {comparison.note && (
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{comparison.note}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-subtle-foreground">{comparison.note}</p>
               )}
             </div>
           </li>
