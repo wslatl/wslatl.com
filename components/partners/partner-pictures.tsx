@@ -79,7 +79,7 @@ export function PartnerBanner({
     <div
       aria-hidden="true"
       data-plain-banner=""
-      className="absolute inset-0 size-full bg-linear-to-br from-primary/40 via-primary/15 to-card"
+      className="absolute inset-0 size-full bg-secondary"
     />
   )
 }
