@@ -67,15 +67,24 @@ export function cspProblems(value, { admin = false, nonce = false } = {}) {
   ].filter(Boolean)
 }
 
+/** The styled sitemap's own policy, the kit's SITEMAP_CSP (next.config.mjs sets it). */
+const SITEMAP_POLICY = "default-src 'none'; style-src 'self'"
+
 /**
  * What is wrong with one response's security headers. admin: an /admin
- * address; page: an HTML page there, which needs its own nonce.
+ * address; page: an HTML page there, which needs its own nonce; sitemap:
+ * /sitemap.xml, which keeps its own stricter policy.
  * @param {Headers} headers
  */
-export function headerProblems(headers, { admin = false, page = false } = {}) {
+export function headerProblems(headers, { admin = false, page = false, sitemap = false } = {}) {
+  // The styled sitemap keeps a stricter policy of its own (platform/sitemap):
+  // nothing but its stylesheet, from this site.
+  const csp = headers.get('content-security-policy')
   return [
     ...hstsProblems(headers.get('strict-transport-security')),
-    ...cspProblems(headers.get('content-security-policy'), { admin, nonce: admin && page }),
+    ...(sitemap
+      ? [csp !== SITEMAP_POLICY && `the sitemap's policy is ${JSON.stringify(csp)}, not ${JSON.stringify(SITEMAP_POLICY)}`]
+      : cspProblems(csp, { admin, nonce: admin && page })),
     headers.get('x-content-type-options') !== 'nosniff' && 'no X-Content-Type-Options: nosniff',
     headers.get('x-frame-options') !== 'DENY' && 'no X-Frame-Options: DENY',
     !headers.get('referrer-policy') && 'no Referrer-Policy',
