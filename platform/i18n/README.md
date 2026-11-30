@@ -104,7 +104,7 @@ export const config = { matcher: ['/((?!_next/).*)'] }
 In order, for every request:
 
 1. **The kit's rules, as before** (`secureRequest`, `platform/admin/README.md`): plain HTTP to HTTPS on the app's own host, a 405 for every method and Server Action nothing takes, and every admin page and route with the admin's own policy and nonce. The admin never reaches the languages, and keeps its plain addresses: `/admin`, never `/es/admin`.
-2. **What is not a page goes on with no language:** the admin, `/api` and under it, `/og`, `/_next/`, `/.well-known/`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `favicon.ico`, and every path `isFile` says is the app's own file (its `public/` files, and route handlers at the root such as `/company.json`). An address that only looks like a file, such as `/sw.js`, is a page, and gets the app's own 404.
+2. **What is not a page goes on with no language:** the admin, `/api` and under it, `/og`, `/_next/`, `/.well-known/`, `robots.txt`, `sitemap.xml`, `sitemap.css`, `manifest.webmanifest`, `favicon.ico`, and every path `isFile` says is the app's own file (its `public/` files, and route handlers at the root such as `/company.json`). An address that only looks like a file, such as `/sw.js`, is a page, and gets the app's own 404.
 3. **Every other address is a page**, and next-intl gives it its language: `/pricing` is rewritten to `/en/pricing` behind the scenes, and `/es/pricing` stays as it is. The prefix is a rewrite, never a redirect to another site. The kit does not take next-intl's word for where a rewrite goes: one that would land anywhere but under one of the five languages on this site is answered with a 404.
 
 next-intl makes two redirects, both to the same page on this site: `/en/pricing`, a second address for the English page, goes to `/pricing`, and a prefix in the wrong case, `/ES/pricing`, goes to `/es/pricing`. Both are 307s, as next-intl sends them; nothing links to those addresses. The kit builds each one again as path and query on the app's own `url`, never the request's Host, and refuses with a 404 one that would leave it or that a browser would read as another site (`//host`, `/\host`). Under `next dev` the redirect stays on localhost.
@@ -206,8 +206,8 @@ const seo = createSeo(platform.url)
 alternates: seo.alternates(locale, '/pricing', locales),
 openGraph: { ...seo.openGraph(locale, locales), url: seo.pageUrl(locale, '/pricing'), ... },
 
-// app/sitemap.ts:
-export default () => seo.sitemap(pages.map((page) => ({ ...page, languages: locales })))
+// app/sitemap.xml/route.ts (the styled sitemap, platform/sitemap):
+export const { GET } = createSitemapRoute(() => seo.sitemap(pages.map((page) => ({ ...page, languages: locales }))))
 ```
 
 Every call names the languages the page is written in. hreflang lists those, in the order of `locales`, then x-default, the English one (or the first there is, for a page with no English). A page written in fewer, such as a guide nobody has translated, lists fewer; a page shown in a language it is not written in, such as an English guide under `/es/`, is in no set, and the app marks it noindex. The head and the sitemap list the same set, from the same function, so the two always agree. Every address is built on the app's own `url`. The English home page is the bare address, `https://wslatl.com`, as the main website has it, or with its slash for an app that has always written it so: `createSeo(url, { homeSlash: true })`.

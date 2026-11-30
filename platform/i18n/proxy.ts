@@ -25,7 +25,7 @@ import { routing } from './routing'
  *    an app that has one.
  * 2. What is not a page goes on with no language, as it came: the admin,
  *    /api, the share card at /og, Next's own files, /.well-known/, the files
- *    Next writes at the root (robots.txt, sitemap.xml, manifest.webmanifest,
+ *    Next writes at the root (robots.txt, sitemap.xml, sitemap.css, manifest.webmanifest,
  *    favicon.ico), and whatever the app's isFile names (its public/ files,
  *    and route handlers such as /company.json).
  * 3. Every other address is a page, and next-intl gives it its language:
@@ -53,7 +53,7 @@ import { routing } from './routing'
  */
 
 /** The share card, at exactly /og, and the files Next writes at an app's root. None of them has a language. */
-const kitFiles: readonly string[] = Object.freeze(['/og', '/robots.txt', '/sitemap.xml', '/manifest.webmanifest', '/favicon.ico'])
+const kitFiles: readonly string[] = Object.freeze(['/og', '/robots.txt', '/sitemap.xml', '/sitemap.css', '/manifest.webmanifest', '/favicon.ico'])
 
 const under = (pathname: string, folder: string) => pathname === folder || pathname.startsWith(`${folder}/`)
 

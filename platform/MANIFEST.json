@@ -1,9 +1,9 @@
 {
-  "version": "v0.3.5",
-  "commit": "318b84517de9b86cf17773bd436593f15f90f7a7",
+  "version": "v0.3.6",
+  "commit": "05f8ebed665cc7b5e33cb0e5adc7b72927135598",
   "files": {
     "platform/README.md": {
-      "sha256": "98eddc5a4f98981ecbf26e81d532073eb421f888499e8f82a64e09c01d5e2c68"
+      "sha256": "21d356bb3dfa49e0032ad66063e60bb4b7cdc4fc1867d6055402a7491260e67b"
     },
     "platform/admin/README.md": {
       "sha256": "2fe306934a65b202f439d66d490b5309c2fe5807f021a1ed665e47dac2d2cfc3"
@@ -321,7 +321,7 @@
       "sha256": "b8c2b525457738f8f17a0338562273a9f49acf6d41413cb59152471b3935afb3"
     },
     "platform/i18n/README.md": {
-      "sha256": "58855ff046dcfe4babf00cf90f3b5e64cc1d00a484e4c936877134d42a3d21ab"
+      "sha256": "c2454cac2c5f3a576612670585a38a5f962ee89578f8b53738c48ffb2dc7e78e"
     },
     "platform/i18n/admin-locale.ts": {
       "sha256": "7a6ce3e629e50d998c203a4c59e27d38ba2927e71c01e6f2a48957d6f218c5ff"
@@ -357,7 +357,7 @@
       "sha256": "6487af060b59fb4235ae7882b01373faac14a039b4c6ed27c7532667b670400b"
     },
     "platform/i18n/proxy.ts": {
-      "sha256": "0dd621916e053ba221cc8b869a2322e98b42a4cccc5677bb71c9dd88ec8bd97b"
+      "sha256": "ad600f4f0feee4fc38c8b2063aee3efeb63b29c6699f999179c545f011687c65"
     },
     "platform/i18n/request.ts": {
       "sha256": "862e4ea00e3b26bc17eea13844f5cc86177299a187abf34a70813193823b73e8"
@@ -405,13 +405,22 @@
       "sha256": "b40a49d5dee43713c5d550ec10a176a83a26e7293932ac36ab8f2a6fd1cc9781"
     },
     "platform/quality/lighthouse.mjs": {
-      "sha256": "c29b249027fdcff430f09681af096b0ce32546ed59a811320d66f398ed39fc54"
+      "sha256": "eb0add219867e4d5b54fdc2a6a91b123adb45b8bc9da6770764fb5932d28af2a"
     },
     "platform/quality/playwright.config.mjs": {
       "sha256": "cf7ff2b43d6245d71a2d3082ca63dd027db324aae5957b430303f97be6dac809"
     },
     "platform/quality/run.mjs": {
       "sha256": "3255a41d7f3608f8f6de81878a1f4c4360b989b11c90886fc4e3d3d1f71c6e4e"
+    },
+    "platform/sitemap/README.md": {
+      "sha256": "893e8d79884931edead6da6966abfd707da0288e15dccafe84df2f1562b70fa0"
+    },
+    "platform/sitemap/index.ts": {
+      "sha256": "147d7818b68d85897ec655e7ee41f7ea9a5af700e0488101a7168891ff4cff09"
+    },
+    "platform/sitemap/sitemap.css": {
+      "sha256": "84e924d3b0c55bcb3253b5bc021468bdd1177ecdb0af4f3d70f455c219d14b70"
     },
     "platform/styles/base.css": {
       "sha256": "7825d147754c6e0dcd267c04f1f2da2146a837506c5c55721cc164af1ed30a69"

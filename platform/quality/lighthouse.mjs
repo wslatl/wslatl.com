@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -58,6 +59,28 @@ export function lhciConfig(quality, preset, { ci = false } = {}) {
 }
 
 /**
+ * Where Lighthouse should find Chrome. CHROME_PATH as set wins. Otherwise
+ * Playwright's own Chromium, which the gate installs anyway, so a runner with
+ * no system Chrome (a self-hosted one) still has a browser for Lighthouse.
+ * Undefined leaves chrome-launcher to look for a system Chrome itself.
+ * @param {NodeRequire} require resolves from the app's folder
+ * @returns {string | undefined}
+ */
+function chromePath(require) {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH
+  for (const name of ['@playwright/test', 'playwright-core']) {
+    try {
+      const { chromium } = /** @type {{ chromium: { executablePath(): string } }} */ (require(name))
+      const path = chromium.executablePath()
+      if (path && existsSync(path)) return path
+    } catch {
+      // Not installed here, or its browser isn't: try the next.
+    }
+  }
+  return undefined
+}
+
+/**
  * Runs lhci's autorun with a config file, in the app's folder.
  * @param {object} config
  * @param {string} name used for the temporary file
@@ -74,7 +97,9 @@ async function autorun(config, name) {
     await writeFile(file, JSON.stringify(config, null, 2))
     return await new Promise((resolve, reject) => {
       // No shell: the arguments reach lhci exactly as they are here.
-      const child = spawn(process.execPath, [cli, 'autorun', `--config=${file}`], { stdio: 'inherit' })
+      const chrome = chromePath(require)
+      const env = chrome ? { ...process.env, CHROME_PATH: chrome } : process.env
+      const child = spawn(process.execPath, [cli, 'autorun', `--config=${file}`], { stdio: 'inherit', env })
       child.on('error', reject)
       child.on('close', (code) => resolve(code ?? 1))
     })

@@ -4,7 +4,7 @@ import { createElement, Fragment } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { generateMetadata } from '@/app/[locale]/brand/page'
-import sitemap from '@/app/sitemap'
+import sitemap from '@/lib/sitemap-entries'
 import { BrandHeader, BrandKit } from '@/components/brand/brand-kit'
 import {
   downloadsPath,

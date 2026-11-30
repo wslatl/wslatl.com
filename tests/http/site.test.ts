@@ -81,7 +81,7 @@ describe('the security headers', () => {
     const asset = /\/_next\/static\/[^"']+\.js/.exec(home)?.[0]
     expect(asset).toBeTruthy()
     const { cookie } = await signIn()
-    const kinds: [string, string, RequestInit, { admin?: boolean; page?: boolean }][] = [
+    const kinds: [string, string, RequestInit, { admin?: boolean; page?: boolean; sitemap?: boolean }][] = [
       ['the home page', '/', {}, {}],
       ['a page', '/pricing', {}, {}],
       ['a page in Spanish', '/es/pricing', {}, {}],
@@ -95,7 +95,7 @@ describe('the security headers', () => {
       ['a share card that does not exist', '/og?path=/nope', {}, {}],
       ['the company profile', '/company.json', {}, {}],
       ['robots.txt', '/robots.txt', {}, {}],
-      ['the sitemap', '/sitemap.xml', {}, {}],
+      ['the sitemap', '/sitemap.xml', {}, { sitemap: true }],
       // Not the redirects of moved pages and short links: Next sends those
       // without the headers of next.config.mjs. They have no content, the
       // page each leads to has every header, and SECURITY.md has the rest.

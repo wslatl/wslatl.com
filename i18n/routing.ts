@@ -25,10 +25,12 @@ export const rootFiles: readonly string[] = [
   '/icon-maskable-512.png',
   '/logo.png',
   '/og-image.png',
-  // Generated from app/: robots.ts, sitemap.ts, manifest.ts and the
-  // company.json route (the company profile for the billing panel).
+  // Generated from app/: robots.ts, the sitemap.xml and sitemap.css routes
+  // (the kit's styled sitemap), manifest.ts and the company.json route (the
+  // company profile for the billing panel).
   '/robots.txt',
   '/sitemap.xml',
+  '/sitemap.css',
   '/manifest.webmanifest',
   '/company.json',
   // The share card of every page, in every language, drawn by app/og/route.tsx
