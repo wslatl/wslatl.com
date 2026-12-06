@@ -134,6 +134,11 @@ describe('links', () => {
     expect(retired.filter((r) => !exists(r.destination)).map((r) => r.destination)).toEqual([])
   })
 
+  it('holds no more than 64 KB of any request body in memory', () => {
+    // Next's default is 10 MB, held before any route checks who sent it.
+    expect(nextConfig.experimental?.proxyClientMaxBodySize).toBe(64 * 1024)
+  })
+
   it('sends the /en prefix to the plain English URL', async () => {
     // English is served at /pricing, not /en/pricing (proxy.ts). Both would
     // otherwise be the same page at two addresses.

@@ -340,6 +340,14 @@ describe('methods', () => {
   })
 })
 
+describe('a large request body', () => {
+  it('is turned away, and the site keeps answering', async () => {
+    const body = JSON.stringify({ padding: 'x'.repeat(1024 * 1024) })
+    expect((await ask('/admin/api/logout', { method: 'POST', headers: sameSite(), body })).status).toBe(413)
+    expect((await ask('/')).status).toBe(200)
+  })
+})
+
 /** One sign-in attempt from a page on the site, with these headers on top. */
 const guess = (headers: Record<string, string>, password = 'a guess') =>
   ask('/admin/api/login', { method: 'POST', headers: { ...sameSite(), ...headers }, body: JSON.stringify({ password }) })
