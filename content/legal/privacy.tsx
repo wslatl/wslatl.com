@@ -258,7 +258,7 @@ export default function PrivacyContent() {
             password or payment card details, but anything you type into Ask Ava or a ticket can
             reach it, so please never type them there. When we need to confirm who owns an
             account, for example to recover it or lift a freeze, we use your email address, your
-            support code, two-step sign-in, or your payment details, never a text message. The{' '}
+            support code, two-factor sign-in, or your payment details, never a text message. The{' '}
             <Link href={siteConfig.paths.subprocessors}>Subprocessors</Link>{' '}
             page lists what the AI provider receives.
           </p>
