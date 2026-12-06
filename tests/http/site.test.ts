@@ -282,6 +282,18 @@ describe('redirects', () => {
     expect(redirects).toBeGreaterThan(10)
   })
 
+  it('never send an address with %25 or %2f in it back to itself, and still drop /en', async () => {
+    for (const path of ['/pricing%2f', '/admin%2f', '/%2561dmin', '/100%25', '/pricing%2Fx', '/es/100%25']) {
+      const response = await raw(site.base, 'GET', path)
+      expect(response.status, path).toBe(404)
+    }
+    for (const [path, target] of [['/en/pricing', '/pricing'], ['/en/pricing%2f', '/pricing%2f']] as const) {
+      const response = await raw(site.base, 'GET', path)
+      expect(response.status, path).toBe(308)
+      expect(response.headers.location, path).toBe(target)
+    }
+  })
+
   it('send a visitor who came over plain HTTP to the same address on HTTPS, whatever Host they name', async () => {
     for (const path of ['/', '/pricing?x=1', '/es/pricing', '/admin/login', '/admin/api/update', '/no-such-page']) {
       const response = await raw(site.base, 'GET', path, { 'cf-visitor': '{"scheme":"http"}', host: 'evil.example' })

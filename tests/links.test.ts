@@ -139,7 +139,12 @@ describe('links', () => {
     // otherwise be the same page at two addresses.
     const redirects = await nextConfig.redirects!()
     expect(redirects).toContainEqual({ source: '/en', destination: '/', permanent: true })
-    expect(redirects).toContainEqual({ source: '/en/:path*', destination: '/:path*', permanent: true })
+    expect(redirects).toContainEqual({
+      source: '/en/:path*',
+      missing: [{ type: 'header', key: 'x-next-intl-locale' }],
+      destination: '/:path*',
+      permanent: true,
+    })
   })
 
   it('redirects every short link, temporarily, to its https destination', async () => {
