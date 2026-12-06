@@ -90,9 +90,8 @@ export default function PrivacyContent() {
           <p>Here is why we ask for these details:</p>
           <ul>
             <li>
-              <strong>Phone number:</strong> to keep your account secure, and to check your
-              identity if your account is locked. We may send a code by text message to the number
-              on file to confirm it is you.
+              <strong>Phone number:</strong> a way to contact you about your account. We do not
+              send text messages to it, and we never use it to check who you are.
             </li>
             <li>
               <strong>Billing address and country:</strong> for billing and invoices, to prevent
@@ -185,10 +184,6 @@ export default function PrivacyContent() {
               If sales tax or VAT applies in your country, we may ask for the state and postal code we
               need to work out the tax. We never ask for your street or city for that.
             </li>
-            <li>
-              Without a phone number on file, text-message recovery is not available. Account
-              recovery then uses your email address, two-factor sign-in, and a support ticket.
-            </li>
           </ul>
         </LegalSubSection>
       </LegalSection>
@@ -239,7 +234,6 @@ export default function PrivacyContent() {
             <li>Address autocomplete and geocoding for address entry forms</li>
             <li>Status monitoring services (e.g., status.wslatl.com)</li>
             <li>An AI provider for our help chat and the support tools our staff use</li>
-            <li>Text message delivery for one-time identity verification codes</li>
           </ul>
           <p>
             We publish the individual providers, not just these categories. Each subprocessor is
@@ -263,10 +257,10 @@ export default function PrivacyContent() {
             reply it writes before it is sent. Our look-ups never send the AI provider your
             password or payment card details, but anything you type into Ask Ava or a ticket can
             reach it, so please never type them there. When we need to confirm who owns an
-            account, for example to recover it or lift a freeze, we can text a one-time code to
-            the phone number on your account through Telnyx. The{' '}
+            account, for example to recover it or lift a freeze, we use your email address, your
+            support code, two-step sign-in, or your payment details, never a text message. The{' '}
             <Link href={siteConfig.paths.subprocessors}>Subprocessors</Link>{' '}
-            page lists what each of them receives.
+            page lists what the AI provider receives.
           </p>
         </LegalSubSection>
 

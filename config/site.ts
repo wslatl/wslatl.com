@@ -66,7 +66,7 @@ export const siteConfig = {
      * actually takes effect.
      */
     effectiveDates: {
-      privacy:        '2026-10-19',
+      privacy:        '2026-12-06',
       terms:          '2026-11-02',
       acceptableUse:  '2026-09-19',
       abuse:          '2026-09-19',
@@ -74,7 +74,7 @@ export const siteConfig = {
       sla:            '2026-09-19',
       dmca:           '2026-09-19',
       accountCredit:  '2026-10-19',
-      subprocessors:  '2026-10-19',
+      subprocessors:  '2026-12-06',
       backups:        '2026-10-19',
     },
   },
