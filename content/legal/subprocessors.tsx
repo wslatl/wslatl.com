@@ -112,12 +112,6 @@ export default function SubprocessorsContent() {
                 <td>Your first name, your questions to Ask Ava and the account details it looks up for you; client records and ticket messages our staff work on with it (see Section 3.5)</td>
                 <td>See Section 3.5</td>
               </tr>
-              <tr>
-                <td className="font-medium text-foreground">Telnyx</td>
-                <td>Text messages with a one-time code that confirms who owns an account, for example during account recovery</td>
-                <td>The phone number on your account and the message text, which contains the code</td>
-                <td>United States</td>
-              </tr>
             </tbody>
           </table>
         </ScrollTable>

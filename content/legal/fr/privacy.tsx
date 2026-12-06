@@ -97,9 +97,9 @@ export default function PrivacyContent() {
           <p>Voici pourquoi nous demandons ces informations&nbsp;:</p>
           <ul>
             <li>
-              <strong>Le numéro de téléphone&nbsp;:</strong> pour sécuriser votre compte et pour
-              vérifier votre identité si votre compte est verrouillé. Nous pouvons envoyer un code
-              par SMS au numéro enregistré pour confirmer qu&rsquo;il s&rsquo;agit bien de vous.
+              <strong>Le numéro de téléphone&nbsp;:</strong> un moyen de vous joindre au sujet de votre
+              compte. Nous ne lui envoyons pas de SMS et ne l&rsquo;utilisons jamais pour vérifier
+              qui vous êtes.
             </li>
             <li>
               <strong>L&rsquo;adresse de facturation et le pays&nbsp;:</strong> pour la
@@ -198,11 +198,6 @@ export default function PrivacyContent() {
               vous demander l&rsquo;État et le code postal nécessaires pour calculer la taxe. Nous
               ne vous demandons jamais la rue ni la ville pour cela.
             </li>
-            <li>
-              Sans numéro de téléphone enregistré, la récupération par SMS n&rsquo;est pas
-              disponible. La récupération du compte passe alors par votre adresse e-mail, la
-              connexion à deux facteurs et un ticket de support.
-            </li>
           </ul>
         </LegalSubSection>
       </LegalSection>
@@ -254,7 +249,6 @@ export default function PrivacyContent() {
             <li>La saisie automatique d&rsquo;adresse et le géocodage pour les formulaires de saisie d&rsquo;adresse</li>
             <li>Les services de supervision d&rsquo;état (par exemple status.wslatl.com)</li>
             <li>Un fournisseur d&rsquo;IA pour notre chat d&rsquo;aide et les outils de support utilisés par notre équipe</li>
-            <li>L&rsquo;envoi de SMS pour les codes de vérification d&rsquo;identité à usage unique</li>
           </ul>
           <p>
             Nous publions les prestataires individuellement, et pas seulement ces catégories.
@@ -283,10 +277,10 @@ export default function PrivacyContent() {
             votre mot de passe ni les données de votre carte de paiement, mais tout ce que vous
             saisissez dans Ask Ava ou dans un ticket peut lui parvenir&nbsp;; ne les y saisissez
             donc jamais. Lorsque nous devons confirmer à qui appartient un compte, par
-            exemple pour le récupérer ou lever un blocage, nous pouvons envoyer par SMS, via
-            Telnyx, un code à usage unique au numéro de téléphone de votre compte. La page{' '}
+            exemple pour le récupérer ou lever un blocage, nous utilisons votre adresse e-mail, votre code de support, la connexion à deux facteurs
+            ou vos informations de paiement, jamais un SMS. La page{' '}
             <Link href={siteConfig.paths.subprocessors}>Sous-traitants</Link>{' '}
-            indique ce que chacun d&rsquo;eux reçoit.
+            indique ce que reçoit le fournisseur d&rsquo;IA.
           </p>
         </LegalSubSection>
 
