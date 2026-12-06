@@ -1,6 +1,6 @@
 {
-  "version": "v0.4.7",
-  "commit": "09b4fe29ac796f8335ec89a5ce3bfc8df019ff68",
+  "version": "v0.4.8",
+  "commit": "01a52d3d02ecc5b17f72edb2c5b4e3b928410bfd",
   "files": {
     "platform/README.md": {
       "sha256": "95c0d20a5e91a91c9646cb576139e58e8f6230be37fb9ab20aaa0d866ae12358"
@@ -885,7 +885,7 @@
       "sha256": "04b9201a4c7c6635b2ffda1933d3fc23512a531ce6c5a311a32edbfcb732f327"
     },
     "platform/quality/README.md": {
-      "sha256": "e913de6b9bbc2d8e87e5e6a4203cc631c0b1ea049fb18e5578b8eb566720e0b0"
+      "sha256": "8707e4b4c272348ad36c9f6ba03b66fbd5878f9092b5ad77fb0125e487992108"
     },
     "platform/quality/bundle.mjs": {
       "sha256": "5e398b9b8dffd2e452668d7389be63d9a703543fe598846249c45c7efce940bb"
@@ -897,13 +897,13 @@
       "sha256": "86f714298534f86c63ef675983963405c8775e971cecb449c44a3d3f704af6a3"
     },
     "platform/quality/csp.mjs": {
-      "sha256": "3463893e7a01af6b2cb3f77b4b6ffb3170e6ba9261c88beecb9020da00896feb"
+      "sha256": "8fd59e806ee34fe776864a1224721562f74662231c3bfd6bf14187030e7ba38e"
     },
     "platform/quality/lighthouse.mjs": {
       "sha256": "176fac793e04c97746d1fd607beb5a87474c21e786ef08dd475c91f02aa1a573"
     },
     "platform/quality/plain-http.mjs": {
-      "sha256": "b658b5d17650dc6a6bdc8742dc487a1a999f645772dc4ecfa6f9b2a8315c9552"
+      "sha256": "722c2e3d9fb6d0ff93bd62dd8ab55591b06389f8da4aee9d4659d3117fa3e2ad"
     },
     "platform/quality/playwright.config.mjs": {
       "sha256": "cf7ff2b43d6245d71a2d3082ca63dd027db324aae5957b430303f97be6dac809"
@@ -972,13 +972,13 @@
       "sha256": "a24503c5cf97736bc01739d76dae1936eb5d5d62a36221ddc14089432427f2b1"
     },
     "platform/tools/manifest.mjs": {
-      "sha256": "be017a910fa56659cb7a43696f002154258ade57bc8f9ff2decf9000e31937cc"
+      "sha256": "74bd5d8f71aaf1762bfefaffe02700bc979fc2c5cdfa1b0e62ab57d3e33c4902"
     },
     "platform/tools/share-cards.mjs": {
       "sha256": "96242e922e3b2666c93ab61efcebae722dd9994b6f9c53c08211dae2a5bc6e8d"
     },
     "platform/tools/sync.mjs": {
-      "sha256": "ce213162f878f2d14e6808e6e7511f7e3efc1eabd2ff29e9bf1df0871c2db0b8"
+      "sha256": "ee5f7e9e9de3e73bb025a432b232f7a2f63ca61d93cc49ac087c0ddf3028dc07"
     },
     "platform/tools/versions.mjs": {
       "sha256": "4f2c95e4575545dae370b7720ea4388683c36e3a95959014533e19b8d346d4f2"
@@ -987,7 +987,7 @@
       "sha256": "06e0473bd792343dfdde069e295e86ada5d0036eac31ab5c4f5fae659995dea7"
     },
     "scripts/serve.mjs": {
-      "sha256": "22dd6fb41679965aeef2bef8f43ca696d6650ca4a1bac2f6f8f32beabc447680"
+      "sha256": "2117d15ef61d2e4f0b92aa1632daea2407490cdca99847fffd610126344d8aaa"
     },
     "scripts/updater/build-workers.mjs": {
       "sha256": "984f267532267d22978c5c82cec2d1b29db13ddec74898d4efae6928062749c8"
@@ -1002,19 +1002,19 @@
       "sha256": "302d13a5bcf6095caa917dce39145abf3b37e97765dc4c234b96e9badc36c082"
     },
     "scripts/updater/env.mjs": {
-      "sha256": "44ea80da5722039224e37396cfbe4b76dfde5839358795628a59df88fcf0acbd"
+      "sha256": "3409f8aa2f1cb28d5aca4281bfea95c91cf2a0da34658345c9cb271341158bf4"
     },
     "scripts/updater/github.mjs": {
-      "sha256": "92e47904f1d6e96363ef01b6782f7499efc188c1a1a5175bd418c5de83b2dec0"
+      "sha256": "ac93f4fdc551762f4aa6f7c25f21e36c231dadbd535afa889dc313b09e916e4c"
     },
     "scripts/updater/lib.mjs": {
-      "sha256": "893b66604566b1113a3b43bfedc94c5b80f94569d0459674616f5b0bc502fe0f"
+      "sha256": "bb74c37d319b211d45de27a2d623f53e06f03351f492c429d3f406cd6d747fec"
     },
     "scripts/updater/live.mjs": {
       "sha256": "1905df4ee2ac356baa231fea8faca26913d04d031203e1e64bdf3ed964c8bd02"
     },
     "scripts/updater/process.mjs": {
-      "sha256": "df1d9d1e1f4a165d1f0046a8a94bf53ea578e93c5f06e424c7f461a1e87bd8d7"
+      "sha256": "27a3c1f19cb0f3cfd734670710a24df95d72f70ae7723e91bd6008bd3a349d12"
     },
     "scripts/updater/processes.mjs": {
       "sha256": "08369de04f89798061f1192a0916e5d20e26788c46c848ef34e126313400d152"

@@ -141,12 +141,12 @@ The `@lhci/cli` install brings `chrome-launcher@0.13`, which depends on `rimraf@
 
 ## Browsers over plain HTTP
 
-Playwright's WebKit upgrades `http://localhost` requests to `https` when the page's Content-Security-Policy has `upgrade-insecure-requests`, so the browser check fails for any app served over plain HTTP in CI. The browser job may therefore build the app without that directive. Two variables, both exact, switch it off:
+Playwright's WebKit upgrades `http://localhost` requests to `https` when the page's Content-Security-Policy has `upgrade-insecure-requests`, so the browser check fails for any app served over plain HTTP in CI. The browser job may therefore build the app without that directive. Three variables, all exact, switch it off:
 
-- `CI=true` (GitHub Actions sets it)
+- `GITHUB_ACTIONS=true` and `CI=true` (GitHub Actions sets both)
 - `QUALITY_PLAIN_HTTP=1`
 
-Nothing else counts: `QUALITY_PLAIN_HTTP` set to `0` or `true`, or without `CI=true`, leaves the directive in. Set `QUALITY_PLAIN_HTTP` only on the job that builds and serves the app for the browser check, never on a release or deploy job. An app does not read the variables; it passes its policy through the kit's helper where it builds the header:
+Nothing else counts: `QUALITY_PLAIN_HTTP` set to `0` or `true`, or without both `GITHUB_ACTIONS=true` and `CI=true`, leaves the directive in. Set `QUALITY_PLAIN_HTTP` only on the job that builds and serves the app for the browser check, never on a release or deploy job. An app does not read the variables; it passes its policy through the kit's helper where it builds the header:
 
 ```js
 import { withoutUpgrade } from './platform/quality/plain-http.mjs'

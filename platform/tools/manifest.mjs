@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { lstat, readFile } from 'node:fs/promises'
+import { isAbsolute, join, relative } from 'node:path'
 
 /** Written by the sync, never shipped by the kit itself. Paths are relative to the app. */
 export const MANIFEST = 'platform/MANIFEST.json'
@@ -34,6 +34,21 @@ export function destinationFor(kitPath) {
     return destination === MANIFEST || destination === VERSION_FILE ? null : destination
   }
   return null
+}
+
+/**
+ * True for a path the sync could have put a kit file at: inside one of the
+ * placements, made only of plain names (no empty, . or .. segment, no
+ * backslash, colon or NUL), and so never outside the app. A manifest is the
+ * app's own file, and the sync deletes what it lists, so nothing else in it
+ * is taken.
+ * @param {string} path relative to the app, with forward slashes
+ * @returns {boolean}
+ */
+export function isKitDestination(path) {
+  if (path === MANIFEST || path === VERSION_FILE) return false
+  if (path.split('/').some((segment) => segment === '' || segment === '.' || segment === '..' || /[\\:\0]/.test(segment))) return false
+  return placements.some(({ to }) => (to.endsWith('/') ? path.startsWith(to) && path.length > to.length : path === to))
 }
 
 /**
@@ -93,6 +108,10 @@ export async function readManifest(appRoot) {
   /** @type {Record<string, string>} */
   const files = {}
   for (const [path, entry] of Object.entries(manifest?.files ?? {})) {
+    const inside = relative(appRoot, onDisk(appRoot, path))
+    if (!isKitDestination(path) || inside.startsWith('..') || isAbsolute(inside)) {
+      throw new Error(`${MANIFEST} lists ${JSON.stringify(path.slice(0, 200))}, which is not a place the kit puts its files, so nothing was changed. Restore ${MANIFEST} from git.`)
+    }
     const hash = typeof entry === 'string' ? entry : entry?.sha256
     if (typeof hash !== 'string') throw new Error(`${MANIFEST} has no hash for ${path}. Sync the kit again to write a new one.`)
     files[path] = hash
@@ -134,6 +153,29 @@ export async function readIfPresent(path) {
     if (code === 'ENOENT' || code === 'ENOTDIR') return null
     throw error
   }
+}
+
+/**
+ * The first part of an app path, from the app's folder down, that is a
+ * link (a Windows junction counts), or null when none is. A part not there
+ * yet is no link. A link would carry a write or a delete outside the app.
+ * @param {string} appRoot
+ * @param {string} path
+ * @returns {Promise<string | null>}
+ */
+export async function linkIn(appRoot, path) {
+  let at = appRoot
+  for (const segment of path.split('/')) {
+    at = join(at, segment)
+    try {
+      if ((await lstat(at)).isSymbolicLink()) return at
+    } catch (error) {
+      const code = /** @type {NodeJS.ErrnoException} */ (error).code
+      if (code === 'ENOENT' || code === 'ENOTDIR') return null
+      throw error
+    }
+  }
+  return null
 }
 
 /**

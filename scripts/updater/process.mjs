@@ -237,7 +237,7 @@ export function run(command, args, { cwd, env, shell = false, onLine, onSpawn, t
 }
 
 /**
- * A port nothing listens on, on every interface, as a trial server will listen.
+ * A port nothing listens on, on any interface, so free on 127.0.0.1, where a trial server listens, too.
  * @returns {Promise<number>}
  */
 export function freePort() {
