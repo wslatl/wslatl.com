@@ -17,7 +17,7 @@
 /**
  * The lowest version a package.json range allows, or null when it names
  * none (a git address, a tag such as "latest"). Handles plain ranges
- * ("^16.4.6", "~5.1.0", ">=22", "16.4.6") and npm aliases
+ * ("^16.5.0", "~5.1.0", ">=22", "16.5.0") and npm aliases
  * ("npm:@typescript/typescript6@^6.0.2").
  * @param {string} range
  * @returns {Version | null}
