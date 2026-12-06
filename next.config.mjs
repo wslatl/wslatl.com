@@ -140,7 +140,15 @@ const nextConfig = {
       // English is served at the plain paths (proxy.ts rewrites them),
       // so /en/... would be a second address for the same page.
       { source: '/en', destination: '/', permanent: true },
-      { source: '/en/:path*', destination: '/:path*', permanent: true },
+      // Not after the proxy has handed an address on under /en (it sets this
+      // header): an address with %25 or %2f in it would come back here and
+      // be sent to itself, round and round, instead of to the 404 page.
+      {
+        source: '/en/:path*',
+        missing: [{ type: 'header', key: 'x-next-intl-locale' }],
+        destination: '/:path*',
+        permanent: true,
+      },
       // Short links: /billing, /discord, and the rest. Every page links to
       // these paths instead of the panel or profile itself, so a destination
       // changes in config/links.json alone. Temporary on purpose: browsers
