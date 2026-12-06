@@ -114,12 +114,6 @@ export default function SubprocessorsContent() {
                 <td>Ihr Vorname, Ihre Fragen an Ask Ava und die Kontodaten, die der Chat für Sie nachschlägt; Kundendatensätze und Ticketnachrichten, die unsere Mitarbeiter damit bearbeiten (siehe Abschnitt 3.5)</td>
                 <td>Siehe Abschnitt 3.5</td>
               </tr>
-              <tr>
-                <td className="font-medium text-foreground">Telnyx</td>
-                <td>SMS mit einem Einmalcode, der bestätigt, wem ein Konto gehört, etwa bei der Kontowiederherstellung</td>
-                <td>Die Telefonnummer in Ihrem Konto und der Nachrichtentext, der den Code enthält</td>
-                <td>Vereinigte Staaten</td>
-              </tr>
             </tbody>
           </table>
         </ScrollTable>

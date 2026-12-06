@@ -97,9 +97,8 @@ export default function PrivacyContent() {
           <p>Darum fragen wir nach diesen Angaben:</p>
           <ul>
             <li>
-              <strong>Telefonnummer:</strong> zur Sicherheit Ihres Kontos und um Ihre Identität zu
-              prüfen, wenn Ihr Konto gesperrt ist. Wir können dazu einen Code per SMS an die
-              hinterlegte Nummer senden, um zu bestätigen, dass Sie es sind.
+              <strong>Telefonnummer:</strong> eine Möglichkeit, Sie zu Ihrem Konto zu kontaktieren. Wir
+              senden keine SMS an diese Nummer und nutzen sie nie, um Ihre Identität zu prüfen.
             </li>
             <li>
               <strong>Rechnungsadresse und Land:</strong> für die Abrechnung und die Rechnungen,
@@ -196,11 +195,6 @@ export default function PrivacyContent() {
               können wir nach dem Bundesstaat und der Postleitzahl fragen, die wir zur Berechnung
               der Steuer brauchen. Nach Straße und Ort fragen wir dafür nie.
             </li>
-            <li>
-              Ohne hinterlegte Telefonnummer ist eine Wiederherstellung per SMS nicht möglich. Die
-              Kontowiederherstellung läuft dann über Ihre E-Mail-Adresse, die Zwei-Faktor-Anmeldung
-              und ein Supportticket.
-            </li>
           </ul>
         </LegalSubSection>
       </LegalSection>
@@ -252,7 +246,6 @@ export default function PrivacyContent() {
             <li>Adressvervollständigung und Geocoding für Formulare zur Adresseingabe</li>
             <li>Dienste zur Statusüberwachung (z.&nbsp;B. status.wslatl.com)</li>
             <li>Ein KI-Anbieter für unseren Hilfe-Chat und die Support-Werkzeuge unserer Mitarbeiter</li>
-            <li>SMS-Zustellung für Einmalcodes zur Identitätsprüfung</li>
           </ul>
           <p>
             Wir veröffentlichen die einzelnen Anbieter, nicht nur diese Kategorien. Jeder
@@ -281,10 +274,10 @@ export default function PrivacyContent() {
             oder Ihre Zahlungskartendaten, aber alles, was Sie in Ask Ava oder in ein Ticket
             eingeben, kann ihn erreichen; bitte geben Sie diese Daten dort daher nie ein. Wenn
             wir bestätigen müssen, wem ein Konto gehört, etwa um es wiederherzustellen
-            oder eine Sperre aufzuheben, können wir über Telnyx einen Einmalcode per SMS an die
-            Telefonnummer in Ihrem Konto senden. Auf der Seite{' '}
+            oder eine Sperre aufzuheben, nutzen wir Ihre E-Mail-Adresse, Ihren Supportcode, die
+            Zwei-Faktor-Anmeldung oder Ihre Zahlungsdaten, nie eine SMS. Auf der Seite{' '}
             <Link href={siteConfig.paths.subprocessors}>Unterauftragsverarbeiter</Link>{' '}
-            steht, was jeder dieser Anbieter erhält.
+            steht, was der KI-Anbieter erhält.
           </p>
         </LegalSubSection>
 

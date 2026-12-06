@@ -112,12 +112,6 @@ export default function SubprocessorsContent() {
                 <td>O seu primeiro nome, as suas perguntas ao Ask Ava e os dados da sua conta que ele consulta para você; registros de clientes e mensagens de tickets com que a nossa equipe trabalha (veja a Seção 3.5)</td>
                 <td>Veja a Seção 3.5</td>
               </tr>
-              <tr>
-                <td className="font-medium text-foreground">Telnyx</td>
-                <td>Mensagens de texto com um código de uso único que confirma quem é o titular de uma conta, por exemplo na recuperação da conta</td>
-                <td>O número de telefone da sua conta e o texto da mensagem, que contém o código</td>
-                <td>Estados Unidos</td>
-              </tr>
             </tbody>
           </table>
         </ScrollTable>

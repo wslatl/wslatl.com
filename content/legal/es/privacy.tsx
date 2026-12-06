@@ -92,9 +92,8 @@ export default function PrivacyContent() {
           <p>Te explicamos por qué pedimos estos datos:</p>
           <ul>
             <li>
-              <strong>Número de teléfono:</strong> para mantener segura tu cuenta y para comprobar
-              tu identidad si tu cuenta está bloqueada. Podemos enviar un código por mensaje de
-              texto al número que consta en la cuenta para confirmar que eres tú.
+              <strong>Número de teléfono:</strong> una forma de contactarte sobre tu cuenta. No enviamos
+              mensajes de texto a ese número y nunca lo usamos para comprobar quién eres.
             </li>
             <li>
               <strong>Dirección de facturación y país:</strong> para la facturación y las
@@ -189,11 +188,6 @@ export default function PrivacyContent() {
               el estado y el código postal que necesitamos para calcular el impuesto. Nunca te
               pedimos la calle ni la ciudad para eso.
             </li>
-            <li>
-              Sin un número de teléfono en la cuenta, no es posible recuperarla por mensaje de
-              texto. En ese caso, la cuenta se recupera con tu dirección de correo electrónico, el
-              inicio de sesión en dos pasos y un ticket de soporte.
-            </li>
           </ul>
         </LegalSubSection>
       </LegalSection>
@@ -245,7 +239,6 @@ export default function PrivacyContent() {
             <li>Autocompletado de direcciones y geocodificación para los formularios de introducción de direcciones</li>
             <li>Servicios de monitorización del estado (por ejemplo, status.wslatl.com)</li>
             <li>Un proveedor de IA para nuestro chat de ayuda y las herramientas de soporte que usa nuestro personal</li>
-            <li>Envío de mensajes de texto con códigos de verificación de identidad de un solo uso</li>
           </ul>
           <p>
             Publicamos los proveedores concretos, no solo estas categorías. Cada subencargado está
@@ -272,10 +265,10 @@ export default function PrivacyContent() {
             tarjeta de pago, pero todo lo que escribas en Ask Ava o en un ticket puede llegarle,
             así que nunca los escribas ahí. Cuando necesitamos confirmar
             quién es el titular de una cuenta, por ejemplo para recuperarla o levantar un
-            bloqueo, podemos enviar a través de Telnyx un código de un solo uso por mensaje de
-            texto al número de teléfono de tu cuenta. La página de{' '}
+            bloqueo, usamos tu dirección de correo electrónico, tu código de soporte, el inicio de sesión en dos
+            pasos o tus datos de pago, nunca un mensaje de texto. La página de{' '}
             <Link href={siteConfig.paths.subprocessors}>Subencargados</Link>{' '}
-            indica lo que recibe cada uno de ellos.
+            indica lo que recibe el proveedor de IA.
           </p>
         </LegalSubSection>
 
