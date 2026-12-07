@@ -25,7 +25,7 @@ export function upgradeProblem(policy) {
  */
 export async function runCspCheck(appRoot = process.cwd(), env = process.env) {
   if (plainHttp(env)) {
-    throw new Error('The csp check does not run with CI=true and QUALITY_PLAIN_HTTP=1: that build leaves the directive out on purpose. Run it in the release or security job, which must not set QUALITY_PLAIN_HTTP.')
+    throw new Error('The csp check does not run in GitHub Actions with QUALITY_PLAIN_HTTP=1: that build leaves the directive out on purpose. Run it in the release or security job, which must not set QUALITY_PLAIN_HTTP.')
   }
   const { base, pages } = await loadQuality(appRoot)
   /** @type {string[]} */

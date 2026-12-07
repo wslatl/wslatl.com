@@ -139,15 +139,20 @@ function npm(args, options) {
 const updateNpm = (args, options) =>
   npm(args, { ...options, timeoutMs: stepLimitSet.ms, timeoutHint: 'Raise UPDATE_STEP_MINUTES in .env, restart the server, and install again.' })
 
-// Started exactly like the live server: no -H. Bound to 127.0.0.1, Next
-// takes the proxy's rewrite for one to another host and answers / with a
-// redirect to itself, which failed every trial start.
+// The live server gets no -H and listens on every interface, as the hosting
+// expects. A trial (local) listens on this machine alone, on 127.0.0.1.
+// Given -H 127.0.0.1, Next builds its own address on 127.0.0.1 while the
+// proxy's rewrites name localhost (Next writes every loopback address that
+// way), takes each rewrite for one to another host, and answers / with a
+// redirect, which failed every trial start. So a trial gets -H localhost,
+// which Node resolves to 127.0.0.1 first with --dns-result-order=ipv4first.
 /**
  * @param {string} dir
- * @param {{ port: number, env: Env, onLine?: (line: string) => void }} options
+ * @param {{ port: number, env: Env, onLine?: (line: string) => void, local?: boolean }} options
  */
-function startNext(dir, { port: listen, env, onLine }) {
-  const args = [join(dir, 'node_modules', 'next', 'dist', 'bin', 'next'), 'start', '-p', String(listen)]
+function startNext(dir, { port: listen, env, onLine, local = false }) {
+  const next = join(dir, 'node_modules', 'next', 'dist', 'bin', 'next')
+  const args = local ? ['--dns-result-order=ipv4first', next, 'start', '-p', String(listen), '-H', 'localhost'] : [next, 'start', '-p', String(listen)]
   const child = track(spawn(process.execPath, args, { cwd: dir, env: /** @type {NodeJS.ProcessEnv} */ (env), stdio: ['ignore', onLine ? 'pipe' : 'inherit', onLine ? 'pipe' : 'inherit'] }))
   eachLine(child.stdout, onLine)
   eachLine(child.stderr, onLine)
@@ -244,8 +249,11 @@ const updatesOn = updatesOff === null
 // against GitHub's own record of the commit (scripts/updater/github.mjs).
 const releases = gitHub({ token, repo, api })
 
-// The panel's variables win over .env here too, as they do in Next.
-const serverEnv = { ...dotenv, ...process.env, ...(updatesOn && { UPDATER_DIR: paths.dir }) }
+// The panel's variables win over .env here too, as they do in Next. The
+// updater's folder is given with updates off as well: the admin keeps its
+// sign-outs there across restarts, and refuses updates itself while the
+// GitHub settings are off.
+const serverEnv = { ...dotenv, ...process.env, UPDATER_DIR: paths.dir }
 /** What a trial, a process beside the website and the database step run with: all the website gets but the token and the updater's folder. */
 const besideEnv = withoutSecrets(serverEnv, supervisorOnly)
 /** @param {Readonly<UpdaterSettings>} settings */
@@ -371,7 +379,10 @@ async function crashLoop(folder, restartForNow) {
  * answers: the website first, then each process beside it in turn. Each is
  * stopped again before the next. A trial runs with updater.trialEnv over
  * the live settings and PLATFORM_TRIAL=1, so it can leave out migrations,
- * schedulers and alerts, and with neither the token nor the updater's folder.
+ * schedulers and alerts, and never with the token. The website's trial
+ * listens on 127.0.0.1 alone and gets the updater's folder, so it knows
+ * every sign-out (its admin is on, with the live password): a cookie a
+ * sign-out ended opens neither the site nor its trial.
  * @param {string} folder
  * @param {(line: string) => void} onLine
  */
@@ -380,7 +391,7 @@ async function trial(folder, onLine) {
   const env = trialEnvOf(settings)
   const listen = await freePort()
   onLine(`Trial start on port ${listen}`)
-  const child = startNext(folder, { port: listen, env, onLine })
+  const child = startNext(folder, { port: listen, env: { ...env, UPDATER_DIR: paths.dir }, onLine, local: true })
   let failed = false
   child.once('error', (error) => {
     failed = true

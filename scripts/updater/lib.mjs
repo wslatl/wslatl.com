@@ -570,7 +570,8 @@ async function pruneBackups(folder, print) {
 /**
  * One update, start to finish. Every outside effect comes in `deps`:
  *   latest()                      GitHub's latest release, or null when none
- *   resolve(tag)                  the commit the tag points at, now
+ *   resolve(tag)                  the commit the tag points at, now; throws
+ *                                 unless it is on the default branch
  *   download(sha, dest)           that commit's files into dest, each one
  *                                 checked against GitHub's record of it
  *   settings(dir)                 the updater settings in dest's platform.config.mjs

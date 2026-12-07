@@ -197,6 +197,10 @@ export function gitHub({ token, repo, api, maxDownloadBytes = tarLimits.download
    * <tag>, one called tags/v1.1.0 for tags/<tag>. The full ref also gives
    * the commit of an annotated tag, which GitHub answers tags/<tag> for
    * with 422, as it answers a tag that is not there.
+   *
+   * Only a commit already on the repository's default branch is given back:
+   * a tag can sit on a commit that never went through review there. When
+   * that cannot be checked, the release is refused too.
    * @param {string} tag
    */
   async function resolve(tag) {
@@ -206,7 +210,41 @@ export function gitHub({ token, repo, api, maxDownloadBytes = tarLimits.download
       const missing = response.status === 404 || response.status === 422
       throw new Error(missing ? `GitHub could not find the commit of ${tag} (${response.status}).` : problem(response.status))
     }
-    return String((await response.json()).sha ?? '')
+    const sha = String((await response.json()).sha ?? '')
+    // runUpdate refuses anything that is not a commit.
+    if (!/^[0-9a-f]{40}$/.test(sha)) return sha
+    await onDefaultBranch(tag, sha)
+    return sha
+  }
+
+  /**
+   * Throws unless sha is the default branch's commit or one before it:
+   * GitHub's compare of <default branch>...<sha> says "identical" or
+   * "behind". Any other answer, or none, refuses the release.
+   * @param {string} tag
+   * @param {string} sha
+   */
+  async function onDefaultBranch(tag, sha) {
+    /** @param {string} path */
+    const ask = async (path) => {
+      try {
+        const answer = await get(path)
+        if (!answer.ok) {
+          await answer.body?.cancel()
+          throw new Error(`GitHub answered ${answer.status}`)
+        }
+        return await answer.json()
+      } catch (error) {
+        const why = error instanceof Error ? error.message : String(error)
+        throw new Error(`Could not check that the commit of ${tag} is on the main branch (${plain(why, 100)}), so it wasn't installed.`, { cause: error })
+      }
+    }
+    const branch = (await ask(''))?.default_branch
+    if (typeof branch !== 'string' || !branch) throw new Error(`Could not check that the commit of ${tag} is on the main branch (GitHub named no default branch), so it wasn't installed.`)
+    const compared = await ask(`/compare/${encodeURIComponent(branch).replaceAll('%2F', '/')}...${sha}`)
+    if (compared?.status !== 'behind' && compared?.status !== 'identical') {
+      throw new Error(`The commit of ${tag} isn't on the ${plain(branch, 100)} branch, so it wasn't installed.`)
+    }
   }
 
   /**

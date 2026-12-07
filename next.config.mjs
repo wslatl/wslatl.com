@@ -74,6 +74,11 @@ const nextConfig = {
     // made are read from the build as before; tests/http checks that made-up
     // addresses write nothing and are kept nowhere.
     isrFlushToDisk: false,
+    // Next holds the body of every request the proxy sees in memory, 10 MB by
+    // default, before any route checks who sent it. The admin takes 4 KB at
+    // most and nothing else here takes a body, so 64 KB is plenty; past it
+    // Next keeps only the first 64 KB and the route turns that away.
+    proxyClientMaxBodySize: 64 * 1024,
   },
   async headers() {
     return [

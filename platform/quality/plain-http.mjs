@@ -4,12 +4,13 @@
 // no other build can (csp.mjs fails the release check if one does).
 
 /**
- * True only in GitHub Actions (CI is exactly "true") with the browser job's
- * QUALITY_PLAIN_HTTP exactly "1". Apps call withoutUpgrade and never read
- * the variables themselves.
+ * True only in GitHub Actions (GITHUB_ACTIONS and CI both exactly "true")
+ * with the browser job's QUALITY_PLAIN_HTTP exactly "1". CI alone is too
+ * common a setting: a server's panel or a build could have it. Apps call
+ * withoutUpgrade and never read the variables themselves.
  * @param {Record<string, string | undefined>} [env]
  */
-export const plainHttp = (env = process.env) => env.CI === 'true' && env.QUALITY_PLAIN_HTTP === '1'
+export const plainHttp = (env = process.env) => env.GITHUB_ACTIONS === 'true' && env.CI === 'true' && env.QUALITY_PLAIN_HTTP === '1'
 
 /** The directive's name, whatever its case. @param {string} directive */
 export const isUpgrade = (directive) => directive.trim().split(/\s+/)[0]?.toLowerCase() === 'upgrade-insecure-requests'

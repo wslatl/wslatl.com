@@ -7,6 +7,7 @@ import { checkApp } from './check.mjs'
 import {
   contentHash,
   destinationFor,
+  linkIn,
   MANIFEST,
   manifestJson,
   onDisk,
@@ -40,6 +41,17 @@ export function readKitVersion(kitRoot, version) {
     commit = text(['rev-parse', '--verify', '--quiet', `refs/tags/${version}^{commit}`]).trim()
   } catch {
     throw new Error(`The kit at ${kitRoot} has no tag ${version}. Run "git fetch --tags" there, or check the version.`)
+  }
+  // A tag can sit on a commit that was never merged: only one main holds is synced.
+  try {
+    text(['fetch', '--quiet', 'origin', 'main'])
+  } catch {
+    throw new Error(`Could not fetch main from the kit's origin at ${kitRoot}, so ${version} cannot be checked to be on main. Nothing was synced.`)
+  }
+  try {
+    text(['merge-base', '--is-ancestor', commit, 'refs/remotes/origin/main'])
+  } catch {
+    throw new Error(`The commit of ${version} is not on main, so an app would sync code that was never merged. Nothing was synced.`)
   }
   /** @type {Map<string, Buffer>} */
   const files = new Map()
@@ -80,6 +92,11 @@ export async function placeKit({ appRoot, version, commit, files, force = false 
   }
   const previous = await readManifest(appRoot)
   const previousFiles = previous?.files ?? {}
+  const removed = Object.keys(previousFiles).filter((path) => !files.has(path))
+  for (const path of [...files.keys(), ...removed, VERSION_FILE, MANIFEST]) {
+    const link = await linkIn(appRoot, path)
+    if (link) throw new Error(`${link} is a link, so the sync could write or delete outside the app through it. Nothing was synced. Put a real folder or file there, then sync again.`)
+  }
 
   /** @type {string[]} */
   const edited = []
@@ -111,7 +128,6 @@ export async function placeKit({ appRoot, version, commit, files, force = false 
     hashes[path] = contentHash(bytes)
   }
 
-  const removed = Object.keys(previousFiles).filter((path) => !files.has(path))
   for (const path of removed) await rm(onDisk(appRoot, path), { force: true })
   await pruneEmptyFolders(appRoot, removed)
 
