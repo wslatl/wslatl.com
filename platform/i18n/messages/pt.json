@@ -195,6 +195,10 @@
           "label": "Limpeza",
           "detail": "Testes, configurações e pacotes de desenvolvimento removidos"
         },
+        "audit": {
+          "label": "Verificação de segurança",
+          "detail": "npm audit: nenhum alerta alto ou crítico"
+        },
         "migrate": {
           "label": "Banco de dados",
           "detail": "Primeiro um backup, depois as mudanças no banco de dados"

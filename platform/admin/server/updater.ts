@@ -21,7 +21,7 @@ import { say, type Said } from './text'
  */
 
 /** In order. 'migrate' is only reported by an app with updater.migrate in platform.config.mjs. */
-export const stepIds = ['download', 'install', 'build', 'prune', 'migrate', 'check', 'switch'] as const
+export const stepIds = ['download', 'install', 'build', 'prune', 'audit', 'migrate', 'check', 'switch'] as const
 export type StepId = (typeof stepIds)[number]
 export type StepState = 'pending' | 'running' | 'done' | 'failed' | 'skipped'
 export type ReleaseBuild = { tag: string; sha: string; name: string; publishedAt: string }

@@ -6,12 +6,13 @@
 // only one tagged vMAJOR.MINOR.PATCH), checks every file of it against
 // GitHub's own record of the commit (scripts/updater/github.mjs), installs
 // and builds it in a folder of its own, deletes from it what production
-// never uses, changes the database if the release asks for that (backup
-// first), starts it once on a spare local port to be sure it answers, and
-// only then restarts the site on it. A failure at any step leaves the site
-// as it was, and a new release that stops three times within ten minutes of
-// its switch is replaced by the one before. The steps and the folders are in
-// scripts/updater/lib.mjs.
+// never uses, checks that every package it needs is in that folder and that
+// npm audit finds nothing high or critical in it, changes the database if
+// the release asks for that (backup first), starts it once on a spare local
+// port to be sure it answers, and only then restarts the site on it. A
+// failure at any step leaves the site as it was, and a new release that
+// stops three times within ten minutes of its switch is replaced by the one
+// before. The steps and the folders are in scripts/updater/lib.mjs.
 //
 // What an app asks for beyond that is in its platform.config.mjs, under
 // `updater` (scripts/updater/config.mjs): steps after npm ci, packages whose

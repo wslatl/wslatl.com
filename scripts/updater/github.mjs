@@ -219,12 +219,20 @@ export function gitHub({ token, repo, api, maxDownloadBytes = tarLimits.download
 
   /**
    * Throws unless sha is the default branch's commit or one before it:
-   * GitHub's compare of <default branch>...<sha> says "identical" or
-   * "behind". Any other answer, or none, refuses the release.
+   * GitHub's compare of <branch head>...<sha> says "identical" or "behind".
+   * The head is read first as refs/heads/<branch>, and compared by its
+   * commit: a short branch name in a compare could be taken for a tag of the
+   * same name. A tag named like the branch refuses the release outright.
+   * Any other answer, or none, refuses the release.
    * @param {string} tag
    * @param {string} sha
    */
   async function onDefaultBranch(tag, sha) {
+    /** @param {unknown} error */
+    const couldNot = (error) => {
+      const why = error instanceof Error ? error.message : String(error)
+      return new Error(`Could not check that the commit of ${tag} is on the main branch (${plain(why, 100)}), so it wasn't installed.`, { cause: error })
+    }
     /** @param {string} path */
     const ask = async (path) => {
       try {
@@ -235,13 +243,27 @@ export function gitHub({ token, repo, api, maxDownloadBytes = tarLimits.download
         }
         return await answer.json()
       } catch (error) {
-        const why = error instanceof Error ? error.message : String(error)
-        throw new Error(`Could not check that the commit of ${tag} is on the main branch (${plain(why, 100)}), so it wasn't installed.`, { cause: error })
+        throw couldNot(error)
       }
     }
     const branch = (await ask(''))?.default_branch
-    if (typeof branch !== 'string' || !branch) throw new Error(`Could not check that the commit of ${tag} is on the main branch (GitHub named no default branch), so it wasn't installed.`)
-    const compared = await ask(`/compare/${encodeURIComponent(branch).replaceAll('%2F', '/')}...${sha}`)
+    if (typeof branch !== 'string' || !branch) throw couldNot('GitHub named no default branch')
+    const name = encodeURIComponent(branch).replaceAll('%2F', '/')
+    /** @type {number} */
+    let tagged
+    try {
+      const answer = await get(`/git/ref/tags/${name}`)
+      await answer.body?.cancel()
+      tagged = answer.status
+    } catch (error) {
+      throw couldNot(error)
+    }
+    if (tagged === 200) throw new Error(`A tag is named ${plain(branch, 100)}, like the main branch, so the commit of ${tag} can't be checked against it, and it wasn't installed.`)
+    if (tagged !== 404) throw couldNot(`GitHub answered ${tagged}`)
+    const head = await ask(`/git/ref/heads/${name}`)
+    const headSha = head?.ref === `refs/heads/${branch}` ? String(head?.object?.sha ?? '') : ''
+    if (!/^[0-9a-f]{40}$/.test(headSha)) throw couldNot(`GitHub gave no commit for the ${plain(branch, 100)} branch`)
+    const compared = await ask(`/compare/${headSha}...${sha}`)
     if (compared?.status !== 'behind' && compared?.status !== 'identical') {
       throw new Error(`The commit of ${tag} isn't on the ${plain(branch, 100)} branch, so it wasn't installed.`)
     }

@@ -16,7 +16,7 @@ import { code, longCode, mono } from './tags'
 const resting = ['idle', 'failed', 'rolled-back']
 
 /** The steps in order. Each one's words are under panel.steps in the admin's messages. */
-const steps: readonly StepId[] = ['download', 'install', 'build', 'prune', 'migrate', 'check', 'switch']
+const steps: readonly StepId[] = ['download', 'install', 'build', 'prune', 'audit', 'migrate', 'check', 'switch']
 
 /** Each step's state as an icon and a word, both in the state's colour. */
 const stepLooks: Record<StepState, { text: string; icon: React.ReactNode }> = {

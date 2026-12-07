@@ -54,6 +54,8 @@ const npmCli = [
   '  fs.writeFileSync(file, text)',
   '}',
   "if (args[0] === 'ci') write(path.join(process.cwd(), 'node_modules', 'next', 'dist', 'bin', 'next'), fs.readFileSync(path.join(__dirname, 'next.cjs'), 'utf8'))",
+  // The audit before the switch: a clean report, as npm prints one.
+  "if (args[0] === 'audit') process.stdout.write(JSON.stringify({ auditReportVersion: 2, vulnerabilities: {}, metadata: { vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0, total: 0 } } }) + '\\n')",
   "if (args[0] === 'run' && args[1] === 'build') {",
   '  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2000)',
   "  write(path.join(process.cwd(), '.next', 'BUILD_ID'), 'stand-in build')",

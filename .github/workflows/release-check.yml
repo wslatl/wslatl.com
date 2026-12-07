@@ -66,3 +66,24 @@ jobs:
       - name: Fail when the release has a problem
         if: steps.check.outputs.failing == 'true'
         run: exit 1
+
+  # The rule for every release: no high or critical advisory in what it
+  # ships. The tagged commit's own lockfile, everything in it, since the
+  # server builds the release with its build tools. A failure goes red here;
+  # the updater runs its own audit before any switch as well.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag || 'main' }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: No high or critical advisory in what ships
+        run: node platform/tools/audit-gate.mjs
