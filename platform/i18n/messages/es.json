@@ -195,6 +195,10 @@
           "label": "Limpieza",
           "detail": "Se quitan las pruebas y las configuraciones y paquetes de desarrollo"
         },
+        "audit": {
+          "label": "Revisión de seguridad",
+          "detail": "npm audit: ningún aviso alto o crítico"
+        },
         "migrate": {
           "label": "Base de datos",
           "detail": "Primero una copia de seguridad, luego los cambios en la base de datos"

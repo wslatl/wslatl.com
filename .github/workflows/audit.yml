@@ -1,13 +1,13 @@
 name: Security audit
 
-# Daily, and whenever the dependencies change: fails on a known
+# Daily, on every pull request and on every push to main: fails on a known
 # vulnerability, or on a package whose registry signature does not check out.
+# No paths filter: an advisory is published against a lockfile that did not
+# change, and no release may ship with a high or critical one.
 on:
   push:
     branches: [main]
-    paths: [package.json, package-lock.json, platform/tools/audit-signatures.mjs, .github/workflows/audit.yml]
   pull_request:
-    paths: [package.json, package-lock.json, platform/tools/audit-signatures.mjs, .github/workflows/audit.yml]
   schedule:
     - cron: '30 11 * * *'
   workflow_dispatch:
@@ -40,6 +40,7 @@ jobs:
       # The site's own dependencies run on the server, so any advisory counts.
       - name: Vulnerabilities in what the site runs
         run: npm audit --omit=dev --audit-level=moderate
-      # Build tools never reach visitors; fail on the serious ones.
-      - name: Vulnerabilities in the build tools
-        run: npm audit --audit-level=high
+      # Everything, build tools included (the server builds each release),
+      # through the kit's gate, which names each high or critical advisory.
+      - name: No high or critical advisory
+        run: node platform/tools/audit-gate.mjs

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readdir } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { contentHash, MANIFEST, onDisk, readIfPresent, readManifest, VERSION_FILE } from './manifest.mjs'
@@ -98,6 +98,47 @@ async function missingRoutes(appRoot, kitFiles) {
   return problems
 }
 
+const GATE = 'platform/tools/audit-gate.mjs'
+
+/**
+ * The workflows that call the audit gate, by what starts them. Read as
+ * text, not parsed: a workflow's `on:` block, with comments left out, is
+ * searched for the event names.
+ * shortcut: an event named in a string or a job's `if:` counts too, when an app needs that exact, parse the YAML.
+ * @param {string} appRoot
+ * @returns {Promise<string[]>} problems, one plain sentence each
+ */
+async function auditGateProblems(appRoot) {
+  /** @type {string[]} */
+  let names = []
+  try {
+    names = (await readdir(join(appRoot, '.github', 'workflows'))).filter((name) => /\.ya?ml$/.test(name))
+  } catch (error) {
+    if (/** @type {NodeJS.ErrnoException} */ (error).code !== 'ENOENT') throw error
+  }
+  let onPullAndSchedule = false
+  let onRelease = false
+  for (const name of names) {
+    const text = (await readFile(join(appRoot, '.github', 'workflows', name), 'utf8')).replace(/#.*$/gm, '')
+    if (!text.includes(GATE)) continue
+    const lines = text.split(/\r?\n/)
+    const start = lines.findIndex((line) => /^["']?on["']?:/.test(line))
+    if (start < 0) continue
+    const end = lines.findIndex((line, index) => index > start && /^\S/.test(line))
+    const events = lines.slice(start, end < 0 ? undefined : end).join('\n')
+    if (/\bpull_request\b/.test(events) && /\bschedule\b/.test(events)) onPullAndSchedule = true
+    if ((/\brelease\b/.test(events) && /\bpublished\b/.test(events)) || /\btags\b/.test(events)) onRelease = true
+  }
+  const problems = []
+  if (!onPullAndSchedule) {
+    problems.push(`No workflow in .github/workflows runs ${GATE} on pull_request and on schedule, so a high or critical npm advisory can go unnoticed. Add it to audit.yml: triggers pull_request, push to main and a daily schedule, and a step "node ${GATE}". See "Audit gate" in the kit README.`)
+  }
+  if (!onRelease) {
+    problems.push(`No workflow in .github/workflows runs ${GATE} on a release (types: [published]) or on tags, so a release can ship with a high or critical npm advisory. Add a job to the release check that runs "node ${GATE}". See "Audit gate" in the kit README.`)
+  }
+  return problems
+}
+
 /**
  * Whether an app's copy of the kit is exactly the version it says it is,
  * whether it has wired the admin routes the kit's version has, and whether
@@ -137,6 +178,7 @@ export async function checkApp(appRoot) {
     const nvmrc = await readIfPresent(join(appRoot, '.nvmrc'))
     problems.push(...versionProblems(floors, pkg, nvmrc === null ? null : nvmrc.toString('utf8')))
   }
+  problems.push(...(await auditGateProblems(appRoot)))
   return { version: manifest.version, files: Object.keys(manifest.files).length, problems }
 }
 

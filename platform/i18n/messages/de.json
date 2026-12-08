@@ -195,6 +195,10 @@
           "label": "Aufräumen",
           "detail": "Tests, Entwicklungskonfigurationen und -pakete entfernt"
         },
+        "audit": {
+          "label": "Sicherheitsprüfung",
+          "detail": "npm audit: keine hohe oder kritische Warnung"
+        },
         "migrate": {
           "label": "Datenbank",
           "detail": "Zuerst ein Backup, dann die Datenbankänderungen"

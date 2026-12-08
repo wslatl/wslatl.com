@@ -195,6 +195,10 @@
           "label": "Clean up",
           "detail": "Tests, dev configs and dev packages removed"
         },
+        "audit": {
+          "label": "Security check",
+          "detail": "npm audit: no high or critical advisory"
+        },
         "migrate": {
           "label": "Database",
           "detail": "A backup first, then the database changes"

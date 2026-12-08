@@ -43,9 +43,9 @@
 // The site's own server code may import this file (an admin reading
 // state.json), so it never reads platform.config.mjs itself: serve.mjs does,
 // through deps.settings.
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { rm } from 'node:fs/promises'
-import { join, relative, sep } from 'node:path'
+import { basename, dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { dataDirProblem, defaultSettings } from './config.mjs'
 import { removeDevFiles, uploadedFolderKeeps } from './dev-files.mjs'
 import { buildSettings, kitSecrets, withoutSecrets } from './env.mjs'
@@ -56,7 +56,7 @@ export { loadEnvFile, withoutSecrets } from './env.mjs'
 
 /**
  * @typedef {'pending' | 'running' | 'done' | 'failed' | 'skipped'} StepState
- * @typedef {'download' | 'install' | 'build' | 'prune' | 'migrate' | 'check' | 'switch'} StepId
+ * @typedef {'download' | 'install' | 'build' | 'prune' | 'audit' | 'migrate' | 'check' | 'switch'} StepId
  * @typedef {{ tag: string, name: string, publishedAt: string, draft: boolean, prerelease: boolean }} LatestRelease
  * @typedef {{ tag: string, sha: string, name: string, publishedAt: string }} Release
  * @typedef {Release & { deployedAt: string }} Installed
@@ -97,8 +97,8 @@ export { loadEnvFile, withoutSecrets } from './env.mjs'
 /** The statuses while an update runs. Every admin knows these five, so no other is ever written. */
 export const busyStatuses = ['downloading', 'installing', 'building', 'checking', 'swapping']
 
-/** The steps of every update, in order. An app with updater.migrate also gets 'migrate', between prune and check. */
-export const stepIds = /** @type {StepId[]} */ (['download', 'install', 'build', 'prune', 'check', 'switch'])
+/** The steps of every update, in order. An app with updater.migrate also gets 'migrate', between audit and check. */
+export const stepIds = /** @type {StepId[]} */ (['download', 'install', 'build', 'prune', 'audit', 'check', 'switch'])
 
 const logLines = 200
 
@@ -435,6 +435,106 @@ export function syncUploadedVersion(root, dir, print) {
     quietly(() => rmSync(temporary, { force: true }))
   }
 }
+
+/**
+ * Where require would find the package name from a file in folder: the
+ * first node_modules/<name> up from it, its links followed. Null when none.
+ * @param {string} from
+ * @param {string} name
+ */
+function lookUp(from, name) {
+  for (let folder = from; ; folder = dirname(folder)) {
+    const candidate = join(folder, 'node_modules', name)
+    if (basename(folder) !== 'node_modules' && existsSync(candidate)) return realpathSync(candidate)
+    if (dirname(folder) === folder) return null
+  }
+}
+
+/**
+ * The packages dir needs that Node would load from outside it, each as
+ * "<name> (for <who needs it>)". A release folder sits inside the uploaded
+ * one, so a package its prune left out would otherwise come quietly from
+ * the uploaded folder's node_modules, and pass the trial start because of
+ * it. Followed from dir's package.json through every package it reaches:
+ * each one's dependencies, optional ones and peers, looked up as require
+ * does (node_modules in each folder up from the one asking, links
+ * followed). required are the ones that refuse a release. optional are an
+ * optional dependency or a peer its package marks optional, found only
+ * outside: the package works without it, npm leaves out the ones for other
+ * platforms (sharp's builds for musl on a glibc server, say), and a dev tool
+ * the upload has (sass, @playwright/test for next) would otherwise refuse
+ * every release, so those are only named. One found nowhere is no escape,
+ * and left to npm.
+ * @param {string} dir
+ * @returns {{ required: string[], optional: string[] }}
+ */
+export function packagesOutside(dir) {
+  const top = realpathSync(dir)
+  const inside = (/** @type {string} */ path) => {
+    const rel = relative(top, path)
+    return !rel.startsWith('..') && !isAbsolute(rel)
+  }
+  /** @type {string[]} */
+  const outside = []
+  /** @type {string[]} */
+  const optionalOutside = []
+  const seen = new Set([top])
+  const queue = [{ folder: top, who: 'the release' }]
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    let pkg
+    try {
+      pkg = JSON.parse(readFileSync(join(next.folder, 'package.json'), 'utf8'))
+    } catch {
+      continue
+    }
+    const required = new Set(isObject(pkg?.dependencies) ? Object.keys(pkg.dependencies) : [])
+    if (isObject(pkg?.peerDependencies)) {
+      for (const name of Object.keys(pkg.peerDependencies)) if (pkg.peerDependenciesMeta?.[name]?.optional !== true) required.add(name)
+    }
+    const names = new Set([...required, ...(isObject(pkg?.optionalDependencies) ? Object.keys(pkg.optionalDependencies) : []), ...(isObject(pkg?.peerDependencies) ? Object.keys(pkg.peerDependencies) : [])])
+    for (const name of names) {
+      const found = lookUp(next.folder, name)
+      if (!found) continue
+      if (!inside(found)) (required.has(name) ? outside : optionalOutside).push(`${name} (for ${next.who})`)
+      else if (!seen.has(found)) {
+        seen.add(found)
+        queue.push({ folder: found, who: name })
+      }
+    }
+  }
+  return { required: [...new Set(outside)], optional: [...new Set(optionalOutside)] }
+}
+
+/**
+ * What `npm audit --json` printed, read: every package with a high or
+ * critical advisory, as "<name> (<severity>)", or why it says nothing
+ * either way (a string), such as an error from the registry.
+ * @param {string} text
+ * @returns {string[] | string}
+ */
+export function auditFindings(text) {
+  /** @type {any} */
+  let report
+  try {
+    report = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
+  } catch {
+    return 'npm audit gave no report'
+  }
+  const counts = report?.metadata?.vulnerabilities
+  if (!isObject(report) || !isObject(report.vulnerabilities) || !isObject(counts)) {
+    const said = report?.error?.summary || report?.message
+    // oxlint-disable-next-line no-control-regex -- a line from npm, for the log: control characters out
+    return typeof said === 'string' && said.trim() ? said.replaceAll(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, 200) : 'npm audit gave no report'
+  }
+  const found = Object.entries(report.vulnerabilities)
+    .filter(([, entry]) => isObject(entry) && (entry.severity === 'high' || entry.severity === 'critical'))
+    .map(([name, entry]) => `${name} (${/** @type {{ severity: string }} */ (entry).severity})`)
+  if (found.length === 0 && (Number(counts.high) > 0 || Number(counts.critical) > 0)) return 'npm audit counted high or critical advisories it did not name'
+  return found
+}
+
+/** At most a few of a list, for a message. @param {string[]} list */
+const someOf = (list) => `${list.slice(0, 8).join(', ')}${list.length > 8 ? `, and ${list.length - 8} more` : ''}`
 
 /**
  * When the crash watch for the live release started, if it still runs: only
@@ -828,7 +928,42 @@ export async function runUpdate({ paths, deps, baseEnv, secretNames, fileEnv = {
       const removed = await removeDevFiles(release, log)
       if (removed.length) log(`Deleted what production never uses: ${removed.join(', ')}`)
       await timed('npm prune', ['prune', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: release, env })
+      const outside = packagesOutside(release)
+      if (outside.required.length > 0) {
+        throw new Error(`The release needs ${someOf(outside.required)}, which would load from outside its own folder, so it wasn't installed.`)
+      }
+      if (outside.optional.length > 0) {
+        log(`Optional packages the release does not have, which Node would load from outside its own folder: ${someOf(outside.optional)}.`)
+      }
+      log('Every package the release needs is in its own folder.')
       step('prune', 'done')
+
+      // Known advisories, in what production runs: any high or critical one
+      // refuses the release, and so does an audit that cannot be made (no
+      // registry, say). Before the database step, which a refused release
+      // must never reach. npm's environment, as every npm step here.
+      stage = 'audit'
+      step('audit', 'running', 'checking')
+      /** @type {string[]} */
+      const report = []
+      const audited = Date.now()
+      /** @type {unknown} */
+      let auditFailed = null
+      try {
+        await deps.npm(['audit', '--omit=dev', '--audit-level=high', '--json'], { cwd: release, env, onLine: (line) => void report.push(line) })
+      } catch (error) {
+        auditFailed = error
+      }
+      const findings = auditFindings(report.join('\n'))
+      if (typeof findings === 'string' || (auditFailed && findings.length === 0)) {
+        const why = typeof findings === 'string' && findings !== 'npm audit gave no report' ? findings : auditFailed ? messageOf(auditFailed) : findings
+        throw new Error(`Could not check the release's packages for known vulnerabilities (${why}), so it wasn't installed.`)
+      }
+      if (findings.length > 0) {
+        throw new Error(`npm audit found high or critical vulnerabilities in the release's packages, so it wasn't installed: ${someOf(findings)}.`)
+      }
+      log(`npm audit found no high or critical vulnerability in ${formatDuration(Date.now() - audited)}.`)
+      step('audit', 'done')
 
       // The database step, before the trial, so the trial runs the new code
       // on the database it will have. The version running now goes on

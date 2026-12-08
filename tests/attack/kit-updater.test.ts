@@ -95,6 +95,9 @@ afterEach(() => rmSync(root, { recursive: true, force: true, maxRetries: 3 }))
 type Deps = Parameters<typeof runUpdate>[0]['deps']
 type Env = Record<string, string | undefined>
 
+/** What `npm audit --json` prints for a tree with no advisories. */
+const cleanAudit = { auditReportVersion: 2, vulnerabilities: {}, metadata: { vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0, total: 0 } } }
+
 function fakeDeps(overrides: Partial<Deps> = {}) {
   const calls = {
     latest: 0,
@@ -115,9 +118,11 @@ function fakeDeps(overrides: Partial<Deps> = {}) {
       calls.downloaded.push(commit)
       file(join(dest, 'package.json'), '{"name":"site","version":"1.1.0"}\n')
     },
-    npm: async (args: string[], { cwd, env }: { cwd: string; env: Env }) => {
+    npm: async (args: string[], { cwd, env, onLine }: { cwd: string; env: Env; onLine?: (line: string) => void }) => {
       calls.npm.push({ args, cwd, env })
       if (args[0] === 'run' && args[1] === 'build') file(join(cwd, '.next', 'BUILD_ID'), 'new build')
+      // The audit before the switch: a clean report, as npm prints one.
+      if (args[0] === 'audit') onLine?.(JSON.stringify(cleanAudit))
     },
     trial: async () => true,
     switchTo: async () => true,
@@ -137,8 +142,10 @@ describe('what npm may run', () => {
     const commands = calls.npm.map((call) => call.args)
     expect(commands.filter((args) => args[0] === 'ci')).toHaveLength(1)
     expect(commands.filter((args) => args[0] === 'prune')).toHaveLength(1)
-    // Anything but `npm run <script>` would install, rebuild or prune packages.
-    for (const args of commands.filter((each) => each[0] !== 'run')) expect(args, args.join(' ')).toContain('--ignore-scripts')
+    // Anything but `npm run <script>` would install, rebuild or prune
+    // packages; `npm audit` only reads the lockfile and asks the registry.
+    expect(commands.filter((args) => args[0] === 'audit')).toEqual([['audit', '--omit=dev', '--audit-level=high', '--json']])
+    for (const args of commands.filter((each) => each[0] !== 'run' && each[0] !== 'audit')) expect(args, args.join(' ')).toContain('--ignore-scripts')
     expect(commands.map((args) => args[0])).not.toContain('rebuild')
   })
 })

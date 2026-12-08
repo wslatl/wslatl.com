@@ -195,6 +195,10 @@
           "label": "Nettoyage",
           "detail": "Tests, configurations et paquets de développement supprimés"
         },
+        "audit": {
+          "label": "Contrôle de sécurité",
+          "detail": "npm audit : aucune alerte élevée ou critique"
+        },
         "migrate": {
           "label": "Base de données",
           "detail": "D'abord une sauvegarde, puis les changements de la base de données"

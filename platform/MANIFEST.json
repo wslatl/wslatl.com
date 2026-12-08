@@ -1,6 +1,6 @@
 {
-  "version": "v0.4.8",
-  "commit": "01a52d3d02ecc5b17f72edb2c5b4e3b928410bfd",
+  "version": "v0.4.9",
+  "commit": "35245c4e1e827b706bbf86c11fbd8e4f40bb111c",
   "files": {
     "platform/README.md": {
       "sha256": "95c0d20a5e91a91c9646cb576139e58e8f6230be37fb9ab20aaa0d866ae12358"
@@ -81,7 +81,7 @@
       "sha256": "d255e2fa86d0607096cf82a4a9ff4b5780b0263f653c7d32b1a549f113deec3a"
     },
     "platform/admin/components/update-panel.tsx": {
-      "sha256": "3b0381f79dea8c1e040a5f5d900d2d661db3e3acd59722c885ad0284ed836ab5"
+      "sha256": "829d4e826d290bc4d6c25582e508638da885131abfe0fd88d4b1ceee7e4867b7"
     },
     "platform/admin/components/updates.tsx": {
       "sha256": "5b0a1ae16930d65fbf15046668d8f5571eef89072db0e8156872da9a016bda23"
@@ -207,7 +207,7 @@
       "sha256": "58eaed419f3d21a06d7cd66ed4373d6551ca46c258fdd5c2e716c4051e8fa632"
     },
     "platform/admin/server/updater.ts": {
-      "sha256": "47c44b82240ecc98655b985ebbfd3f2140e1348a7776e2b22c0be93eb6120fe9"
+      "sha256": "65d21ceb98f3546ced2e511d4f7dc73f979f0972f3fef7a97b0c6bab4ab35349"
     },
     "platform/admin/server/view-prefs.ts": {
       "sha256": "b459a1a854bb2d81ed7046ad7fe5cd9ef3bd2859ebc929f2d423dc1419a56923"
@@ -822,19 +822,19 @@
       "sha256": "80d2b40d01ea5d9e1c54beb3ea7bb05ede54fa2378f560988e2aadb4460a3bd0"
     },
     "platform/i18n/messages/de.json": {
-      "sha256": "db28c282918b01c83510c6b224fa516db8eef35fab997559f9434d59a9a16fd2"
+      "sha256": "b5fce058da36165d332ac3e257fff66650c53885bd8e113aa445e27914a2aff5"
     },
     "platform/i18n/messages/en.json": {
-      "sha256": "b8ef66bb1c213f01a934be3f79d470dad5bee5d0cd5b72f4962a2afb6e820a2a"
+      "sha256": "19bb03eb3c4f12f2dcf8930ad2052b38c49675ad4f6eac167507c67343c55184"
     },
     "platform/i18n/messages/es.json": {
-      "sha256": "9a5eb1f8790e80910b00ba616005621d8bd0a6241c33a3426a92401fa7622363"
+      "sha256": "832861e97b9cce195cb5570789f23b97f9ce34bdb0dc0bf86c82bbe7d31ec7d0"
     },
     "platform/i18n/messages/fr.json": {
-      "sha256": "6f679f8595e5153cf4aa02ea982fb7e29036d777dad1478e5ddfc7ef7ec5e6cc"
+      "sha256": "6901e943f7168af076c7ae6985c7ce8f0fc2b6db4e0acfec0eb4d91535f21bd3"
     },
     "platform/i18n/messages/pt.json": {
-      "sha256": "0f521c16d864a2e8ef5c3d3c961bec09f1046bbe74c57762fdd01d2a3c592a5c"
+      "sha256": "b85c1967a9ba5432cf710808b26f4359207b07a884bc8a8e8082bfae677afae0"
     },
     "platform/i18n/navigation.ts": {
       "sha256": "6487af060b59fb4235ae7882b01373faac14a039b4c6ed27c7532667b670400b"
@@ -956,6 +956,9 @@
     "platform/theme/theme-toggle.tsx": {
       "sha256": "a51d757954af3b25190afacf694faa29f3cfb9f4a27cb115e7f61ae9c6d9d2d5"
     },
+    "platform/tools/audit-gate.mjs": {
+      "sha256": "7b2537eb77556b564d8502f3c86313ef2cfacbe5593cffb057e3a36bf36ab6bd"
+    },
     "platform/tools/audit-signatures.mjs": {
       "sha256": "51e060fd30c80ab3c199e75175e7521acb3e8882922dc6ba971f09d3a68770a1"
     },
@@ -963,7 +966,7 @@
       "sha256": "b0a15d65778fb63530c0d21675d425a0ae5d71f7b784fcc12ecbd535f5ac196c"
     },
     "platform/tools/check.mjs": {
-      "sha256": "50f6cd3d2bf93bd0fd9327efe25f7ca2dcddd9e0987802525b226a3c848aba37"
+      "sha256": "f49f6a0224cf28270be4bb6331292efc8c9f23876d0ec0021f7c68eab2b482eb"
     },
     "platform/tools/clean-install.mjs": {
       "sha256": "8fd4463748ae46869ce49c054e91856914fa6cc6baed5e8bf617cd05a686bee3"
@@ -987,7 +990,7 @@
       "sha256": "06e0473bd792343dfdde069e295e86ada5d0036eac31ab5c4f5fae659995dea7"
     },
     "scripts/serve.mjs": {
-      "sha256": "2117d15ef61d2e4f0b92aa1632daea2407490cdca99847fffd610126344d8aaa"
+      "sha256": "b4d96bc5fea69538f3ae27d1b777ef1df07fd795a704c86ef1b9068ab9406bc0"
     },
     "scripts/updater/build-workers.mjs": {
       "sha256": "984f267532267d22978c5c82cec2d1b29db13ddec74898d4efae6928062749c8"
@@ -1005,10 +1008,10 @@
       "sha256": "3409f8aa2f1cb28d5aca4281bfea95c91cf2a0da34658345c9cb271341158bf4"
     },
     "scripts/updater/github.mjs": {
-      "sha256": "ac93f4fdc551762f4aa6f7c25f21e36c231dadbd535afa889dc313b09e916e4c"
+      "sha256": "fa9f8f43dbe99096c7180db6feaca0beac954aa229cc557941a5f9e62ad129e7"
     },
     "scripts/updater/lib.mjs": {
-      "sha256": "bb74c37d319b211d45de27a2d623f53e06f03351f492c429d3f406cd6d747fec"
+      "sha256": "cc1c7476b8341126c00b1c6456db03e76272ee685af4bb76db2145fba1b4673a"
     },
     "scripts/updater/live.mjs": {
       "sha256": "1905df4ee2ac356baa231fea8faca26913d04d031203e1e64bdf3ed964c8bd02"

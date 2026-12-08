@@ -13,6 +13,9 @@ import { gitBlobSha } from '../../scripts/updater/github.mjs'
  */
 export type Seen = { path: string; authorization: string | undefined }
 
+/** The commit main's head points at, in every fake GitHub. */
+const mainHead = 'c0ffee'.padEnd(40, '0')
+
 export type Commit = {
   sha: string
   treeSha: string
@@ -75,8 +78,10 @@ export async function fakeGitHub(repo: string, commits: Commit[] = [], latest: o
     if (given) return reply(typeof given === 'function' ? given(request) : given)
     const base = `/repos/${repo}`
     if (path === base) return reply({ status: 200, body: { full_name: repo, default_branch: 'main' } })
-    // Every commit is on main unless a test answers its compare otherwise.
-    if (path.startsWith(`${base}/compare/main...`)) return reply({ status: 200, body: { status: 'behind' } })
+    // main's head, no tag named like it, and every commit on main unless a
+    // test answers its compare otherwise.
+    if (path === `${base}/git/ref/heads/main`) return reply({ status: 200, body: { ref: 'refs/heads/main', object: { sha: mainHead, type: 'commit' } } })
+    if (path.startsWith(`${base}/compare/${mainHead}...`)) return reply({ status: 200, body: { status: 'behind' } })
     if (path === `${base}/releases/latest`) return reply(latest ? { status: 200, body: latest } : { status: 404, body: { message: 'Not Found' } })
     for (const commit of commits) {
       if (path === `${base}/git/commits/${commit.sha}`) return reply({ status: 200, body: { sha: commit.sha, tree: { sha: commit.treeSha } } })
