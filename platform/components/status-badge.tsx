@@ -1,12 +1,16 @@
-import { CircleCheck, CircleDashed, CircleX, Info, TriangleAlert, type LucideIcon } from 'lucide-react'
+import { CircleCheck, CircleDashed, CircleX, Info, Lock, TriangleAlert, type LucideIcon } from 'lucide-react'
 import { cn } from '../lib/cn'
 
 /**
  * `neutral` is a state with nothing to say yet, such as a location with no
  * live data: grey, with a dashed circle, never a colour that reads as good
  * or bad. Its usual word is `platform.status.noData` in the app's messages.
+ *
+ * `locked` is a state that cannot be changed, such as a setting that is always
+ * on: the same grey, with a padlock, so it does not read as "no data". Its
+ * usual word is `platform.status.locked` ("Always on").
  */
-export type StatusTone = 'success' | 'warning' | 'danger' | 'info' | 'neutral'
+export type StatusTone = 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'locked'
 
 const tones = {
   success: { classes: 'border-success/40 bg-success/10 text-success', Icon: CircleCheck },
@@ -14,6 +18,7 @@ const tones = {
   danger: { classes: 'border-danger/40 bg-danger/10 text-danger', Icon: CircleX },
   info: { classes: 'border-info/40 bg-info/10 text-info', Icon: Info },
   neutral: { classes: 'border-input bg-muted/40 text-muted-foreground', Icon: CircleDashed },
+  locked: { classes: 'border-input bg-muted/40 text-muted-foreground', Icon: Lock },
 } as const
 
 export interface StatusBadgeProps {

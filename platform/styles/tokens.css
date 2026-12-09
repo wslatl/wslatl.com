@@ -356,7 +356,8 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent;
+  /* The fill wins and draws the gradient; axe reads `color`, so it measures the first stop, not transparent text. */
+  color: var(--gradient-from);
   padding: 0 0.2em 0.15em;
   margin-inline: -0.2em;
   -webkit-box-decoration-break: clone;

@@ -46,12 +46,12 @@ describe('the icons search results and browsers show', () => {
     expect(icoSizes(publicFile('favicon.ico')).toSorted((a, b) => a - b)).toEqual([16, 32, 48])
   })
 
-  it('uses the kit plain profile logo for the cropped icons (RGBA)', () => {
+  it('uses the kit plain profile logo for the cropped icons, the maskable one on opaque black', () => {
     // The owner's rule: anything cropped or round is the plain profile logo,
-    // never an ink version. The kit's files are PNG colour type 6, RGBA.
-    for (const name of ['apple-icon.png', 'icon-maskable-512.png']) {
-      expect(publicFile(name).readUInt8(25), name).toBe(6)
-    }
+    // never an ink version. PNG colour type 6 is RGBA; the maskable icon is
+    // type 2, RGB with nothing clear, so a launcher has nothing to fill.
+    expect(publicFile('apple-icon.png').readUInt8(25)).toBe(6)
+    expect(publicFile('icon-maskable-512.png').readUInt8(25)).toBe(2)
   })
 
   it('sends the retired favicon.svg to the PNG icon', async () => {
@@ -67,12 +67,12 @@ describe('the icons search results and browsers show', () => {
     expect(imageSize(publicFile('brand/wslatl-mark.webp'))).toEqual({ width: 96, height: 96 })
   })
 
-  it('stores favicon.ico as classic bitmaps, the form every ICO reader takes', () => {
+  it('stores favicon.ico as PNG frames, the kit file byte for byte', () => {
     const ico = publicFile('favicon.ico')
+    expect(ico.equals(readFileSync(join(root, 'platform', 'brand', 'icons', 'favicon.ico')))).toBe(true)
     for (let i = 0; i < ico.readUInt16LE(4); i++) {
       const at = ico.readUInt32LE(6 + i * 16 + 12)
-      // A 40-byte BITMAPINFOHEADER at 32 bits per pixel, not an embedded PNG.
-      expect([ico.readUInt32LE(at), ico.readUInt16LE(at + 14)]).toEqual([40, 32])
+      expect(ico.subarray(at, at + 8).toString('hex')).toBe('89504e470d0a1a0a')
     }
   })
 

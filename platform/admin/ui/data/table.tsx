@@ -5,21 +5,18 @@ import type { AdminText } from '../../text'
 import { adminTimeZone } from '../../text'
 import { contentText } from '../../server/page-language'
 import { viewPref } from '../../server/view-prefs'
-import { ActionButton } from '../action/action-button'
 import type { ActionDescriptor, MenuItem, Separator } from '../action/types'
 import { Button, buttonVariants } from '../button'
 import { chipLink, controlBox, innerInput, innerSelect } from '../control'
 import { EmptyState, type EmptyStateProps } from '../empty-state'
-import { Checkbox } from '../form/checkbox'
-import { Combobox } from '../form/combobox'
 import { Icon } from '../icon'
+import { ActionButton, BulkBar, Checkbox, ColumnsMenu, Combobox, RowExpander, RowSelect } from '../lazy'
 import { Menu } from '../menu'
 import { ClientRows } from './client-rows'
 import { applyList, isFiltered, keptFields, listHref, type FilterDef, type ListState } from './list'
 import { Pagination } from './pagination'
 import { FilterToggle, FrameAlert, FrameCount, TableFrame } from './table-frame'
-import { ColumnsMenu, RowExpander } from './table-extras'
-import { BulkBar, RowSelect, type BulkAction } from './table-select'
+import type { BulkAction } from './table-select'
 import { ChipsView, GroupHeadingView, TableHeadView, cellPad, chipsOf, columnCount, roles, type HeadColumn, type TableShape } from './table-view'
 import type { ViewPref } from './view'
 
@@ -252,8 +249,10 @@ function TableBody<Row>({
       shown = picked.map(({ item }) => item)
       wideHidden = wideHiddenOf(items, new Set(picked.map(({ at }) => at)))
     }
+    // One item is drawn by the Menu as a labelled button, which a phone card gives a line of its own.
+    const single = items.filter((item) => item.kind !== 'separator').length === 1
     return (
-      <td {...roles.cell} data-card="actions" className={cn('border-b text-right align-top whitespace-nowrap', shape.compact ? 'px-2 py-1' : 'px-3 py-2')}>
+      <td {...roles.cell} data-card="actions" data-single={single ? '' : undefined} className={cn('border-b text-right align-top whitespace-nowrap', shape.compact ? 'px-2 py-1' : 'px-3 py-2')}>
         <div className="relative z-10 inline-flex items-start justify-end gap-1">
           {shown.length > 0 && (
             <div data-labelled-actions="" className="hidden items-start gap-1">
@@ -368,7 +367,7 @@ function TableBody<Row>({
           </label>
           <div className={controlBox({})}>
             <Icon name="search" className="ml-3 text-muted-foreground" />
-            <input id={`${id}-q`} type="search" name="q" defaultValue={list.q} placeholder={toolbar.search.placeholder} autoComplete="off" spellCheck={false} enterKeyHint="search" className={cn(innerInput, 'pl-2')} />
+            <input id={`${id}-q`} type="search" name="q" defaultValue={list.q} placeholder={toolbar.search.placeholder ?? toolbar.search.label} autoComplete="off" spellCheck={false} enterKeyHint="search" className={cn(innerInput, 'pl-2')} />
           </div>
         </div>
       )}

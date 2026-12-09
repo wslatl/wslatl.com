@@ -57,8 +57,9 @@ export function SidebarBody({
   }, [pathname, inMenu])
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
+    // In the phone menu the whole menu scrolls, as one: the page list is no scroller of its own, so its last page is never cut by the footer under it.
+    <div className={cn('flex flex-1 flex-col', inMenu ? 'shrink-0' : 'min-h-0')}>
+      <div className={cn('px-3 py-4', !inMenu && 'min-h-0 flex-1 overflow-y-auto')}>
         {sections.length > 0 && <AdminNav sections={sections} active={active} idPrefix={idPrefix} onNavigate={onNavigate} />}
       </div>
       <div className="shrink-0 space-y-3 border-t px-3 py-3">

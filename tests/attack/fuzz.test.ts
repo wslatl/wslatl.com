@@ -142,11 +142,13 @@ function madeUp(path: string, usual: string) {
     `admin_device=${printable(text(65))}`,
   ])
   if (jar) headers.cookie = jar
-  // Where the request says it was sent, and where it says it came from.
-  const addressed = (headers['x-forwarded-host']?.split(',')[0] ?? headers.host ?? '').trim().toLowerCase()
-  let from = ''
+  // Where the request was sent (Host), and where it says it came from. The
+  // admin compares Origin with the site's address and that Host, and never
+  // reads X-Forwarded-Host (sameOrigin in platform/admin/origin.ts).
+  const addressed = (headers.host ?? '').trim().toLowerCase()
+  let from: URL | null = null
   try {
-    from = new URL(headers.origin ?? '').host
+    from = new URL(headers.origin ?? '')
   } catch {
     // No Origin, or not an address: from nowhere.
   }
@@ -180,7 +182,7 @@ function madeUp(path: string, usual: string) {
     // Sent by a page of the site it was sent to, by its own account. A
     // browser fills Origin and Sec-Fetch-Site itself, so a page elsewhere
     // can never claim this.
-    fromHere: from !== '' && from === addressed && (!('sec-fetch-site' in headers) || headers['sec-fetch-site'] === 'same-origin'),
+    fromHere: from !== null && (from.origin === new URL(origin).origin || from.host === addressed) && (!('sec-fetch-site' in headers) || headers['sec-fetch-site'] === 'same-origin'),
     describe: () => `seed=${seed} ${method} ${path} ${JSON.stringify(headers).slice(0, 300)} ${JSON.stringify(body).slice(0, 120)}`,
   }
 }

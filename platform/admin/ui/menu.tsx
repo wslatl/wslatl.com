@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import { useId } from 'react'
 import { cn } from '../../lib/cn'
-import { ActionButton } from './action/action-button'
 import type { ActionDescriptor, LinkAction, MenuItem } from './action/types'
 import { Button } from './button'
 import { menuItem } from './control'
 import { Icon } from './icon'
-import { MenuIsland, type MenuTrigger } from './menu-island'
+import { ActionButton, MenuIsland } from './lazy'
+import type { MenuTrigger } from './menu-island'
 import { NewTabNote } from './new-tab-note'
 
 export type MenuProps = {

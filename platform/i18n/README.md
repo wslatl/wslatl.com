@@ -119,6 +119,22 @@ A `proxy.ts` with work of its own calls the steps apart: `secureRequest(request,
 
 **Behind Cloudflare.** Every request reaches the app with Host set to its own address and `X-Forwarded-Proto: https`, and Next on plain HTTP builds the address it hands the proxy from them. Each language's rewrite is built on that same address, which Next keeps inside the app; the test app's smoke checks and `tests/i18n/proxy.test.ts` ask exactly that. Start the app with `next start` alone, as the updater does. Bound with `--hostname 127.0.0.1`, Next hands the proxy an address on `localhost` while the request names `127.0.0.1`, then takes every rewrite for another host and proxies it out: English pages loop, or answer 500 with EPROTO behind Cloudflare. That comes from Next, not the kit, and an app's own rewrites do the same.
 
+## The 404 page's server render
+
+Without this, every public 404 is Next's error shell (`<html id="__next_error__">` with an empty body): `lang`, the header and the words only appear once script runs. With it, an address no route matches is answered as a full document drawn on the server: a 404 status, `<html lang>` in the visitor's language, the header, the 404 words and the footer, in the first byte. test-app/ is the working example.
+
+1. **`next.config.mjs`**: `experimental: { globalNotFound: true }`. The flag is experimental in Next 16.5, so a Next upgrade is the time to look at it again.
+2. **`app/global-not-found.tsx`**, a whole document with no layout above it, so it writes its own `<html lang>`, `<head>` (the `ThemeScript`), the font class, the stylesheet import, and the header, `ErrorPage` and footer. **Next adds the client code of this file to the first load of every route in the app** (measured on the test app: with the full `SiteHeader`, its menu, language picker and theme toggle, every admin page grew by 48 kB and every public page by 22 kB). So the file imports no client component:
+   - the header is the kit's `StaticHeader` (the mark, the app's name and a row of links, no script), not `SiteHeader`;
+   - every import is from the component's own module (`@/platform/components/error-page`, `/site-footer`, `/static-header`, `/main`, `@/platform/theme/script`), never from the `@/platform/components` index, which re-exports client components;
+   - no `NextIntlClientProvider`, no language picker, no theme toggle, and plain `next/link` links.
+
+   Read the language with `requestLanguage()` from `@/platform/i18n/request-locale`, and pass it to `getTranslations({ locale, namespace })`, since a page with no `[locale]` has no root param to read. Keep the footer in one component (test-app's `app/site-footer-bar.tsx`) that the public layout draws too.
+3. **Drop the `[...rest]` catch-alls** under `app/[locale]` (`notFound()` in them is what made the error shell). Keep the admin's own `[...missing]`, which answers inside the admin's layout.
+4. **Keep `app/[locale]/not-found.tsx`** for `notFound()` called inside a real page, such as a guide that does not exist; it is drawn inside the public layout.
+
+`requestLanguage()` reads the `x-next-intl-locale` header the proxy's language step sets from the address (and drops when a visitor sends it), so `/es/nope` is Spanish and `/nope` is English. It reads the request's headers, so only the 404 page is rendered on request; every other page stays prerendered.
+
 ## The admin's language
 
 The admin's addresses never change. Its language comes from, in this order:

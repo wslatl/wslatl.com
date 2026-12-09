@@ -1,15 +1,19 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { cn } from '../../../lib/cn'
 import { useAdminText } from '../../components/admin-text'
-import { ActionScopeContext, type ActionScope } from '../action/runner'
+import { ActionScopeContext, type ActionScope } from '../action/scope'
 import { AlertBox } from '../alert-box'
 import { Button } from '../button'
 import { IconButton } from '../icon-button'
-import { DrawerFrame, markOpenedFrom } from './drawer-frame'
+import { markOpenedFrom } from './drawer-origin'
 import { listHref, readListParams, type FilterDef, type ListState } from './list'
+
+// The drawer's frame is loaded when a row is opened, never for a list whose rows have none.
+const DrawerFrame = dynamic(() => import('./drawer-frame').then((module) => module.DrawerFrame))
 
 type Failure = { label: string; subject?: string; message: string }
 

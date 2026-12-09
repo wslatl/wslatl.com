@@ -30,7 +30,7 @@ export default async function AdminNotFound() {
       <TabTitle title={title} />
       <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
       <p className="mt-3 text-sm text-muted-foreground">{t('notFound.body')}</p>
-      <Link href="/" className="mt-6 inline-block text-sm text-link underline underline-offset-4 hover:text-foreground">
+      <Link href="/" className="mt-6 inline-flex min-h-11 items-center text-sm text-link underline underline-offset-4 hover:text-foreground">
         {t('notFound.goTo', { host: app.host })}
       </Link>
     </AdminCard>

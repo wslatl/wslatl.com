@@ -69,6 +69,14 @@ export function UnifiedTable({ lines, title, context, t, lang, className }: { li
   return (
     <table className={cn('admin-diff-table admin-diff-unified w-full table-fixed border-collapse font-mono text-xs leading-5', className)}>
       <caption className="sr-only">{title}</caption>
+      {/* The widths come from here, not from the first row, which is a note spanning the table when the diff begins with a fold. */}
+      <colgroup>
+        <col data-col="before" className="w-12" />
+        <col data-col="after" className="w-12" />
+        <col data-col="number" className="w-12" />
+        <col className="w-6" />
+        <col className="w-full" />
+      </colgroup>
       <thead className="sr-only">
         <tr>
           <th scope="col" data-col="before">
@@ -166,6 +174,14 @@ export function SplitTable({ lines, title, context, t, lang, className }: { line
   return (
     <table className={cn('admin-diff-table admin-diff-split w-full table-fixed border-collapse font-mono text-xs leading-5', className)}>
       <caption className="sr-only">{title}</caption>
+      <colgroup>
+        <col className="w-12" />
+        <col className="w-6" />
+        <col className="w-[calc(50%-4.5rem)]" />
+        <col className="w-12" />
+        <col className="w-6" />
+        <col className="w-[calc(50%-4.5rem)]" />
+      </colgroup>
       <thead className="sr-only">
         <tr>
           <th scope="col">{t('ui.diff.lineBefore')}</th>

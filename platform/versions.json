@@ -18,7 +18,9 @@
     "eslint-plugin-react-hooks",
     "@next/eslint-plugin-next",
     "eslint-plugin-oxlint",
-    "oxlint"
+    "oxlint",
+    "tailwindcss",
+    "@tailwindcss/postcss"
   ],
   "forbidden": [
     "eslint-config-next"

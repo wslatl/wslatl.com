@@ -75,7 +75,7 @@ All text below is an example. The app passes its own, in the page's language.
 
 **SiteHeader** shows the mark (32px, the same everywhere). On the main website the mark stands alone; the smaller apps give `appName`, which follows the mark after a thin divider. `nav` fills the bar and the mobile menu; `actions` is the right-hand area; `mobileFooter` goes under the links in the menu (a tap on any link in the menu closes it; a function gets the close callback, which only a Client Component can pass); `switcher` is the small Website, Guides, Status menu with addresses from the app. Give `localePrefixes` if the app puts the language in the path, and `languages` for the language picker (`../i18n/README.md`), which then sits in the bar from 40rem up, before `actions`, and at the end of the mobile menu below that. The kit's own words for every label here, in five languages, are under `platform.header` in the app's messages.
 
-The header is a Server Component, so none of the code that builds its class names (class merging, button variants, icons) reaches the browser. Its one script is `HeaderBehavior`, which imports none of those: it marks the current page (`aria-current="page"`, from the router, on the links the server tagged `data-nav-link`), closes the menu after a navigation, a tap on a link or a Tab out of it, and handles Escape and a move of focus out of any `<details data-header-menu>` in the bar. Put that attribute on a menu of your own in `actions` (a Login menu, say) to get the same without a script of your own. Without script the menu still opens and closes and every link works; only the current-page mark waits, unless the app passes `currentPath`, which the server then marks itself. Keep what you pass as `actions` free of class merging and a variants library if it is a Client Component, or it ships to every page.
+The header is a Server Component, so none of the code that builds its class names (class merging, button variants, icons) reaches the browser. Its one script is `HeaderBehavior`, which imports none of those: it marks the current page (`aria-current="page"`, from the router, on the links the server tagged `data-nav-link`), closes the menu after a navigation, a tap on a link or a Tab out of it, and handles Escape and a move of focus out of any `<details data-header-menu>` in the bar. Put that attribute on a menu of your own in `actions` (a Login menu, say) to get the same without a script of your own. Without script the menu still opens and closes and every link works; only the current-page mark waits, unless the app passes `currentPath`, which the server then marks itself. Keep what you pass as `actions` free of class merging and a variants library if it is a Client Component, or it ships to every page. `actions` is where an app puts its signed-out and signed-in states: a Log in button when nobody is signed in, an account menu (a `<details data-header-menu>` with the visitor's name and a Sign out button) when someone is. Pass one or the other from the layout; the slot sits after the language picker and the theme toggle and before the menu button, so it is the same place in both states and nothing shifts. Put the same links in `mobileFooter` for the phone menu.
 
 ```tsx
 <SiteHeader
@@ -146,7 +146,7 @@ The header is a Server Component, so none of the code that builds its class name
 />
 ```
 
-**PageStart** is how every inner page starts: breadcrumb, serif title, one or two sentences. `breadcrumbs` is the trail before the page, home included. When the page's name is in another language than the page, such as an English guide title on a Spanish page, pass `currentLang` so it is marked as that language. `gradient` draws the title with the brand gradient (`gradient-text`, on an inline span so every line of a long title gets it); it is off by default and the title keeps its plain colour. wslatl.com and the knowledge base turn it on; status keeps plain titles. No other kit heading takes the gradient on its own.
+**PageStart** is how every inner page starts: breadcrumb, serif title, one or two sentences. `variant="plain"` sets the title in bold sans with no serif and no italic, for status, notifications and the admin (the serif is the default, for wslatl.com and the knowledge base). `breadcrumbs` is the trail before the page, home included. When the page's name is in another language than the page, such as an English guide title on a Spanish page, pass `currentLang` so it is marked as that language. `gradient` draws the title with the brand gradient (`gradient-text`, on an inline span so every line of a long title gets it); it is off by default and the title keeps its plain colour. wslatl.com and the knowledge base turn it on; status keeps plain titles. No other kit heading takes the gradient on its own.
 
 ```tsx
 <PageStart
@@ -182,10 +182,33 @@ The header is a Server Component, so none of the code that builds its class name
 </Field>
 ```
 
-**StatusBadge** takes `tone` (`success`, `warning`, `danger`, `info`, `neutral`) and the word to show, and, for a set of states told apart by shape, an `icon` of their own and `size="md"`, as the admin's do. It always has an icon and a word, never colour alone. `neutral` is grey with a dashed circle, for a state with nothing to say yet, such as a location with no live data; its usual word is `platform.status.noData` ("No data") in the app's messages.
+**StatusBadge** takes `tone` (`success`, `warning`, `danger`, `info`, `neutral`) and the word to show, and, for a set of states told apart by shape, an `icon` of their own and `size="md"`, as the admin's do. It always has an icon and a word, never colour alone. `neutral` is grey with a dashed circle, for a state with nothing to say yet, such as a location with no live data; its usual word is `platform.status.noData` ("No data") in the app's messages. `locked` is for a state nobody can change, such as a setting that is always on: the same grey with a padlock, so it never reads as "no data"; its usual word is `platform.status.locked` ("Always on").
 
 ```tsx
 <StatusBadge tone="success">Operational</StatusBadge>
+```
+
+**StaticHeader** is the header with no script: the mark, `appName` and a row of `nav` links, drawn on the server, with no menu, language picker or theme toggle. It exists for `app/global-not-found.tsx`, whose client code Next adds to every route's first load (`../i18n/README.md`, "The 404 page's server render"). Everywhere else use SiteHeader.
+
+**Notice** is a message in a box: `tone` (`info`, `success`, `warning`, `danger`), an optional `title`, the words as children, optional `actions`, and `prefix`, the tone as a word for screen readers (`platform.notice.info` and its three siblings: "Note:", "Done:", "Warning:", "Error:"). The icon differs by tone, so a tone is never colour alone. `live` is `off` by default (a notice drawn with the page is not announced), `polite` for one that appears after an action and `assertive` for a problem. `variant="banner"` is full width and rounder. It is a server component with no script, and it is the one box the admin's InlineAlert draws too.
+
+```tsx
+<Notice tone="warning" title="Updates are off" prefix={t('notice.warning')}>Turn them on in Settings.</Notice>
+```
+
+**Switch**, **Dialog** and **ConfirmDialog** run in the browser, so import each from its own file (`@/platform/components/switch`, `@/platform/components/dialog`) and not from the index, which would list them for every page that imports it. The admin's own Switch, Dialog and Drawer are built on these same files.
+
+- **Switch** is a native checkbox with `role="switch"`, so it posts with its form, toggles with Space and works without script. `label` is required; `description` sits under it; `disabledReason` makes it inactive but still focusable, with the reason read to a screen reader (a press changes nothing); `error` marks it invalid; `layout="inline"` puts the switch before its label. Controlled (`checked`, `onChange`) or uncontrolled (`defaultChecked`). Its track is 44px to touch.
+- **Dialog** is a native `<dialog>` opened with `showModal`, so the page behind is inert, focus stays inside it, Escape and a click on the backdrop close it, and focus returns to what opened it. Give it `title`, `labels` (the five words under `platform.dialog`: `close`, `discardTitle`, `keepEditing`, `discard`, and `discardBody` as a function of the count, from `t('dialog.discardBody', { count })`), and either `trigger` or `open` with `onOpenChange`. `footer` holds the buttons, the primary last. `size` is `sm`, `md` or `lg`, `side="end"` (or `Drawer`) a panel from the right, `dismissible={false}` turns Escape, the backdrop and Close off, and `initialFocus` names the id to focus first. It closes with no questions unless a form inside it marks itself `data-unsaved`.
+- **ConfirmDialog** is a question that interrupts (`role="alertdialog"`): `title`, the sentence as children, `confirmLabel`, `cancelLabel`, `closeLabel`, `tone` (`default` or `danger`), `open`, `onOpenChange` and `onConfirm`. Cancel comes first and has the focus, so Enter never confirms by accident.
+
+```tsx
+'use client'
+import { ConfirmDialog } from '@/platform/components/dialog'
+
+<ConfirmDialog open={open} onOpenChange={setOpen} onConfirm={remove} tone="danger" title={t('deleteTitle')} confirmLabel={t('delete')} cancelLabel={t('dialog.cancel')} closeLabel={t('dialog.close')}>
+  {t('deleteBody')}
+</ConfirmDialog>
 ```
 
 **CopyButton** shows a value as selectable text with a Copy button. `labels` has the three words, `size` is `sm` or `lg`. It is server markup with one small script for the whole page (`CopyBehavior`, which it includes), so a page with fifty of them ships no more than a page with one.

@@ -29,7 +29,22 @@
     "switch": "Switch theme"
   },
   "status": {
-    "noData": "No data"
+    "noData": "No data",
+    "locked": "Always on"
+  },
+  "dialog": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "discardTitle": "Discard your changes?",
+    "discardBody": "{count, plural, one {You have # unsaved change here. It will be lost.} other {You have # unsaved changes here. They will be lost.}}",
+    "keepEditing": "Keep editing",
+    "discard": "Discard changes"
+  },
+  "notice": {
+    "info": "Note:",
+    "success": "Done:",
+    "warning": "Warning:",
+    "danger": "Error:"
   },
   "footer": {
     "rights": "© {year} {company}. All rights reserved."
@@ -66,6 +81,7 @@
       "viewSite": "View site",
       "signOut": "Sign out",
       "signingOut": "Signing out",
+      "signOutFailed": "You are still signed in: the sign-out did not go through. Try again.",
       "menu": "Menu",
       "closeMenu": "Close menu",
       "badge": "{count, plural, one {# item needs attention} other {# items need attention}}",
@@ -335,7 +351,8 @@
       "errorPrefix": "Error:",
       "onThisPage": "On this page",
       "field": {
-        "helpLink": "What this means"
+        "helpLink": "What this means",
+        "dateTimeZone": "Times are in US Central time (CT)."
       },
       "settings": {
         "tighten": "From here you can only make this stricter. Looser values go in <code>.env</code>."

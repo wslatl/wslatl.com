@@ -270,7 +270,7 @@
     "width": 48,
     "height": 48,
     "type": "ico",
-    "use": "the site favicon (16, 32 and 48 in one file)"
+    "use": "the site favicon (16, 32 and 48 in one file, as PNG frames)"
   },
   "favicon-png": {
     "file": "icons/favicon.png",
@@ -298,7 +298,7 @@
     "width": 512,
     "height": 512,
     "type": "png",
-    "use": "web app manifest maskable icon (the plain profile)"
+    "use": "web app manifest maskable icon (the plain profile on solid black, opaque and full bleed)"
   },
   "apple-icon": {
     "file": "icons/apple-icon.png",

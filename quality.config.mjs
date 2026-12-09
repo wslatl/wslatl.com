@@ -13,16 +13,16 @@ export default {
     // .next/diagnostics/route-bundle-stats.json.
     // Set just above the sizes of the build at the time: under 1 percent of room.
     firstLoadJs: {
-      '/[locale]': 645_000,
-      '/[locale]/brand': 645_000,
-      '/[locale]/partners': 645_000,
-      '/[locale]/partners/[slug]': 645_000,
-      '/[locale]/games': 635_000,
-      '/[locale]/pricing': 630_000,
-      '/[locale]/games/[slug]': 630_000,
-      '/[locale]/legal': 630_000,
-      '/[locale]/legal/[slug]': 630_000,
-      '/[locale]/[...rest]': 625_000,
+      '/[locale]': 594_000,
+      '/[locale]/brand': 588_000,
+      '/[locale]/partners': 588_000,
+      '/[locale]/partners/[slug]': 588_000,
+      '/[locale]/games': 577_000,
+      '/[locale]/pricing': 574_000,
+      '/[locale]/games/[slug]': 573_000,
+      '/[locale]/legal': 573_000,
+      '/[locale]/legal/[slug]': 573_000,
+      '/[locale]/[...rest]': 558_000,
       // Kit v0.4's admin (the sidebar and its UI) is about 31 kB more; behind the login.
       '/admin': 625_000,
       '/admin/[...missing]': 625_000,

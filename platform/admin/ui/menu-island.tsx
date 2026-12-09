@@ -4,7 +4,7 @@ import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } fro
 import { cn } from '../../lib/cn'
 import type { IconName } from '../icons'
 import { useAdminText } from '../components/admin-text'
-import { ActionResultContext, ActionScopeContext } from './action/runner'
+import { ActionResultContext, ActionScopeContext } from './action/scope'
 import { Button } from './button'
 import { menuItem } from './control'
 import { IconButton } from './icon-button'

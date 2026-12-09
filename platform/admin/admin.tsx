@@ -22,7 +22,7 @@ import type { AdminAuth } from './server/auth'
 import { navIn, type NavEntry } from './nav'
 import { adminCore, linksIn, type AdminCore, type AdminSettings, type SignedIn } from './server/core'
 import { chooseAdminLocale, cookieLocale, requestLocale } from './server/locale'
-import { adminLog, bare, checkPost, checkRead, signInAgain } from './server/request'
+import { adminLog, bare, checkPostHeaders, checkRead, readPostBody, signInAgain } from './server/request'
 import { contentLocaleFor, isKitPage, setPageRequest } from './server/page-language'
 import { adminRoutes, type AdminRoutes } from './server/routes'
 import type { Env } from './server/settings'
@@ -78,12 +78,13 @@ export type Admin = AdminCore & {
   /**
    * The same for one of the app's own JSON routes that takes a POST, in one
    * call and in this order: a 404 while the admin is off, whatever is sent,
-   * so a switched-off admin gives nothing away; then checkPost
-   * (server/request.ts): from a page on this site, as JSON, an object, and
-   * at most maxBytes (4 KB unless the route says more); then a 401 when
-   * nobody is signed in. Hands back the body with who it is. Never call
-   * checkPost before it: on its own it answers a malformed request with a
-   * 403, 415 or 413 even while the admin is off.
+   * so a switched-off admin gives nothing away; then a 403 unless it came
+   * from a page on this site and a 415 unless it is JSON; then a 401 when
+   * nobody is signed in; and only then the body, which must be an object of
+   * at most maxBytes (4 KB unless the route says more), else a 413 or 400
+   * (checkPost, server/request.ts, in two halves). Hands back the body with
+   * who it is. Never call checkPost before it: on its own it answers a
+   * malformed request with a 403, 415 or 413 even while the admin is off.
    */
   signedInPost(
     request: Request,
@@ -268,7 +269,7 @@ export function createAdmin({ config, auth, navFor, version, features = {} }: Cr
     async signedInRoute(request) {
       const settings = await core.settings()
       if (!settings) return { response: bare(404) }
-      const foreign = checkRead(request)
+      const foreign = checkRead(request, app.url)
       if (foreign) return { response: foreign }
       const user = await core.user(request.headers)
       if (!user) return { response: signInAgain(request) }
@@ -278,10 +279,13 @@ export function createAdmin({ config, auth, navFor, version, features = {} }: Cr
     async signedInPost(request, options = {}) {
       const settings = await core.settings()
       if (!settings) return { response: bare(404) }
-      const check = await checkPost(request, options)
-      if (!check.ok) return { response: check.response }
+      const refused = checkPostHeaders(request, app.url)
+      if (refused) return { response: refused }
+      // Who it is before the body, so a signed-out POST costs no body read.
       const user = await core.user(request.headers)
       if (!user) return { response: signInAgain(request) }
+      const check = await readPostBody(request, options.maxBytes)
+      if (!check.ok) return { response: check.response }
       return { user, settings, locale: chooseAdminLocale(user.locale, cookieLocale(request.headers)), body: check.body }
     },
 

@@ -1,6 +1,7 @@
 'use client'
 
 import { cn } from '../../../lib/cn'
+import { SwitchTrack } from '../../../components/switch'
 import { type } from '../type'
 import { FieldErrorLine, FieldNotes, fieldFrame, hasNotes, idFor, partIds, useFieldError, useOwnId, type SettingNotes } from './field'
 
@@ -25,7 +26,7 @@ export type SwitchProps = Omit<React.ComponentProps<'input'>, 'type' | 'role' | 
   }
 
 /**
- * A switch (the admin UI spec, 4.16): a native checkbox with role="switch",
+ * A switch (the admin UI spec, 4.16): the kit's SwitchTrack, a native checkbox with role="switch",
  * so it posts with its form, toggles with Space and reads as on or off
  * without script. Inside a Form it waits for Save like every field. The
  * label and the track both toggle it; its description, why it is in this
@@ -72,48 +73,18 @@ export function Switch({
       .filter(Boolean)
       .join(' ') || undefined
   const track = (
-    <label htmlFor={controlId} className={cn('relative inline-flex shrink-0 cursor-pointer items-center justify-center pointer-coarse:min-h-11 pointer-coarse:min-w-11', inactive && 'cursor-not-allowed', disabled && 'cursor-not-allowed')}>
-      <input
-        {...rest}
-        id={controlId}
-        name={name}
-        type="checkbox"
-        // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- a native checkbox with role="switch" carries its own checked state, which ARIA in HTML says not to repeat in aria-checked
-        role="switch"
-        data-kind="boolean"
-        data-step-up={stepUp ? '' : undefined}
-        disabled={disabled}
-        aria-disabled={inactive || undefined}
-        aria-invalid={shown ? true : undefined}
-        aria-describedby={describedBy}
-        onClick={(event) => {
-          // Inactive with its reason on screen: the press changes nothing.
-          if (inactive) event.preventDefault()
-          else onClick?.(event)
-        }}
-        className="peer sr-only"
-      />
-      <span
-        aria-hidden="true"
-        data-switch-track=""
-        className={cn(
-          'block h-5 w-9 rounded-full border border-input bg-muted transition-control pointer-coarse:h-6 pointer-coarse:w-11',
-          'peer-checked:border-primary peer-checked:bg-primary',
-          'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring',
-          'peer-disabled:opacity-45 peer-aria-disabled:opacity-60',
-          shown && 'border-danger',
-        )}
-      />
-      <span
-        aria-hidden="true"
-        data-switch-thumb=""
-        className={cn(
-          'pointer-events-none absolute top-1/2 left-[calc(50%-15px)] size-3.5 -translate-y-1/2 rounded-full bg-muted-foreground transition-[translate,background-color] duration-150 pointer-coarse:left-[calc(50%-19px)] pointer-coarse:size-[18px]',
-          'peer-checked:translate-x-4 peer-checked:bg-foreground pointer-coarse:peer-checked:translate-x-5',
-          'peer-disabled:opacity-45 peer-aria-disabled:opacity-60',
-        )}
-      />
-    </label>
+    <SwitchTrack
+      {...rest}
+      controlId={controlId}
+      name={name}
+      data-kind="boolean"
+      data-step-up={stepUp ? '' : undefined}
+      disabled={disabled}
+      inactive={inactive}
+      invalid={Boolean(shown)}
+      aria-describedby={describedBy}
+      onClick={onClick}
+    />
   )
   const words = (
     <div className="min-w-0 flex-1">

@@ -32,7 +32,7 @@ export function MobileMenu({ children }: { children: React.ReactNode }) {
         type="button"
         variant="ghost"
         size="icon-sm"
-        className="text-foreground lg:hidden"
+        className="text-foreground pointer-coarse:size-11 lg:hidden"
         popoverTarget={MENU_ID}
         aria-controls={MENU_ID}
         aria-expanded={open}
