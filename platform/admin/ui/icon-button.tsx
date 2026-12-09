@@ -14,7 +14,7 @@ const iconButtonVariants = cva(
         secondary: 'border-input bg-field text-foreground not-aria-disabled:hover:border-muted-foreground not-aria-disabled:hover:bg-accent',
         danger: 'text-danger not-aria-disabled:hover:bg-danger/8',
       },
-      size: { sm: 'size-8', md: 'size-10' },
+      size: { sm: 'size-8 pointer-coarse:size-11', md: 'size-10 pointer-coarse:size-11' },
     },
     defaultVariants: { variant: 'ghost', size: 'md' },
   },

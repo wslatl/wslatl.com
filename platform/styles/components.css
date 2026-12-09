@@ -72,3 +72,35 @@ header:has(.mobile-menu:popover-open) .menu-icon-open {
 .skip-link:focus-visible {
   top: 0.75rem;
 }
+
+/* ----- Dialogs on public pages ----- */
+/* The kit's native dialog (components/modal.tsx) over a dimmed page that does
+   not scroll behind it. The admin draws the same dialog with its own rules
+   (admin.css), so these leave it alone. It eases in over 260ms; reduced
+   motion cuts that (base.css). */
+:root:not(.admin):has(dialog[data-modal][open]) {
+  overflow: hidden;
+}
+:root:not(.admin) dialog[data-modal]::backdrop {
+  background: var(--backdrop);
+}
+:root:not(.admin) dialog[data-modal][open] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 260ms cubic-bezier(0.2, 0, 0, 1),
+    translate 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+@starting-style {
+  :root:not(.admin) dialog[data-modal][open] {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@starting-style {
+  :root:not(.admin) dialog[data-modal][data-side='end'][open] {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+

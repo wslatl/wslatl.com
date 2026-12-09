@@ -80,6 +80,12 @@ export type RefuseOptions = {
   serverActions?: readonly string[]
   /** Lets Next's own error overlay endpoints through, which only `next dev` serves, and loosens the admin's policy as `next dev` needs. */
   development?: boolean
+  /**
+   * The app's own address, `url` in its platform.config.mjs: a Server
+   * Action's Origin must be it, or the host the request was sent to
+   * (sameOrigin). secureRequest always passes it.
+   */
+  url?: string
 }
 
 export type SecureOptions = RefuseOptions & {
@@ -210,7 +216,7 @@ const under = (pathname: string, prefix: string) =>
  * calls this; an app may call it on its own.
  */
 export function refuseUnsafeRequests(request: Request, options: RefuseOptions = {}): Response | null {
-  const { postRoutes = adminPostRoutes, serverActions = [], development = process.env.NODE_ENV === 'development' } = options
+  const { postRoutes = adminPostRoutes, serverActions = [], development = process.env.NODE_ENV === 'development', url } = options
   const { pathname } = new URL(request.url)
   // Some of the dev overlay's endpoints take a POST. In production nothing
   // answers there, and the path is treated like any other.
@@ -230,7 +236,7 @@ export function refuseUnsafeRequests(request: Request, options: RefuseOptions = 
 
   if (request.headers.has('next-action')) {
     if (!actionsHere || method !== 'POST') return answer(405)
-    return sameOrigin(request.headers) ? null : answer(403)
+    return sameOrigin(request.headers, url) ? null : answer(403)
   }
   const allowed = method === 'GET' || method === 'HEAD' || (method === 'POST' && postRoutes.includes(pathname))
   return allowed ? null : answer(405)

@@ -5,6 +5,11 @@
  *
  *   import { Page, PageHeader, Section, Button } from '@/platform/admin/ui'
  *
+ * Importing from this index loads every client part its components can reach,
+ * on every page that does it: a page that needs little imports from the
+ * modules instead (@/platform/admin/ui/page, /inline-alert, /form/form, and
+ * so on; kit/admin/README.md lists them).
+ *
  * These are server components wherever they can be. A client component of
  * the app's own imports from ./client instead, which holds only the parts a
  * browser can run, so nothing of the server's reaches its bundle:

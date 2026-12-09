@@ -29,7 +29,22 @@
     "switch": "Farbschema wechseln"
   },
   "status": {
-    "noData": "Keine Daten"
+    "noData": "Keine Daten",
+    "locked": "Immer an"
+  },
+  "dialog": {
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "discardTitle": "Änderungen verwerfen?",
+    "discardBody": "{count, plural, one {Hier gibt es # nicht gespeicherte Änderung. Sie geht verloren.} other {Hier gibt es # nicht gespeicherte Änderungen. Sie gehen verloren.}}",
+    "keepEditing": "Weiter bearbeiten",
+    "discard": "Änderungen verwerfen"
+  },
+  "notice": {
+    "info": "Hinweis:",
+    "success": "Erledigt:",
+    "warning": "Warnung:",
+    "danger": "Fehler:"
   },
   "footer": {
     "rights": "© {year} {company}. Alle Rechte vorbehalten."
@@ -66,6 +81,7 @@
       "viewSite": "Website ansehen",
       "signOut": "Abmelden",
       "signingOut": "Abmeldung läuft",
+      "signOutFailed": "Du bist noch angemeldet: Die Abmeldung hat nicht geklappt. Versuch es noch einmal.",
       "menu": "Menü",
       "closeMenu": "Menü schließen",
       "badge": "{count, plural, one {# Eintrag braucht Aufmerksamkeit} other {# Einträge brauchen Aufmerksamkeit}}",
@@ -335,7 +351,8 @@
       "errorPrefix": "Fehler:",
       "onThisPage": "Auf dieser Seite",
       "field": {
-        "helpLink": "Was das bedeutet"
+        "helpLink": "Was das bedeutet",
+        "dateTimeZone": "Zeiten gelten in der US-Central-Zeit (CT)."
       },
       "settings": {
         "tighten": "Hier kannst du das nur strenger machen. Lockerere Werte gehören in die <code>.env</code>."

@@ -29,7 +29,22 @@
     "switch": "Cambiar de tema"
   },
   "status": {
-    "noData": "Sin datos"
+    "noData": "Sin datos",
+    "locked": "Siempre activado"
+  },
+  "dialog": {
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "discardTitle": "¿Descartar tus cambios?",
+    "discardBody": "{count, plural, one {Tienes # cambio sin guardar aquí. Se perderá.} other {Tienes # cambios sin guardar aquí. Se perderán.}}",
+    "keepEditing": "Seguir editando",
+    "discard": "Descartar los cambios"
+  },
+  "notice": {
+    "info": "Nota:",
+    "success": "Hecho:",
+    "warning": "Aviso:",
+    "danger": "Error:"
   },
   "footer": {
     "rights": "© {year} {company}. Todos los derechos reservados."
@@ -66,6 +81,7 @@
       "viewSite": "Ver el sitio",
       "signOut": "Cerrar sesión",
       "signingOut": "Cerrando sesión",
+      "signOutFailed": "Sigues con la sesión iniciada: no se pudo cerrar la sesión. Inténtalo de nuevo.",
       "menu": "Menú",
       "closeMenu": "Cerrar el menú",
       "badge": "{count, plural, one {# elemento requiere atención} other {# elementos requieren atención}}",
@@ -335,7 +351,8 @@
       "errorPrefix": "Error:",
       "onThisPage": "En esta página",
       "field": {
-        "helpLink": "Qué significa"
+        "helpLink": "Qué significa",
+        "dateTimeZone": "Las horas están en la hora central de EE. UU. (CT)."
       },
       "settings": {
         "tighten": "Desde aquí solo puedes hacerlo más estricto. Los valores más flexibles van en <code>.env</code>."

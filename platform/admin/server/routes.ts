@@ -88,7 +88,7 @@ export function adminRoutes(core: AdminCore): AdminRoutes {
       GET: postOnly(true),
       async POST(request) {
         if (!(await core.settings()) || !passwordOnly()) return bare(404)
-        const check = await checkPost(request)
+        const check = await checkPost(request, { site: core.app.url })
         if (!check.ok) return check.response
         const { keys } = signInSettings(process.env)
         if (!keys) return bare(404)
@@ -158,7 +158,7 @@ export function adminRoutes(core: AdminCore): AdminRoutes {
        */
       async POST(request) {
         if (!(await core.settings()) || !passwordOnly()) return bare(404)
-        const check = await checkPost(request)
+        const check = await checkPost(request, { site: core.app.url })
         if (!check.ok) return check.response
         const { keys } = signInSettings(process.env)
         if (!keys) return bare(404)
@@ -174,7 +174,7 @@ export function adminRoutes(core: AdminCore): AdminRoutes {
       async GET(request) {
         const settings = await core.settings()
         if (!settings) return bare(404)
-        const foreign = checkRead(request)
+        const foreign = checkRead(request, core.app.url)
         if (foreign) return foreign
         const user = await core.user(request.headers)
         if (!user) return signInAgain(request)
@@ -184,7 +184,7 @@ export function adminRoutes(core: AdminCore): AdminRoutes {
       async POST(request) {
         const settings = await core.settings()
         if (!settings) return bare(404)
-        const check = await checkPost(request)
+        const check = await checkPost(request, { site: core.app.url })
         if (!check.ok) return check.response
         const allowed = await mayChange(request)
         if ('response' in allowed) return allowed.response
@@ -204,7 +204,7 @@ export function adminRoutes(core: AdminCore): AdminRoutes {
       async POST(request) {
         const settings = await core.settings()
         if (!settings) return bare(404)
-        const check = await checkPost(request)
+        const check = await checkPost(request, { site: core.app.url })
         if (!check.ok) return check.response
         const allowed = await mayChange(request)
         if ('response' in allowed) return allowed.response
@@ -237,7 +237,7 @@ export function adminRoutes(core: AdminCore): AdminRoutes {
        */
       async POST(request) {
         if (!(await core.settings())) return bare(404)
-        const check = await checkPost(request)
+        const check = await checkPost(request, { site: core.app.url })
         if (!check.ok) return check.response
         const wanted = check.body.locale
         if (!isLocale(wanted)) return json({ error: adminText(requestLocale(request.headers))('errors.unknownLanguage') }, { status: 400 })

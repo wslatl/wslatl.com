@@ -5,7 +5,7 @@ import { chipLink } from '../control'
 import { shortDate } from '../format'
 import { Icon } from '../icon'
 import { listHref, type FilterDef, type ListState } from './list'
-import { SelectAll } from './table-select'
+import { SelectAll } from '../lazy'
 
 /**
  * The parts of a Table that the server draws and that a list filtered in
@@ -95,7 +95,7 @@ export function TableHeadView({ columns, list, shape, t }: { columns: readonly H
                   href={listHref(list, { sort: column.key, dir: sorted && list.dir === 'asc' ? 'desc' : 'asc' })}
                   data-list-link=""
                   className={cn(
-                    'group/sort inline-flex min-h-6 items-center gap-1 rounded-md transition-control hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                    'group/sort inline-flex min-h-6 items-center gap-1 rounded-md transition-control pointer-coarse:min-h-11 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                     sorted && 'text-foreground',
                     column.align === 'end' && 'flex-row-reverse',
                   )}

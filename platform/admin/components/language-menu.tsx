@@ -88,9 +88,9 @@ export function LanguageMenu({ variant = 'menu', className }: { variant?: 'menu'
   if (variant === 'row') {
     return (
       <div className={className}>
-        <ul aria-label={t('language.group')} className="flex flex-wrap justify-center gap-x-1 gap-y-1">
+        <ul aria-label={t('language.group')} className="flex flex-wrap justify-center gap-x-1 gap-y-1 pointer-coarse:gap-x-2">
           {choices(
-            'rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-control hover:bg-accent hover:text-foreground disabled:opacity-50 aria-[current]:text-foreground',
+            'rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-control pointer-coarse:px-3 pointer-coarse:py-3 pointer-coarse:text-sm hover:bg-accent hover:text-foreground disabled:opacity-50 aria-[current]:text-foreground',
           )}
         </ul>
         {problem('mt-2 text-center')}

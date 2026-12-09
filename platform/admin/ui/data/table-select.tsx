@@ -29,7 +29,7 @@ export function RowSelect({ rowKey, label, id }: { rowKey: string; label: string
   const frame = useTableFrame()
   const checked = Boolean(frame && (frame.allMatching || frame.selected.has(rowKey)))
   return (
-    <span className="relative z-10 inline-flex items-center justify-center pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-11 pointer-coarse:after:-translate-1/2">
+    <span className="relative z-10 inline-flex items-center justify-center">
       <Box
         input={
           <input
@@ -59,7 +59,7 @@ export function SelectAll({ label }: { label: string }) {
     if (input.current) input.current.indeterminate = some
   }, [some])
   return (
-    <span className="relative z-10 inline-flex items-center justify-center pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-11 pointer-coarse:after:-translate-1/2">
+    <span className="relative z-10 inline-flex items-center justify-center">
       <Box
         input={
           <input

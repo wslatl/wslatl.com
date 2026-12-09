@@ -14,8 +14,9 @@ export { readCookie } from './cookies'
  * only addresses in an app that take anything but GET (proxy.ts, with
  * ../proxy.ts), so each starts with checkPost(): the request must come from
  * a page on this same site, as JSON, and small. A form on another site can
- * do none of those, and the session cookie is SameSite=Strict besides. The
- * GET routes start with checkRead().
+ * do none of those, and the kit's own session cookie is SameSite=Strict
+ * besides (an app with its own accounts sets its own cookie, which may be
+ * Lax). The GET routes start with checkRead().
  */
 
 export function adminLog(message: string) {
@@ -86,16 +87,17 @@ export function bare(status: number, headers: Record<string, string> = {}): Resp
 
 /**
  * For a GET route: a 403 for a read another site's page asked for, or null.
- * Such a page could never read the answer (there are no CORS headers) nor
- * send the session cookie (SameSite=Strict), and it is refused all the same,
- * so no admin route acts on a request from elsewhere. An address typed in
- * (Sec-Fetch-Site: none), and the Updates page's own reads, which carry no
- * Origin, are fine.
+ * Such a page could never read the answer (there are no CORS headers), nor
+ * send the kit's own session cookie (SameSite=Strict; an app's own may be
+ * Lax), and it is refused all the same, so no admin route acts on a request
+ * from elsewhere. An address typed in (Sec-Fetch-Site: none), and the
+ * Updates page's own reads, which carry no Origin, are fine. `site` is the
+ * app's own address, which Origin may name (sameOrigin).
  */
-export function checkRead(request: Request): Response | null {
+export function checkRead(request: Request, site?: string): Response | null {
   const fetchSite = request.headers.get('sec-fetch-site')
   const crossSite = fetchSite !== null && fetchSite !== 'same-origin' && fetchSite !== 'none'
-  if (crossSite || (request.headers.has('origin') && !sameOrigin(request.headers))) {
+  if (crossSite || (request.headers.has('origin') && !sameOrigin(request.headers, site))) {
     return json({ error: said(request)('errors.notFromHere') }, { status: 403 })
   }
   return null
@@ -144,22 +146,32 @@ export type PostCheck = { ok: true; body: Record<string, unknown> } | { ok: fals
  * Every admin POST goes through this before it reads a cookie or acts on
  * anything, and after the settings check, so a switched-off admin answers
  * 404 rather than this. Answers the parsed body, which is always an object,
- * or the response to send instead. An app's own admin routes get it from
- * admin.signedInPost, which runs the three in that order, with a larger
- * maxBytes where they take more; called on its own first, it would tell a
- * prober that the admin is there.
+ * or the response to send instead. `site` is the app's own address (`url`
+ * in platform.config.mjs), which Origin may name (sameOrigin). An app's own
+ * admin routes get it from admin.signedInPost, which checks where the
+ * request came from and its type, then who is signed in, and only then
+ * reads the body, with a larger maxBytes where they take more; called on
+ * its own first, it would tell a prober that the admin is there.
  */
-export async function checkPost(request: Request, { maxBytes = defaultMaxBodyBytes } = {}): Promise<PostCheck> {
+export async function checkPost(request: Request, { maxBytes = defaultMaxBodyBytes, site }: { maxBytes?: number; site?: string } = {}): Promise<PostCheck> {
+  const refused = checkPostHeaders(request, site)
+  return refused ? { ok: false, response: refused } : readPostBody(request, maxBytes)
+}
+
+/** checkPost's first half: a 403 for a POST from another site, a 415 for one that is not JSON, or null. Reads no cookie and no body. */
+export function checkPostHeaders(request: Request, site?: string): Response | null {
   // Where it came from first, before any cookie is read: a request from
   // another site is answered in English, whatever its cookies say.
-  if (!sameOrigin(request.headers)) {
-    return { ok: false, response: json({ error: adminText(defaultLocale)('errors.notFromHere') }, { status: 403 }) }
+  if (!sameOrigin(request.headers, site)) {
+    return json({ error: adminText(defaultLocale)('errors.notFromHere') }, { status: 403 })
   }
-  const t = said(request)
   const type = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
-  if (type !== 'application/json') {
-    return { ok: false, response: json({ error: t('errors.sendJson') }, { status: 415 }) }
-  }
+  return type === 'application/json' ? null : json({ error: said(request)('errors.sendJson') }, { status: 415 })
+}
+
+/** checkPost's second half: the body, at most maxBytes, parsed, and an object. */
+export async function readPostBody(request: Request, maxBytes = defaultMaxBodyBytes): Promise<PostCheck> {
+  const t = said(request)
   const text = await readLimited(request, maxBytes)
   if (text === null) return { ok: false, response: json({ error: t('errors.tooLarge') }, { status: 413 }) }
   let body: unknown

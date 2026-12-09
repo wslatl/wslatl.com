@@ -71,7 +71,7 @@ export function PageHeader({ title, titleKind = 'page', titleLang, description, 
             </li>
           </ol>
           <p className="@min-[40rem]/page:hidden">
-            <Link href={parent.href} className={cn(crumbLink, 'inline-flex items-center gap-1 py-1 pointer-coarse:py-2.5')}>
+            <Link href={parent.href} className={cn(crumbLink, 'inline-flex items-center gap-1 py-1 pointer-coarse:min-h-11 pointer-coarse:py-2.5')}>
               <Icon name="chevron-left" className="size-3.5" />
               {parent.label}
             </Link>

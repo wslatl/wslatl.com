@@ -1,13 +1,13 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { createContext, startTransition, useCallback, useContext, useId, useLayoutEffect, useRef, useState } from 'react'
+import { startTransition, useCallback, useContext, useId, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { useAdminSetup } from '../../components/admin-setup'
 import { useAdminText } from '../../components/admin-text'
 import { AlertBox } from '../alert-box'
 import { Button } from '../button'
-import { useInlineResult, type InlineResultValue } from '../inline-result'
+import { useInlineResult } from '../inline-result'
 import { Modal } from '../modal'
 import { toast } from '../toast'
 import { type } from '../type'
@@ -17,27 +17,9 @@ import { StepUpDialog, stepUpJson, type StepUpAnswer } from '../form/step-up-dia
 import type { Json, SecretRevealData } from '../form/types'
 import { adminAddress } from './address'
 import type { ActionAnswer, ConfirmSpec, PostAction } from './types'
+import { ActionResultContext, ActionScopeContext } from './scope'
 
-/**
- * Where a result shows when the control that acted cannot hold it: a
- * Menu's item sits in a popover that closes as it is chosen, so its result
- * shows beside the Menu's button instead.
- */
-export type ActionResultTarget = { show: (result: InlineResultValue) => void; clear: () => void }
-export const ActionResultContext = createContext<ActionResultTarget | null>(null)
-
-/**
- * What a list around an action lends it (a Table's frame): how to draw the
- * page again so the rows show it as busy meanwhile, where a failure is said
- * above the rows, and whether rows are ticked, while which the rows' own
- * actions wait.
- */
-export type ActionScope = {
-  refresh: () => void
-  failed: (failure: { label: string; subject?: string; message: string }) => void
-  selecting: boolean
-}
-export const ActionScopeContext = createContext<ActionScope | null>(null)
+export { ActionResultContext, ActionScopeContext, type ActionResultTarget, type ActionScope } from './scope'
 
 /** A confirm's words as a ConfirmDialog gives them: its body may be markup. */
 export type ConfirmWords = Omit<ConfirmSpec, 'body'> & { body: React.ReactNode; tone?: 'default' | 'danger' }
