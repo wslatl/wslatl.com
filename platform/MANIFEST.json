@@ -1,6 +1,6 @@
 {
-  "version": "v0.4.10",
-  "commit": "db6e15ed0d3a091ce7e44a5fd695f199542770ff",
+  "version": "v0.4.11",
+  "commit": "f1ce4d508692c6ba4cbc37f6fcbbad9123cf14e2",
   "files": {
     "platform/README.md": {
       "sha256": "95c0d20a5e91a91c9646cb576139e58e8f6230be37fb9ab20aaa0d866ae12358"
@@ -699,7 +699,7 @@
       "sha256": "fdebba84476ed96997bc65a8ceff902e7a40c415cdde1933bec1c028ff988cf3"
     },
     "platform/components/README.md": {
-      "sha256": "26b74442a70c10412f0b3e9d7d71264420548468abeffedc5a5ed3590330f5ec"
+      "sha256": "99913de29b6c118fce4840a380d57cf124ccded09f78858e92aea6e23429f341"
     },
     "platform/components/banner-card.tsx": {
       "sha256": "86e7f7126a11d19f9bc60d5d433ca778193e2d2502ddf19cf8800a1513782516"
@@ -711,7 +711,7 @@
       "sha256": "2de343cf01d70c16063a10e63d06c3208c01dcb237e6d77e9ad9a826fa7b55c9"
     },
     "platform/components/cards.tsx": {
-      "sha256": "060906171f38b1680907475f24eaf1df605241a3ca2446d3628b2fe55e126544"
+      "sha256": "4f9b37626e6941b7164910448b52d94ad3d3a76afa8043bb04f259e39cdb02cf"
     },
     "platform/components/copy-behavior.tsx": {
       "sha256": "3dbe87cb2f22d430906007cc446ca637c8cb5bdaf39c3cd96f22b5a81a0e5fc4"
@@ -738,7 +738,7 @@
       "sha256": "d1b90b86cd44fb4479d8bc81f984b3f435dfb7fb7b4caf4bc43bd81ec9a4a082"
     },
     "platform/components/index.ts": {
-      "sha256": "bbfe203c994492d98c1536865696a87146364eb8aa099ad48d5894508a2ce0ab"
+      "sha256": "85aa6d19667fd670315b3c47f18a4b105da1158cd2ce0c85460e6aac3a0a62cd"
     },
     "platform/components/logo.tsx": {
       "sha256": "abd64fd9f262e9e3cb8dc750af7cec4203bc8391bee44bd338688c4b03ada5d3"
@@ -755,11 +755,14 @@
     "platform/components/page-start.tsx": {
       "sha256": "ff7290ae4e058c725a77dd79b73ba1f226dc58b2b3b16260da01ff997c471bdd"
     },
+    "platform/components/per-unit.tsx": {
+      "sha256": "d93a67de4fe8163e3ba536c4086fdbb8fcccac03e42bafc59a1ce2287751317f"
+    },
     "platform/components/plan-picker.tsx": {
       "sha256": "051cddb0fa97a5686a3f822fbcdf9a71d467134d4f662ee56506479941d717a0"
     },
     "platform/components/pricing-table.tsx": {
-      "sha256": "6eb60d9f30aebbabe3dabd369cf02cca3c336e1a94ef62cf177132981789a23f"
+      "sha256": "a3dcc27e822bdf01d85140f14ab97293ef9d750459bcd73c6eb6bef014ad799f"
     },
     "platform/components/site-footer.tsx": {
       "sha256": "664dd012ff9a62ee47282b7740f37f5eafa9e2b3e7f42afa3ec0c7c77847e497"

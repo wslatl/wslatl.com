@@ -20,6 +20,7 @@ import { slugify } from '@/lib/utils'
 import { gameGuidesUrl } from '@/lib/knowledge-base'
 import { SiteLink } from '@/platform/components/site-link'
 import { Main } from '@/platform/components/main'
+import { perUnit } from '@/platform/components/per-unit'
 import { localePath, type Locale } from '@/i18n/config'
 import { getLocale, setLocale } from '@/i18n/locale'
 import { categoryInSentence, words } from '@/i18n/words'
@@ -59,7 +60,7 @@ function PlansThatFit({ row }: { row: RamRow }) {
       {i === 0 && row.perMap && t('perMap')}
       {i > 0 && t('or')}
       <span className="whitespace-nowrap">
-        <span className="font-medium text-foreground">{plan.name}</span> ({formatPrice(plan.price)}{perMonth})
+        <span className="font-medium text-foreground">{plan.name}</span> ({formatPrice(plan.price)}{perUnit(perMonth)})
       </span>
     </span>
   ))
@@ -226,7 +227,7 @@ export default async function GamePage({ params }: PageProps) {
                   <span className="text-4xl font-bold tracking-[-0.03em] text-foreground">
                     {formatPrice(entry.plan.price)}
                   </span>
-                  {t('pricing.perMonth')}
+                  {perUnit(t('pricing.perMonth'))}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground tabular-nums">
                   {entry.plan.name}: {entry.plan.cpu} {line.cpuUnit}, {entry.plan.ramGb} GB RAM,{' '}

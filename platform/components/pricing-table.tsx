@@ -1,4 +1,5 @@
 import { buttonClass } from './button-styles'
+import { perUnit } from './per-unit'
 import { SiteLink } from './site-link'
 import { cn } from '../lib/cn'
 
@@ -96,7 +97,7 @@ export function PricingTable({ columns, rows, labels, newTabLabel, caption, clas
                 ))}
                 <td className={cn(cell, 'text-right')}>
                   <b className="font-bold">{row.price}</b>
-                  <span className="text-[13px] text-muted-foreground">{labels.per}</span>
+                  <span className="text-[13px] text-muted-foreground">{perUnit(labels.per)}</span>
                 </td>
                 <td className={cn(cell, 'w-px pl-0 text-right')}>
                   <SiteLink href={row.href} newTab={newTabLabel} className={buttonClass(row.popular ? 'default' : 'outline', 'sm')}>

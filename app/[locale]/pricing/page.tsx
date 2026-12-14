@@ -17,6 +17,7 @@ import { formatPrice, specRanges, startingPrice, storageTypes } from '@/lib/pric
 import { pageMetadata } from '@/lib/metadata'
 import { pricingText } from '@/lib/page-text'
 import { Main } from '@/platform/components/main'
+import { perUnit } from '@/platform/components/per-unit'
 import type { Metadata } from 'next'
 import { languageTag, type Locale } from '@/i18n/config'
 import { localePath } from '@/i18n/config'
@@ -51,7 +52,7 @@ function LineOverview({ line }: { line: ProductLine }) {
       </p>
       <p className="mt-4 flex items-baseline gap-1 text-sm text-muted-foreground tabular-nums">
         {t('from')} <b className="text-[2rem] leading-none font-bold tracking-[-0.02em] text-foreground">{formatPrice(startingPrice(line.id))}</b>
-        {t('perMonth')}
+        {perUnit(t('perMonth'))}
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground tabular-nums">
         {t('lineSummary', {
