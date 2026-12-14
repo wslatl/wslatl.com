@@ -1,4 +1,4 @@
-// Checks the build output for three things, and fails on any of them:
+// Checks the build output for four things, and fails on any of them:
 //
 //   - an email address in anything the site serves (prerendered HTML, React
 //     Server Component payloads, browser scripts). Addresses may only reach
@@ -10,6 +10,9 @@
 //     never ships and is deleted from every release.
 //   - a page in the sitemap that is no longer prerendered, or an admin page
 //     that is. Every public page is static; only /admin renders per request.
+//   - a price unit such as "/mo" as a string of its own in what the site
+//     serves. Google reads one in a page's inline data as a link, and lists
+//     /mo, /Monat and the rest as 404s. Draw units with the kit's perUnit.
 //
 //   npm run build && npm run scan:build
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -75,6 +78,19 @@ const sitemap = readFileSync('.next/server/app/sitemap.xml.body', 'utf8')
 const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
 const routeOf = (path) =>
   locales.includes(path.split('/')[1]) ? path : path === '/' ? `/${defaultLocale}` : `/${defaultLocale}${path}`
+// Every message that is a lone unit ("/mo", "/Monat"), in every language.
+const leaves = (value) => (typeof value === 'string' ? [value] : Object.values(value).flatMap(leaves))
+const units = [...new Set(locales.flatMap((locale) => leaves(JSON.parse(readFileSync(`messages/${locale}.json`, 'utf8')))))].filter((value) =>
+  /^\/[^\s/]+$/.test(value),
+)
+const unitLinks = []
+for (const file of servedFiles) {
+  if (file.endsWith('.map')) continue
+  const text = readFileSync(file, 'utf8')
+  const found = units.filter((unit) => text.includes(`"${unit}"`) || text.includes(`"${unit}\\"`))
+  if (found.length) unitLinks.push(`${relative('.', file)}: ${found.join(', ')}`)
+}
+
 const notStatic = pages.filter((path) => !routes.has(routeOf(path)))
 const adminStatic = [...routes].filter((route) => route === '/admin' || route.startsWith('/admin/'))
 
@@ -91,6 +107,14 @@ if (!locales.length || !defaultLocale || pages.length === 0) {
   console.error('Could not read the languages from i18n/config.ts or the pages from the sitemap.')
   failed = true
 }
+if (!units.length) {
+  console.error('Found no price units (such as "/mo") in the messages to look for.')
+  failed = true
+}
+if (unitLinks.length) {
+  console.error(`Price units as strings of their own, which Google reads as links (draw them with perUnit from the kit):\n${unitLinks.slice(0, 40).join('\n')}`)
+  failed = true
+}
 if (notStatic.length) {
   console.error(`Pages in the sitemap that are no longer prerendered:\n${notStatic.join('\n')}`)
   failed = true
@@ -104,3 +128,4 @@ if (failed) process.exit(1)
 console.log(`No email addresses in ${scanned} served files.`)
 console.log(`No admin secrets in the ${builtFiles.length} files of the build${secrets.length ? `, including the ${secrets.length} from .env` : ''}.`)
 console.log(`All ${pages.length} pages in the sitemap are prerendered.`)
+console.log(`No price unit (${units.join(', ')}) stands alone in a served file.`)

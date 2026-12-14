@@ -1,5 +1,6 @@
 import { ArrowRight, Check, type LucideIcon } from 'lucide-react'
 import { cn } from '../lib/cn'
+import { perUnit } from './per-unit'
 import { SiteLink } from './site-link'
 
 /*
@@ -67,7 +68,7 @@ export function PlanCard({ name, price, per, where, specs, popular = false, badg
       </div>
       <p className="mt-4 flex items-baseline gap-1">
         <span className="text-[2.5rem] leading-none font-bold tracking-[-0.03em] tabular-nums">{price}</span>
-        {per && <span className="text-sm text-muted-foreground">{per}</span>}
+        {per && <span className="text-sm text-muted-foreground">{perUnit(per)}</span>}
       </p>
       {where && <p className="mt-2 text-[13px] text-subtle-foreground">{where}</p>}
       <ul className="mt-5 grid gap-2.5 border-t pt-5 text-sm">

@@ -136,6 +136,8 @@ The header is a Server Component, so none of the code that builds its class name
 
 **PricingTable** is a plan table in a card, for the pricing page. `columns` are the spec headings between Plan and Price, and each row in `rows` has a `name`, one `specs` value per column, a `price`, an `href` for Order and `popular`. `labels` holds the words (plan, price, per, order, popular), `caption` names the table for a screen reader, and `newTabLabel` goes after an Order link that leaves the site. On a phone the table scrolls sideways inside the card (the card takes focus, so a keyboard can scroll it). The plan's name is the row's header cell; the popular row has the badge and the filled Order button, and the others have outline ones, each read as "Order B-NYC-8". It is a server component and holds no plans, prices or words.
 
+**perUnit** draws a price unit such as "/mo" as two pieces of text, "/" and "mo". The page's inline data carries every text node as its own string, and Google reads a lone "/mo" there as a link and reports /mo as a 404. `PricingTable` and `PlanCard` use it for `per`; a server component that writes a unit after a price should too (`{perUnit(t('perMonth'))}`). It cannot help a client component, whose props travel in the inline data as they are.
+
 ```tsx
 <PricingTable
   caption="Budget VPS plans"

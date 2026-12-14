@@ -1,6 +1,7 @@
 import { Check, Cpu, Gamepad2, Globe, Server, type LucideIcon } from 'lucide-react'
 import { SectionHeader } from '@/components/ui/section-header'
 import { LinkArrow } from '@/platform/components/cards'
+import { perUnit } from '@/platform/components/per-unit'
 import { siteConfig } from '@/config/site'
 import type { Service } from '@/data/services'
 import { formatPrice, pricingHref, specRanges, startingPrice } from '@/lib/pricing'
@@ -86,7 +87,7 @@ export function Services() {
                   {service.pricing ? (
                     <p className="flex min-h-[1.875rem] items-baseline gap-1 text-sm text-muted-foreground tabular-nums">
                       {t('from')} <b className="text-xl font-bold tracking-[-0.02em] text-foreground">{formatPrice(startingPrice(service.pricing))}</b>
-                      {t('perMonth')}
+                      {perUnit(t('perMonth'))}
                     </p>
                   ) : (
                     <p className="flex min-h-[1.875rem] items-baseline text-[15px] font-semibold">{t('quoted')}</p>
