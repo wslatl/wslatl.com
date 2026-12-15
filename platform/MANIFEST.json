@@ -1,6 +1,6 @@
 {
-  "version": "v0.4.11",
-  "commit": "f1ce4d508692c6ba4cbc37f6fcbbad9123cf14e2",
+  "version": "v0.4.12",
+  "commit": "972aac64890b1bf479137600bf2cbd38424e77e0",
   "files": {
     "platform/README.md": {
       "sha256": "95c0d20a5e91a91c9646cb576139e58e8f6230be37fb9ab20aaa0d866ae12358"
@@ -1023,7 +1023,7 @@
       "sha256": "4f2c95e4575545dae370b7720ea4388683c36e3a95959014533e19b8d346d4f2"
     },
     "platform/versions.json": {
-      "sha256": "48bb36f1979ecb120893b6c950d3a935f2c9ea2bd0d29ac660d45ed548312bff"
+      "sha256": "7989faba181cada31a5edf7534e1fe5acb1bf681f81ecfd191a90253da21dc9e"
     },
     "scripts/serve.mjs": {
       "sha256": "b4d96bc5fea69538f3ae27d1b777ef1df07fd795a704c86ef1b9068ab9406bc0"
