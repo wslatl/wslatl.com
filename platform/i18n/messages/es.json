@@ -701,6 +701,60 @@
           "renamed": "Renombrado"
         }
       },
+      "issues": {
+        "title": "Comprobaciones",
+        "problem": "Problema",
+        "warning": "Aviso",
+        "goTo": "Ir a",
+        "goToNamed": "Ir a: {message}",
+        "line": "Línea {line}",
+        "pass": "Cumple todas las comprobaciones",
+        "checking": "Comprobando",
+        "summary": "{errors, plural, one {# problema} other {# problemas}}, {warnings, plural, one {# aviso} other {# avisos}}",
+        "help": "Qué significa"
+      },
+      "file": {
+        "choose": "Elegir un archivo",
+        "drop": "o suéltalo aquí",
+        "dropping": "Suelta el archivo para usarlo",
+        "rules": "{types}, hasta {size}.",
+        "reading": "Leyendo {name}",
+        "wrongType": "{name}: solo se pueden usar archivos {types}.",
+        "tooBig": "{name} pesa {size}. El máximo es {max}.",
+        "empty": "{name} está vacío.",
+        "unreadable": "No se pudo leer {name}.",
+        "refused": "{name} no fue aceptado: {reason}"
+      },
+      "review": {
+        "source": "Página de origen",
+        "full": "Imagen completa",
+        "size": "{width} x {height} píxeles",
+        "host": "De {host}",
+        "licence": "Licencia desconocida. Revisa la página de origen antes de usarla.",
+        "noPreview": "Sin vista previa",
+        "alt": "Descripción de la imagen (texto alternativo)",
+        "altCount": "{count} de {max} caracteres",
+        "mayUse": "Podemos usar esta imagen",
+        "approve": "Aprobar",
+        "approving": "Aprobando",
+        "skip": "Omitir",
+        "approved": "Aprobada",
+        "notApproved": "No aprobada: {reason}",
+        "needAlt": "Escribe una descripción de {min} a {max} caracteres.",
+        "needTick": "Marca que podemos usar esta imagen.",
+        "progress": "{waiting, plural, one {# imagen en espera} other {# imágenes en espera}}",
+        "empty": "No queda nada por revisar."
+      },
+      "draft": {
+        "found": "Tienes cambios del {at, date, admin} que no se guardaron.",
+        "newer": "La versión del servidor es más reciente que aquella sobre la que hiciste estos cambios.",
+        "restore": "Restaurar",
+        "discard": "Descartar",
+        "discarded": "Cambios sin guardar descartados",
+        "resolveTitle": "Restaurar tus cambios",
+        "mine": "Tu copia",
+        "theirs": "Versión más reciente"
+      },
       "editor": {
         "write": "Escribir",
         "preview": "Vista previa",

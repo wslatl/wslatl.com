@@ -158,19 +158,26 @@ export function TableFrame({ id, caption, list: given, pageKeys: givenKeys, tota
   )
 
   // Ticked rows belong to one list: a new page, sort or filter clears them, and says so.
+  // The state is cleared during render, when the shape differs from the last one seen; the effect only says so aloud.
   const shape = shapeOf(list)
-  const lastShape = useRef(shape)
-  useEffect(() => {
-    if (lastShape.current === shape) return
-    lastShape.current = shape
+  const [lastShape, setLastShape] = useState(shape)
+  const [clearedCount, setClearedCount] = useState(0)
+  if (lastShape !== shape) {
+    setLastShape(shape)
     if (selected.size > 0 || allMatching) {
       setSelected(new Set())
       setAllMatching(false)
-      announce(t('ui.selectionCleared'))
+      setClearedCount(clearedCount + 1)
     }
     setFailure(null)
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- only a change of list clears the selection
-  }, [shape])
+  }
+  // The count, not the text, decides: a new translator function alone must not repeat the announcement.
+  const announcedCount = useRef(0)
+  useEffect(() => {
+    if (announcedCount.current === clearedCount) return
+    announcedCount.current = clearedCount
+    announce(t('ui.selectionCleared'))
+  }, [clearedCount, announce, t])
 
   // After a move: focus stays on the control used, or comes to the frame when that control has gone.
   useEffect(() => {
@@ -178,7 +185,7 @@ export function TableFrame({ id, caption, list: given, pageKeys: givenKeys, tota
     focusWasInside.current = false
     const active = document.activeElement
     if (!active || active === document.body || !frame.current?.contains(active)) frame.current?.focus({ preventScroll: true })
-  }, [busy, shape])
+  }, [busy])
 
   // A drawer closed: focus goes back to the row that opened it, or to the frame when that row has left the list.
   const lastOpen = useRef(list.open)

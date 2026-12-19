@@ -23,10 +23,11 @@ export default {
       '/[locale]/legal': 573_000,
       '/[locale]/legal/[slug]': 573_000,
       // Kit v0.4's admin (the sidebar and its UI) is about 31 kB more; behind the login.
-      '/admin': 625_000,
-      '/admin/[...missing]': 625_000,
-      '/admin/login': 625_000,
-      '/admin/updates': 625_000,
+      // Kit v0.4.13 adds about 1.8 kB more (625.0 kB measured).
+      '/admin': 627_000,
+      '/admin/[...missing]': 627_000,
+      '/admin/login': 627_000,
+      '/admin/updates': 627_000,
       '/_not-found': 470_000,
     },
   },

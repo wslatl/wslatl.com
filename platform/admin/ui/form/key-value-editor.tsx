@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { useAdminText } from '../../components/admin-text'
 import { Button } from '../button'
@@ -107,24 +107,24 @@ function RowsEditor({
 
   useNotifyForm(rows)
 
+  const rowsFrom = useEffectEvent(fromValue)
   useEffect(() => {
     if (!form) return
     return form.onReset((values) => {
-      const next = fromValue(values[name])
+      const next = rowsFrom(values[name])
       if (!next) return
       nextId.current = next.length
       setRows(next)
       setSaid('')
     })
-    // fromValue is made once per editor from its props.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [form, name])
 
   useEffect(() => {
     if (focusAfter.current === null) return
     document.getElementById(focusAfter.current)?.focus()
     focusAfter.current = null
-  }, [rows])
+    // Every render: the focus waits in a ref, and this takes it once the new row is in the page.
+  })
 
   const full = max !== undefined && rows.length >= max
   // A name already in an earlier row: the error goes on the later one, naming the first.

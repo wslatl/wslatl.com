@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { useAdminText } from '../../components/admin-text'
 import { Icon } from '../icon'
@@ -164,17 +164,17 @@ export function CheckboxGroup({
   const shown = useFieldError(name, error)
   useNotifyForm([chosen, fallback])
 
+  // Reads the options as the reset happens, which a page hands down once.
+  const orderOf = useEffectEvent(inOrder)
   useEffect(() => {
     if (!form) return
     return form.onReset((values) => {
       const read = readGroup(values[name])
       if (!read) return
-      setChosen(inOrder(read.values))
+      setChosen(orderOf(read.values))
       setFallback(withDefault ? read.default : null)
       setSaid('')
     })
-    // inOrder reads options, which a page hands down once.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [form, name, withDefault])
 
   function toggle(item: string, on: boolean) {

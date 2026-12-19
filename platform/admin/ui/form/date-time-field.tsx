@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { useAdminText } from '../../components/admin-text'
 import { controlBox, innerInput } from '../control'
@@ -52,16 +52,16 @@ export function DateTimeField({ name, id, value, dateOnly = false, min, max, req
   const [wall, setWall] = useState(() => toWall(value))
   const iso = dateOnly ? wall : isoOf(wall)
   useNotifyForm(iso)
+  // Read as the reset happens, so a changed dateOnly does not re-register the listener.
+  const wallOf = useEffectEvent(toWall)
   useEffect(() => {
     if (!form || !(field?.name ?? name)) return
     const key = field?.name ?? name ?? ''
     return form.onReset((values: Readonly<Record<string, Json>>) => {
       const next = values[key]
-      setWall(toWall(typeof next === 'string' ? next : null))
+      setWall(wallOf(typeof next === 'string' ? next : null))
     })
-    // toWall reads dateOnly alone.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [form, field?.name, name, dateOnly])
+  }, [form, field?.name, name])
 
   const invalid = field?.invalid ?? (invalidProp === true || invalidProp === 'true')
   const locked = Boolean(field?.readOnly || readOnly)

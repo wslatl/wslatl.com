@@ -133,12 +133,16 @@ export function Modal({
   useLayoutEffect(() => {
     handlers.current = { dismissible, onClose, onHeld }
   })
+  // What opening reads, as it was when the Modal mounted: it opens once, so a
+  // later change to either must not open it again.
+  const atOpen = useRef({ layer, initialFocus })
 
   useLayoutEffect(() => {
     const dialog = ref.current
     if (!dialog) return
+    const { layer: openedLayer, initialFocus: focusFirst } = atOpen.current
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    checkLayer(dialog, layer)
+    checkLayer(dialog, openedLayer)
     const uncount = countOpenDialog()
     if (!dialog.open) {
       try {
@@ -147,7 +151,7 @@ export function Modal({
         dialog.setAttribute('open', '')
       }
     }
-    const first = (initialFocus && document.getElementById(initialFocus)) || dialog.querySelector<HTMLElement>(fields) || dialog.querySelector<HTMLElement>(`[data-modal-body] ${focusable}, [data-modal-footer] ${focusable}`)
+    const first = (focusFirst && document.getElementById(focusFirst)) || dialog.querySelector<HTMLElement>(fields) || dialog.querySelector<HTMLElement>(`[data-modal-body] ${focusable}, [data-modal-footer] ${focusable}`)
     first?.focus()
     return () => {
       uncount()
@@ -166,7 +170,6 @@ export function Modal({
       if (opener?.isConnected) opener.focus()
     }
     // Opened once, as it mounts; its focus is the opener's to get back.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {

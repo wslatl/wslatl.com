@@ -2,14 +2,12 @@ import { siteConfig } from '@/config/site'
 import { footerColumns } from '@/data/footer'
 import type { Locale } from '@/i18n/config'
 import { localizedLegalPages } from '@/i18n/content'
-import type { words } from '@/i18n/words'
+import type { Translator } from '@/i18n/words'
 import type { SiteFooterProps } from '@/platform/components/footer-body'
 
 // Every page is static, so this is the year the site was built. Read here
 // rather than while rendering, which keeps the render itself free of the clock.
 const copyrightYear = new Date().getFullYear()
-
-type Words = ReturnType<typeof words>
 
 /**
  * What both footers share: the columns, the lockup and the bottom line. Kept
@@ -17,7 +15,7 @@ type Words = ReturnType<typeof words>
  * scrambled email and the share card), so the 404 can draw the rest
  * (static-footer.tsx) without them.
  */
-export function footerParts(locale: Locale, t: Words): Omit<SiteFooterProps, 'about'> {
+export function footerParts(locale: Locale, t: Translator): Omit<SiteFooterProps, 'about'> {
   return {
     columns: footerColumns(t, locale, localizedLegalPages()),
     newTabLabel: t('header.newTab'),
@@ -27,7 +25,7 @@ export function footerParts(locale: Locale, t: Words): Omit<SiteFooterProps, 'ab
 }
 
 /** The sentence under the lockup, with the slogan in English in every language. */
-export function FooterBlurb({ t }: { t: Words }) {
+export function FooterBlurb({ t }: { t: Translator }) {
   return (
     <p className="text-sm leading-relaxed text-muted-foreground">
       {t('footer.blurb', { location: siteConfig.location })} <span lang="en">{siteConfig.slogan}</span>
