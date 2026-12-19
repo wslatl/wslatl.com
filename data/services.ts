@@ -10,9 +10,11 @@ export interface Service {
 }
 
 /**
- * The four things we host. VPS and game servers have published plans; the
- * other two are quoted per build. Keep claims here in line with the legal
- * pages (backup frequency in /backups, uptime targets in data/sla.ts).
+ * The four things we host. VPS and game servers have published plans (a
+ * product line each), web hosting has its own price list (webHosting in
+ * data/pricing.ts), and dedicated servers are quoted per build. Keep claims
+ * here in line with the legal pages (backup frequency in /backups, uptime
+ * targets in data/sla.ts).
  */
 export const services: Service[] = [
   {
