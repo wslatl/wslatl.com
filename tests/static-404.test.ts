@@ -46,7 +46,9 @@ function problemsFrom(entry: string): string[] {
     seen.add(file)
     const source = readFileSync(file, 'utf8')
     const name = relative(root, file).replaceAll('\\', '/')
-    if (/^\s*(?:\/\/[^\n]*\n\s*|\/\*[\s\S]*?\*\/\s*)*['"]use client['"]/.test(source)) problems.push(`${name} is a client module (reached from ${via})`)
+    // The directive comes before any code; comments may come before it.
+    const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '').trimStart()
+    if (/^['"]use client['"]/.test(code)) problems.push(`${name} is a client module (reached from ${via})`)
     if (/import\s*\{[^}]*\bNextIntlClientProvider\b/.test(source)) problems.push(`${name} imports NextIntlClientProvider`)
     for (const [, staticSpec, dynamicSpec] of source.matchAll(importPattern)) {
       const spec = staticSpec ?? dynamicSpec
