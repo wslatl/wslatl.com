@@ -210,7 +210,7 @@
   },
   "pricing": {
     "metaTitle": "Preços de VPS e servidores de jogos, todos os planos",
-    "metaDescription": "Hospedagem de sites a partir de {web}, VPS a partir de {vps} e servidores de jogos a partir de {game} por mês, cada especificação publicada. Sem preço isca, e 30 dias de aviso antes de qualquer aumento.",
+    "metaDescription": "Hospedagem de sites a partir de {web}, VPS a partir de {vps} e servidores de jogos a partir de {game} por mês, com tudo publicado. Sem preço isca, e 30 dias de aviso antes de qualquer aumento.",
     "heading": "Preços",
     "intro": "Todo plano é cobrado por mês em dólares americanos. Sem armadilha no preço de renovação: estes são os preços mensais normais, e qualquer aumento vem com pelo menos 30 dias de aviso por escrito.",
     "orderingPrefix": "O pedido começa com uma inscrição curta, e a maioria é aprovada no mesmo dia.",
@@ -242,6 +242,7 @@
       "caption": "Planos {group}, preços mensais em dólares americanos"
     },
     "web": {
+      "menu": "Sites",
       "intro": "Sites e e-mail no cPanel, cuidados por nós. Escolha o plano que serve para o seu site hoje e mude para um maior quando ele crescer.",
       "summary": "{plans} planos. De {storageMin} a {storageMax} de armazenamento, de {emailMin} a {emailMax} contas de e-mail.",
       "included": {

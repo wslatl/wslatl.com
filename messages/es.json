@@ -242,6 +242,7 @@
       "caption": "Planes {group}, precios mensuales en dólares estadounidenses"
     },
     "web": {
+      "menu": "Hosting web",
       "intro": "Webs y correo en cPanel, gestionados por nosotros. Elige el plan que encaje hoy con tu web y cambia a uno mayor cuando crezca.",
       "summary": "{plans} planes. De {storageMin} a {storageMax} de almacenamiento, de {emailMin} a {emailMax} cuentas de correo.",
       "included": {

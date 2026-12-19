@@ -190,7 +190,8 @@ export default async function PricingPage({ params }: PageProps) {
                 label: line.label,
                 detail: `${t('from')} ${formatPrice(startingPrice(line.id))}`,
               })),
-              { id: webHosting.anchor, label: t('lines.web'), detail: `${t('from')} ${formatPrice(webHostingRanges().price)}` },
+              // A short label of its own: the full name runs past a phone's width in some languages.
+              { id: webHosting.anchor, label: t('web.menu'), detail: `${t('from')} ${formatPrice(webHostingRanges().price)}` },
             ]}
           />
 

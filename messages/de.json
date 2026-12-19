@@ -242,6 +242,7 @@
       "caption": "{group}: Tarife mit Monatspreisen in US-Dollar"
     },
     "web": {
+      "menu": "Webhosting",
       "intro": "Websites und E-Mail auf cPanel, betreut von uns. Nimm den Tarif, der heute zu deiner Website passt, und wechsle in einen größeren, wenn sie wächst.",
       "summary": "{plans} Tarife. {storageMin} bis {storageMax} Speicher, {emailMin} bis {emailMax} E-Mail-Konten.",
       "included": {

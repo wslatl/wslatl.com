@@ -242,6 +242,7 @@
       "caption": "{group} plans, monthly prices in US dollars"
     },
     "web": {
+      "menu": "Web hosting",
       "intro": "Websites and email on cPanel, looked after by us. Pick the plan that fits your site today and move up whenever it grows.",
       "summary": "{plans} plans. {storageMin} to {storageMax} storage, {emailMin} to {emailMax} email accounts.",
       "included": {

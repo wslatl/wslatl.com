@@ -242,6 +242,7 @@
       "caption": "Offres {group}, tarifs mensuels en dollars américains"
     },
     "web": {
+      "menu": "Sites web",
       "intro": "Sites et e-mail sur cPanel, gérés par nous. Choisissez l'offre qui convient à votre site aujourd'hui et passez à une offre plus grande quand il grandit.",
       "summary": "{plans} offres. De {storageMin} à {storageMax} de stockage, de {emailMin} à {emailMax} comptes e-mail.",
       "included": {
