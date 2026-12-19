@@ -163,11 +163,11 @@ describe('a directory shared with pages', () => {
 describe('a game, document or partner the build did not make', () => {
   const unknown = ['no-such-thing', 'no-such-thing.rsc', 'no-such-thing.prefetch.rsc', 'no-such%25', 'Minecraft', 'privacy%2Fx', '%F0%9F%98%80', 'x'.repeat(4000)]
 
-  it('lands on the catch-all page, one segment deeper, in every language and every form Next reads as that page', () => {
+  it('lands one segment deeper, where no route matches, in every language and every form Next reads as that page', () => {
     // Next draws each [slug] page it was not built with when it is first
     // asked for, and keeps a note of it that nothing clears, the whole
     // address in it: up to 16 KB of memory for every new made-up address.
-    // app/[locale]/[...rest] is drawn for each request and keeps nothing.
+    // app/global-not-found.tsx draws that address for each request and keeps nothing.
     for (const [list] of listPages) {
       for (const locale of locales) {
         const prefix = locale === defaultLocale ? '' : `/${locale}`

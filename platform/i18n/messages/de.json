@@ -701,6 +701,60 @@
           "renamed": "Umbenannt"
         }
       },
+      "issues": {
+        "title": "Prüfungen",
+        "problem": "Problem",
+        "warning": "Warnung",
+        "goTo": "Gehe zu",
+        "goToNamed": "Gehe zu: {message}",
+        "line": "Zeile {line}",
+        "pass": "Besteht jede Prüfung",
+        "checking": "Prüfung läuft",
+        "summary": "{errors, plural, one {# Problem} other {# Probleme}}, {warnings, plural, one {# Warnung} other {# Warnungen}}",
+        "help": "Was das bedeutet"
+      },
+      "file": {
+        "choose": "Datei auswählen",
+        "drop": "oder hier ablegen",
+        "dropping": "Datei ablegen, um sie zu verwenden",
+        "rules": "{types}, bis zu {size}.",
+        "reading": "{name} wird gelesen",
+        "wrongType": "{name}: Es können nur Dateien vom Typ {types} verwendet werden.",
+        "tooBig": "{name} ist {size} groß. Erlaubt sind höchstens {max}.",
+        "empty": "{name} ist leer.",
+        "unreadable": "{name} konnte nicht gelesen werden.",
+        "refused": "{name} wurde nicht angenommen: {reason}"
+      },
+      "review": {
+        "source": "Quellseite",
+        "full": "Vollständiges Bild",
+        "size": "{width} x {height} Pixel",
+        "host": "Von {host}",
+        "licence": "Lizenz unbekannt. Prüfe die Quellseite, bevor du das Bild verwendest.",
+        "noPreview": "Keine Vorschau",
+        "alt": "Beschreibung des Bildes (Alternativtext)",
+        "altCount": "{count} von {max} Zeichen",
+        "mayUse": "Wir dürfen dieses Bild verwenden",
+        "approve": "Freigeben",
+        "approving": "Wird freigegeben",
+        "skip": "Überspringen",
+        "approved": "Freigegeben",
+        "notApproved": "Nicht freigegeben: {reason}",
+        "needAlt": "Schreibe eine Beschreibung mit {min} bis {max} Zeichen.",
+        "needTick": "Bestätige, dass wir dieses Bild verwenden dürfen.",
+        "progress": "{waiting, plural, one {# Bild wartet} other {# Bilder warten}}",
+        "empty": "Nichts mehr zu prüfen."
+      },
+      "draft": {
+        "found": "Du hast Änderungen vom {at, date, admin}, die nicht gespeichert wurden.",
+        "newer": "Die Version auf dem Server ist neuer als die, auf der diese Änderungen entstanden sind.",
+        "restore": "Wiederherstellen",
+        "discard": "Verwerfen",
+        "discarded": "Nicht gespeicherte Änderungen verworfen",
+        "resolveTitle": "Deine Änderungen wiederherstellen",
+        "mine": "Deine Kopie",
+        "theirs": "Neuere Version"
+      },
       "editor": {
         "write": "Schreiben",
         "preview": "Vorschau",

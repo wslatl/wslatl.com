@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useId, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { cn } from '../../../lib/cn'
 import { useAdminText } from '../../components/admin-text'
 import { Icon } from '../icon'
@@ -41,6 +41,15 @@ export type ComboboxProps = {
 }
 
 type Remote = { state: 'idle' | 'searching' | 'failed' | 'done'; options: ComboOption[] }
+
+const subscribeNothing = () => () => {}
+
+/** The map with any option it has not seen yet added; the first label seen for a value stays. */
+const mergeKnown = (map: Map<string, ComboOption>, options: readonly ComboOption[]) => {
+  const next = new Map(map)
+  for (const option of options) if (!next.has(option.value)) next.set(option.value, option)
+  return next
+}
 
 const asOption = (value: unknown): ComboOption | null => {
   if (value === null || typeof value !== 'object') return null
@@ -147,14 +156,27 @@ export function Combobox({
   }, [groupsProp, options])
 
   const startValues = (): string[] => (Array.isArray(value) ? [...value] : typeof value === 'string' && value !== '' ? [value] : [])
-  const [mounted, setMounted] = useState(false)
+  // False on the server and for the first hydration render, true after: the island takes over from the plain select.
+  const mounted = useSyncExternalStore(subscribeNothing, () => true, () => false)
   const [open, setOpen] = useState(false)
   const [sheet, setSheet] = useState(false)
   const [chosen, setChosen] = useState<string[]>(startValues)
   const [fallback, setFallback] = useState<string | null>(() => (multiple && withDefault ? (withDefault.value ?? startValues()[0] ?? null) : null))
-  const known = useRef(new Map<string, ComboOption>())
-  for (const option of options) if (!known.current.has(option.value)) known.current.set(option.value, option)
-  const labelOf = (item: string) => known.current.get(item)?.label ?? item
+  // Every option ever seen, so a value picked from a remote search keeps its label after the list changes.
+  // Adjusted during render when the options change, which is how React derives state from a changing prop.
+  const [known, setKnown] = useState(() => ({ from: options, map: mergeKnown(new Map<string, ComboOption>(), options) }))
+  // The updater form, so a search result remembered in the same pass is merged in rather than replaced.
+  if (known.from !== options) setKnown((prev) => ({ from: options, map: mergeKnown(prev.map, options) }))
+  const remember = useCallback(
+    (found: ComboOption[]) =>
+      setKnown((prev) => {
+        const map = new Map(prev.map)
+        for (const option of found) map.set(option.value, option)
+        return { from: prev.from, map }
+      }),
+    [],
+  )
+  const labelOf = (item: string) => known.map.get(item)?.label ?? item
   const [query, setQuery] = useState(() => (!multiple && startValues()[0] ? (options.find((option) => option.value === startValues()[0])?.label ?? startValues()[0]) : ''))
   const [opened, setOpened] = useState('')
   const [activeValue, setActiveValue] = useState<string | null>(null)
@@ -168,12 +190,11 @@ export function Combobox({
   const box = useRef<HTMLDivElement>(null)
   const pop = useRef<HTMLDivElement>(null)
 
-  // The island takes over from the server's select once it runs.
-  useEffect(() => setMounted(true), [])
-
   // Tell the form each change of the chosen, after it is in the page.
   useNotifyForm([chosen, fallback, problem])
 
+  // Reads the labels this island already holds as the reset happens.
+  const labelNow = useEffectEvent(labelOf)
   useEffect(() => {
     if (!form || !name) return
     return form.onReset((values) => {
@@ -187,31 +208,32 @@ export function Combobox({
       } else {
         const item = typeof next === 'string' && next !== '' ? next : null
         setChosen(item ? [item] : [])
-        setQuery(item ? labelOf(item) : '')
+        setQuery(item ? labelNow(item) : '')
       }
       setProblem(null)
     })
-    // labelOf reads the options this island already holds.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [form, name, multiple, withDefault])
 
   // Searching on the server: a pause of 200ms in typing asks, and the latest answer wins.
   const searching = searchRoute !== undefined && isAdminRoute(searchRoute)
+  // The attempt count is part of the request, so pressing retry asks again.
+  const request = useMemo(() => ({ route: searchRoute, text: query.trim(), attempt: retry }), [searchRoute, query, retry])
   useEffect(() => {
-    if (!searching || !open) return
+    const { route, text } = request
+    if (!searching || !open || route === undefined) return
     const controller = new AbortController()
     const timer = setTimeout(async () => {
       setRemote((was) => ({ state: 'searching', options: was.options }))
       try {
-        const joiner = searchRoute.includes('?') ? '&' : '?'
-        const { status, data } = await getJson(`${searchRoute}${joiner}q=${encodeURIComponent(query.trim())}`, { signal: controller.signal })
+        const joiner = route.includes('?') ? '&' : '?'
+        const { status, data } = await getJson(`${route}${joiner}q=${encodeURIComponent(text)}`, { signal: controller.signal })
         const items = Array.isArray(data.items) ? data.items : Array.isArray(data.options) ? data.options : null
         if (status < 200 || status >= 300 || items === null) {
           setRemote({ state: 'failed', options: [] })
           return
         }
         const found = items.map(asOption).filter((option): option is ComboOption => option !== null)
-        for (const option of found) known.current.set(option.value, option)
+        remember(found)
         setRemote({ state: 'done', options: found })
       } catch (error) {
         if (!(error instanceof DOMException && error.name === 'AbortError')) setRemote({ state: 'failed', options: [] })
@@ -221,7 +243,7 @@ export function Combobox({
       clearTimeout(timer)
       controller.abort()
     }
-  }, [searching, searchRoute, query, open, retry])
+  }, [searching, open, request, remember])
 
   // A single value's own label in the field lists everything, so the list can be browsed from it.
   const filterText = !multiple && chosen[0] && query === labelOf(chosen[0]) ? '' : query
@@ -303,10 +325,8 @@ export function Combobox({
 
   useEffect(() => {
     if (activeIndex < 0) return
-    document.getElementById(optionId(activeIndex))?.scrollIntoView?.({ block: 'nearest' })
-    // optionId is made from listId, which never changes.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeIndex])
+    document.getElementById(`${listId}-${activeIndex}`)?.scrollIntoView?.({ block: 'nearest' })
+  }, [activeIndex, listId])
 
   useEffect(() => {
     if (open && sheet) sheetInput.current?.focus()
@@ -334,7 +354,7 @@ export function Combobox({
 
   function choose(option: ComboOption) {
     if (isOff(option)) return
-    known.current.set(option.value, option)
+    remember([option])
     if (!multiple) {
       setChosen([option.value])
       setQuery(option.label)

@@ -14,6 +14,11 @@ import { defaultLocale, isLocale, type Locale } from './config'
  * request the proxy gave no language, such as an address it hands on as
  * a file), is English. It reads the request's headers, so only that page is
  * rendered on request; every other page stays prerendered.
+ *
+ * One exception: the proxy's matcher skips /_next/, so for a 404 under
+ * /_next/ the header is whatever the visitor sent. That only picks which of
+ * the five languages their own 404 is in (anything else is English), and a
+ * 404 is never cached, so nobody else sees it.
  */
 export async function requestLanguage(): Promise<Locale> {
   const found = (await headers()).get('x-next-intl-locale')

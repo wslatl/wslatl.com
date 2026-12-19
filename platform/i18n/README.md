@@ -125,15 +125,20 @@ Without this, every public 404 is Next's error shell (`<html id="__next_error__"
 
 1. **`next.config.mjs`**: `experimental: { globalNotFound: true }`. The flag is experimental in Next 16.5, so a Next upgrade is the time to look at it again.
 2. **`app/global-not-found.tsx`**, a whole document with no layout above it, so it writes its own `<html lang>`, `<head>` (the `ThemeScript`), the font class, the stylesheet import, and the header, `ErrorPage` and footer. **Next adds the client code of this file to the first load of every route in the app** (measured on the test app: with the full `SiteHeader`, its menu, language picker and theme toggle, every admin page grew by 48 kB and every public page by 22 kB). So the file imports no client component:
-   - the header is the kit's `StaticHeader` (the mark, the app's name and a row of links, no script), not `SiteHeader`;
-   - every import is from the component's own module (`@/platform/components/error-page`, `/site-footer`, `/static-header`, `/main`, `@/platform/theme/script`), never from the `@/platform/components` index, which re-exports client components;
-   - no `NextIntlClientProvider`, no language picker, no theme toggle, and plain `next/link` links.
+   - the header is the kit's `StaticHeader` (the mark, the app's name and a row of links, no script), not `SiteHeader`, and the footer is `StaticFooter` or `StaticMiniFooter`, not `SiteFooter` or `MiniFooter`;
+   - every link is a plain `<a>`, never `next/link`: the router alone added about 30 kB to every route of wslatl.com (32.8 kB with its footer's client islands). The kit's static pieces and `ErrorPage` draw plain links, and a link the file writes itself (the way home) is `<a>` too;
+   - every import is from the component's own module (`@/platform/components/error-page`, `/static-footer`, `/static-header`, `/main`, `/button-styles`, `@/platform/theme/script`), never from the `@/platform/components` index, which re-exports client components;
+   - no `NextIntlClientProvider`, no language picker, no theme toggle;
+   - the footer's props come from a module of their own (test-app's `app/footer-props.ts`), which the public layout's `SiteFooter` uses too, so the two never disagree and the 404 never imports `SiteFooter`;
+   - `export { viewport } from './viewport'`, the module the public layout takes its viewport from, so the 404 has the theme colour. Never re-export it from the layout itself, which would bring the layout's header into the 404.
 
-   Read the language with `requestLanguage()` from `@/platform/i18n/request-locale`, and pass it to `getTranslations({ locale, namespace })`, since a page with no `[locale]` has no root param to read. Keep the footer in one component (test-app's `app/site-footer-bar.tsx`) that the public layout draws too.
+   The kit's `tests/static-404.test.ts` walks the imports of these modules and of test-app's 404, and fails on a client module or `next/link`. An app can copy it for its own `app/global-not-found.tsx`.
+
+   Read the language with `requestLanguage()` from `@/platform/i18n/request-locale`, and pass it to `getTranslations({ locale, namespace })`, since a page with no `[locale]` has no root param to read.
 3. **Drop the `[...rest]` catch-alls** under `app/[locale]` (`notFound()` in them is what made the error shell). Keep the admin's own `[...missing]`, which answers inside the admin's layout.
 4. **Keep `app/[locale]/not-found.tsx`** for `notFound()` called inside a real page, such as a guide that does not exist; it is drawn inside the public layout.
 
-`requestLanguage()` reads the `x-next-intl-locale` header the proxy's language step sets from the address (and drops when a visitor sends it), so `/es/nope` is Spanish and `/nope` is English. It reads the request's headers, so only the 404 page is rendered on request; every other page stays prerendered.
+`requestLanguage()` reads the `x-next-intl-locale` header the proxy's language step sets from the address (and drops when a visitor sends it), so `/es/nope` is Spanish and `/nope` is English. The proxy's matcher skips `/_next/`, so a 404 there takes the visitor's own header: one of the five languages or English, for that visitor only, since a 404 is never cached. It reads the request's headers, so only the 404 page is rendered on request; every other page stays prerendered.
 
 ## The admin's language
 

@@ -701,6 +701,60 @@
           "renamed": "Renommé"
         }
       },
+      "issues": {
+        "title": "Vérifications",
+        "problem": "Problème",
+        "warning": "Avertissement",
+        "goTo": "Aller à",
+        "goToNamed": "Aller à : {message}",
+        "line": "Ligne {line}",
+        "pass": "Toutes les vérifications sont réussies",
+        "checking": "Vérification en cours",
+        "summary": "{errors, plural, one {# problème} other {# problèmes}}, {warnings, plural, one {# avertissement} other {# avertissements}}",
+        "help": "Ce que cela signifie"
+      },
+      "file": {
+        "choose": "Choisir un fichier",
+        "drop": "ou déposez-le ici",
+        "dropping": "Déposez le fichier pour l'utiliser",
+        "rules": "{types}, jusqu'à {size}.",
+        "reading": "Lecture de {name}",
+        "wrongType": "{name} : seuls les fichiers {types} sont acceptés.",
+        "tooBig": "{name} fait {size}. Le maximum est {max}.",
+        "empty": "{name} est vide.",
+        "unreadable": "Impossible de lire {name}.",
+        "refused": "{name} n'a pas été accepté : {reason}"
+      },
+      "review": {
+        "source": "Page source",
+        "full": "Image complète",
+        "size": "{width} x {height} pixels",
+        "host": "Depuis {host}",
+        "licence": "Licence inconnue. Vérifiez la page source avant de l'utiliser.",
+        "noPreview": "Pas d'aperçu",
+        "alt": "Description de l'image (texte alternatif)",
+        "altCount": "{count} sur {max} caractères",
+        "mayUse": "Nous pouvons utiliser cette image",
+        "approve": "Approuver",
+        "approving": "Approbation en cours",
+        "skip": "Passer",
+        "approved": "Approuvée",
+        "notApproved": "Non approuvée : {reason}",
+        "needAlt": "Rédigez une description de {min} à {max} caractères.",
+        "needTick": "Cochez que nous pouvons utiliser cette image.",
+        "progress": "{waiting, plural, one {# image en attente} other {# images en attente}}",
+        "empty": "Il ne reste rien à examiner."
+      },
+      "draft": {
+        "found": "Vous avez des modifications du {at, date, admin} qui n'ont pas été enregistrées.",
+        "newer": "La version du serveur est plus récente que celle sur laquelle ces modifications ont été faites.",
+        "restore": "Restaurer",
+        "discard": "Ignorer",
+        "discarded": "Modifications non enregistrées ignorées",
+        "resolveTitle": "Restaurer vos modifications",
+        "mine": "Votre copie",
+        "theirs": "Version plus récente"
+      },
       "editor": {
         "write": "Écrire",
         "preview": "Aperçu",

@@ -701,6 +701,60 @@
           "renamed": "Renomeado"
         }
       },
+      "issues": {
+        "title": "Verificações",
+        "problem": "Problema",
+        "warning": "Aviso",
+        "goTo": "Ir para",
+        "goToNamed": "Ir para: {message}",
+        "line": "Linha {line}",
+        "pass": "Passa em todas as verificações",
+        "checking": "Verificando",
+        "summary": "{errors, plural, one {# problema} other {# problemas}}, {warnings, plural, one {# aviso} other {# avisos}}",
+        "help": "O que isso significa"
+      },
+      "file": {
+        "choose": "Escolher um arquivo",
+        "drop": "ou solte-o aqui",
+        "dropping": "Solte o arquivo para usá-lo",
+        "rules": "{types}, até {size}.",
+        "reading": "Lendo {name}",
+        "wrongType": "{name}: só é possível usar arquivos {types}.",
+        "tooBig": "{name} tem {size}. O máximo é {max}.",
+        "empty": "{name} está vazio.",
+        "unreadable": "Não foi possível ler {name}.",
+        "refused": "{name} não foi aceito: {reason}"
+      },
+      "review": {
+        "source": "Página de origem",
+        "full": "Imagem completa",
+        "size": "{width} x {height} pixels",
+        "host": "De {host}",
+        "licence": "Licença desconhecida. Confira a página de origem antes de usar.",
+        "noPreview": "Sem prévia",
+        "alt": "Descrição da imagem (texto alternativo)",
+        "altCount": "{count} de {max} caracteres",
+        "mayUse": "Podemos usar esta imagem",
+        "approve": "Aprovar",
+        "approving": "Aprovando",
+        "skip": "Pular",
+        "approved": "Aprovada",
+        "notApproved": "Não aprovada: {reason}",
+        "needAlt": "Escreva uma descrição de {min} a {max} caracteres.",
+        "needTick": "Marque que podemos usar esta imagem.",
+        "progress": "{waiting, plural, one {# imagem aguardando} other {# imagens aguardando}}",
+        "empty": "Não há mais nada para revisar."
+      },
+      "draft": {
+        "found": "Você tem alterações de {at, date, admin} que não foram salvas.",
+        "newer": "A versão do servidor é mais recente do que aquela em que estas alterações foram feitas.",
+        "restore": "Restaurar",
+        "discard": "Descartar",
+        "discarded": "Alterações não salvas descartadas",
+        "resolveTitle": "Restaurar suas alterações",
+        "mine": "Sua cópia",
+        "theirs": "Versão mais recente"
+      },
       "editor": {
         "write": "Escrever",
         "preview": "Prévia",

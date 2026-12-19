@@ -145,7 +145,7 @@ describe('the admin\'s Content Security Policy', () => {
       '/pricing',
       '/no-such-page',
       '/es/no-such-page',
-      // Sent on to the catch-all by the site, with the request headers the kit chose.
+      // Sent on to the 404 page by the site, with the request headers the kit chose.
       '/games/no-such-game',
       '/es/legal/no-such-document',
       '/partners/no-such-partner.png',

@@ -119,13 +119,13 @@ export function isRootFile(pathname: string): boolean {
  * Where a page address goes instead when it would reach one of those pages
  * with a slug the build made none for (/games/anything, /es/legal/anything,
  * /partners/anything.png): the same address one segment deeper, which no
- * page answers but app/[locale]/[...rest], with the same 404 page. Null for
+ * route matches, so app/global-not-found.tsx draws the same 404 page. Null for
  * every other address, every page the build made included.
  *
  * Next draws such a page the first time it is asked for, and keeps a note
  * of it beside its cache that nothing ever clears, with the whole address
  * in it: up to 16 KB of memory for every new address, which anyone can make
- * up, for as long as the server runs. The catch-all is drawn for each
+ * up, for as long as the server runs. The 404 page is drawn for each
  * request and keeps nothing.
  *
  * `pathname` is the address as Next will route it, under its language

@@ -701,6 +701,60 @@
           "renamed": "Renamed"
         }
       },
+      "issues": {
+        "title": "Checks",
+        "problem": "Problem",
+        "warning": "Warning",
+        "goTo": "Go to",
+        "goToNamed": "Go to: {message}",
+        "line": "Line {line}",
+        "pass": "Passes every check",
+        "checking": "Checking",
+        "summary": "{errors, plural, one {# problem} other {# problems}}, {warnings, plural, one {# warning} other {# warnings}}",
+        "help": "What this means"
+      },
+      "file": {
+        "choose": "Choose a file",
+        "drop": "or drop it here",
+        "dropping": "Drop the file to use it",
+        "rules": "{types}, up to {size}.",
+        "reading": "Reading {name}",
+        "wrongType": "{name}: only {types} files can be used.",
+        "tooBig": "{name} is {size}. The most is {max}.",
+        "empty": "{name} is empty.",
+        "unreadable": "{name} could not be read.",
+        "refused": "{name} was not accepted: {reason}"
+      },
+      "review": {
+        "source": "Source page",
+        "full": "Full image",
+        "size": "{width} x {height} pixels",
+        "host": "From {host}",
+        "licence": "Licence unknown. Check the source page before using it.",
+        "noPreview": "No preview",
+        "alt": "Description of the image (alt text)",
+        "altCount": "{count} of {max} characters",
+        "mayUse": "We may use this image",
+        "approve": "Approve",
+        "approving": "Approving",
+        "skip": "Skip",
+        "approved": "Approved",
+        "notApproved": "Not approved: {reason}",
+        "needAlt": "Write a description of {min} to {max} characters.",
+        "needTick": "Tick that we may use this image.",
+        "progress": "{waiting, plural, one {# image waiting} other {# images waiting}}",
+        "empty": "Nothing left to review."
+      },
+      "draft": {
+        "found": "You have changes from {at, date, admin} that were not saved.",
+        "newer": "The version on the server is newer than the one these changes were made on.",
+        "restore": "Restore",
+        "discard": "Discard",
+        "discarded": "Unsaved changes discarded",
+        "resolveTitle": "Restore your changes",
+        "mine": "Your copy",
+        "theirs": "Newer version"
+      },
       "editor": {
         "write": "Write",
         "preview": "Preview",

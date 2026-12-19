@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { Main } from './main'
 
 export interface ErrorDestination {
@@ -27,7 +26,10 @@ export const errorLinkClassName = 'text-link underline underline-offset-4 hover:
 /**
  * The content of the 404 page and of the crash page, with all text passed in.
  * It renders the page's <main>, so put it between the header and footer (a
- * 404) or on its own (a crash, which may be rendered without them).
+ * 404) or on its own (a crash, which may be rendered without them). Its
+ * links are plain <a>, never next/link: app/global-not-found.tsx draws it,
+ * and Next adds what that file reaches to every route's first load. A page
+ * that failed is better left by a full load anyway.
  */
 export function ErrorPage({ variant, heading, children, code, destinations, actions }: ErrorPageProps) {
   const notFound = variant === 'notFound'
@@ -49,12 +51,12 @@ export function ErrorPage({ variant, heading, children, code, destinations, acti
         <ul className="mt-8 grid max-w-xl grid-cols-1 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2">
           {destinations.map((d) => (
             <li key={d.href} className="bg-background">
-              <Link
+              <a
                 href={d.href}
                 className="block p-4 font-medium text-foreground transition-colors hover:bg-card/50 hover:text-link"
               >
                 {d.label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>

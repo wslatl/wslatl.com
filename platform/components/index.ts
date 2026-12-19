@@ -17,6 +17,8 @@ export { Breadcrumbs, PageStart, type BreadcrumbsProps, type Crumb, type PageSta
 export { MiniFooter, SiteFooter, type FooterColumn, type FooterLink, type MiniFooterProps, type SiteFooterProps } from './site-footer'
 export { SiteHeader, type AppLink, type NavItem, type SiteHeaderProps } from './site-header'
 export { StaticHeader, type StaticHeaderProps } from './static-header'
+export { StaticFooter, StaticMiniFooter } from './static-footer'
 export { SiteLink, isExternal } from './site-link'
+export { PlainLink, type LinkProps } from './plain-link'
 export { StatusBadge, type StatusBadgeProps, type StatusTone } from './status-badge'
 export { useCopyText, type CopyState } from './use-copy-text'
