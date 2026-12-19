@@ -70,7 +70,7 @@ export const pt: ContentTranslation = {
     'getting-started': {
       question: 'Como eu começo?',
       answer:
-        'Vá até wslatl.com/register e solicite acesso. Um admin analisa cada inscrição e aprova antes de você poder acessar qualquer serviço. Depois de aprovado, você pode pedir um servidor de jogos ou um VPS no portal de faturamento e pagar online. Para um servidor dedicado ou hospedagem de sites, fale com a gente no Discord ou abra um ticket de faturamento que configuramos tudo com você.',
+        'Vá até wslatl.com/register e solicite acesso. Um admin analisa cada inscrição e aprova antes de você poder acessar qualquer serviço. Depois de aprovado, você pode pedir um servidor de jogos, um VPS ou hospedagem de sites no portal de faturamento e pagar online. Para um servidor dedicado, fale com a gente no Discord ou abra um ticket de faturamento que configuramos tudo com você.',
     },
     'what-makes-you-different': {
       question: 'O que diferencia vocês das grandes empresas de hospedagem?',

@@ -60,7 +60,7 @@ export const fr: ContentTranslation = {
     'getting-started': {
       question: "Comment démarrer ?",
       answer:
-        "Rendez-vous sur wslatl.com/register et demandez un accès. Un administrateur examine chaque candidature et la valide avant que vous puissiez accéder au moindre service. Une fois accepté, vous pouvez commander un serveur de jeu ou un VPS dans le portail de facturation et payer en ligne. Pour un serveur dédié ou un hébergement web, écrivez-nous sur Discord ou ouvrez un ticket de facturation, et nous le mettons en place avec vous.",
+        "Rendez-vous sur wslatl.com/register et demandez un accès. Un administrateur examine chaque candidature et la valide avant que vous puissiez accéder au moindre service. Une fois accepté, vous pouvez commander un serveur de jeu, un VPS ou un hébergement web dans le portail de facturation et payer en ligne. Pour un serveur dédié, écrivez-nous sur Discord ou ouvrez un ticket de facturation, et nous le mettons en place avec vous.",
     },
     'what-makes-you-different': {
       question: "Qu'est-ce qui vous différencie des gros hébergeurs ?",

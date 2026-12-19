@@ -12,7 +12,7 @@ export const faqs: Faq[] = [
     id: 'getting-started',
     question: 'How do I get started?',
     answer:
-      'Head to wslatl.com/register and request access. An admin reviews every application and approves it before you can access any services. Once approved, you can order a game server or VPS in the billing portal and pay online. For a dedicated server or web hosting, reach out to us on Discord or open a billing ticket and we will set it up with you.',
+      'Head to wslatl.com/register and request access. An admin reviews every application and approves it before you can access any services. Once approved, you can order a game server, VPS or web hosting in the billing portal and pay online. For a dedicated server, reach out to us on Discord or open a billing ticket and we will set it up with you.',
   },
   {
     id: 'what-makes-you-different',

@@ -92,7 +92,7 @@
       "entries": {
         "vps": "VPS hosting",
         "game": "Game servers",
-        "other": "Dedicated and web hosting"
+        "other": "Dedicated servers"
       },
       "from": "from {price}/mo",
       "quoted": "Quoted for your build",
@@ -124,13 +124,15 @@
     },
     "services": {
       "heading": "What we host",
-      "intro": "VPS and game servers have published prices. Dedicated servers and web hosting are quoted for what you actually need to run.",
+      "intro": "VPS, game servers and web hosting have published prices. Dedicated servers are quoted for what you actually need to run.",
       "from": "from",
       "perMonth": "/mo",
       "quoted": "Quoted for your build",
       "specSummary": "{plans} plans from {cpuMin} to {cpuMax} {cpuUnit}, {ramMin} to {ramMax} GB RAM, and {storageMin} to {storageMax} GB storage.",
+      "webSummary": "{plans} plans from {storageMin} to {storageMax} storage and {emailMin} to {emailMax} email accounts.",
       "compareVps": "Compare VPS plans",
       "compareGame": "Compare game server plans",
+      "compareWeb": "Compare web hosting plans",
       "findGame": "Find your game",
       "getQuote": "Get a quote"
     },
@@ -145,7 +147,7 @@
         },
         "1": {
           "title": "Pick a plan or tell us what you need",
-          "description": "Once you are approved, order a game server or VPS in the billing portal and pay online. For a dedicated server or web hosting, message us on Discord or open a ticket and we set it up with you."
+          "description": "Once you are approved, order a game server, VPS or web hosting in the billing portal and pay online. For a dedicated server, message us on Discord or open a ticket and we set it up with you."
         },
         "2": {
           "title": "Your server goes live",
@@ -208,14 +210,15 @@
   },
   "pricing": {
     "metaTitle": "VPS and Game Server Pricing, Every Plan Listed",
-    "metaDescription": "VPS from {vps} and game servers from {game} a month, every spec published. No teaser rates, and at least 30 days' notice before any price goes up.",
+    "metaDescription": "Web hosting from {web}, VPS from {vps} and game servers from {game} a month, every spec published. No teaser rates, and at least 30 days' notice before any price goes up.",
     "heading": "Pricing",
     "intro": "Every plan is billed monthly in US dollars. No renewal price traps: these are the regular monthly prices, and any increase comes with at least 30 days of written notice.",
     "orderingPrefix": "Ordering starts with a short application, and most are approved the same day.",
     "orderingLink": "How ordering works",
     "lines": {
       "vps": "VPS hosting",
-      "game": "Game server hosting"
+      "game": "Game server hosting",
+      "web": "Web hosting"
     },
     "from": "from",
     "perMonth": "/mo",
@@ -229,6 +232,7 @@
       "plan": "Plan",
       "ram": "RAM",
       "storage": "Storage",
+      "email": "Email accounts",
       "traffic": "Traffic",
       "popular": "Popular",
       "notAvailable": "n/a",
@@ -237,8 +241,22 @@
       "orderPlan": " {plan} (opens in a new tab)",
       "caption": "{group} plans, monthly prices in US dollars"
     },
+    "web": {
+      "menu": "Web hosting",
+      "intro": "Websites and email on cPanel, looked after by us. Pick the plan that fits your site today and move up whenever it grows.",
+      "summary": "{plans} plans. {storageMin} to {storageMax} storage, {emailMin} to {emailMax} email accounts.",
+      "included": {
+        "ssl": "Free SSL certificates",
+        "backups": "Monthly backups",
+        "cpanel": "cPanel with one-click app installs",
+        "email": "Email at your own domain",
+        "person": "A real person to talk to if something breaks"
+      },
+      "build": "Need a website built too? We build them for local businesses.",
+      "buildLink": "Just ask."
+    },
     "custom": {
-      "heading": "Dedicated servers and web hosting",
+      "heading": "Dedicated servers",
       "body": "These are quoted per build rather than sold off a price list, because the right hardware or setup depends on what you are running. Tell us what you need and we will come back with a price. Already a client? In the billing portal, open Browse plans, pick a server on the Dedicated servers tab and press Request this server. Dedicated servers take longer to set up than game servers and VPS, usually a few business days.",
       "cta": "Get a quote"
     }

@@ -48,7 +48,9 @@ export function SectionNav({ items, label }: { items: SectionNavItem[]; label: s
       aria-label={label}
       className="sticky top-16 z-30 -mx-4 border-b bg-background px-4 py-2.5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 print:hidden"
     >
-      <ul className="flex w-fit gap-1 rounded-full border bg-card p-1">
+      {/* On a phone the prices are left out (the cards above show them), and a
+          language whose labels still do not fit scrolls the row, never the page. */}
+      <ul className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border bg-card p-1">
         {items.map((item) => {
           const isActive = active === item.id
           return (
@@ -56,13 +58,13 @@ export function SectionNav({ items, label }: { items: SectionNavItem[]; label: s
               <a
                 href={`#${item.id}`}
                 aria-current={isActive ? 'location' : undefined}
-                className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors sm:px-4 ${
                   isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {item.label}
                 {item.detail && (
-                  <span className={`text-xs tabular-nums ${isActive ? 'text-background/70' : 'text-muted-foreground'}`}>
+                  <span className={`hidden text-xs tabular-nums sm:inline ${isActive ? 'text-background/70' : 'text-muted-foreground'}`}>
                     {item.detail}
                   </span>
                 )}

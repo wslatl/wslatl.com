@@ -65,9 +65,9 @@ describe('the company profile', () => {
     })
   })
 
-  it('links to every company address as a full https URL, and leaves out the site credit', () => {
+  it('links to every company address as a full https URL, and leaves out the site credit and the order link', () => {
     const expected = Object.entries(shortLinks)
-      .filter(([key]) => key !== 'credits')
+      .filter(([key]) => key !== 'credits' && key !== 'webHosting')
       .map(([key]) => key)
     expect(Object.keys(profile.links).toSorted()).toEqual(expected.toSorted())
     for (const [key, url] of Object.entries(profile.links)) {
@@ -75,6 +75,7 @@ describe('the company profile', () => {
       expect(url, key).toBe(shortLinks[key as keyof typeof shortLinks].url)
     }
     expect(profile.links).not.toHaveProperty('credits')
+    expect(profile.links).not.toHaveProperty('webHosting')
   })
 
   it('links to every legal document by its address on this site', () => {

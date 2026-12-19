@@ -92,7 +92,7 @@
       "entries": {
         "vps": "Hosting VPS",
         "game": "Servidores de juego",
-        "other": "Dedicados y hosting web"
+        "other": "Servidores dedicados"
       },
       "from": "desde {price}/mes",
       "quoted": "Presupuesto según tu configuración",
@@ -124,13 +124,15 @@
     },
     "services": {
       "heading": "Qué alojamos",
-      "intro": "Los VPS y los servidores de juego tienen precios publicados. Los servidores dedicados y el hosting web se presupuestan según lo que necesites ejecutar de verdad.",
+      "intro": "Los VPS, los servidores de juego y el hosting web tienen precios publicados. Los servidores dedicados se presupuestan según lo que necesites ejecutar de verdad.",
       "from": "desde",
       "perMonth": "/mes",
       "quoted": "Presupuesto según tu configuración",
       "specSummary": "{plans} planes de {cpuMin} a {cpuMax} {cpuUnit}, de {ramMin} a {ramMax} GB de RAM y de {storageMin} a {storageMax} GB de almacenamiento.",
+      "webSummary": "{plans} planes de {storageMin} a {storageMax} de almacenamiento y de {emailMin} a {emailMax} cuentas de correo.",
       "compareVps": "Comparar planes VPS",
       "compareGame": "Comparar planes de servidor de juego",
+      "compareWeb": "Comparar planes de hosting web",
       "findGame": "Encuentra tu juego",
       "getQuote": "Pedir presupuesto"
     },
@@ -145,7 +147,7 @@
         },
         "1": {
           "title": "Elige un plan o cuéntanos qué necesitas",
-          "description": "Una vez aprobada tu solicitud, pide un servidor de juego o un VPS en el portal de facturación y paga en línea. Para un servidor dedicado o hosting web, escríbenos por Discord o abre un ticket y lo configuramos contigo."
+          "description": "Una vez aprobada tu solicitud, pide un servidor de juego, un VPS o hosting web en el portal de facturación y paga en línea. Para un servidor dedicado, escríbenos por Discord o abre un ticket y lo configuramos contigo."
         },
         "2": {
           "title": "Tu servidor se pone en marcha",
@@ -208,14 +210,15 @@
   },
   "pricing": {
     "metaTitle": "Precios de VPS y servidores de juego, todos los planes",
-    "metaDescription": "VPS desde {vps} y servidores de juego desde {game} al mes, con cada especificación publicada. Sin precios gancho, y 30 días de aviso antes de cualquier subida.",
+    "metaDescription": "Hosting web desde {web}, VPS desde {vps} y servidores de juego desde {game} al mes, con cada especificación publicada. Sin precios gancho, y 30 días de aviso antes de cualquier subida.",
     "heading": "Precios",
     "intro": "Todos los planes se facturan cada mes en dólares estadounidenses. Sin trampas al renovar: estos son los precios mensuales de siempre, y cualquier subida llega con al menos 30 días de aviso por escrito.",
     "orderingPrefix": "El pedido empieza con una solicitud breve, y la mayoría se aprueban el mismo día.",
     "orderingLink": "Cómo funciona el pedido",
     "lines": {
       "vps": "Hosting VPS",
-      "game": "Hosting de servidores de juego"
+      "game": "Hosting de servidores de juego",
+      "web": "Hosting web"
     },
     "from": "desde",
     "perMonth": "/mes",
@@ -229,6 +232,7 @@
       "plan": "Plan",
       "ram": "RAM",
       "storage": "Almacenamiento",
+      "email": "Cuentas de correo",
       "traffic": "Tráfico",
       "popular": "Popular",
       "notAvailable": "n/d",
@@ -237,8 +241,22 @@
       "orderPlan": " {plan} (se abre en una pestaña nueva)",
       "caption": "Planes {group}, precios mensuales en dólares estadounidenses"
     },
+    "web": {
+      "menu": "Hosting web",
+      "intro": "Webs y correo en cPanel, gestionados por nosotros. Elige el plan que encaje hoy con tu web y cambia a uno mayor cuando crezca.",
+      "summary": "{plans} planes. De {storageMin} a {storageMax} de almacenamiento, de {emailMin} a {emailMax} cuentas de correo.",
+      "included": {
+        "ssl": "Certificados SSL gratuitos",
+        "backups": "Copias de seguridad mensuales",
+        "cpanel": "cPanel con instalación de aplicaciones en un clic",
+        "email": "Correo con tu propio dominio",
+        "person": "Una persona de verdad con quien hablar si algo se rompe"
+      },
+      "build": "¿También necesitas una web? Las hacemos para negocios locales.",
+      "buildLink": "Pregúntanos."
+    },
     "custom": {
-      "heading": "Servidores dedicados y hosting web",
+      "heading": "Servidores dedicados",
       "body": "Estos se presupuestan por configuración en lugar de venderse desde una lista de precios, porque el hardware o el montaje adecuados dependen de lo que vayas a ejecutar. Cuéntanos qué necesitas y te damos un precio. ¿Ya eres cliente? En el portal de facturación, abre “Browse plans”, elige un servidor en la pestaña “Dedicated servers” y pulsa “Request this server”. Los servidores dedicados tardan más en configurarse que los servidores de juego y los VPS, normalmente unos días laborables.",
       "cta": "Pedir presupuesto"
     }

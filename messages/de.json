@@ -92,7 +92,7 @@
       "entries": {
         "vps": "VPS-Hosting",
         "game": "Gameserver",
-        "other": "Dedicated Server und Webhosting"
+        "other": "Dedicated Server"
       },
       "from": "ab {price}/Monat",
       "quoted": "Angebot für dein Setup",
@@ -124,13 +124,15 @@
     },
     "services": {
       "heading": "Was wir hosten",
-      "intro": "Für VPS und Gameserver sind die Preise veröffentlicht. Dedicated Server und Webhosting bekommen ein Angebot, das zu dem passt, was du wirklich betreiben musst.",
+      "intro": "Für VPS, Gameserver und Webhosting sind die Preise veröffentlicht. Dedicated Server bekommen ein Angebot, das zu dem passt, was du wirklich betreiben musst.",
       "from": "ab",
       "perMonth": "/Monat",
       "quoted": "Angebot für dein Setup",
       "specSummary": "{plans} Tarife von {cpuMin} bis {cpuMax} {cpuUnit}, {ramMin} bis {ramMax} GB RAM und {storageMin} bis {storageMax} GB Speicher.",
+      "webSummary": "{plans} Tarife mit {storageMin} bis {storageMax} Speicher und {emailMin} bis {emailMax} E-Mail-Konten.",
       "compareVps": "VPS-Tarife vergleichen",
       "compareGame": "Gameserver-Tarife vergleichen",
+      "compareWeb": "Webhosting-Tarife vergleichen",
       "findGame": "Finde dein Spiel",
       "getQuote": "Angebot anfordern"
     },
@@ -145,7 +147,7 @@
         },
         "1": {
           "title": "Wähl einen Tarif oder sag uns, was du brauchst",
-          "description": "Sobald du freigegeben bist, bestellst du einen Gameserver oder VPS im Abrechnungsportal und bezahlst online. Für einen Dedicated Server oder Webhosting schreib uns auf Discord oder öffne ein Ticket, und wir richten alles gemeinsam mit dir ein."
+          "description": "Sobald du freigegeben bist, bestellst du einen Gameserver, VPS oder Webhosting im Abrechnungsportal und bezahlst online. Für einen Dedicated Server schreib uns auf Discord oder öffne ein Ticket, und wir richten alles gemeinsam mit dir ein."
         },
         "2": {
           "title": "Dein Server geht online",
@@ -208,14 +210,15 @@
   },
   "pricing": {
     "metaTitle": "Preise für VPS und Gameserver, alle Pakete offen",
-    "metaDescription": "VPS ab {vps} und Gameserver ab {game} im Monat, mit allen technischen Daten. Keine Lockpreise, und mindestens 30 Tage Ankündigung vor jeder Preiserhöhung.",
+    "metaDescription": "Webhosting ab {web}, VPS ab {vps} und Gameserver ab {game} im Monat, mit allen technischen Daten. Keine Lockpreise, und mindestens 30 Tage Ankündigung vor jeder Preiserhöhung.",
     "heading": "Preise",
     "intro": "Jeder Tarif wird monatlich in US-Dollar abgerechnet. Keine Preisfallen bei der Verlängerung: Das sind die regulären Monatspreise, und jede Erhöhung kommt mit mindestens 30 Tagen schriftlicher Ankündigung.",
     "orderingPrefix": "Eine Bestellung beginnt mit einer kurzen Bewerbung, und die meisten werden noch am selben Tag freigegeben.",
     "orderingLink": "So läuft eine Bestellung",
     "lines": {
       "vps": "VPS-Hosting",
-      "game": "Gameserver-Hosting"
+      "game": "Gameserver-Hosting",
+      "web": "Webhosting"
     },
     "from": "ab",
     "perMonth": "/Monat",
@@ -229,6 +232,7 @@
       "plan": "Tarif",
       "ram": "RAM",
       "storage": "Speicher",
+      "email": "E-Mail-Konten",
       "traffic": "Traffic",
       "popular": "Beliebt",
       "notAvailable": "k. A.",
@@ -237,8 +241,22 @@
       "orderPlan": " {plan} (öffnet in einem neuen Tab)",
       "caption": "{group}: Tarife mit Monatspreisen in US-Dollar"
     },
+    "web": {
+      "menu": "Webhosting",
+      "intro": "Websites und E-Mail auf cPanel, betreut von uns. Nimm den Tarif, der heute zu deiner Website passt, und wechsle in einen größeren, wenn sie wächst.",
+      "summary": "{plans} Tarife. {storageMin} bis {storageMax} Speicher, {emailMin} bis {emailMax} E-Mail-Konten.",
+      "included": {
+        "ssl": "Kostenlose SSL-Zertifikate",
+        "backups": "Monatliche Backups",
+        "cpanel": "cPanel mit App-Installation per Klick",
+        "email": "E-Mail mit deiner eigenen Domain",
+        "person": "Ein echter Mensch zum Reden, wenn etwas kaputtgeht"
+      },
+      "build": "Brauchst du auch eine Website? Wir bauen sie für Unternehmen aus der Region.",
+      "buildLink": "Frag einfach."
+    },
     "custom": {
-      "heading": "Dedicated Server und Webhosting",
+      "heading": "Dedicated Server",
       "body": "Die gibt es als Angebot pro Aufbau statt von der Preisliste, weil die richtige Hardware oder Einrichtung davon abhängt, was du betreibst. Sag uns, was du brauchst, und wir melden uns mit einem Preis. Schon Kunde? Öffne im Abrechnungsportal „Browse plans“, wähl auf dem Tab „Dedicated servers“ einen Server und klick auf „Request this server“. Die Einrichtung eines Dedicated Servers dauert länger als bei Gameservern und VPS, meist ein paar Werktage.",
       "cta": "Angebot anfordern"
     }

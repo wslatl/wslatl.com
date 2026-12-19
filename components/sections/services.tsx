@@ -1,10 +1,12 @@
 import { Check, Cpu, Gamepad2, Globe, Server, type LucideIcon } from 'lucide-react'
 import { SectionHeader } from '@/components/ui/section-header'
+import { WebBuildNote } from '@/components/pricing/web-build-note'
 import { LinkArrow } from '@/platform/components/cards'
 import { perUnit } from '@/platform/components/per-unit'
 import { siteConfig } from '@/config/site'
+import { webHosting } from '@/data/pricing'
 import type { Service } from '@/data/services'
-import { formatPrice, pricingHref, specRanges, startingPrice } from '@/lib/pricing'
+import { formatPrice, formatStorageMb, pricingHref, specRanges, startingPrice, webHostingHref, webHostingRanges } from '@/lib/pricing'
 import { words } from '@/i18n/words'
 import { getLocale } from '@/i18n/locale'
 import { localePath } from '@/i18n/config'
@@ -32,6 +34,18 @@ function specSummary(id: NonNullable<Service['pricing']>) {
   })
 }
 
+/** Web hosting's line under its features, like specSummary for the product lines. */
+function webSummary() {
+  const { storageMb, emailAccounts } = webHostingRanges()
+  return words()('home.services.webSummary', {
+    plans: String(webHosting.plans.length),
+    storageMin: formatStorageMb(storageMb.min),
+    storageMax: formatStorageMb(storageMb.max),
+    emailMin: String(emailAccounts.min),
+    emailMax: String(emailAccounts.max),
+  })
+}
+
 function ServiceCtas({ service }: { service: Service }) {
   const t = words('home.services')
   const locale = getLocale()
@@ -51,6 +65,7 @@ function ServiceCtas({ service }: { service: Service }) {
       </div>
     )
   }
+  if (service.id === 'web') return link(webHostingHref, t('compareWeb'))
   return link(siteConfig.paths.contact, t('getQuote'))
 }
 
@@ -68,6 +83,9 @@ export function Services() {
         <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 min-[72rem]:grid-cols-4">
           {services.map((service) => {
             const Icon = icons[service.id] ?? Server
+            const web = service.id === 'web'
+            // Web hosting has a price list of its own (data/pricing.ts, webHosting), not a product line.
+            const price = service.pricing ? startingPrice(service.pricing) : web ? webHostingRanges().price : null
             return (
               <li key={service.id} className="card card-pad flex flex-col">
                 <Icon aria-hidden="true" className="size-6 text-icon" />
@@ -81,12 +99,14 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
-                {service.pricing && <p className="mt-4 text-[13px] leading-snug text-subtle-foreground">{specSummary(service.pricing)}</p>}
+                {(service.pricing || web) && (
+                  <p className="mt-4 text-[13px] leading-snug text-subtle-foreground">{service.pricing ? specSummary(service.pricing) : webSummary()}</p>
+                )}
                 <div className="mt-auto">
                   <div className="my-5 border-t" />
-                  {service.pricing ? (
+                  {price !== null ? (
                     <p className="flex min-h-[1.875rem] items-baseline gap-1 text-sm text-muted-foreground tabular-nums">
-                      {t('from')} <b className="text-xl font-bold tracking-[-0.02em] text-foreground">{formatPrice(startingPrice(service.pricing))}</b>
+                      {t('from')} <b className="text-xl font-bold tracking-[-0.02em] text-foreground">{formatPrice(price)}</b>
                       {perUnit(t('perMonth'))}
                     </p>
                   ) : (
@@ -95,6 +115,7 @@ export function Services() {
                   <div className="mt-2.5">
                     <ServiceCtas service={service} />
                   </div>
+                  {web && <WebBuildNote className="mt-3 text-[13px] leading-snug" />}
                 </div>
               </li>
             )

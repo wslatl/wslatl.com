@@ -150,6 +150,34 @@ export const productLines: ProductLine[] = [
   },
 ]
 
+/** One web hosting (cPanel) plan. */
+export interface WebHostingPlan {
+  /** The plan's name, as the billing portal shows it. */
+  name: string
+  storageMb: number
+  emailAccounts: number
+  /** Monthly price in USD. */
+  price: number
+}
+
+/**
+ * Web hosting on cPanel. These plans are sized by storage and email accounts
+ * rather than CPU and RAM, so they are a list of their own and not a
+ * ProductLine. Every plan includes free SSL and monthly backups.
+ */
+export const webHosting = {
+  /** Section id on /pricing, so `/pricing#web-hosting` deep-links to it. */
+  anchor: 'web-hosting',
+  plans: [
+    { name: 'Starter', storageMb: 500, emailAccounts: 5, price: 1.95 },
+    { name: 'Basic', storageMb: 1024, emailAccounts: 10, price: 3.95 },
+    { name: 'Standard', storageMb: 2048, emailAccounts: 25, price: 5.95 },
+    { name: 'Pro', storageMb: 5120, emailAccounts: 50, price: 8.95 },
+    { name: 'Business', storageMb: 10240, emailAccounts: 100, price: 13.95 },
+    { name: 'Performance', storageMb: 20480, emailAccounts: 150, price: 19.95 },
+  ] satisfies WebHostingPlan[],
+}
+
 /**
  * A price comparison against a named competitor. The wording is agreed and
  * published exactly as written: `text` is the claim, `note` is the source,

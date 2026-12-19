@@ -60,7 +60,7 @@ export const es: ContentTranslation = {
     'getting-started': {
       question: '¿Cómo empiezo?',
       answer:
-        'Entra en wslatl.com/register y solicita acceso. Un administrador revisa todas las solicitudes y las aprueba antes de que puedas acceder a ningún servicio. Una vez aprobada, puedes pedir un servidor de juego o un VPS en el portal de facturación y pagar en línea. Para un servidor dedicado o hosting web, escríbenos por Discord o abre un ticket de facturación y lo configuramos contigo.',
+        'Entra en wslatl.com/register y solicita acceso. Un administrador revisa todas las solicitudes y las aprueba antes de que puedas acceder a ningún servicio. Una vez aprobada, puedes pedir un servidor de juego, un VPS o hosting web en el portal de facturación y pagar en línea. Para un servidor dedicado, escríbenos por Discord o abre un ticket de facturación y lo configuramos contigo.',
     },
     'what-makes-you-different': {
       question: '¿Qué diferencia a WSLATL de las grandes empresas de hosting?',
