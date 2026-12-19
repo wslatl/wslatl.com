@@ -408,8 +408,8 @@ describe('a made-up game, document or partner', () => {
     // in memory that nothing clears, the whole address in it: up to 16 KB
     // for every new address. Such a page went out with s-maxage and
     // x-nextjs-cache: MISS. The 404 page (app/global-not-found.tsx), which
-    // keeps nothing, goes
-    // out with no-store, and so does the plain 404 under /_next/.
+    // keeps nothing, goes out with no-store, and so does the plain 404 under
+    // /_next/.
     const build = readFileSync(join(root, '.next', 'BUILD_ID'), 'utf8').trim()
     const forms: [string, string, Record<string, string>?][] = [
       ['GET', `/games/${madeUp()}`],
@@ -439,8 +439,9 @@ describe('a made-up game, document or partner', () => {
       let response = await raw(site.base, method, path, headers)
       // An RSC request is asked again with the hash of its headers (?_rsc=), as Next tells the client router to.
       if (response.status === 307 && headers.rsc) response = await raw(site.base, method, String(response.headers.location), headers)
-      // The 404 page's RSC form goes out as a 200, as it does for any address the site has no page for.
-      expect(response.status, label).toBe(headers.rsc || path.endsWith('.rsc') ? 200 : 404)
+      // Every form is a 404, the RSC ones too: app/global-not-found.tsx answers an address no route
+      // matches with a 404 status (the old catch-all page sent its RSC form as a 200).
+      expect(response.status, label).toBe(404)
       expect(String(response.headers['cache-control']), label).toMatch(/no-store/)
       expect(response.headers['x-nextjs-cache'], label).toBeUndefined()
     }
