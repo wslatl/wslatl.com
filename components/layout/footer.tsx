@@ -1,31 +1,21 @@
 import { ShareSiteAd } from '@/components/share/ads'
 import { Email } from '@/components/ui/email'
-import { footerColumns } from '@/data/footer'
-import { siteConfig } from '@/config/site'
 import { words } from '@/i18n/words'
 import { getLocale } from '@/i18n/locale'
-import { localizedLegalPages } from '@/i18n/content'
 import { SiteFooter } from '@/platform/components/site-footer'
+import { FooterBlurb, footerParts } from './footer-parts'
 
-// Every page is static, so this is the year the site was built. Read here
-// rather than while rendering, which keeps the render itself free of the clock.
-const copyrightYear = new Date().getFullYear()
-
-/** The kit's footer, with this site's columns, its about block and its bottom line. */
+/** The kit's footer, with this site's columns, its about block and its bottom line. The 404 draws static-footer.tsx. */
 export function Footer() {
   const locale = getLocale()
   const t = words()
 
   return (
     <SiteFooter
-      columns={footerColumns(t, locale, localizedLegalPages())}
-      newTabLabel={t('header.newTab')}
-      lockupLabel={siteConfig.brand}
+      {...footerParts(locale, t)}
       about={
         <>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {t('footer.blurb', { location: siteConfig.location })} <span lang="en">{siteConfig.slogan}</span>
-          </p>
+          <FooterBlurb t={t} />
           <p className="mt-4 text-sm">
             <Email name="support" className="text-foreground hover:text-link" />
           </p>
@@ -33,7 +23,6 @@ export function Footer() {
           <ShareSiteAd size="sm" className="mt-2" />
         </>
       }
-      legal={t('footer.rights', { year: String(copyrightYear), company: siteConfig.legal.companyName })}
     />
   )
 }

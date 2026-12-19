@@ -407,7 +407,8 @@ describe('a made-up game, document or partner', () => {
     // Next drew each of these as the list's own page and kept a note of it
     // in memory that nothing clears, the whole address in it: up to 16 KB
     // for every new address. Such a page went out with s-maxage and
-    // x-nextjs-cache: MISS. The catch-all page, which keeps nothing, goes
+    // x-nextjs-cache: MISS. The 404 page (app/global-not-found.tsx), which
+    // keeps nothing, goes
     // out with no-store, and so does the plain 404 under /_next/.
     const build = readFileSync(join(root, '.next', 'BUILD_ID'), 'utf8').trim()
     const forms: [string, string, Record<string, string>?][] = [

@@ -40,7 +40,8 @@ import { brokenAddress, isRootFile, unlistedPage } from '@/i18n/routing'
  *    "_next" for its language.
  * 5. A game, document or partner the build did not make (/games/anything,
  *    in every language, as a page, an RSC request or /partners/x.png) goes
- *    to the catch-all 404 page instead, the same address one segment deeper
+ *    to the 404 page instead (app/global-not-found.tsx), as the same address
+ *    one segment deeper, where no route matches
  *    (unlistedPage in i18n/routing.ts), with every request header the kit
  *    chose. Next keeps a note in memory of every page of a list it draws,
  *    the whole address in it, and nothing ever clears it.

@@ -61,6 +61,12 @@ const nextConfig = {
     unoptimized: true,
   },
   experimental: {
+    // An address no route matches is answered by app/global-not-found.tsx, a
+    // whole document drawn on the server in the visitor's language, instead
+    // of the framework's error shell with an empty body (platform/i18n/README.md,
+    // "The 404 page's server render"). Experimental in Next 16.5: look at it
+    // again with each Next upgrade.
+    globalNotFound: true,
     // What Next renders while the site runs is kept in memory, never on the
     // disk. A game, a legal document or a partner has its address made up by
     // whoever asks (/games/anything, in every language), and Next kept each
@@ -70,7 +76,7 @@ const nextConfig = {
     // no limit on such a flood either: beside its cache, Next keeps a note
     // of every such page it draws, the whole address in it, until the server
     // stops. So no made-up slug reaches those pages at all: proxy.ts sends
-    // it to the catch-all 404 page, which keeps nothing. The pages the build
+    // it to the 404 page (app/global-not-found.tsx), which keeps nothing. The pages the build
     // made are read from the build as before; tests/http checks that made-up
     // addresses write nothing and are kept nowhere.
     isrFlushToDisk: false,

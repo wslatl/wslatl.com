@@ -1,74 +1,13 @@
-import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
-import { siteConfig } from '@/config/site'
-import { isLocale, locales, openGraphLocales } from '@/i18n/config'
+import { isLocale, locales } from '@/i18n/config'
 import { getLocale, setLocale } from '@/i18n/locale'
 import { words } from '@/i18n/words'
-import { ogImage } from '@/lib/metadata'
 import { SkipLink } from '@/platform/components/main'
 import { fontClassNames } from '@/platform/fonts'
 import { ThemeScript } from '@/platform/theme'
 import '../globals.css'
 
-// Only a fallback: every page sets its own title and description.
-const title = `${siteConfig.brand}: Game Server, VPS and Dedicated Hosting in Missouri`
-const description =
-  'WSLATL is a small, application-only hosting company in Missouri: game servers, VPS, dedicated servers and web hosting, and we actually pick up.'
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: title,
-    template: `%s | ${siteConfig.brand}`,
-  },
-  description,
-  applicationName: siteConfig.brand,
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  publisher: siteConfig.name,
-  category: 'technology',
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  // Google shows the favicon beside every result. It takes PNG or ICO (not
-  // SVG), square and larger than 48px, so the 192px PNG is listed for it; the
-  // ICO holds the brand kit's own 16, 32 and 48px marks for browser tabs. The
-  // mark's colours read on light and dark alike, so these are transparent.
-  icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
-      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
-    ],
-    apple: [{ url: '/apple-icon.png', sizes: '180x180' }],
-  },
-  manifest: '/manifest.webmanifest',
-  openGraph: {
-    type: 'website',
-    locale: openGraphLocales.en,
-    siteName: siteConfig.brand,
-    title,
-    description,
-    images: [ogImage],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-    images: [{ url: ogImage.url, alt: ogImage.alt }],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-}
+export { metadata, viewport } from '@/lib/site-head'
 
 /**
  * This one setting covers every route below, which is why the pages do not
@@ -79,8 +18,9 @@ export const metadata: Metadata = {
  * True lets the page run and call notFound(), which is what renders ours.
  * A made-up game, document or partner never gets that far: Next keeps a
  * note of every such page it draws, for as long as the server runs, so
- * proxy.ts sends each one to app/[locale]/[...rest] instead (unlistedPage
- * in i18n/routing.ts), which keeps nothing.
+ * proxy.ts sends each one one segment deeper instead (unlistedPage in
+ * i18n/routing.ts), where no route matches, so app/global-not-found.tsx
+ * draws it and keeps nothing.
  *
  * Nothing renders under a made-up language: proxy.ts gives every request a
  * real one before it reaches a route (i18n/routing.ts), and the layout below
@@ -92,15 +32,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
 }
 
-export const viewport: Viewport = {
-  // The brand blue, matching --primary. Discord and Slack colour the strip
-  // down the side of a shared link with this, so near-black read as a fault
-  // rather than as a choice.
-  themeColor: siteConfig.themeColor,
-  colorScheme: 'light dark',
-  width: 'device-width',
-  initialScale: 1,
-}
 
 export default async function RootLayout({
   children,

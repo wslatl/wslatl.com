@@ -22,7 +22,6 @@ export default {
       '/[locale]/games/[slug]': 573_000,
       '/[locale]/legal': 573_000,
       '/[locale]/legal/[slug]': 573_000,
-      '/[locale]/[...rest]': 558_000,
       // Kit v0.4's admin (the sidebar and its UI) is about 31 kB more; behind the login.
       '/admin': 625_000,
       '/admin/[...missing]': 625_000,
