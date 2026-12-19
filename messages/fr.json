@@ -92,7 +92,7 @@
       "entries": {
         "vps": "Hébergement VPS",
         "game": "Serveurs de jeu",
-        "other": "Serveurs dédiés et hébergement web"
+        "other": "Serveurs dédiés"
       },
       "from": "à partir de {price}/mois",
       "quoted": "Sur devis, selon votre configuration",
@@ -124,13 +124,15 @@
     },
     "services": {
       "heading": "Ce que nous hébergeons",
-      "intro": "Les VPS et les serveurs de jeu ont des tarifs publics. Les serveurs dédiés et l'hébergement web sont chiffrés en fonction de ce que vous avez réellement besoin de faire tourner.",
+      "intro": "Les VPS, les serveurs de jeu et l'hébergement web ont des tarifs publics. Les serveurs dédiés sont chiffrés en fonction de ce que vous avez réellement besoin de faire tourner.",
       "from": "à partir de",
       "perMonth": "/mois",
       "quoted": "Sur devis, selon votre configuration",
       "specSummary": "{plans} offres, de {cpuMin} à {cpuMax} {cpuUnit}, de {ramMin} à {ramMax} GB de RAM et de {storageMin} à {storageMax} GB de stockage.",
+      "webSummary": "{plans} offres, de {storageMin} à {storageMax} de stockage et de {emailMin} à {emailMax} comptes e-mail.",
       "compareVps": "Comparer les offres VPS",
       "compareGame": "Comparer les offres serveurs de jeu",
+      "compareWeb": "Comparer les offres d'hébergement web",
       "findGame": "Trouver votre jeu",
       "getQuote": "Demander un devis"
     },
@@ -145,7 +147,7 @@
         },
         "1": {
           "title": "Choisissez une offre ou dites-nous ce qu'il vous faut",
-          "description": "Une fois votre demande acceptée, commandez un serveur de jeu ou un VPS dans le portail de facturation et payez en ligne. Pour un serveur dédié ou un hébergement web, écrivez-nous sur Discord ou ouvrez un ticket, et nous le mettons en place avec vous."
+          "description": "Une fois votre demande acceptée, commandez un serveur de jeu, un VPS ou un hébergement web dans le portail de facturation et payez en ligne. Pour un serveur dédié, écrivez-nous sur Discord ou ouvrez un ticket, et nous le mettons en place avec vous."
         },
         "2": {
           "title": "Votre serveur passe en ligne",
@@ -208,14 +210,15 @@
   },
   "pricing": {
     "metaTitle": "Tarifs VPS et serveurs de jeu, tous les plans affichés",
-    "metaDescription": "VPS dès {vps} et serveurs de jeu dès {game} par mois, chaque caractéristique publiée. Pas de prix d'appel, et 30 jours de préavis avant toute hausse.",
+    "metaDescription": "Hébergement web dès {web}, VPS dès {vps} et serveurs de jeu dès {game} par mois, chaque caractéristique publiée. Pas de prix d'appel, et 30 jours de préavis avant toute hausse.",
     "heading": "Tarifs",
     "intro": "Chaque offre est facturée au mois, en dollars américains. Pas de piège au renouvellement : ce sont les tarifs mensuels habituels, et toute augmentation est annoncée par écrit au moins 30 jours à l'avance.",
     "orderingPrefix": "Une commande commence par une courte demande, et la plupart sont acceptées le jour même.",
     "orderingLink": "Comment se passe une commande",
     "lines": {
       "vps": "Hébergement VPS",
-      "game": "Hébergement de serveurs de jeu"
+      "game": "Hébergement de serveurs de jeu",
+      "web": "Hébergement web"
     },
     "from": "à partir de",
     "perMonth": "/mois",
@@ -229,6 +232,7 @@
       "plan": "Offre",
       "ram": "RAM",
       "storage": "Stockage",
+      "email": "Comptes e-mail",
       "traffic": "Trafic",
       "popular": "Populaire",
       "notAvailable": "n.d.",
@@ -237,8 +241,21 @@
       "orderPlan": " {plan} (ouvre un nouvel onglet)",
       "caption": "Offres {group}, tarifs mensuels en dollars américains"
     },
+    "web": {
+      "intro": "Sites et e-mail sur cPanel, gérés par nous. Choisissez l'offre qui convient à votre site aujourd'hui et passez à une offre plus grande quand il grandit.",
+      "summary": "{plans} offres. De {storageMin} à {storageMax} de stockage, de {emailMin} à {emailMax} comptes e-mail.",
+      "included": {
+        "ssl": "Certificats SSL gratuits",
+        "backups": "Sauvegardes mensuelles",
+        "cpanel": "cPanel avec installation d'applications en un clic",
+        "email": "E-mail à votre propre nom de domaine",
+        "person": "Une vraie personne à qui parler si quelque chose casse"
+      },
+      "build": "Besoin d'un site aussi ? Nous en créons pour les entreprises de la région.",
+      "buildLink": "Demandez-nous."
+    },
     "custom": {
-      "heading": "Serveurs dédiés et hébergement web",
+      "heading": "Serveurs dédiés",
       "body": "Ces services sont chiffrés au cas par cas plutôt que vendus sur catalogue, parce que le matériel ou la configuration qui conviennent dépendent de ce que vous faites tourner. Dites-nous ce qu'il vous faut et nous revenons vers vous avec un prix. Déjà client ? Dans le portail de facturation, ouvrez « Browse plans », choisissez un serveur dans l'onglet « Dedicated servers » et appuyez sur « Request this server ». La mise en place d'un serveur dédié prend plus de temps que celle d'un serveur de jeu ou d'un VPS, en général quelques jours ouvrés.",
       "cta": "Demander un devis"
     }

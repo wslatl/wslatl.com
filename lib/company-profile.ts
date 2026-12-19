@@ -38,10 +38,11 @@ export interface CompanyProfile {
 
 /**
  * Short links that are not about the company itself. `credits` (/rejectmodders)
- * is no longer linked from the site and stays only so old links still land,
- * so it stays out of the company's profile.
+ * is no longer linked from the site and stays only so old links still land.
+ * `webHosting` (/order-web-hosting) is where a plan's Order button goes, a
+ * tab in the billing panel itself, so the panel has no use for it here.
  */
-const notCompanyLinks: readonly string[] = ['credits']
+const notCompanyLinks: readonly string[] = ['credits', 'webHosting']
 
 export function buildCompanyProfile(now: Date = new Date()): CompanyProfile {
   // The profile is in English, the billing panel's language.

@@ -1,5 +1,6 @@
 import {
   productLines,
+  webHosting,
   type Plan,
   type PlanGroup,
   type ProductLine,
@@ -19,6 +20,11 @@ export function formatGb(gb: number): string {
   return `${gb} GB`
 }
 
+/** Web hosting storage as people read it: 500 MB, then whole gigabytes from 1 GB. */
+export function formatStorageMb(mb: number): string {
+  return mb < 1024 ? `${mb} MB` : `${mb / 1024} GB`
+}
+
 export function formatTraffic(plan: Plan): string | null {
   return plan.trafficTb === undefined ? null : `${plan.trafficTb} TB`
 }
@@ -31,6 +37,16 @@ export function productLine(id: ProductLineId): ProductLine {
 
 export function pricingHref(id: ProductLineId): string {
   return `/pricing#${productLine(id).anchor}`
+}
+
+/** Where the web hosting plans are on /pricing. */
+export const webHostingHref = `/pricing#${webHosting.anchor}`
+
+/** The lowest web hosting price, and the smallest and largest of each limit. */
+export function webHostingRanges() {
+  const { plans } = webHosting
+  const range = (pick: (plan: (typeof plans)[number]) => number) => ({ min: Math.min(...plans.map(pick)), max: Math.max(...plans.map(pick)) })
+  return { price: range((p) => p.price).min, storageMb: range((p) => p.storageMb), emailAccounts: range((p) => p.emailAccounts) }
 }
 
 function plansOf(id: ProductLineId, tier?: PlanGroup['tier']): Plan[] {

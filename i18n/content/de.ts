@@ -59,7 +59,7 @@ export const de: ContentTranslation = {
     'getting-started': {
       question: 'Wie fange ich an?',
       answer:
-        'Geh auf wslatl.com/register und frag Zugang an. Ein Admin prüft jede Bewerbung und gibt sie frei, bevor du auf Services zugreifen kannst. Sobald du freigegeben bist, kannst du im Abrechnungsportal einen Gameserver oder VPS bestellen und online bezahlen. Für einen Dedicated Server oder Webhosting melde dich bei uns auf Discord oder öffne ein Ticket im Abrechnungsportal, und wir richten alles gemeinsam mit dir ein.',
+        'Geh auf wslatl.com/register und frag Zugang an. Ein Admin prüft jede Bewerbung und gibt sie frei, bevor du auf Services zugreifen kannst. Sobald du freigegeben bist, kannst du im Abrechnungsportal einen Gameserver, VPS oder Webhosting bestellen und online bezahlen. Für einen Dedicated Server melde dich bei uns auf Discord oder öffne ein Ticket im Abrechnungsportal, und wir richten alles gemeinsam mit dir ein.',
     },
     'what-makes-you-different': {
       question: 'Was unterscheidet euch von den großen Hosting-Unternehmen?',

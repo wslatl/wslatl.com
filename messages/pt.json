@@ -92,7 +92,7 @@
       "entries": {
         "vps": "Hospedagem VPS",
         "game": "Servidores de jogos",
-        "other": "Dedicados e hospedagem de sites"
+        "other": "Servidores dedicados"
       },
       "from": "a partir de {price}/mês",
       "quoted": "Orçamento para a sua configuração",
@@ -124,13 +124,15 @@
     },
     "services": {
       "heading": "O que hospedamos",
-      "intro": "VPS e servidores de jogos têm preços publicados. Servidores dedicados e hospedagem de sites são orçados conforme o que você precisa rodar.",
+      "intro": "VPS, servidores de jogos e hospedagem de sites têm preços publicados. Servidores dedicados são orçados conforme o que você precisa rodar.",
       "from": "a partir de",
       "perMonth": "/mês",
       "quoted": "Orçamento para a sua configuração",
       "specSummary": "{plans} planos de {cpuMin} a {cpuMax} {cpuUnit}, de {ramMin} a {ramMax} GB de RAM e de {storageMin} a {storageMax} GB de armazenamento.",
+      "webSummary": "{plans} planos de {storageMin} a {storageMax} de armazenamento e de {emailMin} a {emailMax} contas de e-mail.",
       "compareVps": "Comparar planos de VPS",
       "compareGame": "Comparar planos de servidor de jogos",
+      "compareWeb": "Comparar planos de hospedagem de sites",
       "findGame": "Encontre seu jogo",
       "getQuote": "Pedir um orçamento"
     },
@@ -145,7 +147,7 @@
         },
         "1": {
           "title": "Escolha um plano ou conte o que você precisa",
-          "description": "Depois de aprovado, peça um servidor de jogos ou um VPS no portal de faturamento e pague online. Para um servidor dedicado ou hospedagem de sites, fale com a gente no Discord ou abra um ticket que configuramos tudo com você."
+          "description": "Depois de aprovado, peça um servidor de jogos, um VPS ou hospedagem de sites no portal de faturamento e pague online. Para um servidor dedicado, fale com a gente no Discord ou abra um ticket que configuramos tudo com você."
         },
         "2": {
           "title": "Seu servidor entra no ar",
@@ -208,14 +210,15 @@
   },
   "pricing": {
     "metaTitle": "Preços de VPS e servidores de jogos, todos os planos",
-    "metaDescription": "VPS a partir de {vps} e servidores de jogos a partir de {game} por mês, cada especificação publicada. Sem preço isca, e 30 dias de aviso antes de qualquer aumento.",
+    "metaDescription": "Hospedagem de sites a partir de {web}, VPS a partir de {vps} e servidores de jogos a partir de {game} por mês, cada especificação publicada. Sem preço isca, e 30 dias de aviso antes de qualquer aumento.",
     "heading": "Preços",
     "intro": "Todo plano é cobrado por mês em dólares americanos. Sem armadilha no preço de renovação: estes são os preços mensais normais, e qualquer aumento vem com pelo menos 30 dias de aviso por escrito.",
     "orderingPrefix": "O pedido começa com uma inscrição curta, e a maioria é aprovada no mesmo dia.",
     "orderingLink": "Como funciona o pedido",
     "lines": {
       "vps": "Hospedagem VPS",
-      "game": "Hospedagem de servidores de jogos"
+      "game": "Hospedagem de servidores de jogos",
+      "web": "Hospedagem de sites"
     },
     "from": "a partir de",
     "perMonth": "/mês",
@@ -229,6 +232,7 @@
       "plan": "Plano",
       "ram": "RAM",
       "storage": "Armazenamento",
+      "email": "Contas de e-mail",
       "traffic": "Tráfego",
       "popular": "Popular",
       "notAvailable": "n/d",
@@ -237,8 +241,21 @@
       "orderPlan": " {plan} (abre em uma nova aba)",
       "caption": "Planos {group}, preços mensais em dólares americanos"
     },
+    "web": {
+      "intro": "Sites e e-mail no cPanel, cuidados por nós. Escolha o plano que serve para o seu site hoje e mude para um maior quando ele crescer.",
+      "summary": "{plans} planos. De {storageMin} a {storageMax} de armazenamento, de {emailMin} a {emailMax} contas de e-mail.",
+      "included": {
+        "ssl": "Certificados SSL gratuitos",
+        "backups": "Backups mensais",
+        "cpanel": "cPanel com instalação de aplicativos em um clique",
+        "email": "E-mail com o seu próprio domínio",
+        "person": "Uma pessoa de verdade para conversar se algo quebrar"
+      },
+      "build": "Precisa de um site também? Fazemos sites para negócios locais.",
+      "buildLink": "É só pedir."
+    },
     "custom": {
-      "heading": "Servidores dedicados e hospedagem de sites",
+      "heading": "Servidores dedicados",
       "body": "Estes são orçados por projeto em vez de vendidos numa tabela de preços, porque o hardware ou a configuração certa depende do que você vai rodar. Conte o que você precisa e voltamos com um preço. Já é cliente? No portal de faturamento, abra “Browse plans”, escolha um servidor na aba “Dedicated servers” e clique em “Request this server”. Servidores dedicados levam mais tempo para ficar prontos do que servidores de jogos e VPS, normalmente alguns dias úteis.",
       "cta": "Pedir um orçamento"
     }

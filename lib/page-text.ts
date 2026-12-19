@@ -4,7 +4,7 @@ import { partners, type Partner } from '@/data/partners'
 import type { Locale } from '@/i18n/config'
 import { wordsFor } from '@/i18n/words'
 import { hasReferralCode, partnerMetaDescription, partnersPageText } from '@/lib/partners'
-import { formatPrice, gameEntryPlan, startingPrice } from '@/lib/pricing'
+import { formatPrice, gameEntryPlan, startingPrice, webHostingRanges } from '@/lib/pricing'
 
 /** What a page says about itself, in search results, in link previews and on its share card. */
 export interface PageText {
@@ -30,7 +30,11 @@ export function pricingText(locale: Locale): PageText {
   const t = wordsFor(locale, 'pricing')
   return {
     title: t('metaTitle'),
-    description: t('metaDescription', { vps: formatPrice(startingPrice('vps')), game: formatPrice(startingPrice('game')) }),
+    description: t('metaDescription', {
+      web: formatPrice(webHostingRanges().price),
+      vps: formatPrice(startingPrice('vps')),
+      game: formatPrice(startingPrice('game')),
+    }),
   }
 }
 
