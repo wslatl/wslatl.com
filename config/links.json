@@ -1,7 +1,7 @@
 {
   "billing": { "path": "/billing", "url": "https://billing.wslatl.com/login" },
   "register": { "path": "/register", "url": "https://billing.wslatl.com/register" },
-  "webHosting": { "path": "/order-web-hosting", "url": "https://billing.wslatl.com/services?tab=web" },
+  "webHosting": { "path": "/order-web-hosting", "url": "https://billing.wslatl.com/register" },
   "gamingPanel": { "path": "/game-panel", "url": "https://panel.wslatl.com" },
   "vpsPanel": { "path": "/vps-panel", "url": "https://vps.wslatl.com" },
   "dedicated": { "path": "/dedicated-portal", "url": "https://dedicated.wslatl.com/" },

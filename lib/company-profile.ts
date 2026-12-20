@@ -39,8 +39,8 @@ export interface CompanyProfile {
 /**
  * Short links that are not about the company itself. `credits` (/rejectmodders)
  * is no longer linked from the site and stays only so old links still land.
- * `webHosting` (/order-web-hosting) is where a plan's Order button goes, a
- * tab in the billing panel itself, so the panel has no use for it here.
+ * `webHosting` (/order-web-hosting) once sent web hosting orders to a tab in
+ * the billing panel; orders now go to sign-up, and it stays so old links land.
  */
 const notCompanyLinks: readonly string[] = ['credits', 'webHosting']
 

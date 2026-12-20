@@ -112,7 +112,7 @@ function WebHostingSection() {
   const t = words('pricing')
   const headingId = `${webHosting.anchor}-heading`
   // An absolute address, so the Order links open in a new tab like every other way out.
-  const order = `${siteConfig.siteUrl}${siteConfig.links.webHosting}`
+  const order = `${siteConfig.siteUrl}${siteConfig.links.register}`
   const included = ['ssl', 'backups', 'cpanel', 'email', 'person'] as const
   return (
     <section id={webHosting.anchor} aria-labelledby={headingId} className="scroll-mt-32 border-t pt-14 mt-14 md:pt-20">
