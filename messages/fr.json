@@ -72,7 +72,8 @@
       "contact": "Contact",
       "reviews": "Avis sur Trustpilot",
       "discord": "Discord",
-      "status": "Page d'état"
+      "status": "Page d'état",
+      "careers": "Carrières"
     },
     "rights": "© {year} {company}. Tous droits réservés."
   },
@@ -404,6 +405,53 @@
       "avatarAlt": "Photo de profil de {name}",
       "bannerAlt": "Bannière de {name}",
       "allPartners": "Tous les partenaires"
+    }
+  },
+  "careers": {
+    "metaTitle": "Carrières : rejoindre l'équipe WSLATL",
+    "metaDescription": "Nous sommes une petite équipe d'hébergement qui grandit. Découvrez nos postes ouverts en support, communauté et DevOps, et postulez en quelques minutes.",
+    "heading": "Carrières",
+    "crumb": "Carrières",
+    "intro": "WSLATL est une petite équipe qui grandit, et nous cherchons des personnes qui aiment aider et veulent apprendre comment fonctionne l'hébergement.",
+    "trial": "Tout le monde commence par une courte période d'essai, pour que vous voyiez comment nous travaillons et que nous voyions si cela vous convient avant de décider quoi que ce soit.",
+    "rolesHeading": "Postes ouverts",
+    "noRoles": "Aucun poste n'est ouvert pour le moment. Revenez bientôt, ou passez nous dire bonjour sur Discord.",
+    "form": {
+      "heading": "Postuler",
+      "intro": "Parlez-nous un peu de vous. Cela prend quelques minutes, et une personne lit chaque candidature.",
+      "privacyLink": "Comment nous traitons votre candidature",
+      "role": "Poste",
+      "rolePlaceholder": "Choisissez un poste",
+      "name": "Votre nom",
+      "email": "E-mail",
+      "timezone": "Fuseau horaire",
+      "timezonePlaceholder": "Choisissez votre fuseau horaire",
+      "timezoneHint": "Pour savoir quand vous êtes généralement disponible.",
+      "discord": "Nom d'utilisateur Discord (facultatif)",
+      "discordHint": "Si vous en avez un, nous pourrons aussi vous écrire là-bas.",
+      "experience": "Votre expérience",
+      "experienceHint": "Tout ce qui compte : support, modération, Linux, serveurs de jeux, ou autre chose que vous avez fait.",
+      "why": "Pourquoi vous ?",
+      "whyHint": "Ce qui fait que vous convenez, et ce que vous espérez en retirer.",
+      "submit": "Envoyer la candidature",
+      "sending": "Envoi..."
+    },
+    "sent": {
+      "title": "Merci, nous avons bien reçu votre candidature.",
+      "body": "Nous les lisons toutes et vous répondrons par e-mail. Cela peut prendre quelques jours."
+    },
+    "errors": {
+      "required": "Merci de remplir ce champ.",
+      "tooLong": "Merci de ne pas dépasser {max} caractères.",
+      "email": "Merci de saisir une adresse e-mail comme nom@exemple.com.",
+      "choice": "Merci de choisir dans la liste.",
+      "summary": "Certains champs sont à revoir. Ils sont signalés ci-dessous.",
+      "busy": "Trop de candidatures depuis votre connexion pour le moment. Réessayez dans une heure.",
+      "closed": "Les candidatures sont fermées pour le moment. Réessayez plus tard.",
+      "refused": "L'envoi n'a pas abouti. Rechargez la page et réessayez.",
+      "expired": "Cette page était ouverte depuis plus d'un jour. Rechargez-la et renvoyez votre candidature.",
+      "network": "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
+      "checkAgain": "Une partie du formulaire n'a pas été acceptée. Vérifiez chaque champ et renvoyez-le."
     }
   },
   "brand": {

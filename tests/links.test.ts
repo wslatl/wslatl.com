@@ -24,6 +24,9 @@ const dynamicSlugs: Record<string, string[]> = {
   '/games/[slug]': games.map((game) => game.slug),
   '/legal/[slug]': legalPages.map(legalSlug),
   '/partners/[slug]': partners.map((partner) => partner.slug),
+  // Admin records, made at run time: nothing to list.
+  '/admin/(signed-in)/careers/[id]': [],
+  '/admin/(signed-in)/careers/roles/[id]': [],
 }
 
 /** Every route the app serves, read from the app directory. */

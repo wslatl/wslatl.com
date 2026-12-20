@@ -66,7 +66,7 @@ export const siteConfig = {
      * actually takes effect.
      */
     effectiveDates: {
-      privacy:        '2026-12-06',
+      privacy:        '2026-12-19',
       terms:          '2026-11-02',
       acceptableUse:  '2026-09-19',
       abuse:          '2026-09-19',

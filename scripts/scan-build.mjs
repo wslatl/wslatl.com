@@ -9,7 +9,9 @@
 //     Only .next/cache is left out, the build's own scratch space, which
 //     never ships and is deleted from every release.
 //   - a page in the sitemap that is no longer prerendered, or an admin page
-//     that is. Every public page is static; only /admin renders per request.
+//     that is. Every public page is static but /careers, whose roles are
+//     edited in the admin and whose form carries the time it was drawn;
+//     only it and /admin render per request.
 //   - a price unit such as "/mo" as a string of its own in what the site
 //     serves. Google reads one in a page's inline data as a link, and lists
 //     /mo, /Monat and the rest as 404s. Draw units with the kit's perUnit.
@@ -91,7 +93,10 @@ for (const file of servedFiles) {
   if (found.length) unitLinks.push(`${relative('.', file)}: ${found.join(', ')}`)
 }
 
-const notStatic = pages.filter((path) => !routes.has(routeOf(path)))
+// Public pages drawn per request on purpose, in every language.
+const perRequest = new Set(['/careers'])
+const unprefixed = (path) => (locales.includes(path.split('/')[1]) ? path.slice(path.indexOf('/', 1)) || '/' : path)
+const notStatic = pages.filter((path) => !routes.has(routeOf(path)) && !perRequest.has(unprefixed(path)))
 const adminStatic = [...routes].filter((route) => route === '/admin' || route.startsWith('/admin/'))
 
 let failed = false

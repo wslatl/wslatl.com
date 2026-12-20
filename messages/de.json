@@ -72,7 +72,8 @@
       "contact": "Kontakt",
       "reviews": "Bewertungen auf Trustpilot",
       "discord": "Discord",
-      "status": "Statusseite"
+      "status": "Statusseite",
+      "careers": "Karriere"
     },
     "rights": "© {year} {company}. Alle Rechte vorbehalten."
   },
@@ -404,6 +405,53 @@
       "avatarAlt": "Profilbild von {name}",
       "bannerAlt": "Banner von {name}",
       "allPartners": "Alle Partner"
+    }
+  },
+  "careers": {
+    "metaTitle": "Karriere: Werde Teil des WSLATL-Teams",
+    "metaDescription": "Wir sind ein kleines, wachsendes Hosting-Team. Sieh dir unsere offenen Stellen in Support, Community und DevOps an und bewirb dich in wenigen Minuten.",
+    "heading": "Karriere",
+    "crumb": "Karriere",
+    "intro": "WSLATL ist ein kleines, wachsendes Team, und wir suchen Leute, die gern anderen helfen und lernen wollen, wie Hosting funktioniert.",
+    "trial": "Alle starten mit einer kurzen Probezeit. So siehst du, wie wir arbeiten, und wir sehen, wie du ins Team passt, bevor etwas festgelegt wird.",
+    "rolesHeading": "Offene Stellen",
+    "noRoles": "Gerade sind keine Stellen offen. Schau bald wieder vorbei oder sag Hallo in unserem Discord.",
+    "form": {
+      "heading": "Bewerben",
+      "intro": "Erzähl uns ein bisschen über dich. Es dauert ein paar Minuten, und jede Bewerbung liest ein Mensch.",
+      "privacyLink": "Wie wir mit deiner Bewerbung umgehen",
+      "role": "Stelle",
+      "rolePlaceholder": "Stelle wählen",
+      "name": "Dein Name",
+      "email": "E-Mail",
+      "timezone": "Zeitzone",
+      "timezonePlaceholder": "Zeitzone wählen",
+      "timezoneHint": "Damit wir wissen, wann du meistens erreichbar bist.",
+      "discord": "Discord-Benutzername (optional)",
+      "discordHint": "Falls du einen hast, melden wir uns vielleicht auch dort.",
+      "experience": "Deine Erfahrung",
+      "experienceHint": "Alles, was passt: Support, Moderation, Linux, Gameserver oder etwas anderes, das du gemacht hast.",
+      "why": "Warum du?",
+      "whyHint": "Was dich passend macht und was du dir davon erhoffst.",
+      "submit": "Bewerbung senden",
+      "sending": "Wird gesendet..."
+    },
+    "sent": {
+      "title": "Danke, deine Bewerbung ist angekommen.",
+      "body": "Wir lesen jede Bewerbung und antworten per E-Mail. Das kann ein paar Tage dauern."
+    },
+    "errors": {
+      "required": "Bitte fülle dieses Feld aus.",
+      "tooLong": "Bitte höchstens {max} Zeichen.",
+      "email": "Bitte gib eine E-Mail-Adresse wie name@beispiel.de ein.",
+      "choice": "Bitte wähle etwas aus der Liste.",
+      "summary": "Einige Felder brauchen noch einen Blick. Sie sind unten markiert.",
+      "busy": "Gerade kamen zu viele Bewerbungen von deiner Verbindung. Bitte versuch es in einer Stunde noch einmal.",
+      "closed": "Bewerbungen sind gerade geschlossen. Bitte versuch es später noch einmal.",
+      "refused": "Das ist nicht angekommen. Bitte lade die Seite neu und versuch es noch einmal.",
+      "expired": "Diese Seite war über einen Tag geöffnet. Bitte lade sie neu und sende deine Bewerbung noch einmal.",
+      "network": "Das Senden hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
+      "checkAgain": "Etwas im Formular wurde nicht angenommen. Bitte prüf jedes Feld und sende es noch einmal."
     }
   },
   "brand": {

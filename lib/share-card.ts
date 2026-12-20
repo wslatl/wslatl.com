@@ -10,6 +10,7 @@ import {
   legalText,
   partnerProfileText,
   partnersText,
+  careersText,
   pricingText,
   type PageText,
 } from '@/lib/page-text'
@@ -45,6 +46,8 @@ export function shareCardText(path: string, locale: Locale): ShareCardText | und
       return legalIndexText(locale)
     case '/partners':
       return partnersText(locale)
+    case '/careers':
+      return careersText(locale)
     case '/brand':
       return brandText(locale)
   }

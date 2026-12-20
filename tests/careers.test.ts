@@ -1,0 +1,285 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { POST } from '@/app/api/careers/apply/route'
+import { seedRoles } from '@/data/careers'
+import { careersKey, careersKeyProblem, checkFormToken, formToken, keyInDotEnv } from '@/lib/careers/key'
+import { applicationEmail } from '@/lib/careers/notify'
+import { checkRole } from '@/lib/careers/roles'
+import * as store from '@/lib/careers/store'
+import { checkApplication, limits } from '@/lib/careers/validate'
+
+vi.mock('server-only', () => ({}))
+
+const key = Buffer.alloc(32, 7)
+const keyText = key.toString('base64')
+const env = (vars: Record<string, string>) => vars as unknown as NodeJS.ProcessEnv
+
+const valid = {
+  roleId: 'support-agent',
+  name: 'Ada Lovelace',
+  email: 'ada@example.com',
+  timezone: 'America/Chicago',
+  discord: 'ada_l',
+  experience: 'Ran a small game server for friends.',
+  why: 'I like helping people.',
+}
+
+/** What is kept sealed: the form's fields but the role. */
+const personal = { name: valid.name, email: valid.email, timezone: valid.timezone, discord: valid.discord, experience: valid.experience, why: valid.why }
+
+describe('the key', () => {
+  it('takes 32 bytes in base64 and nothing else', () => {
+    expect(careersKey(env({ CAREERS_KEY: keyText }))?.equals(key)).toBe(true)
+    expect(careersKey(env({ CAREERS_KEY: Buffer.alloc(16).toString('base64') }))).toBeNull()
+    expect(careersKey(env({}))).toBeNull()
+    expect(careersKeyProblem(env({}))).toMatch(/not set/)
+    expect(careersKeyProblem(env({ CAREERS_KEY: 'short' }))).toMatch(/not 32 bytes/)
+    expect(careersKeyProblem(env({ CAREERS_KEY: keyText }))).toBeNull()
+  })
+
+  it('tells a script (too fast, or not ours) from a page left open over a day', () => {
+    const drawn = 1_000_000_000_000
+    const token = formToken(key, drawn)
+    expect(checkFormToken(key, token, drawn + 1000)).toBe('bad')
+    expect(checkFormToken(key, token, drawn + 5000)).toBe('ok')
+    expect(checkFormToken(key, token, drawn + 25 * 60 * 60 * 1000)).toBe('old')
+    expect(checkFormToken(Buffer.alloc(32, 8), token, drawn + 5000)).toBe('bad')
+    expect(checkFormToken(key, `${drawn - 10_000}.${token.split('.')[1]}`, drawn + 5000)).toBe('bad')
+    expect(checkFormToken(key, undefined)).toBe('bad')
+    expect(checkFormToken(key, 'x'.repeat(500))).toBe('bad')
+  })
+
+  it('notices the key written in .env', async () => {
+    const folder = mkdtempSync(join(tmpdir(), 'careers-env-'))
+    expect(await keyInDotEnv(folder)).toBe(false)
+    writeFileSync(join(folder, '.env'), 'ADMIN_SESSION_SECRET=x\n# CAREERS_KEY=\nCAREERS_KEY=\n')
+    expect(await keyInDotEnv(folder)).toBe(false)
+    writeFileSync(join(folder, '.env'), `CAREERS_KEY=${keyText}\n`)
+    expect(await keyInDotEnv(folder)).toBe(true)
+    rmSync(folder, { recursive: true, force: true })
+  })
+})
+
+describe('checking an application', () => {
+  const roles = ['support-agent']
+
+  it('takes a valid one, cleaned', () => {
+    // A right-to-left override, which could make a name read backwards.
+    const override = String.fromCodePoint(0x202e)
+    const checked = checkApplication({ ...valid, name: `  Ada${override}  Lovelace `, experience: 'line one\r\nline two' }, roles)
+    expect(checked).toEqual({ ok: true, roleId: 'support-agent', personal: { ...personal, name: 'Ada Lovelace', experience: 'line one\nline two' } })
+  })
+
+  it('lets Discord be left out, and nothing else', () => {
+    expect(checkApplication({ ...valid, discord: '' }, roles).ok).toBe(true)
+    expect(checkApplication({}, roles)).toEqual({
+      ok: false,
+      errors: { roleId: 'required', name: 'required', email: 'required', timezone: 'required', experience: 'required', why: 'required' },
+    })
+  })
+
+  it('refuses a closed role, an unknown zone, a bad address and anything too long', () => {
+    const checked = checkApplication(
+      { ...valid, roleId: 'made-up', timezone: 'Mars/Olympus', email: 'a@b', why: 'x'.repeat(limits.why + 1), discord: 'd'.repeat(limits.discord + 1) },
+      roles,
+    )
+    expect(checked).toEqual({ ok: false, errors: { roleId: 'choice', timezone: 'choice', email: 'email', why: 'tooLong', discord: 'tooLong' } })
+  })
+
+  it('treats anything that is not text as empty', () => {
+    expect(checkApplication({ ...valid, name: ['Ada'], why: { a: 1 } }, roles)).toEqual({ ok: false, errors: { name: 'required', why: 'required' } })
+  })
+})
+
+describe('checking a role', () => {
+  it('needs English, falls back for the rest, and keeps dashes out', () => {
+    expect(checkRole({ open: true, 'title.en': 'Helper', 'summary.en': 'Helps.', 'title.es': ' ' })).toEqual({
+      ok: true,
+      role: { open: true, title: { en: 'Helper' }, summary: { en: 'Helps.' } },
+    })
+    const emDash = String.fromCodePoint(0x2014)
+    expect(checkRole({ 'title.en': '', 'summary.en': `A ${emDash} B` })).toEqual({
+      ok: false,
+      errors: { 'title.en': 'English is required.', 'summary.en': expect.stringMatching(/em dash/) },
+    })
+  })
+})
+
+describe('where the data lives', () => {
+  it('is beside .env in the server folder, never inside a release', () => {
+    const root = join(tmpdir(), 'server')
+    const release = join(root, '.updater', 'releases', 'v1.6.12')
+    expect(store.serverFolder(release)).toBe(root)
+    expect(store.dataDir(env({}), release)).toBe(join(root, 'site-data'))
+    expect(store.dataDir(env({}), root)).toBe(join(root, 'site-data'))
+    // A relative folder is taken from the server's folder, never the release's.
+    expect(store.dataDir(env({ CAREERS_DATA_DIR: 'elsewhere' }), release)).toBe(join(root, 'elsewhere'))
+    expect(() => store.dataDir(env({ CAREERS_DATA_DIR: join(root, '.updater', 'x') }), root)).toThrow(/inside \.updater/)
+    expect(() => store.dataDir(env({ CAREERS_DATA_DIR: '.updater' }), release)).toThrow(/inside \.updater/)
+  })
+})
+
+describe('the store and the form', () => {
+  let dir: string
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), 'careers-'))
+    vi.stubEnv('CAREERS_DATA_DIR', dir)
+    vi.stubEnv('CAREERS_KEY', keyText)
+  })
+  beforeEach(() => rmSync(join(dir, 'careers.json'), { force: true }))
+  afterAll(() => {
+    vi.unstubAllEnvs()
+    rmSync(dir, { recursive: true, force: true })
+  })
+
+  it('starts with the three seed roles, and never says whether one is paid', async () => {
+    const roles = await store.listRoles()
+    expect(roles.map((role) => role.id)).toEqual(['community-support', 'support-agent', 'provisioning-trainee'])
+    expect(JSON.stringify(seedRoles())).not.toMatch(/\b(paid|unpaid|volunteer|salary|wage)\b/i)
+  })
+
+  it('keeps personal fields sealed on disk and opens them with the key', async () => {
+    const added = await store.addApplication('support-agent', { ...personal, name: 'Grace Hopper' })
+    const onDisk = readFileSync(join(dir, 'careers.json'), 'utf8')
+    expect(onDisk).not.toContain('Grace')
+    expect(onDisk).not.toContain('example.com')
+    expect((await store.getApplication(added.id))?.personal?.name).toBe('Grace Hopper')
+    vi.stubEnv('CAREERS_KEY', Buffer.alloc(32, 9).toString('base64'))
+    expect((await store.getApplication(added.id))?.personal).toBeNull()
+    vi.stubEnv('CAREERS_KEY', keyText)
+  })
+
+  it('keeps every write when many come at once', async () => {
+    await Promise.all(Array.from({ length: 12 }, () => store.addApplication('support-agent', personal)))
+    expect(await store.listApplications()).toHaveLength(12)
+  })
+
+  it('refuses a role that is closed or gone', async () => {
+    const [first] = await store.listRoles()
+    await store.saveRole({ ...first, open: false })
+    await expect(store.addApplication(first.id, personal)).rejects.toThrow(/not open/)
+    await expect(store.addApplication('gone', personal)).rejects.toThrow(/not open/)
+  })
+
+  it('deletes a decided application 90 days after the decision, and keeps open ones', () => {
+    const day = 24 * 60 * 60 * 1000
+    const now = Date.parse('2027-06-01T00:00:00Z')
+    const at = (days: number) => new Date(now - days * day).toISOString()
+    const file = {
+      version: 1 as const,
+      roles: [],
+      applications: [
+        { id: 'a', roleId: 'r', roleTitle: 'R', status: 'declined' as const, createdAt: at(200), decidedAt: at(90), sealed: '' },
+        { id: 'b', roleId: 'r', roleTitle: 'R', status: 'accepted' as const, createdAt: at(200), decidedAt: at(89), sealed: '' },
+        { id: 'c', roleId: 'r', roleTitle: 'R', status: 'reviewing' as const, createdAt: at(400), decidedAt: null, sealed: '' },
+      ],
+    }
+    expect(store.testing.sweep(file, now)).toBe(true)
+    expect(file.applications.map((application) => application.id)).toEqual(['b', 'c'])
+  })
+
+  it('sets the decision time when accepted or declined, and clears it when reopened', async () => {
+    const added = await store.addApplication('support-agent', personal)
+    await store.setStatus(added.id, 'declined')
+    expect((await store.getApplication(added.id))?.decidedAt).not.toBeNull()
+    await store.setStatus(added.id, 'reviewing')
+    expect((await store.getApplication(added.id))?.decidedAt).toBeNull()
+    await store.deleteApplication(added.id)
+    expect(await store.getApplication(added.id)).toBeNull()
+  })
+
+  it('binds each sealed blob to its own record, with a full-length tag', () => {
+    const sealed = store.testing.seal('one', personal, key)
+    expect(store.testing.unseal('one', sealed, key)).toEqual(personal)
+    expect(store.testing.unseal('two', sealed, key)).toBeNull()
+    const raw = Buffer.from(sealed, 'base64')
+    // The same record with its tag cut to 4 bytes is refused, not checked on fewer bytes.
+    expect(store.testing.unseal('one', Buffer.concat([raw.subarray(0, 16), raw.subarray(28)]).toString('base64'), key)).toBeNull()
+  })
+
+  describe('the form route', () => {
+    let address = 0
+    const send = (fields: Record<string, string>, headers: Record<string, string> = {}) =>
+      POST(
+        new Request('https://wslatl.com/api/careers/apply', {
+          method: 'POST',
+          headers: {
+            Origin: 'https://wslatl.com',
+            'Sec-Fetch-Site': 'same-origin',
+            'Content-Type': 'application/x-www-form-urlencoded',
+            // A fresh address for each test, so the per-address limit is the test's own.
+            'CF-Connecting-IP': `203.0.113.${(address % 250) + 1}`,
+            ...headers,
+          },
+          body: new URLSearchParams(fields),
+        }),
+      )
+    const form = (extra: Record<string, string> = {}) => ({ ...valid, locale: 'es', token: formToken(key, Date.now() - 10_000), leave_blank: '', ...extra })
+    beforeEach(() => {
+      address++
+    })
+
+    it('stores a real application and sends the browser back with only the outcome', async () => {
+      const response = await send(form())
+      expect(response.status).toBe(303)
+      expect(response.headers.get('location')).toBe('https://wslatl.com/es/careers?sent=1#apply')
+      expect(await store.listApplications()).toHaveLength(1)
+    })
+
+    it('answers JSON to the page script, with the fields it refused', async () => {
+      const response = await send(form({ email: 'a@b', why: '' }), { Accept: 'application/json' })
+      expect(response.status).toBe(422)
+      expect(await response.json()).toEqual({ ok: false, outcome: 'invalid', errors: { email: 'email', why: 'required' } })
+      expect(await store.listApplications()).toHaveLength(0)
+    })
+
+    it('tells a filled trap or a too-fast form it was sent, and keeps nothing', async () => {
+      const tries: Record<string, string>[] = [{ leave_blank: 'http://spam.example' }, { token: formToken(key) }, { token: 'made.up' }]
+      for (const extra of tries) {
+        const response = await send(form(extra))
+        expect(response.headers.get('location'), JSON.stringify(extra)).toContain('sent=1')
+      }
+      expect(await store.listApplications()).toHaveLength(0)
+    })
+
+    it('asks a page left open over a day to reload', async () => {
+      const response = await send(form({ token: formToken(key, Date.now() - 25 * 60 * 60 * 1000) }))
+      expect(response.headers.get('location')).toContain('error=expired')
+    })
+
+    it('refuses another site, another type, and a body past its size', async () => {
+      expect((await send(form(), { Origin: 'https://evil.example', 'Sec-Fetch-Site': 'cross-site' })).headers.get('location')).toContain('error=refused')
+      expect((await send(form(), { 'Content-Type': 'text/plain' })).headers.get('location')).toContain('error=refused')
+      expect((await send(form({ why: 'x'.repeat(200_000) }))).headers.get('location')).toContain('error=invalid')
+      expect(await store.listApplications()).toHaveLength(0)
+    })
+
+    it('limits one address to 5 an hour, and gives back the ones it refused as invalid', async () => {
+      for (let i = 0; i < 6; i++) expect((await send(form({ email: 'nope' }))).headers.get('location')).toContain('error=invalid')
+      for (let i = 0; i < 5; i++) expect((await send(form())).headers.get('location')).toContain('sent=1')
+      const sixth = await send(form())
+      expect(sixth.headers.get('location')).toContain('error=busy')
+      expect(Number(sixth.headers.get('retry-after'))).toBeGreaterThan(0)
+    })
+
+    it('says applications are closed without the key, and keeps nothing', async () => {
+      vi.stubEnv('CAREERS_KEY', '')
+      expect((await send(form())).headers.get('location')).toContain('error=closed')
+      vi.stubEnv('CAREERS_KEY', keyText)
+      expect(await store.listApplications()).toHaveLength(0)
+    })
+  })
+})
+
+describe('the email to the owner', () => {
+  it('escapes what the applicant typed, and holds only the role and the name', () => {
+    const { html, text, subject } = applicationEmail({ id: 'abc', roleTitle: 'Support agent (tickets)' }, '<img src=x onerror=alert(1)>')
+    expect(html).not.toContain('<img src=x')
+    expect(html).toContain('&lt;img src=x')
+    expect(subject).toBe('New application: Support agent (tickets)')
+    expect(html).toContain('/admin/careers/abc')
+    for (const field of [valid.email, valid.experience, valid.why]) expect(text).not.toContain(field)
+  })
+})

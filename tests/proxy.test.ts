@@ -3,10 +3,12 @@ import { dirname, join, relative } from 'node:path'
 import { NextRequest } from 'next/server'
 import { describe, expect, it } from 'vitest'
 import { adminPostRoutes } from '@/platform/admin/proxy'
-import { config, proxy } from '@/proxy'
+import { config, postRoutes, proxy } from '@/proxy'
 
 const root = join(__dirname, '..')
 const adminApi = join(root, 'app', 'admin', 'api')
+const careersApi = join(adminApi, 'careers')
+const careersForm = join(root, 'app', 'api', 'careers', 'apply', 'route.ts')
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -93,12 +95,24 @@ describe('requests that are not reads', () => {
     expect(withActions).toEqual([])
   })
 
-  it('is safe because every route handler outside the admin answers GET alone', () => {
+  it('is safe because every route handler outside the admin answers GET alone, but the careers form', () => {
     const handlers = sourceFiles(join(root, 'app'))
       .filter((file) => /[\\/]route\.tsx?$/.test(file))
       .filter((file) => !file.startsWith(adminApi))
     expect(handlers.length).toBeGreaterThan(0)
-    for (const file of handlers) expect(exportedMethods(file), file).toEqual(['GET'])
+    for (const file of handlers) {
+      expect(exportedMethods(file), file).toEqual(file === careersForm ? ['POST'] : ['GET'])
+    }
+  })
+
+  it('lets a POST through to the careers form, and to nothing else outside the admin', () => {
+    const response = proxy(post('/api/careers/apply', { 'Content-Type': 'application/x-www-form-urlencoded' }, 'a=b'))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('x-middleware-next')).toBe('1')
+    for (const path of ['/api/careers', '/api/careers/apply/', '/careers', '/es/api/careers/apply']) {
+      expectRefused(proxy(post(path, { 'Content-Type': 'application/x-www-form-urlencoded' }, 'a=b')))
+    }
+    expect(postRoutes.filter((path) => !path.startsWith('/admin/'))).toEqual(['/api/careers/apply'])
   })
 })
 
@@ -148,11 +162,22 @@ describe('the admin, the one place that takes a POST', () => {
     )
   })
 
-  it('has route handlers that answer only GET or POST, each one handed to the route of the same name in the kit', () => {
+  it('has route handlers that answer only GET or POST, each one handed to the kit', () => {
     const handlers = sourceFiles(adminApi).filter((file) => /[\\/]route\.tsx?$/.test(file))
     expect(handlers.length).toBeGreaterThan(0)
-    for (const file of handlers) {
-      expect(exportedMethods(file).every((method) => method === 'GET' || method === 'POST'), file).toBe(true)
+    const careers = handlers.filter((file) => file.startsWith(careersApi))
+    expect(careers.length).toBe(5)
+    for (const file of careers) {
+      // The careers admin's own routes: a POST alone, whose first step is
+      // the kit's signedInPost, which answers 404 while the admin is off,
+      // then checks the request came from this site, as JSON, and who is
+      // signed in, before the body is read.
+      const text = readFileSync(file, 'utf8')
+      expect(exportedMethods(file), file).toEqual(['POST'])
+      expect(text.split('export async function POST(request: Request) {')[1]?.trimStart(), file).toMatch(/^const checked = await admin\.signedInPost\(request[,)]/)
+      expect(text, file).toContain("if ('response' in checked) return checked.response")
+    }
+    for (const file of handlers.filter((entry) => !careers.includes(entry))) {
       // The whole file hands the request to the kit, which checks every POST
       // came from a page on this site, as JSON, before it reads a cookie or
       // acts on anything (tests/attack/admin-routes.test.ts sends the attacks).
@@ -160,9 +185,10 @@ describe('the admin, the one place that takes a POST', () => {
       expect(readFileSync(file, 'utf8').trim(), file).toBe(`export { GET, POST } from '@/platform/admin/routes/${name}'`)
     }
     const posts = handlers.filter((file) => exportedMethods(file).includes('POST'))
-    // Exactly these take a POST in the kit's proxy.
+    // Exactly these take a POST in the proxy.
     const paths = posts.map((file) => `/${relative(join(root, 'app'), dirname(file)).replaceAll('\\', '/')}`)
-    expect(paths.toSorted()).toEqual([...adminPostRoutes].toSorted())
+    expect(paths.toSorted()).toEqual(postRoutes.filter((path) => path.startsWith('/admin/')).toSorted())
+    expect(adminPostRoutes.every((path) => postRoutes.includes(path))).toBe(true)
   })
 })
 

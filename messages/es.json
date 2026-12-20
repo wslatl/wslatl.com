@@ -72,7 +72,8 @@
       "contact": "Contacto",
       "reviews": "Opiniones en Trustpilot",
       "discord": "Discord",
-      "status": "Página de estado"
+      "status": "Página de estado",
+      "careers": "Empleo"
     },
     "rights": "© {year} {company}. Todos los derechos reservados."
   },
@@ -404,6 +405,53 @@
       "avatarAlt": "Foto de perfil de {name}",
       "bannerAlt": "Banner de {name}",
       "allPartners": "Todos los socios"
+    }
+  },
+  "careers": {
+    "metaTitle": "Empleo: únete al equipo de WSLATL",
+    "metaDescription": "Somos un equipo de hosting pequeño y en crecimiento. Mira nuestros puestos abiertos en soporte, comunidad y DevOps, y postúlate en unos minutos.",
+    "heading": "Empleo",
+    "crumb": "Empleo",
+    "intro": "WSLATL es un equipo pequeño y en crecimiento, y buscamos personas a las que les guste ayudar y quieran aprender cómo funciona el hosting.",
+    "trial": "Todos empiezan con un periodo de prueba corto, para que veas cómo trabajamos y nosotros veamos cómo encajas antes de decidir nada.",
+    "rolesHeading": "Puestos abiertos",
+    "noRoles": "Ahora mismo no hay puestos abiertos. Vuelve pronto o salúdanos en nuestro Discord.",
+    "form": {
+      "heading": "Postúlate",
+      "intro": "Cuéntanos un poco sobre ti. Lleva unos minutos, y una persona lee cada solicitud.",
+      "privacyLink": "Cómo tratamos tu solicitud",
+      "role": "Puesto",
+      "rolePlaceholder": "Elige un puesto",
+      "name": "Tu nombre",
+      "email": "Correo electrónico",
+      "timezone": "Zona horaria",
+      "timezonePlaceholder": "Elige tu zona horaria",
+      "timezoneHint": "Así sabemos cuándo sueles estar disponible.",
+      "discord": "Usuario de Discord (opcional)",
+      "discordHint": "Si tienes uno, puede que también te escribamos allí.",
+      "experience": "Tu experiencia",
+      "experienceHint": "Lo que sea relevante: soporte, moderación, Linux, servidores de juegos u otra cosa que hayas hecho.",
+      "why": "¿Por qué tú?",
+      "whyHint": "Qué te hace encajar bien y qué esperas sacar de ello.",
+      "submit": "Enviar solicitud",
+      "sending": "Enviando..."
+    },
+    "sent": {
+      "title": "Gracias, recibimos tu solicitud.",
+      "body": "Leemos todas y te responderemos por correo. Puede tardar unos días."
+    },
+    "errors": {
+      "required": "Completa este campo.",
+      "tooLong": "Usa como máximo {max} caracteres.",
+      "email": "Escribe un correo como nombre@ejemplo.com.",
+      "choice": "Elige una opción de la lista.",
+      "summary": "Hay campos que revisar. Están marcados abajo.",
+      "busy": "Demasiadas solicitudes desde tu conexión ahora mismo. Inténtalo de nuevo en una hora.",
+      "closed": "Las solicitudes están cerradas ahora mismo. Inténtalo más tarde.",
+      "refused": "No llegó bien. Recarga la página e inténtalo de nuevo.",
+      "expired": "Esta página llevaba abierta más de un día. Recárgala y vuelve a enviar tu solicitud.",
+      "network": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
+      "checkAgain": "Algo del formulario no se aceptó. Revisa cada campo y vuelve a enviarlo."
     }
   },
   "brand": {

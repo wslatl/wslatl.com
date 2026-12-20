@@ -186,6 +186,12 @@ export default function PrivacyContent() {
             </li>
           </ul>
         </LegalSubSection>
+
+        <LegalSubSection title="2.7 Job Applications">
+          <p>
+            If you apply for a role on our Careers page, we collect what the form asks for: your name, email address, time zone, Discord username (if you give one), your experience, and why you are applying. We use it only to consider your application and to contact you about it. Only the people who run WSLATL can read it, and it is stored encrypted. We delete it 90 days after we accept or decline your application, or sooner if you ask us to.
+          </p>
+        </LegalSubSection>
       </LegalSection>
 
       <LegalSection number="3" title="How We Use Your Information">

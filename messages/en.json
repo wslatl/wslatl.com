@@ -72,7 +72,8 @@
       "contact": "Contact",
       "reviews": "Reviews on Trustpilot",
       "discord": "Discord",
-      "status": "Status page"
+      "status": "Status page",
+      "careers": "Careers"
     },
     "rights": "© {year} {company}. All rights reserved."
   },
@@ -404,6 +405,53 @@
       "avatarAlt": "Profile picture of {name}",
       "bannerAlt": "Banner of {name}",
       "allPartners": "All partners"
+    }
+  },
+  "careers": {
+    "metaTitle": "Careers: join the WSLATL team",
+    "metaDescription": "We are a small, growing hosting team. See our open roles in support, community and DevOps, and apply in a few minutes.",
+    "heading": "Careers",
+    "crumb": "Careers",
+    "intro": "WSLATL is a small, growing team, and we are looking for people who like helping others and want to learn how hosting works.",
+    "trial": "Everyone starts with a short trial, so you can see how we work and we can see how you fit before anything is settled.",
+    "rolesHeading": "Open roles",
+    "noRoles": "There are no open roles right now. Check back soon, or say hi in our Discord.",
+    "form": {
+      "heading": "Apply",
+      "intro": "Tell us a little about yourself. It takes a few minutes, and a person reads every application.",
+      "privacyLink": "How we handle your application",
+      "role": "Role",
+      "rolePlaceholder": "Choose a role",
+      "name": "Your name",
+      "email": "Email",
+      "timezone": "Time zone",
+      "timezonePlaceholder": "Choose your time zone",
+      "timezoneHint": "So we know when you are usually around.",
+      "discord": "Discord username (optional)",
+      "discordHint": "If you have one, we may reach out there too.",
+      "experience": "Your experience",
+      "experienceHint": "Anything relevant: support, moderation, Linux, game servers, or something else you have done.",
+      "why": "Why you?",
+      "whyHint": "What makes you a good fit, and what you hope to get out of it.",
+      "submit": "Send application",
+      "sending": "Sending..."
+    },
+    "sent": {
+      "title": "Thanks, we got your application.",
+      "body": "We read every one and will reply by email. It can take a few days."
+    },
+    "errors": {
+      "required": "Please fill this in.",
+      "tooLong": "Please keep this to {max} characters.",
+      "email": "Please enter an email address like name@example.com.",
+      "choice": "Please choose one from the list.",
+      "summary": "Some fields need a look. They are marked below.",
+      "busy": "Too many applications from your connection just now. Please try again in an hour.",
+      "closed": "Applications are closed right now. Please try again later.",
+      "refused": "That did not come through. Please reload the page and try again.",
+      "expired": "This page was open for over a day. Please reload it and send your application again.",
+      "network": "That did not go through. Check your connection and try again.",
+      "checkAgain": "Something in the form was not accepted. Please check each field and send it again."
     }
   },
   "brand": {

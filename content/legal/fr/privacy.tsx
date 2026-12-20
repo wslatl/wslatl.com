@@ -200,6 +200,12 @@ export default function PrivacyContent() {
             </li>
           </ul>
         </LegalSubSection>
+
+        <LegalSubSection title="2.7 Candidatures">
+          <p>
+            Si vous postulez à un poste sur notre page Carrières, nous recueillons ce que demande le formulaire : votre nom, votre adresse e-mail, votre fuseau horaire, votre nom d’utilisateur Discord (si vous le donnez), votre expérience et la raison de votre candidature. Nous l’utilisons uniquement pour étudier votre candidature et vous contacter à son sujet. Seules les personnes qui dirigent WSLATL peuvent la lire, et elle est stockée chiffrée. Nous la supprimons 90 jours après avoir accepté ou refusé votre candidature, ou plus tôt si vous nous le demandez.
+          </p>
+        </LegalSubSection>
       </LegalSection>
 
       <LegalSection number="3" title="Comment nous utilisons vos informations">

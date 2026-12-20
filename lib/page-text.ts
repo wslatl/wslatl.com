@@ -71,6 +71,11 @@ export function legalIndexText(locale: Locale): PageText {
   return { title: t('metaTitle'), description: t('metaDescription') }
 }
 
+export function careersText(locale: Locale): PageText {
+  const t = wordsFor(locale, 'careers')
+  return { title: t('metaTitle'), description: t('metaDescription') }
+}
+
 export function brandText(locale: Locale): PageText {
   const t = wordsFor(locale, 'brand')
   return { title: t('metaTitle'), description: t('metaDescription') }

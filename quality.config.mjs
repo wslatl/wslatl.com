@@ -22,12 +22,20 @@ export default {
       '/[locale]/games/[slug]': 573_000,
       '/[locale]/legal': 573_000,
       '/[locale]/legal/[slug]': 573_000,
+      // The apply form, an island of its own (573.6 kB measured).
+      '/[locale]/careers': 578_000,
       // Kit v0.4's admin (the sidebar and its UI) is about 31 kB more; behind the login.
-      // Kit v0.4.13 adds about 1.8 kB more (625.0 kB measured).
-      '/admin': 627_000,
-      '/admin/[...missing]': 627_000,
-      '/admin/login': 627_000,
-      '/admin/updates': 627_000,
+      // Kit v0.4.13 adds about 1.8 kB more (625.0 kB measured), and the
+      // careers pages' two sidebar rows about 3.9 kB more (630.9 kB measured).
+      '/admin': 633_000,
+      '/admin/[...missing]': 633_000,
+      '/admin/login': 633_000,
+      '/admin/updates': 633_000,
+      // The careers admin: its tables, forms and buttons (671.8 to 682.5 kB measured).
+      '/admin/careers': 677_000,
+      '/admin/careers/[id]': 684_000,
+      '/admin/careers/roles': 676_000,
+      '/admin/careers/roles/[id]': 687_000,
       '/_not-found': 470_000,
     },
   },
