@@ -452,6 +452,18 @@
       "expired": "Esta página llevaba abierta más de un día. Recárgala y vuelve a enviar tu solicitud.",
       "network": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
       "checkAgain": "Algo del formulario no se aceptó. Revisa cada campo y vuelve a enviarlo."
+    },
+    "email": {
+      "subject": "Recibimos tu solicitud: {role}",
+      "preheader": "Gracias por postularte. Una persona lee cada solicitud.",
+      "label": "Empleo",
+      "reason": "Recibes esto porque esta dirección se usó para postularse a un puesto en WSLATL.",
+      "heading": "Gracias por postularte",
+      "received": "Recibimos tu solicitud para {role}.",
+      "next": "Una persona de nuestro equipo lee cada solicitud y te responderemos por correo. Puede tardar unos días.",
+      "notYou": "Si no te postulaste, puedes ignorar este correo. No se enviará nada más.",
+      "privacyLead": "Qué guardamos y por cuánto tiempo:",
+      "privacyLink": "nuestra política de privacidad, sección 2.7"
     }
   },
   "brand": {

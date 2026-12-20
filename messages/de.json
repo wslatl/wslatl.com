@@ -452,6 +452,18 @@
       "expired": "Diese Seite war über einen Tag geöffnet. Bitte lade sie neu und sende deine Bewerbung noch einmal.",
       "network": "Das Senden hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
       "checkAgain": "Etwas im Formular wurde nicht angenommen. Bitte prüf jedes Feld und sende es noch einmal."
+    },
+    "email": {
+      "subject": "Deine Bewerbung ist angekommen: {role}",
+      "preheader": "Danke für deine Bewerbung. Jede Bewerbung liest ein Mensch.",
+      "label": "Karriere",
+      "reason": "Du bekommst diese E-Mail, weil mit dieser Adresse eine Bewerbung bei WSLATL abgeschickt wurde.",
+      "heading": "Danke für deine Bewerbung",
+      "received": "Deine Bewerbung für {role} ist bei uns angekommen.",
+      "next": "Jede Bewerbung liest ein Mensch aus unserem Team, und wir antworten per E-Mail. Das kann ein paar Tage dauern.",
+      "notYou": "Falls du dich nicht beworben hast, kannst du diese E-Mail ignorieren. Es kommt nichts weiter.",
+      "privacyLead": "Was wir speichern und wie lange:",
+      "privacyLink": "unsere Datenschutzerklärung, Abschnitt 2.7"
     }
   },
   "brand": {

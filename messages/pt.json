@@ -452,6 +452,18 @@
       "expired": "Esta página ficou aberta por mais de um dia. Recarregue e envie sua candidatura de novo.",
       "network": "Não foi possível enviar. Verifique sua conexão e tente de novo.",
       "checkAgain": "Algo no formulário não foi aceito. Confira cada campo e envie de novo."
+    },
+    "email": {
+      "subject": "Recebemos sua candidatura: {role}",
+      "preheader": "Obrigado por se candidatar. Uma pessoa lê cada candidatura.",
+      "label": "Carreiras",
+      "reason": "Você recebeu isto porque este endereço foi usado para se candidatar a uma vaga na WSLATL.",
+      "heading": "Obrigado por se candidatar",
+      "received": "Recebemos sua candidatura para {role}.",
+      "next": "Uma pessoa da nossa equipe lê cada candidatura, e responderemos por e-mail. Pode levar alguns dias.",
+      "notYou": "Se você não se candidatou, pode ignorar este e-mail. Nada mais será enviado.",
+      "privacyLead": "O que guardamos e por quanto tempo:",
+      "privacyLink": "nossa política de privacidade, seção 2.7"
     }
   },
   "brand": {

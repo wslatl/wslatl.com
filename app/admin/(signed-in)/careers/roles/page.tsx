@@ -14,6 +14,7 @@ export const generateMetadata = admin.titled('Open roles')
 const columns: Column<Role>[] = [
   { key: 'title', header: 'Role', rowHeader: true, card: 'title', cell: (row) => row.title.en, secondary: (row) => row.summary.en },
   { key: 'open', header: 'On /careers', card: 'badge', cell: (row) => <Badge tone={row.open ? 'success' : 'neutral'}>{row.open ? 'Open' : 'Closed'}</Badge> },
+  { key: 'billing', header: 'Billing role', card: 'meta', cell: (row) => (row.billingRole === 'none' ? 'None' : <code className="font-mono text-sm">{row.billingRole}</code>) },
 ]
 
 export default async function Roles({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

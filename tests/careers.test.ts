@@ -3,9 +3,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { POST } from '@/app/api/careers/apply/route'
-import { seedRoles } from '@/data/careers'
+import { firstSeedIds, seedRoles } from '@/data/careers'
 import { careersKey, careersKeyProblem, checkFormToken, formToken, keyInDotEnv } from '@/lib/careers/key'
-import { applicationEmail } from '@/lib/careers/notify'
+import { applicationEmail, confirmationEmail } from '@/lib/careers/notify'
 import { checkRole } from '@/lib/careers/roles'
 import * as store from '@/lib/careers/store'
 import { checkApplication, limits } from '@/lib/careers/validate'
@@ -88,6 +88,13 @@ describe('checking an application', () => {
     expect(checked).toEqual({ ok: false, errors: { roleId: 'choice', timezone: 'choice', email: 'email', why: 'tooLong', discord: 'tooLong' } })
   })
 
+  it('takes one address as one recipient only', () => {
+    for (const email of ['postmaster,x@evil.example', 'a<b>@x.example', 'x"y@z.example', 'a;b@x.example', 'a@[127.0.0.1]']) {
+      expect(checkApplication({ ...valid, email }, roles), email).toEqual({ ok: false, errors: { email: 'email' } })
+    }
+    expect(checkApplication({ ...valid, email: 'a.b+c@mail.co.uk' }, roles).ok).toBe(true)
+  })
+
   it('treats anything that is not text as empty', () => {
     expect(checkApplication({ ...valid, name: ['Ada'], why: { a: 1 } }, roles)).toEqual({ ok: false, errors: { name: 'required', why: 'required' } })
   })
@@ -95,14 +102,14 @@ describe('checking an application', () => {
 
 describe('checking a role', () => {
   it('needs English, falls back for the rest, and keeps dashes out', () => {
-    expect(checkRole({ open: true, 'title.en': 'Helper', 'summary.en': 'Helps.', 'title.es': ' ' })).toEqual({
+    expect(checkRole({ open: true, billingRole: 'support_trial', 'title.en': 'Helper', 'summary.en': 'Helps.', 'title.es': ' ' })).toEqual({
       ok: true,
-      role: { open: true, title: { en: 'Helper' }, summary: { en: 'Helps.' } },
+      role: { open: true, billingRole: 'support_trial', title: { en: 'Helper' }, summary: { en: 'Helps.' } },
     })
     const emDash = String.fromCodePoint(0x2014)
-    expect(checkRole({ 'title.en': '', 'summary.en': `A ${emDash} B` })).toEqual({
+    expect(checkRole({ billingRole: 'admin', 'title.en': '', 'summary.en': `A ${emDash} B` })).toEqual({
       ok: false,
-      errors: { 'title.en': 'English is required.', 'summary.en': expect.stringMatching(/em dash/) },
+      errors: { 'title.en': 'English is required.', 'summary.en': expect.stringMatching(/em dash/), billingRole: 'Choose one from the list.' },
     })
   })
 })
@@ -134,10 +141,47 @@ describe('the store and the form', () => {
     rmSync(dir, { recursive: true, force: true })
   })
 
-  it('starts with the three seed roles, and never says whether one is paid', async () => {
+  it('starts with every seed role, never says whether one is paid, and keeps the money role closed', async () => {
     const roles = await store.listRoles()
-    expect(roles.map((role) => role.id)).toEqual(['community-support', 'support-agent', 'provisioning-trainee'])
+    expect(roles.map((role) => role.id)).toEqual([
+      'community-support',
+      'support-agent',
+      'provisioning-trainee',
+      'sales-onboarding',
+      'marketing-social',
+      'web-designer',
+      'guide-writer',
+      'billing-assistant',
+    ])
     expect(JSON.stringify(seedRoles())).not.toMatch(/\b(paid|unpaid|volunteer|salary|wage)\b/i)
+    expect(roles.find((role) => role.id === 'billing-assistant')).toMatchObject({ open: false, billingRole: 'none' })
+    expect(Object.fromEntries(roles.map((role) => [role.id, role.billingRole]))).toMatchObject({
+      'community-support': 'none',
+      'support-agent': 'support_trial',
+      'provisioning-trainee': 'provisioning_trainee',
+      'sales-onboarding': 'support_trial',
+    })
+    for (const role of seedRoles()) for (const text of [role.title, role.summary]) expect(Object.keys(text), role.id).toEqual(['en', 'es', 'fr', 'de', 'pt'])
+  })
+
+  it('brings a 1.6.12 file up to date once, without bringing back a role the owner removed', () => {
+    const [community, , trainee] = seedRoles()
+    const strip = (role: typeof community) => Object.fromEntries(Object.entries(role).filter(([name]) => name !== 'billingRole'))
+    const own = { id: 'own-role', open: true, title: { en: 'Own' }, summary: { en: 'Own role.' } }
+    // As 1.6.12 wrote it: no seed list, no billing roles, and the owner had removed support-agent.
+    const file = { version: 1 as const, roles: [strip(community), strip(trainee), own], applications: [] } as unknown as Parameters<typeof store.testing.upgrade>[0]
+    expect(store.testing.upgrade(file)).toBe(true)
+    expect(file.roles.map((role) => role.id)).toEqual(['community-support', 'provisioning-trainee', 'own-role', 'sales-onboarding', 'marketing-social', 'web-designer', 'guide-writer', 'billing-assistant'])
+    expect(file.roles.map((role) => role.billingRole)).toEqual(['none', 'provisioning_trainee', 'none', 'support_trial', 'none', 'none', 'none', 'none'])
+    expect(file.seeded).toEqual([...firstSeedIds, 'sales-onboarding', 'marketing-social', 'web-designer', 'guide-writer', 'billing-assistant'])
+    // A hand-edited list that is not one is taken as missing, never a crash.
+    const damaged = { version: 1 as const, roles: [], applications: [], seeded: {} } as unknown as Parameters<typeof store.testing.upgrade>[0]
+    expect(store.testing.upgrade(damaged)).toBe(true)
+    expect(damaged.seeded).toContain('billing-assistant')
+    // A second read changes nothing, and a removed new seed stays removed.
+    file.roles = file.roles.filter((role) => role.id !== 'web-designer')
+    expect(store.testing.upgrade(file)).toBe(false)
+    expect(file.roles.some((role) => role.id === 'web-designer')).toBe(false)
   })
 
   it('keeps personal fields sealed on disk and opens them with the key', async () => {
@@ -270,6 +314,20 @@ describe('the store and the form', () => {
       vi.stubEnv('CAREERS_KEY', keyText)
       expect(await store.listApplications()).toHaveLength(0)
     })
+  })
+})
+
+describe('the email to the applicant', () => {
+  it('is in their language and holds nothing they typed', () => {
+    const { subject, html, text } = confirmationEmail('Agente de soporte (tickets)', 'es')
+    expect(subject).toBe('Recibimos tu solicitud: Agente de soporte (tickets)')
+    expect(text).toContain('Si no te postulaste')
+    expect(html).toContain('/es/legal/privacy')
+    for (const field of [valid.name, valid.email, valid.experience, valid.why]) expect(html + text).not.toContain(field)
+  })
+
+  it('escapes the role title the owner set', () => {
+    expect(confirmationEmail('<script>x</script>', 'en').html).not.toContain('<script>x')
   })
 })
 
