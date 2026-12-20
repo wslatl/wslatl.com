@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { admin } from '@/platform/admin/app'
 import { ActionButton } from '@/platform/admin/ui/action/action-button'
 import { StatusBadge } from '@/platform/admin/ui/badge'
+import { Button } from '@/platform/admin/ui/button'
 import { DescriptionList } from '@/platform/admin/ui/description-list'
 import { InlineAlert } from '@/platform/admin/ui/inline-alert'
 import { Page } from '@/platform/admin/ui/page'
@@ -9,8 +10,8 @@ import { PageHeader } from '@/platform/admin/ui/page-header'
 import { RelativeTime } from '@/platform/admin/ui/relative-time'
 import { Section } from '@/platform/admin/ui/section'
 import { isId, statusSet } from '@/app/admin/_careers/admin'
-import { getApplication, KEEP_DAYS } from '@/lib/careers/store'
-import { applicationStatuses } from '@/lib/careers/types'
+import { getApplication, KEEP_DAYS, listRoles } from '@/lib/careers/store'
+import { applicationStatuses, billingStaffPage } from '@/lib/careers/types'
 
 export const generateMetadata = admin.titled('Application')
 
@@ -27,6 +28,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
   if (!application) notFound()
   const { personal } = application
   const name = personal?.name ?? 'Cannot be read'
+  const billingRole = (await listRoles()).find((role) => role.id === application.roleId)?.billingRole
 
   return (
     <Page>
@@ -95,6 +97,25 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
             ))}
         </div>
       </Section>
+      {application.status === 'accepted' && billingRole && (
+        <Section
+          title="Next: their billing login"
+          description={
+            billingRole === 'none'
+              ? 'This role needs no billing login: the work is done outside billing.'
+              : `In billing, open Staff, press Invite staff, enter their name and email, pick the role below and set an Access until date (14 days for a trial).`
+          }
+        >
+          {billingRole !== 'none' && (
+            <div className="flex flex-wrap items-center gap-3">
+              <code className="font-mono text-sm">{billingRole}</code>
+              <Button variant="secondary" href={billingStaffPage} external>
+                Open billing staff
+              </Button>
+            </div>
+          )}
+        </Section>
+      )}
       <Section title="Delete" tone="danger" description="Removes it from the file at once. It cannot be undone.">
         <ActionButton
           action={{

@@ -2,13 +2,17 @@ import 'server-only'
 import nodemailer from 'nodemailer'
 import { createEmail, defineEmailBrand } from '@/platform/email'
 import { siteConfig } from '@/config/site'
+import { localePath, type Locale } from '@/i18n/config'
+import { wordsFor } from '@/i18n/words'
 import type { Application } from './types'
 
 /**
- * One email to the owner per new application, through the WSLATL mail
- * gateway (the notification server). It holds the role, the applicant's
- * name and a link to the application in /admin, nothing more: the rest stays
- * in the admin. Every string goes through the kit's template, which escapes it.
+ * Two emails per new application, through the WSLATL mail gateway (the
+ * notification server). The owner's holds the role, the applicant's name and
+ * a link to the application in /admin, nothing more: the rest stays in the
+ * admin. The applicant's confirms it arrived, in their language, and holds
+ * nothing they typed. Every string goes through the kit's template, which
+ * escapes it.
  *
  * Settings in .env: SMTP_USER and SMTP_PASSWORD (a mail login made for
  * wslatl.com in the notification server's admin), CAREERS_MAIL_FROM (an
@@ -69,32 +73,54 @@ export function applicationEmail(application: Pick<Application, 'id' | 'roleTitl
   })
 }
 
-/** Sends the email. Never throws: a failure is logged, and the application is kept either way. */
-export async function notifyOwner(application: Application): Promise<void> {
-  const settings = mailSettings()
-  if (!settings || !application.personal) return
+/** The confirmation to the applicant, in the language they applied in: subject, html and text. Exported for the tests. */
+export function confirmationEmail(roleTitle: string, locale: Locale) {
+  const t = wordsFor(locale, 'careers.email')
+  const mail = createEmail(brand, { locale })
+  return mail.render({
+    subject: t('subject', { role: roleTitle }),
+    preheader: t('preheader'),
+    label: t('label'),
+    audience: 'guest',
+    reason: t('reason'),
+    // Nothing the applicant typed: an address someone else entered gets the
+    // role's name, set by the owner, and nothing a stranger wrote.
+    body: [
+      mail.heading(t('heading')),
+      mail.paragraphs([t('received', { role: roleTitle }), t('next'), t('notYou')]),
+      mail.text([t('privacyLead'), ' ', mail.link(t('privacyLink'), `${siteConfig.siteUrl}${localePath(locale, siteConfig.paths.privacy)}`)], { small: true, muted: true }),
+    ],
+  })
+}
+
+async function send(settings: MailSettings, message: { to: string; subject: string; html: string; text: string }, what: string): Promise<void> {
   try {
-    const { subject, html, text } = applicationEmail(application, application.personal.name)
     const transport = nodemailer.createTransport({
       host: settings.host,
       port: settings.port,
-      secure: settings.port === 465,
-      requireTLS: settings.port !== 465,
+      // The gateway's implicit-TLS port is 465, or 1465 where it is published there.
+      secure: settings.port === 465 || settings.port === 1465,
+      requireTLS: settings.port !== 465 && settings.port !== 1465,
       auth: { user: settings.user, pass: settings.password },
       connectionTimeout: 15_000,
       socketTimeout: 30_000,
     })
     await transport.sendMail({
       from: settings.from,
-      to: settings.to,
-      subject,
-      html,
-      text,
-      // Staff mail to the owner: the gateway's unsubscribe footer has no place here.
+      ...message,
+      // One email about one application: the gateway's unsubscribe footer has no place here.
       headers: { 'X-WSLATL-No-Unsubscribe': '1' },
     })
   } catch (error) {
     // The message only: an SMTP error can quote the server's words, never the password.
-    console.error(`[careers] The email about a new application was not sent: ${error instanceof Error ? error.message : String(error)}`)
+    console.error(`[careers] The email ${what} was not sent: ${error instanceof Error ? error.message : String(error)}`)
   }
+}
+
+/** Tells the owner, and the applicant. Never throws: a failure is logged, and the application is kept either way. */
+export async function sendApplicationEmails(application: Application, roleTitle: string, locale: Locale): Promise<void> {
+  const settings = mailSettings()
+  if (!settings || !application.personal) return
+  await send(settings, { to: settings.to, ...applicationEmail(application, application.personal.name) }, 'about a new application')
+  await send(settings, { to: application.personal.email, ...confirmationEmail(roleTitle, locale) }, 'to the applicant')
 }

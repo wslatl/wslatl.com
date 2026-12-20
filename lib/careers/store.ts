@@ -2,9 +2,9 @@ import 'server-only'
 import { createCipheriv, createDecipheriv, randomBytes, randomUUID } from 'node:crypto'
 import { mkdir, open, readFile, rename, rm, stat } from 'node:fs/promises'
 import { dirname, join, resolve, sep } from 'node:path'
-import { seedRoles } from '@/data/careers'
+import { firstSeedIds, seedRoles } from '@/data/careers'
 import { careersKey } from './key'
-import type { Application, ApplicationStatus, Personal, Role } from './types'
+import { isBillingRole, type Application, type ApplicationStatus, type Personal, type Role } from './types'
 
 /**
  * Careers data: the roles, and the applications people send.
@@ -51,6 +51,8 @@ interface StoreFile {
   version: 1
   roles: Role[]
   applications: StoredApplication[]
+  /** Every seed role this file has had, so a seed added later is added once and one removed never comes back. */
+  seeded?: string[]
 }
 
 export class CareersError extends Error {}
@@ -105,7 +107,10 @@ async function load(): Promise<StoreFile> {
   try {
     text = await readFile(filePath(), 'utf8')
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return { version: 1, roles: seedRoles(), applications: [] }
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      const roles = seedRoles()
+      return { version: 1, roles, applications: [], seeded: roles.map((role) => role.id) }
+    }
     throw error
   }
   const parsed = JSON.parse(text) as StoreFile
@@ -160,6 +165,36 @@ async function withFileLock<T>(work: () => Promise<T>): Promise<T> {
   }
 }
 
+/**
+ * Brings a file from an earlier release up to date: the seed roles it has
+ * never had are added (closed or open as the seed says), and a role saved
+ * before billing roles existed gets its seed's, or none. True when anything
+ * changed.
+ */
+function upgrade(store: StoreFile): boolean {
+  let changed = false
+  if (!store.seeded) {
+    store.seeded = [...firstSeedIds]
+    changed = true
+  }
+  const seeds = seedRoles()
+  for (const seed of seeds) {
+    if (store.seeded.includes(seed.id)) continue
+    store.seeded.push(seed.id)
+    if (!store.roles.some((role) => role.id === seed.id)) store.roles.push(seed)
+    changed = true
+  }
+  for (const role of store.roles) {
+    if (isBillingRole(role.billingRole)) continue
+    role.billingRole = seeds.find((seed) => seed.id === role.id)?.billingRole ?? 'none'
+    changed = true
+  }
+  return changed
+}
+
+/** Everything a read or a write tidies: the upgrade, then the sweep. True when the file should be written. */
+const tidy = (store: StoreFile, now: number) => [upgrade(store), sweep(store, now)].includes(true)
+
 /** Drops decided applications past KEEP_DAYS. True when any went. */
 function sweep(store: StoreFile, now: number): boolean {
   const before = store.applications.length
@@ -180,7 +215,7 @@ function update<T>(change: (store: StoreFile) => T): Promise<T> {
     withFileLock(async () => {
       const store = await load()
       const result = change(store)
-      sweep(store, Date.now())
+      tidy(store, Date.now())
       await save(store)
       return result
     }),
@@ -192,15 +227,15 @@ function update<T>(change: (store: StoreFile) => T): Promise<T> {
 /** Reads the file, sweeping (and saving) first when anything is past its time. */
 async function read(): Promise<StoreFile> {
   const store = await load()
-  // The copy in hand is already swept; the update writes the same to disk.
-  if (sweep(store, Date.now())) await update(() => undefined)
+  // The copy in hand is already tidied; the update writes the same to disk.
+  if (tidy(store, Date.now())) await update(() => undefined)
   return store
 }
 
 /** Runs the sweep and writes only when something went. For the daily timer. */
 export async function sweepNow(): Promise<void> {
   const store = await load()
-  if (sweep(store, Date.now())) await update(() => undefined)
+  if (tidy(store, Date.now())) await update(() => undefined)
 }
 
 // ----- Roles -----
@@ -299,4 +334,4 @@ export async function deleteApplication(id: string): Promise<void> {
 }
 
 /** For tests: the sweep alone. */
-export const testing = { sweep, seal, unseal }
+export const testing = { sweep, seal, unseal, upgrade }

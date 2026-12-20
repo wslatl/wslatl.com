@@ -452,6 +452,18 @@
       "expired": "This page was open for over a day. Please reload it and send your application again.",
       "network": "That did not go through. Check your connection and try again.",
       "checkAgain": "Something in the form was not accepted. Please check each field and send it again."
+    },
+    "email": {
+      "subject": "We got your application: {role}",
+      "preheader": "Thanks for applying. A person reads every application.",
+      "label": "Careers",
+      "reason": "You get this because this address was used to apply for a role at WSLATL.",
+      "heading": "Thanks for applying",
+      "received": "We got your application for {role}.",
+      "next": "A person on our team reads every application, and we will reply by email. It can take a few days.",
+      "notYou": "If you did not apply, you can ignore this email. Nothing else will be sent.",
+      "privacyLead": "What we keep, and for how long:",
+      "privacyLink": "our privacy policy, section 2.7"
     }
   },
   "brand": {

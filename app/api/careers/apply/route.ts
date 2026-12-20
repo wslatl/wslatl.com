@@ -5,8 +5,9 @@ import { sameOrigin } from '@/platform/admin/origin'
 import { clientIp, limitKey } from '@/platform/admin/server/request'
 import { rateLimiter } from '@/platform/admin/server/rate-limit'
 import { careersKey, checkFormToken } from '@/lib/careers/key'
-import { notifyOwner } from '@/lib/careers/notify'
+import { sendApplicationEmails } from '@/lib/careers/notify'
 import { addApplication, CareersError, openRoles } from '@/lib/careers/store'
+import { roleText } from '@/lib/careers/types'
 import { checkApplication, limits } from '@/lib/careers/validate'
 
 /**
@@ -107,8 +108,9 @@ export async function POST(request: Request) {
     const everyone = overall.hit('everyone')
     if (everyone > 0) return answer(request, locale, 'busy', {}, everyone)
     const application = await addApplication(checked.roleId, checked.personal)
+    const role = roles.find((entry) => entry.id === checked.roleId)
     // After the answer is decided, never holding it up; a failure is only logged.
-    void notifyOwner(application)
+    void sendApplicationEmails(application, role ? roleText(role.title, locale) : application.roleTitle, locale)
     return answer(request, locale, 'sent')
   } catch (error) {
     if (error instanceof CareersError) {

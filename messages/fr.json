@@ -452,6 +452,18 @@
       "expired": "Cette page était ouverte depuis plus d'un jour. Rechargez-la et renvoyez votre candidature.",
       "network": "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
       "checkAgain": "Une partie du formulaire n'a pas été acceptée. Vérifiez chaque champ et renvoyez-le."
+    },
+    "email": {
+      "subject": "Nous avons bien reçu votre candidature : {role}",
+      "preheader": "Merci pour votre candidature. Une personne lit chaque candidature.",
+      "label": "Carrières",
+      "reason": "Vous recevez ce message parce que cette adresse a servi à postuler à un poste chez WSLATL.",
+      "heading": "Merci pour votre candidature",
+      "received": "Nous avons bien reçu votre candidature pour {role}.",
+      "next": "Une personne de notre équipe lit chaque candidature, et nous vous répondrons par e-mail. Cela peut prendre quelques jours.",
+      "notYou": "Si vous n'avez pas postulé, vous pouvez ignorer ce message. Rien d'autre ne sera envoyé.",
+      "privacyLead": "Ce que nous conservons, et combien de temps :",
+      "privacyLink": "notre politique de confidentialité, section 2.7"
     }
   },
   "brand": {

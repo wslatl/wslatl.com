@@ -1,5 +1,5 @@
 import type { Locale } from '@/i18n/config'
-import type { Role, RoleText } from './types'
+import { isBillingRole, type Role, type RoleText } from './types'
 import { stripUnwanted } from './validate'
 
 export const roleLimits = { title: 80, summary: 400 } as const
@@ -40,6 +40,7 @@ export function checkRole(values: Record<string, unknown>): RoleCheck {
       else into[code] = text
     }
   }
-  if (Object.keys(errors).length > 0) return { ok: false, errors }
-  return { ok: true, role: { open: values.open === true, title, summary } }
+  if (!isBillingRole(values.billingRole)) errors.billingRole = 'Choose one from the list.'
+  if (Object.keys(errors).length > 0 || !isBillingRole(values.billingRole)) return { ok: false, errors }
+  return { ok: true, role: { open: values.open === true, billingRole: values.billingRole, title, summary } }
 }
