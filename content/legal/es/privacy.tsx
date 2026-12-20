@@ -190,6 +190,12 @@ export default function PrivacyContent() {
             </li>
           </ul>
         </LegalSubSection>
+
+        <LegalSubSection title="2.7 Solicitudes de empleo">
+          <p>
+            Si te postulas a un puesto en nuestra página de Empleo, recopilamos lo que pide el formulario: tu nombre, correo electrónico, zona horaria, usuario de Discord (si nos lo das), tu experiencia y por qué te postulas. Solo lo usamos para valorar tu solicitud y contactarte sobre ella. Solo las personas que dirigen WSLATL pueden leerla, y se guarda cifrada. La eliminamos 90 días después de aceptar o rechazar tu solicitud, o antes si nos lo pides.
+          </p>
+        </LegalSubSection>
       </LegalSection>
 
       <LegalSection number="3" title="Cómo usamos tu información">

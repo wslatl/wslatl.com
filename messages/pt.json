@@ -72,7 +72,8 @@
       "contact": "Contato",
       "reviews": "Avaliações no Trustpilot",
       "discord": "Discord",
-      "status": "Página de status"
+      "status": "Página de status",
+      "careers": "Carreiras"
     },
     "rights": "© {year} {company}. Todos os direitos reservados."
   },
@@ -404,6 +405,53 @@
       "avatarAlt": "Foto de perfil de {name}",
       "bannerAlt": "Banner de {name}",
       "allPartners": "Todos os parceiros"
+    }
+  },
+  "careers": {
+    "metaTitle": "Carreiras: faça parte da equipe WSLATL",
+    "metaDescription": "Somos uma equipe de hospedagem pequena e em crescimento. Veja nossas vagas em suporte, comunidade e DevOps e candidate-se em poucos minutos.",
+    "heading": "Carreiras",
+    "crumb": "Carreiras",
+    "intro": "A WSLATL é uma equipe pequena e em crescimento, e procuramos pessoas que gostam de ajudar e querem aprender como a hospedagem funciona.",
+    "trial": "Todo mundo começa com um período de teste curto, para você ver como trabalhamos e a gente ver como você se encaixa antes de decidir qualquer coisa.",
+    "rolesHeading": "Vagas abertas",
+    "noRoles": "No momento não há vagas abertas. Volte em breve ou diga oi no nosso Discord.",
+    "form": {
+      "heading": "Candidate-se",
+      "intro": "Conte um pouco sobre você. Leva alguns minutos, e uma pessoa lê cada candidatura.",
+      "privacyLink": "Como tratamos sua candidatura",
+      "role": "Vaga",
+      "rolePlaceholder": "Escolha uma vaga",
+      "name": "Seu nome",
+      "email": "E-mail",
+      "timezone": "Fuso horário",
+      "timezonePlaceholder": "Escolha seu fuso horário",
+      "timezoneHint": "Assim sabemos quando você costuma estar disponível.",
+      "discord": "Usuário do Discord (opcional)",
+      "discordHint": "Se você tiver um, talvez a gente fale com você por lá também.",
+      "experience": "Sua experiência",
+      "experienceHint": "Qualquer coisa relevante: suporte, moderação, Linux, servidores de jogos ou outra coisa que você já fez.",
+      "why": "Por que você?",
+      "whyHint": "O que faz você se encaixar bem e o que espera tirar disso.",
+      "submit": "Enviar candidatura",
+      "sending": "Enviando..."
+    },
+    "sent": {
+      "title": "Obrigado, recebemos sua candidatura.",
+      "body": "Lemos todas e responderemos por e-mail. Pode levar alguns dias."
+    },
+    "errors": {
+      "required": "Preencha este campo.",
+      "tooLong": "Use no máximo {max} caracteres.",
+      "email": "Digite um e-mail como nome@exemplo.com.",
+      "choice": "Escolha uma opção da lista.",
+      "summary": "Alguns campos precisam de atenção. Eles estão marcados abaixo.",
+      "busy": "Muitas candidaturas da sua conexão agora. Tente de novo em uma hora.",
+      "closed": "As candidaturas estão fechadas no momento. Tente mais tarde.",
+      "refused": "Não chegou. Recarregue a página e tente de novo.",
+      "expired": "Esta página ficou aberta por mais de um dia. Recarregue e envie sua candidatura de novo.",
+      "network": "Não foi possível enviar. Verifique sua conexão e tente de novo.",
+      "checkAgain": "Algo no formulário não foi aceito. Confira cada campo e envie de novo."
     }
   },
   "brand": {

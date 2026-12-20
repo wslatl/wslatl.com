@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import platform from './platform.config.mjs'
+import { adminPostRoutes } from '@/platform/admin/proxy'
 import { createProxy } from '@/platform/i18n/proxy'
 import { brokenAddress, isRootFile, unlistedPage } from '@/i18n/routing'
 
@@ -10,7 +11,7 @@ import { brokenAddress, isRootFile, unlistedPage } from '@/i18n/routing'
  * 1. Its own rules first (secureRequest, platform/admin/proxy.ts): a
  *    visitor who reached Cloudflare over plain HTTP goes to the same address
  *    on HTTPS, on the site's own host; any method but GET and HEAD gets a
- *    405, apart from a POST to the admin's JSON routes, and so does any
+ *    405, apart from a POST to postRoutes below, and so does any
  *    request naming a Server Action, which the site has none of; and every
  *    admin page and route gets the admin's Content Security Policy, with a
  *    nonce that is new for every request. tests/proxy.test.ts fails if a
@@ -46,7 +47,22 @@ import { brokenAddress, isRootFile, unlistedPage } from '@/i18n/routing'
  *    chose. Next keeps a note in memory of every page of a list it draws,
  *    the whole address in it, and nothing ever clears it.
  */
-const routeRequest = createProxy({ url: platform.url, isFile: isRootFile, brokenAddress })
+/**
+ * The POSTs the site takes besides the kit's admin routes: the careers form
+ * (the one public one, app/api/careers/apply) and the careers admin's JSON
+ * routes. Every other POST is still a 405.
+ */
+export const postRoutes: readonly string[] = [
+  ...adminPostRoutes,
+  '/api/careers/apply',
+  '/admin/api/careers/status',
+  '/admin/api/careers/delete',
+  '/admin/api/careers/role',
+  '/admin/api/careers/role-delete',
+  '/admin/api/careers/role-move',
+]
+
+const routeRequest = createProxy({ url: platform.url, isFile: isRootFile, brokenAddress, postRoutes })
 
 const development = process.env.NODE_ENV === 'development'
 

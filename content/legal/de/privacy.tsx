@@ -197,6 +197,12 @@ export default function PrivacyContent() {
             </li>
           </ul>
         </LegalSubSection>
+
+        <LegalSubSection title="2.7 Bewerbungen">
+          <p>
+            Wenn du dich auf unserer Karriereseite auf eine Stelle bewirbst, erheben wir, was das Formular abfragt: deinen Namen, deine E-Mail-Adresse, deine Zeitzone, deinen Discord-Benutzernamen (falls du ihn angibst), deine Erfahrung und warum du dich bewirbst. Wir nutzen diese Angaben nur, um deine Bewerbung zu prüfen und dich dazu zu kontaktieren. Nur die Personen, die WSLATL führen, können sie lesen, und sie wird verschlüsselt gespeichert. Wir löschen sie 90 Tage, nachdem wir deine Bewerbung angenommen oder abgelehnt haben, oder früher, wenn du uns darum bittest.
+          </p>
+        </LegalSubSection>
       </LegalSection>
 
       <LegalSection number="3" title="Wie wir Ihre Informationen nutzen">

@@ -50,3 +50,6 @@ lighthouse-reports/
 # quality gate (scripts/quality/): Playwright's report and results
 quality-report/
 test-results/
+
+# careers data from a local run (on the server it sits beside .env)
+/site-data/

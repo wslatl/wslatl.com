@@ -9,8 +9,8 @@ export default definePlatformConfig({
   repo: 'wslatl/wslatl.com',
   admin: {
     auth: 'password',
-    // The admin has Updates and nothing else yet, so the sidebar lists one
-    // page. A page added later goes in this group, or in a group of its own.
+    // The overview (the Updates page) under Site, and the careers pages in a
+    // group of their own.
     nav: [
       {
         group: { en: 'Site', es: 'Sitio', fr: 'Site', de: 'Website', pt: 'Site' },
@@ -20,6 +20,23 @@ export default definePlatformConfig({
             label: { en: 'Overview', es: 'Resumen', fr: "Vue d'ensemble", de: 'Übersicht', pt: 'Visão geral' },
             icon: 'layout-dashboard',
             exact: true,
+          },
+        ],
+      },
+      {
+        group: { en: 'Careers', es: 'Empleo', fr: 'Carrières', de: 'Karriere', pt: 'Carreiras' },
+        items: [
+          {
+            href: '/admin/careers',
+            label: { en: 'Applications', es: 'Solicitudes', fr: 'Candidatures', de: 'Bewerbungen', pt: 'Candidaturas' },
+            icon: 'users',
+            // Lit on its own address only, so it is not lit beside Open roles.
+            exact: true,
+          },
+          {
+            href: '/admin/careers/roles',
+            label: { en: 'Open roles', es: 'Puestos abiertos', fr: 'Postes ouverts', de: 'Offene Stellen', pt: 'Vagas abertas' },
+            icon: 'list',
           },
         ],
       },

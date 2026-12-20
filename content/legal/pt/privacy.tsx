@@ -192,6 +192,12 @@ export default function PrivacyContent() {
             </li>
           </ul>
         </LegalSubSection>
+
+        <LegalSubSection title="2.7 Candidaturas a vagas">
+          <p>
+            Se você se candidatar a uma vaga na nossa página de Carreiras, coletamos o que o formulário pede: seu nome, e-mail, fuso horário, usuário do Discord (se você informar), sua experiência e por que está se candidatando. Usamos isso apenas para avaliar sua candidatura e entrar em contato sobre ela. Somente as pessoas que dirigem a WSLATL podem lê-la, e ela é armazenada criptografada. Nós a excluímos 90 dias depois de aceitar ou recusar sua candidatura, ou antes, se você pedir.
+          </p>
+        </LegalSubSection>
       </LegalSection>
 
       <LegalSection number="3" title="Como Usamos as Suas Informações">
