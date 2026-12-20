@@ -8,6 +8,7 @@ import { careersKey, careersKeyProblem, checkFormToken, formToken, keyInDotEnv }
 import { applicationEmail, confirmationEmail } from '@/lib/careers/notify'
 import { checkRole } from '@/lib/careers/roles'
 import * as store from '@/lib/careers/store'
+import { billingStaffInvite } from '@/lib/careers/types'
 import { checkApplication, limits } from '@/lib/careers/validate'
 
 vi.mock('server-only', () => ({}))
@@ -111,6 +112,13 @@ describe('checking a role', () => {
       ok: false,
       errors: { 'title.en': 'English is required.', 'summary.en': expect.stringMatching(/em dash/), billingRole: 'Choose one from the list.' },
     })
+  })
+})
+
+describe('the billing invite link', () => {
+  it('names the role and nothing else', () => {
+    expect(billingStaffInvite('support_trial')).toBe('https://billing.wslatl.com/admin/configuration/staff?invite=support_trial')
+    expect(new URL(billingStaffInvite('provisioning_trainee')).searchParams.toString()).toBe('invite=provisioning_trainee')
   })
 })
 

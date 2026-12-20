@@ -11,7 +11,7 @@ import { RelativeTime } from '@/platform/admin/ui/relative-time'
 import { Section } from '@/platform/admin/ui/section'
 import { isId, statusSet } from '@/app/admin/_careers/admin'
 import { getApplication, KEEP_DAYS, listRoles } from '@/lib/careers/store'
-import { applicationStatuses, billingStaffPage } from '@/lib/careers/types'
+import { applicationStatuses, billingStaffInvite } from '@/lib/careers/types'
 
 export const generateMetadata = admin.titled('Application')
 
@@ -103,13 +103,13 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
           description={
             billingRole === 'none'
               ? 'This role needs no billing login: the work is done outside billing.'
-              : `In billing, open Staff, press Invite staff, enter their name and email, pick the role below and set an Access until date (14 days for a trial).`
+              : 'Open billing staff opens Invite staff with this role picked. Enter their name and email, and check the Access until date (14 days for a trial).'
           }
         >
           {billingRole !== 'none' && (
             <div className="flex flex-wrap items-center gap-3">
               <code className="font-mono text-sm">{billingRole}</code>
-              <Button variant="secondary" href={billingStaffPage} external>
+              <Button variant="secondary" href={billingStaffInvite(billingRole)} external>
                 Open billing staff
               </Button>
             </div>
