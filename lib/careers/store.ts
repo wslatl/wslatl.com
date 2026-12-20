@@ -173,7 +173,7 @@ async function withFileLock<T>(work: () => Promise<T>): Promise<T> {
  */
 function upgrade(store: StoreFile): boolean {
   let changed = false
-  if (!store.seeded) {
+  if (!Array.isArray(store.seeded) || !store.seeded.every((id) => typeof id === 'string')) {
     store.seeded = [...firstSeedIds]
     changed = true
   }

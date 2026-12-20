@@ -32,7 +32,9 @@ function clean(value: unknown, multiline: boolean): string {
   return (multiline ? text : text.replace(/\s+/g, ' ')).trim()
 }
 
-const emailShape = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/
+// No characters an address list or a display name uses (, ; < > " ( ) [ ] \), so one
+// typed address can only ever be one recipient.
+const emailShape = /^[^\s@,;<>"()[\]\\]+@[^\s@.,;<>"()[\]\\]+(?:\.[^\s@.,;<>"()[\]\\]+)+$/
 
 export type Checked = { ok: true; roleId: string; personal: Personal } | { ok: false; errors: Partial<Record<FieldName, FieldError>> }
 

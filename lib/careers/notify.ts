@@ -93,8 +93,12 @@ export function confirmationEmail(roleTitle: string, locale: Locale) {
   })
 }
 
-async function send(settings: MailSettings, message: { to: string; subject: string; html: string; text: string }, what: string): Promise<void> {
+type Built = { subject: string; html: string; text: string }
+
+/** Builds and sends one email. Never throws: building it is inside too, so a bad message only logs. */
+async function send(settings: MailSettings, to: string | { name: string; address: string }, build: () => Built, what: string): Promise<void> {
   try {
+    const message = { to, ...build() }
     const transport = nodemailer.createTransport({
       host: settings.host,
       port: settings.port,
@@ -117,10 +121,12 @@ async function send(settings: MailSettings, message: { to: string; subject: stri
   }
 }
 
-/** Tells the owner, and the applicant. Never throws: a failure is logged, and the application is kept either way. */
-export async function sendApplicationEmails(application: Application, roleTitle: string, locale: Locale): Promise<void> {
+/** Tells the owner, and the applicant unless `confirm` is false. Never throws: a failure is logged, and the application is kept either way. */
+export async function sendApplicationEmails(application: Application, roleTitle: string, locale: Locale, confirm: boolean): Promise<void> {
   const settings = mailSettings()
   if (!settings || !application.personal) return
-  await send(settings, { to: settings.to, ...applicationEmail(application, application.personal.name) }, 'about a new application')
-  await send(settings, { to: application.personal.email, ...confirmationEmail(roleTitle, locale) }, 'to the applicant')
+  const { name, email } = application.personal
+  await send(settings, settings.to, () => applicationEmail(application, name), 'about a new application')
+  // An address object, so nodemailer takes it as one recipient whatever it holds.
+  if (confirm) await send(settings, { name: '', address: email }, () => confirmationEmail(roleTitle, locale), 'to the applicant')
 }

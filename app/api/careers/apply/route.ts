@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { siteConfig } from '@/config/site'
 import { defaultLocale, isLocale, localePath, type Locale } from '@/i18n/config'
@@ -31,6 +32,10 @@ const perAddress = rateLimiter({ limit: 5, windowMs: HOUR })
 // ones cannot fill the disk however many addresses it uses. Counted only for
 // an application that passed every check, so junk cannot close the form.
 const overall = rateLimiter({ limit: 30, windowMs: HOUR })
+// One confirmation a day to any one address, so a script cannot use the
+// form to send a stranger mail; the application is stored either way.
+const confirmations = rateLimiter({ limit: 1, windowMs: 24 * HOUR })
+const addressKey = (email: string) => createHash('sha256').update(email.toLowerCase()).digest('base64url')
 
 // The fields at their longest, as a form encodes them (a character of three
 // UTF-8 bytes is nine once percent-encoded), with room for the rest.
@@ -110,7 +115,8 @@ export async function POST(request: Request) {
     const application = await addApplication(checked.roleId, checked.personal)
     const role = roles.find((entry) => entry.id === checked.roleId)
     // After the answer is decided, never holding it up; a failure is only logged.
-    void sendApplicationEmails(application, role ? roleText(role.title, locale) : application.roleTitle, locale)
+    const confirm = confirmations.hit(addressKey(checked.personal.email)) === 0
+    void sendApplicationEmails(application, role ? roleText(role.title, locale) : application.roleTitle, locale, confirm)
     return answer(request, locale, 'sent')
   } catch (error) {
     if (error instanceof CareersError) {

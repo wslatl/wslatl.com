@@ -88,6 +88,13 @@ describe('checking an application', () => {
     expect(checked).toEqual({ ok: false, errors: { roleId: 'choice', timezone: 'choice', email: 'email', why: 'tooLong', discord: 'tooLong' } })
   })
 
+  it('takes one address as one recipient only', () => {
+    for (const email of ['postmaster,x@evil.example', 'a<b>@x.example', 'x"y@z.example', 'a;b@x.example', 'a@[127.0.0.1]']) {
+      expect(checkApplication({ ...valid, email }, roles), email).toEqual({ ok: false, errors: { email: 'email' } })
+    }
+    expect(checkApplication({ ...valid, email: 'a.b+c@mail.co.uk' }, roles).ok).toBe(true)
+  })
+
   it('treats anything that is not text as empty', () => {
     expect(checkApplication({ ...valid, name: ['Ada'], why: { a: 1 } }, roles)).toEqual({ ok: false, errors: { name: 'required', why: 'required' } })
   })
@@ -167,6 +174,10 @@ describe('the store and the form', () => {
     expect(file.roles.map((role) => role.id)).toEqual(['community-support', 'provisioning-trainee', 'own-role', 'sales-onboarding', 'marketing-social', 'web-designer', 'guide-writer', 'billing-assistant'])
     expect(file.roles.map((role) => role.billingRole)).toEqual(['none', 'provisioning_trainee', 'none', 'support_trial', 'none', 'none', 'none', 'none'])
     expect(file.seeded).toEqual([...firstSeedIds, 'sales-onboarding', 'marketing-social', 'web-designer', 'guide-writer', 'billing-assistant'])
+    // A hand-edited list that is not one is taken as missing, never a crash.
+    const damaged = { version: 1 as const, roles: [], applications: [], seeded: {} } as unknown as Parameters<typeof store.testing.upgrade>[0]
+    expect(store.testing.upgrade(damaged)).toBe(true)
+    expect(damaged.seeded).toContain('billing-assistant')
     // A second read changes nothing, and a removed new seed stays removed.
     file.roles = file.roles.filter((role) => role.id !== 'web-designer')
     expect(store.testing.upgrade(file)).toBe(false)
