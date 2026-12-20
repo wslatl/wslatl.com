@@ -18,8 +18,12 @@ export const billingRoles = {
 export type BillingRole = keyof typeof billingRoles
 export const isBillingRole = (value: unknown): value is BillingRole => typeof value === 'string' && Object.hasOwn(billingRoles, value)
 
-/** Billing's Staff page, where Invite staff is. No applicant detail ever goes in this address. */
-export const billingStaffPage = 'https://billing.wslatl.com/admin/configuration/staff'
+/**
+ * Billing's Staff page with Invite staff open and the role picked (billing 1.0.58).
+ * Only the role goes in this address, never a name or an email.
+ */
+export const billingStaffInvite = (role: Exclude<BillingRole, 'none'>) =>
+  `https://billing.wslatl.com/admin/configuration/staff?invite=${encodeURIComponent(role)}`
 
 export interface Role {
   /** Never changed or reused once applications point at it. */
