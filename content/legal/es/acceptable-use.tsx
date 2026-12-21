@@ -11,7 +11,7 @@ export default function AcceptableUseContent() {
       <LegalSection number="1" title="Introducción y alcance">
         <p>
           Esta Política de uso aceptable (&ldquo;AUP&rdquo;) se aplica a todos los clientes,
-          usuarios y personas que accedan a los servicios prestados por WSLATL LLC, incluidos, entre
+          usuarios y personas que accedan a los servicios prestados por WSLATL LLC, una sociedad de responsabilidad limitada de Missouri, incluidos, entre
           otros, los servidores dedicados, el hosting de servidores de juego, el hosting VPS y el
           hosting web.
         </p>

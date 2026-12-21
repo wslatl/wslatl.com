@@ -52,6 +52,7 @@
   },
   "footer": {
     "blurb": "Private hosting run by a small team in {location}.",
+    "operates": "WSLATL LLC also operates VulnRadar (vulnradar.dev), an open-source web vulnerability scanner.",
     "columns": {
       "hosting": "Hosting",
       "company": "Company",

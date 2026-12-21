@@ -11,7 +11,7 @@ export default function AcceptableUseContent() {
       <LegalSection number="1" title="Einführung & Geltungsbereich">
         <p>
           Diese Richtlinie zur zulässigen Nutzung (&bdquo;AUP&ldquo;) gilt für alle Kunden,
-          Nutzer und Personen, die auf Services von WSLATL LLC zugreifen, einschließlich, aber
+          Nutzer und Personen, die auf Services von WSLATL LLC, einer Limited Liability Company nach dem Recht des Bundesstaates Missouri zugreifen, einschließlich, aber
           nicht beschränkt auf Dedicated Server, Gameserver-Hosting, VPS-Hosting und Webhosting.
         </p>
         <p>

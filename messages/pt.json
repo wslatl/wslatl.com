@@ -52,6 +52,7 @@
   },
   "footer": {
     "blurb": "Hospedagem privada tocada por uma equipe pequena em {location}.",
+    "operates": "A WSLATL LLC também opera o VulnRadar (vulnradar.dev), um scanner de vulnerabilidades web de código aberto.",
     "columns": {
       "hosting": "Hospedagem",
       "company": "Empresa",
