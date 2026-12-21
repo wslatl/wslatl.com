@@ -123,6 +123,8 @@ const nextConfig = {
     ]
   },
   async redirects() {
+    // cwgaming32 left on 2026-11-29; VulnRadar is WSLATL's own since 2026-12-20 (the home page's Also from WSLATL).
+    const formerPartners = ['cwgaming32', 'vulnradar']
     const moved = [
       // Legal documents moved from the site root to /legal on 2026-09-19. Old
       // links live on in emails, forms, the billing portal, and search results,
@@ -136,8 +138,8 @@ const nextConfig = {
       // licensed partners), so their pages are gone.
       { source: '/games/battlefield-2042-portal', destination: '/games', permanent: true },
       { source: '/games/hell-let-loose', destination: '/games', permanent: true },
-      // A partner who is no longer one (2026-11-29): their profile goes to the list.
-      { source: '/partners/cwgaming32', destination: '/partners', permanent: true },
+      // Partners who are no longer one: their profile goes to the list.
+      ...formerPartners.map((slug) => ({ source: `/partners/${slug}`, destination: '/partners', permanent: true })),
       // The old logo's SVG icon went with it on 2026-11-07. The new logo ships
       // as pictures only, so anything that kept the address gets the PNG icon.
       { source: '/favicon.svg', destination: '/icon-192.png', permanent: true },
@@ -148,6 +150,8 @@ const nextConfig = {
       // /en/privacy goes to /privacy and only then to /legal/privacy, a chain
       // search engines follow less willingly than one hop.
       ...moved.map((rule) => ({ ...rule, source: `/en${rule.source}` })),
+      // And in the other languages, to that language's list.
+      ...formerPartners.map((slug) => ({ source: `/:locale([a-z]{2})/partners/${slug}`, destination: '/:locale/partners', permanent: true })),
       // English is served at the plain paths (proxy.ts rewrites them),
       // so /en/... would be a second address for the same page.
       { source: '/en', destination: '/', permanent: true },

@@ -15,7 +15,7 @@ describe('the quality gate, as this site sets it', () => {
       const url = (path: string) => `${settings.base}${path}`
       expect(new RegExp(partners.matchingUrlPattern).test(url('/partners'))).toBe(true)
       expect(new RegExp(rest.matchingUrlPattern).test(url('/partners'))).toBe(false)
-      for (const path of ['/', '/pricing', '/partners/vulnradar']) {
+      for (const path of ['/', '/pricing', '/partners/haskins']) {
         expect(new RegExp(rest.matchingUrlPattern).test(url(path)), path).toBe(true)
         expect(new RegExp(partners.matchingUrlPattern).test(url(path)), path).toBe(false)
       }

@@ -181,6 +181,10 @@
       "quoteAttribution": "El equipo de WSLATL",
       "teamHeading": "Las personas detrás de WSLATL"
     },
+    "alsoFrom": {
+      "heading": "También de WSLATL",
+      "vulnradar": "Un escáner de vulnerabilidades web de código abierto, creado y operado por WSLATL LLC."
+    },
     "faq": {
       "heading": "Preguntas frecuentes",
       "stillNotSure": "¿Sigues con dudas?",

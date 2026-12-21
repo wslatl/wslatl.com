@@ -102,31 +102,6 @@ export const referralCodePattern = /^[A-Z0-9]{1,32}$/
  */
 export const partners: Partner[] = [
   {
-    slug: 'vulnradar',
-    name: 'VulnRadar',
-    tagline: {
-      en: 'Paste a URL, get a website security report in under 3 seconds.',
-      es: 'Pega una URL y recibe un informe de seguridad web en menos de 3 segundos.',
-      fr: 'Collez une URL, obtenez un rapport de sécurité web en moins de 3 secondes.',
-      de: 'URL einfügen, Sicherheitsbericht für die Website in unter 3 Sekunden erhalten.',
-      pt: 'Cole uma URL e receba um relatório de segurança do site em menos de 3 segundos.',
-    },
-    description:
-      'VulnRadar scans any website for security issues: 905+ checks across headers, TLS, cookies, DNS and exposed secrets, with no agent to install.\n\nEvery finding comes with the evidence behind it and a config fix you can paste into Nginx, Caddy, Express or Next.js. The whole engine is open source under GPL-3.0.',
-    avatar: '/partners/vulnradar/avatar.webp',
-    banner: '/partners/vulnradar/banner.webp',
-    since: '2026-10',
-    socials: {
-      discord: 'https://discord.com/invite/Y7R6hdGbNe',
-      youtube: 'https://www.youtube.com/@VulnRadar',
-      tiktok: 'https://www.tiktok.com/@vulnradar',
-      instagram: 'https://www.instagram.com/vulnradar/',
-      x: 'https://x.com/vulnradardev',
-      github: 'https://github.com/VulnRadar',
-      website: 'https://vulnradar.dev',
-    },
-  },
-  {
     slug: 'haskins',
     name: 'Haskins',
     tagline: 'Making mods and playing games while serving my community, a great life!',
