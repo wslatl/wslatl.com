@@ -10,7 +10,7 @@ export default function TermsContent() {
     <>
       <LegalSection number="1" title="Annahme der Bedingungen">
         <p>
-          Indem Sie sich für einen Service von WSLATL LLC (&bdquo;WSLATL&ldquo;,
+          Indem Sie sich für einen Service von WSLATL LLC, einer Limited Liability Company nach dem Recht des Bundesstaates Missouri (&bdquo;WSLATL&ldquo;,
           &bdquo;wir&ldquo;, &bdquo;unser&ldquo; oder &bdquo;uns&ldquo;) bewerben, sich dafür
           registrieren, darauf zugreifen oder ihn nutzen, bestätigen Sie
           (&bdquo;Kunde&ldquo;, &bdquo;Sie&ldquo; oder &bdquo;Ihr&ldquo;), dass:
@@ -262,6 +262,10 @@ export default function TermsContent() {
       </LegalSection>
 
       <LegalSection number="8" title="DMCA & Urheberrecht">
+        <p>
+          Sie dürfen über WSLATL-Services keine Inhalte hosten, speichern oder teilen, die Urheberrechte Dritter verletzen. Urheberrechtliche Beschwerden bearbeiten wir nach unserer{' '}
+          <Link href={siteConfig.paths.dmca}>DMCA-Richtlinie</Link>, und die Konten von Kunden, die wiederholt Urheberrechte verletzen, sperren oder kündigen wir unter angemessenen Umständen.
+        </p>
         <p>
           WSLATL LLC hält den Digital Millennium Copyright Act (DMCA), 17 U.S.C. &sect;&nbsp;512, ein.
           Unsere vollständige DMCA-Richtlinie ist veröffentlicht unter{' '}

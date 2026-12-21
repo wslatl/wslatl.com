@@ -24,11 +24,14 @@ export function footerParts(locale: Locale, t: Translator): Omit<SiteFooterProps
   }
 }
 
-/** The sentence under the lockup, with the slogan in English in every language. */
+/** The sentence under the lockup, with the slogan in English in every language, and the other business the company runs. */
 export function FooterBlurb({ t }: { t: Translator }) {
   return (
-    <p className="text-sm leading-relaxed text-muted-foreground">
-      {t('footer.blurb', { location: siteConfig.location })} <span lang="en">{siteConfig.slogan}</span>
-    </p>
+    <>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        {t('footer.blurb', { location: siteConfig.location })} <span lang="en">{siteConfig.slogan}</span>
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('footer.operates')}</p>
+    </>
   )
 }

@@ -12,7 +12,7 @@ export default function AcceptableUseContent() {
         <p>
           La présente politique d&rsquo;usage acceptable (&laquo;&nbsp;AUP&nbsp;&raquo;)
           s&rsquo;applique à tous les clients, utilisateurs et personnes qui accèdent aux services
-          fournis par WSLATL LLC, y compris, sans s&rsquo;y limiter, les serveurs dédiés,
+          fournis par WSLATL LLC, une société à responsabilité limitée du Missouri, y compris, sans s&rsquo;y limiter, les serveurs dédiés,
           l&rsquo;hébergement de serveurs de jeu, l&rsquo;hébergement VPS et les services
           d&rsquo;hébergement web.
         </p>

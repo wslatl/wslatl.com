@@ -10,7 +10,7 @@ export default function TermsContent() {
     <>
       <LegalSection number="1" title="Acceptance of Terms">
         <p>
-          By applying for, registering for, accessing, or using any service provided by WSLATL LLC
+          By applying for, registering for, accessing, or using any service provided by WSLATL LLC, a Missouri limited liability company
           (&ldquo;WSLATL,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), you
           (&ldquo;Client,&rdquo; &ldquo;you,&rdquo; or &ldquo;your&rdquo;) confirm that:
         </p>
@@ -242,6 +242,10 @@ export default function TermsContent() {
       </LegalSection>
 
       <LegalSection number="8" title="DMCA & Copyright">
+        <p>
+          You must not host, store or share content on WSLATL services that infringes anyone&rsquo;s copyright. We handle copyright complaints under our{' '}
+          <Link href={siteConfig.paths.dmca}>DMCA Policy</Link>, and we will suspend or terminate the accounts of clients who are repeat infringers in appropriate circumstances.
+        </p>
         <p>
           WSLATL LLC complies with the Digital Millennium Copyright Act (DMCA), 17 U.S.C. &sect;&nbsp;512.
           Our full DMCA Policy is published at{' '}

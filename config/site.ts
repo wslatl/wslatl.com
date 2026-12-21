@@ -67,12 +67,12 @@ export const siteConfig = {
      */
     effectiveDates: {
       privacy:        '2026-12-19',
-      terms:          '2026-11-02',
+      terms:          '2026-12-20',
       acceptableUse:  '2026-09-19',
       abuse:          '2026-09-19',
       refund:         '2026-09-19',
       sla:            '2026-09-19',
-      dmca:           '2026-09-19',
+      dmca:           '2026-12-20',
       accountCredit:  '2026-10-19',
       subprocessors:  '2026-12-06',
       backups:        '2026-10-19',

@@ -1,7 +1,7 @@
 import { Link } from '@/components/legal/doc-link'
 import { LegalSection, LegalSubSection } from '@/components/layout/legal-layout'
 import { siteConfig } from '@/config/site'
-import { Callout, CompanyContact, InfoCard, InfoRow } from '@/components/legal/blocks'
+import { CompanyContact, InfoCard, InfoRow } from '@/components/legal/blocks'
 import { Email } from '@/components/ui/email'
 
 export default function DmcaContent() {
@@ -38,21 +38,13 @@ export default function DmcaContent() {
         </p>
 
         {/*
-          Designated agent registration status.
-
-          WSLATL acts as its own designated copyright agent; there is no separate named
-          individual. The contact details below are the channel we monitor for copyright
-          complaints.
-
-          Note that the DMCA safe harbor under 17 U.S.C. 512(c)(2) requires the designated agent
-          to be registered with the US Copyright Office through the DMCA Designated Agent
-          Directory (dmca.copyright.gov), a paid filing renewed every three years. Publishing
-          this page does NOT create the safe harbor on its own. Until that filing is completed and
-          kept current, do not add any statement to this page claiming the agent is registered.
+          Must match the Copyright Office DMCA Designated Agent Directory entry exactly
+          (registration DMCA-1090399, WSLATL LLC, alternate names VulnRadar and vulnradar.dev).
+          Change the filing first, then this card. The address is config/emails.ts.
         */}
         <InfoCard title="Agente designado para derechos de autor">
           <InfoRow label="Agente">
-            WSLATL Copyright Agent
+            Liam Henry
           </InfoRow>
           <InfoRow label="Empresa">
             WSLATL LLC
@@ -61,7 +53,7 @@ export default function DmcaContent() {
             2414 County Road 1310, Moberly, MO 65270, United States
           </InfoRow>
           <InfoRow label="Teléfono">
-            1-660-998-8016
+            660-353-9467
           </InfoRow>
           <InfoRow label="Correo">
             <Email name="dmca" />
@@ -71,13 +63,12 @@ export default function DmcaContent() {
           </InfoRow>
         </InfoCard>
 
-        <Callout tone="caution" title="Estado del registro del agente">
-          Los datos de contacto anteriores son el canal que vigilamos para las reclamaciones por
-          derechos de autor. En esta página no afirmamos que se haya completado el registro de un
-          agente designado ante la United States Copyright Office. Si necesitas confirmar el estado
-          actual del registro antes de cursar una notificación, escríbenos a <Email name="support" /> y
-          te lo diremos.
-        </Callout>
+        <p>
+          Nuestro agente designado figura en el DMCA Designated Agent Directory de la U.S. Copyright Office con el nombre WSLATL LLC (registro DMCA-1090399), con VulnRadar y vulnradar.dev como nombres alternativos. Este agente también atiende las notificaciones relativas a VulnRadar (vulnradar.dev), que opera WSLATL LLC.
+        </p>
+        <p>
+          Este contacto es solo para notificaciones sobre derechos de autor. Para otros abusos, como spam, phishing o malware, escribe a <Email name="abuse" />. Para soporte, usa nuestros canales de soporte habituales.
+        </p>
       </LegalSection>
 
       <LegalSection number="3" title="Presentar una notificación de retirada">
