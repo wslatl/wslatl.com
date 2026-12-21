@@ -23,14 +23,6 @@ export const clients: Client[] = [
   { name: 'Joes FiveM Scripts', logo: '/clients/joes.webp', width: 279, height: 96, heightClass: 'h-7 sm:h-10' },
   { name: 'West Bay Project', logo: '/clients/west-bay-project.webp', width: 361, height: 96, heightClass: 'h-7 sm:h-10' },
   {
-    name: 'VulnRadar',
-    logo: '/clients/vulnradar.webp',
-    width: 341,
-    height: 66,
-    heightClass: 'h-5 sm:h-7',
-    partner: 'vulnradar',
-  },
-  {
     name: 'Haskins Designs',
     logo: '/clients/haskins.webp',
     width: 319,

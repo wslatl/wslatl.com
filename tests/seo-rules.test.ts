@@ -253,7 +253,7 @@ describe('the card rules', () => {
   })
 
   it('refuse a partner banner as the share picture: a 3:1 WebP with no size tags', () => {
-    const banner = `${origin}/partners/vulnradar/banner.webp`
+    const banner = `${origin}/partners/haskins/banner.webp`
     const problems = cards('en', { ogImage: banner, twitterImage: banner, ogImageWidth: undefined, ogImageHeight: undefined, ogImageType: undefined })
     expect(problems).toEqual(
       expect.arrayContaining(['og:image:width is missing, expected 1200', 'og:image:height is missing, expected 630']),

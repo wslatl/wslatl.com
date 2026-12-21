@@ -9,6 +9,7 @@ import { Services } from '@/components/sections/services'
 import { HowItWorks } from '@/components/sections/how-it-works'
 import { WhyUs } from '@/components/sections/why-us'
 import { About } from '@/components/sections/about'
+import { AlsoFrom } from '@/components/sections/also-from'
 import { Reviews } from '@/components/sections/reviews'
 import { Partners } from '@/components/sections/partners'
 import { FAQ } from '@/components/sections/faq'
@@ -61,6 +62,7 @@ export default async function Home({ params }: PageProps) {
         <HowItWorks />
         <WhyUs />
         <About />
+        <AlsoFrom />
         <Reviews />
         <Partners />
         <FAQ faqs={faqs} />
