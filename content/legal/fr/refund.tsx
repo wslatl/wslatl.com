@@ -13,8 +13,8 @@ export default function RefundContent() {
         <p>
           La présente politique de remboursement régit toutes les demandes de remboursement
           portant sur les services fournis par WSLATL LLC (&laquo;&nbsp;WSLATL&nbsp;&raquo;, &laquo;&nbsp;nous&nbsp;&raquo;, &laquo;&nbsp;notre&nbsp;&raquo; ou &laquo;&nbsp;nos&nbsp;&raquo;). Elle s&rsquo;applique
-          aux serveurs dédiés, à l&rsquo;hébergement de serveurs de jeu, à l&rsquo;hébergement VPS
-          et aux services d&rsquo;hébergement web.
+          aux serveurs dédiés, à l&rsquo;hébergement de serveurs de jeu, à l&rsquo;hébergement VPS,
+          aux services d&rsquo;hébergement web et aux projets de sites web.
         </p>
         <p>
           La présente politique est incorporée à nos{' '}
@@ -94,6 +94,44 @@ export default function RefundContent() {
             après la date d&rsquo;achat initial, les remboursements intégraux ne sont accordés que
             pour les motifs éligibles précis listés à la section 3. Les demandes de remboursement
             qui sortent de ces motifs ne sont pas éligibles pendant ce délai.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.3 Projets de sites web et acomptes">
+          <p>
+            Les projets de conception et de réalisation de sites web font chacun l&rsquo;objet
+            d&rsquo;un devis distinct. L&rsquo;acompte prévu dans votre devis est dû lorsque
+            vous l&rsquo;acceptez, et le solde est facturé une fois le travail terminé. Les
+            délais prévus en 2.1 et 2.2 ne s&rsquo;appliquent pas à ces projets. À la
+            place&nbsp;:
+          </p>
+          <ul>
+            <li>
+              <strong>Avant que nous commencions&nbsp;:</strong>{' '}
+              vous pouvez annuler à tout moment avant que nous commencions le travail et nous
+              remboursons intégralement votre acompte.
+            </li>
+            <li>
+              <strong>Après que nous avons commencé&nbsp;:</strong>{' '}
+              l&rsquo;acompte n&rsquo;est pas remboursable, car il paie un travail déjà en
+              cours. Si vous annulez, nous ne facturons pas le solde.
+            </li>
+            <li>
+              <strong>Si nous ne pouvons pas livrer&nbsp;:</strong>{' '}
+              si nous annulons le projet, ou si nous ne pouvons pas livrer ce que décrit votre
+              devis, nous remboursons tout ce que vous avez payé pour ce projet.
+            </li>
+            <li>
+              <strong>Après votre validation du site terminé&nbsp;:</strong>{' '}
+              les paiements liés au projet ne sont pas remboursables, mais nous corrigeons
+              toujours tout ce qui ne correspond pas à votre devis.
+            </li>
+          </ul>
+          <p>
+            Nous vous indiquons dans votre ticket quand le travail commence. L&rsquo;hébergement
+            et les forfaits de maintenance mensuelle ne font pas partie du projet et suivent les
+            délais habituels. Rien dans la présente section ne limite les droits que la loi vous
+            accorde.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -198,7 +236,7 @@ export default function RefundContent() {
             Frais d&rsquo;installation uniques, installation du système d&rsquo;exploitation,
             travaux de configuration sur mesure, migrations manuelles et autres frais non
             récurrents similaires. Ils couvrent une main-d&rsquo;œuvre et des ressources qui ne
-            peuvent pas être récupérées une fois engagées.
+            peuvent pas être récupérées une fois engagées. Les projets de sites web relèvent de la section 2.3.
           </li>
           <li>
             <strong>Frais de licence de tiers&nbsp;:</strong>{' '}
