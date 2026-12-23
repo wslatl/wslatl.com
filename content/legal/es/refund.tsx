@@ -14,7 +14,7 @@ export default function RefundContent() {
           Esta Política de reembolsos rige todas las solicitudes de reembolso de los servicios
           prestados por WSLATL LLC (&ldquo;WSLATL&rdquo;, &ldquo;nosotros&rdquo;,
           &ldquo;nuestro&rdquo; o &ldquo;nos&rdquo;). Se aplica a los servidores dedicados, al
-          hosting de servidores de juego, al hosting VPS y al hosting web.
+          hosting de servidores de juego, al hosting VPS, al hosting web y a los proyectos de sitios web.
         </p>
         <p>
           Esta política se incorpora y pasa a formar parte de nuestras{' '}
@@ -94,6 +94,43 @@ export default function RefundContent() {
             desde la fecha de compra inicial, solo se emiten reembolsos íntegros por los motivos
             admitidos concretos que se enumeran en la Sección 3. Las solicitudes de reembolso ajenas
             a esos motivos no son admisibles durante este plazo.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.3 Proyectos de sitios web y anticipos">
+          <p>
+            Los proyectos de diseño y creación de sitios web se presupuestan uno por uno. El
+            anticipo de tu presupuesto vence cuando lo aceptas, y el resto se factura cuando el
+            trabajo está terminado. Los plazos de 2.1 y 2.2 no se aplican a estos proyectos. En
+            su lugar:
+          </p>
+          <ul>
+            <li>
+              <strong>Antes de que empecemos:</strong>{' '}
+              puedes cancelar en cualquier momento antes de que empecemos a trabajar y te
+              reembolsamos el anticipo íntegro.
+            </li>
+            <li>
+              <strong>Después de que empecemos:</strong>{' '}
+              el anticipo no es reembolsable, porque paga un trabajo que ya está en marcha. Si
+              cancelas, no te facturamos el resto.
+            </li>
+            <li>
+              <strong>Si no podemos entregar:</strong>{' '}
+              si cancelamos el proyecto, o no podemos entregar lo que describe tu presupuesto,
+              te reembolsamos todo lo que hayas pagado por él.
+            </li>
+            <li>
+              <strong>Después de que apruebes el sitio terminado:</strong>{' '}
+              los pagos del proyecto no son reembolsables, pero seguimos corrigiendo todo lo que
+              no coincida con tu presupuesto.
+            </li>
+          </ul>
+          <p>
+            Te avisamos en tu ticket cuando empieza el trabajo. El hosting y los planes de
+            mantenimiento mensual no forman parte del proyecto y siguen los plazos normales.
+            Si la Sección 4 o la 7.3 dicen otra cosa, a los proyectos de sitios web se les aplica
+            esta sección. Nada de lo aquí dispuesto limita los derechos que te concede la ley.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -190,7 +227,7 @@ export default function RefundContent() {
             <strong>Cuotas de alta y aprovisionamiento personalizado:</strong>{' '}
             Las cuotas de alta únicas, la instalación del sistema operativo, el trabajo de
             configuración personalizada, las migraciones manuales y otros cargos no recurrentes
-            similares. Cubren mano de obra y recursos que no se pueden recuperar una vez realizados.
+            similares. Cubren mano de obra y recursos que no se pueden recuperar una vez realizados. Los proyectos de sitios web se rigen por la Sección 2.3.
           </li>
           <li>
             <strong>Cuotas de licencia de terceros:</strong>{' '}

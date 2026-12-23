@@ -70,7 +70,7 @@ export const siteConfig = {
       terms:          '2026-12-20',
       acceptableUse:  '2026-09-19',
       abuse:          '2026-09-19',
-      refund:         '2026-09-19',
+      refund:         '2026-12-22',
       sla:            '2026-09-19',
       dmca:           '2026-12-20',
       accountCredit:  '2026-10-19',

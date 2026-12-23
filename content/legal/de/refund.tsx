@@ -14,7 +14,7 @@ export default function RefundContent() {
           Diese Erstattungsrichtlinie regelt alle Erstattungsanfragen für Services, die von
           WSLATL LLC (&bdquo;WSLATL&ldquo;, &bdquo;wir&ldquo;, &bdquo;unser&ldquo; oder
           &bdquo;uns&ldquo;) erbracht werden. Sie gilt für Dedicated Server,
-          Gameserver-Hosting, VPS-Hosting und Webhosting.
+          Gameserver-Hosting, VPS-Hosting, Webhosting und Website-Projekte.
         </p>
         <p>
           Diese Richtlinie ist durch Verweis in unsere{' '}
@@ -95,6 +95,44 @@ export default function RefundContent() {
             nach dem ursprünglichen Kaufdatum werden volle Erstattungen nur für die in Abschnitt
             3 aufgeführten anerkannten Gründe gewährt. Erstattungsanfragen außerhalb dieser
             Gründe sind in dieser Frist nicht berechtigt.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.3 Website-Projekte &amp; Anzahlungen">
+          <p>
+            Projekte zur Gestaltung und Erstellung von Websites werden jeweils einzeln
+            angeboten. Die Anzahlung laut Ihrem Angebot ist fällig, wenn Sie das Angebot
+            annehmen; der Restbetrag wird nach Abschluss der Arbeiten in Rechnung gestellt. Die
+            Fristen in 2.1 und 2.2 gelten für diese Projekte nicht. Stattdessen gilt:
+          </p>
+          <ul>
+            <li>
+              <strong>Bevor wir beginnen:</strong>{' '}
+              Sie können jederzeit stornieren, bevor wir mit der Arbeit beginnen, und wir
+              erstatten Ihre Anzahlung in voller Höhe.
+            </li>
+            <li>
+              <strong>Nachdem wir begonnen haben:</strong>{' '}
+              Die Anzahlung ist nicht erstattungsfähig, weil sie bereits laufende Arbeiten
+              bezahlt. Wenn Sie stornieren, stellen wir den Restbetrag nicht in Rechnung.
+            </li>
+            <li>
+              <strong>Wenn wir nicht liefern können:</strong>{' '}
+              Wenn wir das Projekt absagen oder nicht liefern können, was Ihr Angebot
+              beschreibt, erstatten wir alles, was Sie dafür bezahlt haben.
+            </li>
+            <li>
+              <strong>Nachdem Sie die fertige Website abgenommen haben:</strong>{' '}
+              Zahlungen für das Projekt sind nicht erstattungsfähig, wir beheben aber weiterhin
+              alles, was nicht Ihrem Angebot entspricht.
+            </li>
+          </ul>
+          <p>
+            Wir teilen Ihnen in Ihrem Ticket mit, wann die Arbeit beginnt. Hosting und
+            monatliche Betreuungstarife sind nicht Teil des Projekts und unterliegen den
+            normalen Fristen. Soweit Abschnitt 4 oder 7.3 etwas anderes
+            bestimmt, gilt für Website-Projekte dieser Abschnitt. Nichts in diesem Abschnitt
+            schränkt Ihre gesetzlichen Rechte ein.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -197,7 +235,7 @@ export default function RefundContent() {
             Einmalige Einrichtungsgebühren, Installation des Betriebssystems, individuelle
             Konfigurationsarbeiten, manuelle Migrationen und ähnliche einmalige Entgelte. Diese
             decken Arbeit und Ressourcen ab, die sich nach der Ausführung nicht
-            zurückgewinnen lassen.
+            zurückgewinnen lassen. Für Website-Projekte gilt Abschnitt 2.3.
           </li>
           <li>
             <strong>Lizenzgebühren Dritter:</strong>{' '}

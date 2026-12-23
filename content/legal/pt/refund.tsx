@@ -13,8 +13,8 @@ export default function RefundContent() {
         <p>
           Esta Política de Reembolso rege todos os pedidos de reembolso de serviços prestados pela
           WSLATL LLC (&ldquo;WSLATL&rdquo;, &ldquo;nós&rdquo;, &ldquo;nosso&rdquo; ou &ldquo;nos&rdquo;).
-          Ela se aplica a servidores dedicados, hospedagem de servidores de jogos, hospedagem VPS e
-          serviços de hospedagem de sites.
+          Ela se aplica a servidores dedicados, hospedagem de servidores de jogos, hospedagem VPS,
+          serviços de hospedagem de sites e projetos de sites.
         </p>
         <p>
           Esta política é incorporada aos nossos{' '}
@@ -93,6 +93,42 @@ export default function RefundContent() {
             da data da compra inicial, os reembolsos integrais são emitidos apenas pelos motivos
             elegíveis específicos listados na Seção 3. Pedidos de reembolso fora desses motivos não
             são elegíveis durante este prazo.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.3 Projetos de Sites e Entradas">
+          <p>
+            Os projetos de design e criação de sites são orçados um a um. A entrada prevista no
+            seu orçamento vence quando você o aceita, e o restante é cobrado quando o trabalho é
+            concluído. Os prazos de 2.1 e 2.2 não se aplicam a esses projetos. Em vez disso:
+          </p>
+          <ul>
+            <li>
+              <strong>Antes de começarmos:</strong>{' '}
+              você pode cancelar a qualquer momento antes de começarmos o trabalho e
+              reembolsamos a sua entrada integralmente.
+            </li>
+            <li>
+              <strong>Depois que começamos:</strong>{' '}
+              a entrada não é reembolsável, porque paga um trabalho que já está em andamento. Se
+              você cancelar, não cobramos o restante.
+            </li>
+            <li>
+              <strong>Se não pudermos entregar:</strong>{' '}
+              se cancelarmos o projeto, ou não pudermos entregar o que o seu orçamento descreve,
+              reembolsamos tudo o que você pagou por ele.
+            </li>
+            <li>
+              <strong>Depois que você aprovar o site concluído:</strong>{' '}
+              os pagamentos do projeto não são reembolsáveis, mas ainda corrigimos tudo o que
+              não corresponder ao seu orçamento.
+            </li>
+          </ul>
+          <p>
+            Avisamos você no seu ticket quando o trabalho começar. A hospedagem e os planos
+            mensais de manutenção não fazem parte do projeto e seguem os prazos normais. Se a
+            Seção 4 ou a 7.3 disser algo diferente, esta seção se aplica aos projetos de sites.
+            Nada aqui limita os direitos que a lei garante a você.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -188,7 +224,7 @@ export default function RefundContent() {
             <strong>Taxas de instalação e provisionamento personalizado:</strong>{' '}
             Taxas de instalação pagas uma única vez, instalação do sistema operacional, trabalho de
             configuração personalizada, migrações manuais e cobranças não recorrentes semelhantes.
-            Elas cobrem mão de obra e recursos que não podem ser recuperados depois de executados.
+            Elas cobrem mão de obra e recursos que não podem ser recuperados depois de executados. Projetos de sites seguem a Seção 2.3.
           </li>
           <li>
             <strong>Taxas de licença de terceiros:</strong>{' '}

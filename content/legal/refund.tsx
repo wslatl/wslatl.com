@@ -13,7 +13,7 @@ export default function RefundContent() {
         <p>
           This Refund Policy governs all refund requests for services provided by WSLATL LLC
           (&ldquo;WSLATL,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). It applies
-          to dedicated servers, game server hosting, VPS hosting, and web hosting services.
+          to dedicated servers, game server hosting, VPS hosting, web hosting services, and website projects.
         </p>
         <p>
           This policy is incorporated into and made part of our{' '}
@@ -90,6 +90,41 @@ export default function RefundContent() {
             of the initial purchase date, full refunds are issued only for the specific qualifying
             reasons listed in Section 3. Refund requests outside of those reasons are not eligible
             during this window.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.3 Website Projects &amp; Deposits">
+          <p>
+            Website design and build projects are quoted one at a time. The deposit on your
+            quote is due when you accept it, and the rest is billed when the work is finished.
+            The windows in 2.1 and 2.2 do not apply to these projects. Instead:
+          </p>
+          <ul>
+            <li>
+              <strong>Before we start:</strong>{' '}
+              cancel any time before we start work and we refund your deposit in full.
+            </li>
+            <li>
+              <strong>After we start:</strong>{' '}
+              the deposit is not refundable, because it pays for work already under way. If you
+              cancel, we do not bill the rest.
+            </li>
+            <li>
+              <strong>If we cannot deliver:</strong>{' '}
+              if we cancel the project, or cannot deliver what your quote describes, we refund
+              everything you paid for it.
+            </li>
+            <li>
+              <strong>After you approve the finished site:</strong>{' '}
+              payments for the project are not refundable, but we still fix anything that does
+              not match your quote.
+            </li>
+          </ul>
+          <p>
+            We tell you in your ticket when work starts. Hosting and monthly care plans are not
+            part of the project and follow the normal windows. Where Section 4 or 7.3 says
+            something else, this section applies to website projects. Nothing here limits rights
+            the law gives you.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -181,7 +216,7 @@ export default function RefundContent() {
             <strong>Setup fees and custom provisioning:</strong>{' '}
             One-time setup fees, operating system installation, custom configuration work, manual
             migrations, and similar non-recurring charges. These cover labor and resources that
-            cannot be recovered once performed.
+            cannot be recovered once performed. Website projects follow Section 2.3.
           </li>
           <li>
             <strong>Third-party license fees:</strong>{' '}
