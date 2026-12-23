@@ -138,9 +138,9 @@ async function checkHeaders() {
 
 /**
  * A redirect source can be a pattern rather than an address (/en/:path*), so
- * the parameter is filled in with a page that exists before asking for it.
+ * the parameter is filled in with a page or a language that exists before asking for it.
  */
-const sample = (source) => source.replace(/\/:[^/]+$/, '/pricing')
+const sample = (source) => source.replace('/:locale([a-z]{2})', '/de').replace(/\/:[^/]+$/, '/pricing')
 
 async function checkRedirects() {
   const redirects = await nextConfig.redirects()
