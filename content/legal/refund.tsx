@@ -122,8 +122,9 @@ export default function RefundContent() {
           </ul>
           <p>
             We tell you in your ticket when work starts. Hosting and monthly care plans are not
-            part of the project and follow the normal windows. Nothing here limits rights the
-            law gives you.
+            part of the project and follow the normal windows. Where Section 4 or 7.3 says
+            something else, this section applies to website projects. Nothing here limits rights
+            the law gives you.
           </p>
         </LegalSubSection>
       </LegalSection>

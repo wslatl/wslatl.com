@@ -129,7 +129,8 @@ export default function RefundContent() {
           <p>
             Te avisamos en tu ticket cuando empieza el trabajo. El hosting y los planes de
             mantenimiento mensual no forman parte del proyecto y siguen los plazos normales.
-            Nada de lo aquí dispuesto limita los derechos que te concede la ley.
+            Si la Sección 4 o la 7.3 dicen otra cosa, a los proyectos de sitios web se les aplica
+            esta sección. Nada de lo aquí dispuesto limita los derechos que te concede la ley.
           </p>
         </LegalSubSection>
       </LegalSection>

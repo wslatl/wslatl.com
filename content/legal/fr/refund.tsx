@@ -130,8 +130,9 @@ export default function RefundContent() {
           <p>
             Nous vous indiquons dans votre ticket quand le travail commence. L&rsquo;hébergement
             et les forfaits de maintenance mensuelle ne font pas partie du projet et suivent les
-            délais habituels. Rien dans la présente section ne limite les droits que la loi vous
-            accorde.
+            délais habituels. Si la section 4 ou 7.3 prévoit autre chose, la présente section
+            s&rsquo;applique aux projets de sites web. Rien dans la présente section ne limite
+            les droits que la loi vous accorde.
           </p>
         </LegalSubSection>
       </LegalSection>

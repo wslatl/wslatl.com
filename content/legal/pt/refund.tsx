@@ -126,8 +126,9 @@ export default function RefundContent() {
           </ul>
           <p>
             Avisamos você no seu ticket quando o trabalho começar. A hospedagem e os planos
-            mensais de manutenção não fazem parte do projeto e seguem os prazos normais. Nada
-            aqui limita os direitos que a lei garante a você.
+            mensais de manutenção não fazem parte do projeto e seguem os prazos normais. Se a
+            Seção 4 ou a 7.3 disser algo diferente, esta seção se aplica aos projetos de sites.
+            Nada aqui limita os direitos que a lei garante a você.
           </p>
         </LegalSubSection>
       </LegalSection>

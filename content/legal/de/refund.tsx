@@ -130,7 +130,9 @@ export default function RefundContent() {
           <p>
             Wir teilen Ihnen in Ihrem Ticket mit, wann die Arbeit beginnt. Hosting und
             monatliche Betreuungstarife sind nicht Teil des Projekts und unterliegen den
-            normalen Fristen. Nichts in diesem Abschnitt schränkt Ihre gesetzlichen Rechte ein.
+            normalen Fristen. Soweit Abschnitt 4 oder 7.3 etwas anderes
+            bestimmt, gilt für Website-Projekte dieser Abschnitt. Nichts in diesem Abschnitt
+            schränkt Ihre gesetzlichen Rechte ein.
           </p>
         </LegalSubSection>
       </LegalSection>
