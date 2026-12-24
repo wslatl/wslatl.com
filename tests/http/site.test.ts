@@ -151,7 +151,7 @@ describe('the security headers', () => {
       const response = await raw(site.base, 'GET', path, { 'sec-fetch-mode': 'navigate' })
       const policy = String(response.headers['content-security-policy'] ?? '')
       const sources = /script-src ([^;]*)/.exec(policy)?.[1].split(' ') ?? []
-      const scripts = [...response.body.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(([, attributes]) => !/\ssrc=|ld\+json/.test(attributes))
+      const scripts = [...response.body.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)].filter(([, attributes]) => !/\ssrc=|ld\+json/.test(attributes))
       expect(scripts.length, path).toBeGreaterThan(0)
       const refused = scripts.filter(([, attributes, code]) => {
         const nonce = /\snonce="([^"]+)"/.exec(attributes)?.[1]
