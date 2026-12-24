@@ -122,11 +122,19 @@ export default function TermsContent() {
             de la factura. A las cuentas en mora se les aplica lo siguiente:
           </p>
           <ul>
+            <li>Si una factura sigue sin pagarse <strong>3 días</strong> después de su fecha de vencimiento, podemos añadir un único recargo por demora del <strong>10%</strong> del importe pendiente, antes de impuestos</li>
             <li>Los servicios pueden suspenderse si el pago no se recibe en un plazo de <strong>7 días</strong> desde la fecha de vencimiento</li>
             <li>Los servicios suspendidos pueden cancelarse y sus datos eliminarse de forma permanente si el pago no se recibe en un plazo de <strong>14 días</strong> desde la suspensión</li>
             <li>WSLATL no es responsable de la pérdida de datos, de la interrupción del negocio ni de ningún otro daño derivado de la suspensión o la cancelación del servicio por impago</li>
-            <li>Puede aplicarse una cuota de reactivación a los servicios que hayan estado suspendidos por impago</li>
+            <li>Cuando un servicio se suspende por impago, podemos añadir una cuota de reactivación del <strong>10%</strong> del precio de ese servicio en la factura vencida, antes de impuestos. Se cobra una vez por suspensión y debe pagarse, junto con el resto de la factura, antes de restablecer el servicio</li>
           </ul>
+          <p>
+            Cada factura recibe como máximo un recargo por demora, y ninguno de los dos cargos se
+            calcula sobre el otro ni supera lo que permite la ley. Si no puedes pagar a tiempo,
+            escríbenos a <Email name="support" /> antes de la fecha de vencimiento. Podemos acordar
+            eximirte de cualquiera de los dos cargos. Ninguno de los dos cargos se aplica a las
+            recargas de crédito.
+          </p>
         </LegalSubSection>
 
         <LegalSubSection title="4.4 Política de reembolsos">
@@ -315,7 +323,7 @@ export default function TermsContent() {
           </p>
           <ul>
             <li>Infringes estas Condiciones, la Política de uso aceptable o nuestra Política de privacidad</li>
-            <li>Tienes facturas impagadas pendientes una vez pasado el periodo de gracia (véase la Sección 4.3)</li>
+            <li>Tienes facturas impagadas pendientes una vez pasado el plazo de 7 días de la Sección 4.3</li>
             <li>Tus actividades suponen un riesgo activo para nuestra infraestructura de red, para otros clientes o para terceros en internet</li>
             <li>Recibimos una orden legal válida que exige la cancelación o la suspensión</li>
             <li>Seguir prestando los servicios expondría a WSLATL LLC a responsabilidad legal</li>

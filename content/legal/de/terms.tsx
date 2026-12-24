@@ -129,11 +129,19 @@ export default function TermsContent() {
             Rechnung eingegangen ist. Für überfällige Konten gilt Folgendes:
           </p>
           <ul>
+            <li>Ist eine Rechnung <strong>3 Tage</strong> nach dem Fälligkeitsdatum noch nicht bezahlt, können wir eine einmalige Verspätungsgebühr von <strong>10%</strong> des noch offenen Betrags vor Steuern hinzufügen</li>
             <li>Services können gesperrt werden, wenn die Zahlung nicht innerhalb von <strong>7 Tagen</strong> nach dem Fälligkeitsdatum eingeht</li>
             <li>Gesperrte Services können gekündigt und Daten dauerhaft gelöscht werden, wenn die Zahlung nicht innerhalb von <strong>14 Tagen</strong> nach der Sperrung eingeht</li>
             <li>WSLATL haftet nicht für Datenverlust, Betriebsunterbrechung oder sonstige Schäden, die aus einer Sperrung oder Kündigung des Service wegen Nichtzahlung entstehen</li>
-            <li>Für Services, die wegen Nichtzahlung gesperrt wurden, kann eine Reaktivierungsgebühr anfallen</li>
+            <li>Wird ein Service wegen Nichtzahlung gesperrt, können wir eine Reaktivierungsgebühr von <strong>10%</strong> des Preises dieses Service auf der überfälligen Rechnung vor Steuern hinzufügen. Sie fällt einmal pro Sperrung an und muss zusammen mit dem Rest der Rechnung bezahlt werden, bevor der Service wiederhergestellt wird</li>
           </ul>
+          <p>
+            Pro Rechnung fällt höchstens eine Verspätungsgebühr an. Keine der beiden Gebühren wird
+            auf die andere berechnet oder ist höher als gesetzlich zulässig. Wenn Sie nicht
+            rechtzeitig zahlen können, schreiben Sie uns vor dem Fälligkeitsdatum an{' '}
+            <Email name="support" />. Wir können auf jede der beiden Gebühren verzichten. Für
+            Guthaben-Aufladungen fällt keine der beiden Gebühren an.
+          </p>
         </LegalSubSection>
 
         <LegalSubSection title="4.4 Erstattungsrichtlinie">
@@ -329,7 +337,7 @@ export default function TermsContent() {
           </p>
           <ul>
             <li>Sie gegen diese Bedingungen, die Richtlinie zur zulässigen Nutzung oder unsere Datenschutzerklärung verstoßen</li>
-            <li>Sie offene unbezahlte Rechnungen über die Nachfrist hinaus haben (siehe Abschnitt 4.3)</li>
+            <li>Sie offene unbezahlte Rechnungen über die 7-Tage-Frist aus Abschnitt 4.3 hinaus haben</li>
             <li>Ihre Aktivitäten ein aktives Risiko für unsere Netzwerkinfrastruktur, andere Kunden oder Dritte im Internet darstellen</li>
             <li>Wir eine wirksame gerichtliche Anordnung erhalten, die eine Kündigung oder Sperrung verlangt</li>
             <li>Die fortgesetzte Erbringung der Services WSLATL LLC einer rechtlichen Haftung aussetzen würde</li>

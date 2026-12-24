@@ -122,11 +122,19 @@ export default function TermsContent() {
             vencimento da fatura. Aplica-se o seguinte às contas em atraso:
           </p>
           <ul>
+            <li>Se uma fatura continuar sem pagamento <strong>3 dias</strong> após a data de vencimento, podemos adicionar uma única taxa de atraso de <strong>10%</strong> do valor ainda devido, antes de impostos</li>
             <li>Os serviços podem ser suspensos se o pagamento não for recebido em <strong>7 dias</strong> após a data de vencimento</li>
             <li>Os serviços suspensos podem ser rescindidos e os dados excluídos permanentemente se o pagamento não for recebido em <strong>14 dias</strong> após a suspensão</li>
             <li>A WSLATL não se responsabiliza por perda de dados, interrupção de negócios ou quaisquer outros danos decorrentes da suspensão ou rescisão do serviço por falta de pagamento</li>
-            <li>Pode ser aplicada uma taxa de reativação a serviços que foram suspensos por falta de pagamento</li>
+            <li>Quando um serviço é suspenso por falta de pagamento, podemos adicionar uma taxa de reativação de <strong>10%</strong> do preço desse serviço na fatura em atraso, antes de impostos. Ela é cobrada uma vez por suspensão e deve ser paga, junto com o restante da fatura, antes que o serviço seja restabelecido</li>
           </ul>
+          <p>
+            Cada fatura recebe no máximo uma taxa de atraso, e nenhuma das duas taxas é calculada
+            sobre a outra nem ultrapassa o que a lei permite. Se você não puder pagar em dia,
+            escreva para <Email name="support" /> antes da data de vencimento. Podemos concordar em
+            dispensar qualquer uma das duas taxas. Nenhuma das duas taxas se aplica a recargas de
+            crédito.
+          </p>
         </LegalSubSection>
 
         <LegalSubSection title="4.4 Política de Reembolso">
@@ -312,7 +320,7 @@ export default function TermsContent() {
           </p>
           <ul>
             <li>Você violar estes Termos, a Política de Uso Aceitável ou a nossa Política de Privacidade</li>
-            <li>Você tiver faturas em aberto não pagas além do período de tolerância (veja a Seção 4.3)</li>
+            <li>Você tiver faturas em aberto não pagas além do prazo de 7 dias da Seção 4.3</li>
             <li>As suas atividades representarem um risco ativo à infraestrutura da nossa rede, a outros clientes ou a terceiros na internet</li>
             <li>Recebermos uma ordem legal válida exigindo a rescisão ou a suspensão</li>
             <li>A continuidade da prestação dos serviços expuser a WSLATL LLC a responsabilidade legal</li>
