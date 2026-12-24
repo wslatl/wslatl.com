@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -137,6 +137,34 @@ describe('the security headers', () => {
     }
     expect(seen.size).toBe(4)
   })
+
+  it('name every inline script of every public page, and allow no other', async () => {
+    // What a browser does with the policy: an inline script runs only when
+    // its hash or its nonce is in it.
+    const built = Object.keys(JSON.parse(readFileSync(join(root, '.next', 'prerender-manifest.json'), 'utf8')).routes)
+    const pages = built.filter((path) => existsSync(join(root, '.next', 'server', 'app', `${path}.html`)) && !path.startsWith('/_')).map((path) => path.replace(/^\/en(?=\/|$)/, '') || '/')
+    expect(pages.length).toBeGreaterThan(200)
+    const drawn = ['/careers', '/es/careers', '/no-such-page', '/de/no-such-page', '/games/no-such-game', '/100%25', '/legal%2Fprivacy', '/clients/gone.png', '/email/gone.png', '/partners/nobody/gone.png']
+    const check = async (path: string) => {
+      // Not fetch, which marks its requests as a page's own: those open no
+      // document, and get the policy without the hashes.
+      const response = await raw(site.base, 'GET', path, { 'sec-fetch-mode': 'navigate' })
+      const policy = String(response.headers['content-security-policy'] ?? '')
+      const sources = /script-src ([^;]*)/.exec(policy)?.[1].split(' ') ?? []
+      const scripts = [...response.body.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)].filter(([, attributes]) => !/\ssrc=|ld\+json/.test(attributes))
+      expect(scripts.length, path).toBeGreaterThan(0)
+      const refused = scripts.filter(([, attributes, code]) => {
+        const nonce = /\snonce="([^"]+)"/.exec(attributes)?.[1]
+        return !sources.includes(`'sha256-${createHash('sha256').update(code).digest('base64')}'`) && !(nonce && sources.includes(`'nonce-${nonce}'`))
+      })
+      expect(refused.map(([, , code]) => code.slice(0, 80)), path).toEqual([])
+      expect(policy, path).not.toContain(',')
+      expect(sources, path).not.toContain("'unsafe-inline'")
+      expect(sources.some((source) => source.startsWith("'nonce-")), path).toBe(drawn.includes(path))
+    }
+    const all = [...pages, ...drawn]
+    for (let at = 0; at < all.length; at += 10) await Promise.all(all.slice(at, at + 10).map(check))
+  }, 180_000)
 
   it('tell browsers to load every page resource over HTTPS (upgrade-insecure-requests)', async () => {
     // The browser check's build alone leaves it out (CI and QUALITY_PLAIN_HTTP

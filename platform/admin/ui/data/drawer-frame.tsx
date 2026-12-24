@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect, useId, useLayoutEffect, useRef } from 'react'
+import { useId, useLayoutEffect, useRef } from 'react'
 import { cn } from '../../../lib/cn'
 import { useAdminText } from '../../components/admin-text'
 import { Icon } from '../icon'
@@ -68,7 +68,6 @@ export function DrawerFrame({
   const made = useId()
   const ref = useRef<HTMLDialogElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
-  const closingItself = useRef(false)
   const closeTo = useRef(closeHref)
   useLayoutEffect(() => {
     closeTo.current = closeHref
@@ -92,7 +91,6 @@ export function DrawerFrame({
     try {
       // Open in the page as the server drew it: shut that, then open it as modal.
       if (dialog.open && !dialog.matches(':modal')) {
-        closingItself.current = true
         dialog.close()
       }
       if (!dialog.open) dialog.showModal()
@@ -100,39 +98,28 @@ export function DrawerFrame({
       dialog.setAttribute('open', '')
     }
     heading.current?.focus({ preventScroll: true })
+    const cancel = (event: Event) => {
+      event.preventDefault()
+      closeNow.current()
+    }
+    const closed = () => {
+      // Open again: a late event of a close of the drawer's own, above or in the cleanup (strict mode runs both).
+      // Else the browser closed it without asking (a second Escape): it is the list's to close.
+      if (!dialog.open && dialog.isConnected) closeNow.current()
+    }
+    dialog.addEventListener('cancel', cancel)
+    dialog.addEventListener('close', closed)
     return () => {
       uncount()
+      dialog.removeEventListener('cancel', cancel)
+      dialog.removeEventListener('close', closed)
       if (dialog.open) {
-        closingItself.current = true
         try {
           dialog.close()
         } catch {
           dialog.removeAttribute('open')
         }
       }
-    }
-  }, [])
-
-  useEffect(() => {
-    const dialog = ref.current
-    if (!dialog) return
-    const cancel = (event: Event) => {
-      event.preventDefault()
-      closeNow.current()
-    }
-    const closed = () => {
-      if (closingItself.current) {
-        closingItself.current = false
-        return
-      }
-      // The browser closed it without asking (a second Escape): it is the list's to close.
-      if (dialog.isConnected) closeNow.current()
-    }
-    dialog.addEventListener('cancel', cancel)
-    dialog.addEventListener('close', closed)
-    return () => {
-      dialog.removeEventListener('cancel', cancel)
-      dialog.removeEventListener('close', closed)
     }
   }, [])
 
@@ -213,7 +200,7 @@ export function DrawerFrame({
                 event.preventDefault()
                 close()
               }}
-              className="relative ml-auto hidden size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-control hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:inline-flex"
+              className="relative ml-auto hidden size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-control hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-11 pointer-coarse:after:-translate-1/2 sm:inline-flex"
             >
               <Icon name="x" />
             </a>

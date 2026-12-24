@@ -20,8 +20,9 @@ export type ReviewItem = {
   imageUrl: string
   /** A data: URL the server already fetched: the admin's CSP allows no remote image. Anything else is not drawn. */
   thumbnailUrl: string
-  width: number
-  height: number
+  /** Its size in pixels. Left out when it is not known, and no size is shown. */
+  width?: number
+  height?: number
   host: string
 }
 
@@ -139,8 +140,7 @@ function ReviewCard({
     <div className={cn(cardFrame, 'flex min-w-0 flex-col gap-3 p-3')}>
       <div className="flex min-w-0 flex-col gap-3 sm:flex-row">
         {isThumbnail(item.thumbnailUrl) ? (
-          // A plain img on purpose: the admin's CSP is img-src 'self' data:, and next/image would ask a remote address for it.
-          // eslint-disable-next-line @next/next/no-img-element
+          // oxlint-disable-next-line nextjs/no-img-element -- a plain img on purpose: the admin's CSP is img-src 'self' data:, and next/image would ask a remote address for it
           <img src={item.thumbnailUrl} alt={item.title} className="max-h-40 w-auto max-w-full self-start rounded-md bg-muted object-contain" />
         ) : (
           <div className="flex h-24 w-32 shrink-0 items-center justify-center rounded-md bg-muted px-2 text-center text-xs text-muted-foreground">{t('ui.review.noPreview')}</div>
@@ -148,7 +148,8 @@ function ReviewCard({
         <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
           <h4 className="font-semibold text-pretty break-words">{item.title}</h4>
           <p className="text-muted-foreground">
-            {t('ui.review.size', { width: item.width, height: item.height })}. {t('ui.review.host', { host: item.host })}
+            {item.width && item.height ? `${t('ui.review.size', { width: item.width, height: item.height })}. ` : ''}
+            {t('ui.review.host', { host: item.host })}
           </p>
           <p className={cn('text-[13px]/[18px]', tones.warning.text)}>{licenceNote ?? t('ui.review.licence')}</p>
           <p className="flex flex-wrap gap-x-4 gap-y-1">

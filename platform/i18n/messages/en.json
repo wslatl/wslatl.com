@@ -751,6 +751,8 @@
         "restore": "Restore",
         "discard": "Discard",
         "discarded": "Unsaved changes discarded",
+        "notRestored": "Not restored",
+        "typedSince": "What you typed since was kept.",
         "resolveTitle": "Restore your changes",
         "mine": "Your copy",
         "theirs": "Newer version"

@@ -1,7 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { publicPolicy } from './config/security-headers.mjs'
 import platform from './platform.config.mjs'
 import { adminPostRoutes } from '@/platform/admin/proxy'
 import { createProxy } from '@/platform/i18n/proxy'
+import { withoutUpgrade } from '@/platform/quality/plain-http.mjs'
 import { brokenAddress, isRootFile, unlistedPage } from '@/i18n/routing'
 
 /**
@@ -24,7 +26,8 @@ import { brokenAddress, isRootFile, unlistedPage } from '@/i18n/routing'
  *    the Spanish one, so the visitor's URL does not change and a page never
  *    has two addresses. A rewrite only ever lands under one of the five
  *    languages, and an address that would climb out of its language once
- *    decoded is a 404.
+ *    decoded is a 404. Each page gets the public Content Security Policy
+ *    with its own inline scripts named in it (platform/csp/README.md).
  *
  * A Content-Security-Policy the visitor sent, which Next would take a page's
  * nonce from, and a language named in a header, never reach a page. An
@@ -62,7 +65,13 @@ export const postRoutes: readonly string[] = [
   '/admin/api/careers/role-move',
 ]
 
-const routeRequest = createProxy({ url: platform.url, isFile: isRootFile, brokenAddress, postRoutes })
+const routeRequest = createProxy({
+  url: platform.url,
+  isFile: isRootFile,
+  brokenAddress,
+  postRoutes,
+  pagePolicy: (scripts) => withoutUpgrade(publicPolicy(scripts)),
+})
 
 const development = process.env.NODE_ENV === 'development'
 

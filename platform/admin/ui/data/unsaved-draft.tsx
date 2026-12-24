@@ -69,7 +69,7 @@ export function useUnsavedDraft({ opened, prefix, text, baseText, meta, sha, onR
   useEffect(() => {
     const found = lookUp()
     offeredKey.current = found?.key ?? null
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the offer comes from browser storage, which only exists after mount
+    // oxlint-disable-next-line react/set-state-in-effect -- the offer comes from browser storage, which only exists after mount
     setOffer(found)
     setLooked(true)
   }, [])
@@ -159,7 +159,10 @@ export function useUnsavedDraft({ opened, prefix, text, baseText, meta, sha, onR
         run: () => {
           // Typing since the Discard is kept under this key now and is newer: Undo must not write over it.
           // Typing under 500 ms old is not in storage yet, but it is in the editor.
-          if (readKept(key, store()) || (key === own.current && editing.current.text !== editing.current.baseText)) return
+          if (readKept(key, store()) || (key === own.current && editing.current.text !== editing.current.baseText)) {
+            toast({ tone: 'neutral', title: t('ui.draft.notRestored'), body: t('ui.draft.typedSince') })
+            return
+          }
           keep(key, kept, store())
           offeredKey.current = key
           setOffer({ key, kept })

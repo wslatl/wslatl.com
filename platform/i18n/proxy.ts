@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
 import { adminPolicy, isAdminPath, isAdminPathInAnyCase, redirectToHttps, refuseUnsafeRequests, secureRequest, type SecureOptions } from '../admin/proxy'
+import { createPagePolicy, type PagePolicy } from '../csp/pages'
 import { isLocale } from './config'
 import { routing } from './routing'
 
@@ -50,6 +51,9 @@ import { routing } from './routing'
  * A Content-Security-Policy the visitor sent never reaches a page or route,
  * since Next would take a page's nonce from it, and neither does an
  * X-NEXT-INTL-LOCALE: a page's language comes from its address alone.
+ *
+ * With `pagePolicy`, every page also gets the app's Content-Security-Policy
+ * from here, naming its own scripts by hash or by nonce (../csp/pages.ts).
  */
 
 /** The share card, at exactly /og, and the files Next writes at an app's root. None of them has a language. */
@@ -83,6 +87,13 @@ export type LocaleRoutingOptions = {
    * rules.
    */
   brokenAddress?: (pathname: string) => string | null
+  /**
+   * The app's policy for its public pages, around the script sources it is
+   * given, so none of them needs 'unsafe-inline' for scripts
+   * (../csp/README.md). Left out, the pages get no policy from here and
+   * next.config.mjs sends the app's own.
+   */
+  pagePolicy?: PagePolicy
   /** Keeps a redirect on the request's own address, as `next dev` on localhost needs. NODE_ENV=development unless set. */
   development?: boolean
 }
@@ -102,9 +113,11 @@ export function hasNoLanguage(pathname: string, { isFile }: Pick<LocaleRoutingOp
 /** Request headers a page or route never gets from the visitor: the two Next takes a nonce from, and next-intl's own. */
 const droppedHeaders = ['content-security-policy', 'content-security-policy-report-only', 'x-next-intl-locale']
 
-function withoutDropped(original: Headers): Headers {
+/** With `policy`, a page's own goes in, for Next to take the nonce from. */
+function withoutDropped(original: Headers, policy?: string): Headers {
   const headers = new Headers(original)
   for (const name of droppedHeaders) headers.delete(name)
+  if (policy !== undefined) headers.set('content-security-policy', policy)
   return headers
 }
 
@@ -189,10 +202,10 @@ const hasPercentSign = (pathname: string) => /%25/i.test(pathname)
  * sign in its address, so the app answers it with its own 404, in the
  * address's language, as it answers /sw.js.
  */
-function handOnWithPercent(request: NextRequest): Response {
+function handOnWithPercent(request: NextRequest, policy?: string): Response {
   const { pathname } = request.nextUrl
   const prefix = pathname.split('/')[1]
-  const headers = withoutDropped(request.headers)
+  const headers = withoutDropped(request.headers, policy)
   if (isLocale(prefix)) {
     headers.set('x-next-intl-locale', prefix)
     return NextResponse.next({ request: { headers } })
@@ -245,8 +258,17 @@ const refused = (pathname: string, development: boolean) =>
  * to the broken address too, which secureRequest alone would not.
  */
 export function createLocaleRouting(options: LocaleRoutingOptions): (request: NextRequest) => Response {
-  const { url, isFile, brokenAddress, development = process.env.NODE_ENV === 'development' } = options
+  const { url, isFile, brokenAddress, pagePolicy, development = process.env.NODE_ENV === 'development' } = options
   const middleware = createMiddleware(routing)
+  const policies = pagePolicy && createPagePolicy(pagePolicy, { development })
+  /** A page's answer with its policy: the page is where the answer lands, the request's own address unless it is a rewrite. */
+  const withPolicy = (request: NextRequest, response: Response, started: string | undefined): Response => {
+    if (!policies || started === undefined) return response
+    const lands = new URL(response.headers.get('x-middleware-rewrite') ?? request.url, request.url).pathname
+    const { basePath } = request.nextUrl
+    const page = basePath && lands.startsWith(`${basePath}/`) ? lands.slice(basePath.length) : lands
+    return policies.finish(request, response, page, started)
+  }
   return function routeLocale(request) {
     const { pathname } = request.nextUrl
     // In development the redirect stays on localhost; anywhere else, on the app's own address.
@@ -260,23 +282,30 @@ export function createLocaleRouting(options: LocaleRoutingOptions): (request: Ne
       return isAdminPathInAnyCase(pathname) ? refused(pathname, development) : NextResponse.next(handOnPlain(request))
     }
     if (hasDotSegment(pathname)) return refused(pathname, development)
-    if (hasNoLanguage(pathname, { isFile })) return NextResponse.next(handOnPlain(request))
-    if (hasPercentSign(pathname)) return handOnWithPercent(request)
+    const mayBeGone = !kitFiles.includes(pathname) && (isApiPath(pathname) || under(pathname, '/.well-known') || isFile?.(pathname) === true)
+    if (!mayBeGone && hasNoLanguage(pathname)) return NextResponse.next(handOnPlain(request))
+    const started = policies?.start()
+    if (mayBeGone) {
+      // By the address alone: a picture or a route that is not there lands on
+      // the app's 404 page, which has scripts to name like any other page.
+      return started === undefined ? NextResponse.next(handOnPlain(request)) : withPolicy(request, NextResponse.next({ request: { headers: withoutDropped(request.headers, started) } }), started)
+    }
+    if (hasPercentSign(pathname)) return withPolicy(request, handOnWithPercent(request, started), started)
     // next-intl hands every page the request's own headers, with the
     // language it found in the address: given a copy without the dropped
     // ones, none of them reaches the page.
     const clean = new NextRequest(request.url, {
       method: request.method,
-      headers: withoutDropped(request.headers),
+      headers: withoutDropped(request.headers, started),
       nextConfig: { basePath: request.nextUrl.basePath },
     })
     const response = middleware(clean)
     // Not taken on trust: a rewrite out of the five languages, or off this
     // site, would reach what the kit's own rules never saw.
     const rewrite = response.headers.get('x-middleware-rewrite')
-    if (rewrite !== null) return staysUnderLanguage(rewrite, request) ? response : refused(pathname, development)
+    if (rewrite !== null) return staysUnderLanguage(rewrite, request) ? withPolicy(request, response, started) : refused(pathname, development)
     const location = response.headers.get('location')
-    if (location === null) return response
+    if (location === null) return withPolicy(request, response, started)
     // Rebuilt as path and query on the app's own address, whatever Host the
     // request named. next-intl builds its own from the request's address,
     // which is the same site; one that is not, or that a browser would read
@@ -297,11 +326,11 @@ export type ProxyOptions = SecureOptions & Omit<LocaleRoutingOptions, 'url' | 'd
 /**
  * The app's whole proxy: the kit's own rules, then the languages. Takes
  * what secureRequest takes (url, and postRoutes or serverActions for an
- * app that needs them), isFile and brokenAddress.
+ * app that needs them), isFile, brokenAddress and pagePolicy.
  */
-export function createProxy({ isFile, brokenAddress, ...secure }: ProxyOptions): (request: NextRequest) => Response {
+export function createProxy({ isFile, brokenAddress, pagePolicy, ...secure }: ProxyOptions): (request: NextRequest) => Response {
   const development = secure.development ?? process.env.NODE_ENV === 'development'
-  const routeLocale = createLocaleRouting({ url: secure.url, isFile, brokenAddress, development })
+  const routeLocale = createLocaleRouting({ url: secure.url, isFile, brokenAddress, pagePolicy, development })
   return function proxy(request) {
     // An address that cannot be decoded is no page and no admin page: the
     // kit's HTTPS and method rules, then the app's broken-address page.

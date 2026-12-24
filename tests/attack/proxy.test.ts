@@ -153,13 +153,15 @@ describe('the admin\'s Content Security Policy', () => {
       const response = proxy(request(path, { headers: { 'content-security-policy': chosen } }))
       const forwarded = response.headers.get('x-middleware-request-content-security-policy')
       expect(forwarded ?? '', path).not.toContain('chosenbythevisitor')
-      // The admin's pages get the proxy's own policy instead; the rest get none.
-      expect(forwarded, path).toBe(path.startsWith('/admin') ? policyOf(response) : null)
-      // Next drops every request header this list leaves out: the visitor's
-      // policy is left out everywhere but the admin, which gets its own.
+      // Every page gets the proxy's own policy instead, with a nonce, and is
+      // answered with the same one, or with its scripts' hashes when a build
+      // made it (there may be a build in this folder).
+      expect(forwarded, path).toMatch(/script-src 'self' 'nonce-/)
+      expect(policyOf(response) === forwarded || policyOf(response).includes("'sha256-"), path).toBe(true)
+      // Next drops every request header this list leaves out.
       const kept = (response.headers.get('x-middleware-override-headers') ?? '').split(',')
       expect(kept, path).not.toEqual([''])
-      expect(kept.includes('content-security-policy'), path).toBe(path.startsWith('/admin'))
+      expect(kept, path).toContain('content-security-policy')
     }
   })
 

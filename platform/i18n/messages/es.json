@@ -751,6 +751,8 @@
         "restore": "Restaurar",
         "discard": "Descartar",
         "discarded": "Cambios sin guardar descartados",
+        "notRestored": "No se restauró",
+        "typedSince": "Se conservó lo que escribiste después.",
         "resolveTitle": "Restaurar tus cambios",
         "mine": "Tu copia",
         "theirs": "Versión más reciente"

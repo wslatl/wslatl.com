@@ -23,6 +23,14 @@ export type ComboboxProps = {
   groups?: readonly ComboGroup[]
   /** The chosen value, or values with multiple. */
   value?: string | readonly string[]
+  /**
+   * Outside a Form, each change the owner makes to the chosen: every value
+   * chosen now, so one at most without multiple, none once cleared. Text
+   * that is not an option changes nothing, and the field says so. With it
+   * the field also follows `value` when the page changes it; without it,
+   * `value` is only where the field starts.
+   */
+  onValueChange?: (chosen: readonly string[]) => void
   /** Choose many: a checkbox on each option, the list stays open, the chosen show under the field. */
   multiple?: boolean
   /** With multiple: one chosen row is the default, with a radio of its own. */
@@ -124,6 +132,7 @@ export function Combobox({
   searchRoute,
   groups: groupsProp,
   value,
+  onValueChange,
   multiple = false,
   withDefault,
   placeholder,
@@ -144,7 +153,6 @@ export function Combobox({
   const label = field?.label ?? ''
   const required = field?.required ?? requiredProp ?? false
   const readOnly = Boolean(field?.readOnly)
-  const invalid = Boolean(field?.invalid)
   const made = useId()
   const listId = `${made}-list`
   const options = useMemo(() => given ?? [], [given])
@@ -182,6 +190,19 @@ export function Combobox({
   const [activeValue, setActiveValue] = useState<string | null>(null)
   const [problem, setProblem] = useState<string | null>(null)
   const [remote, setRemote] = useState<Remote>({ state: 'idle', options: [] })
+  // With onValueChange the page holds the value too: one it changes itself shows here, adjusted during render as above.
+  const start = JSON.stringify(startValues())
+  const [followed, setFollowed] = useState(start)
+  if (followed !== start) {
+    setFollowed(start)
+    if (onValueChange && start !== JSON.stringify(chosen)) {
+      const next = startValues()
+      setChosen(next)
+      if (withDefault) setFallback(fallback !== null && next.includes(fallback) ? fallback : (next[0] ?? null))
+      if (!multiple) setQuery(next[0] ? (options.find((option) => option.value === next[0])?.label ?? labelOf(next[0])) : '')
+      setProblem(null)
+    }
+  }
   const [spoken, setSpoken] = useState('')
   const [said, setSaid] = useState('')
   const [retry, setRetry] = useState(0)
@@ -352,11 +373,17 @@ export function Combobox({
     if (refocus) input.current?.focus()
   }
 
+  /** What the owner did to the chosen, told outside only when it differs. */
+  function change(next: string[]) {
+    setChosen(next)
+    if (next.length !== chosen.length || next.some((item, at) => item !== chosen[at])) onValueChange?.(next)
+  }
+
   function choose(option: ComboOption) {
     if (isOff(option)) return
     remember([option])
     if (!multiple) {
-      setChosen([option.value])
+      change([option.value])
       setQuery(option.label)
       setProblem(null)
       closeList(sheet)
@@ -364,7 +391,7 @@ export function Combobox({
     }
     if (chosen.includes(option.value)) remove(option.value)
     else {
-      setChosen([...chosen, option.value])
+      change([...chosen, option.value])
       if (withDefault && fallback === null) setFallback(option.value)
       setQuery('')
     }
@@ -372,7 +399,7 @@ export function Combobox({
 
   function remove(item: string, announce = false) {
     const next = chosen.filter((other) => other !== item)
-    setChosen(next)
+    change(next)
     const moved = withDefault && fallback === item ? (next[0] ?? null) : fallback
     if (withDefault && fallback === item) setFallback(moved)
     const parts = [announce ? t('ui.combo.removed', { label: labelOf(item) }) : '', withDefault && fallback === item && moved ? t('ui.combo.defaultMoved', { label: labelOf(moved) }) : '']
@@ -380,7 +407,7 @@ export function Combobox({
   }
 
   function clearSingle() {
-    setChosen([])
+    change([])
     setQuery('')
     setProblem(null)
     input.current?.focus()
@@ -394,7 +421,7 @@ export function Combobox({
     }
     const text = query.trim()
     if (text === '') {
-      setChosen([])
+      change([])
       setProblem(null)
       return
     }
@@ -404,7 +431,7 @@ export function Combobox({
     }
     const exact = exactOption(searching ? remote.options : options, text)
     if (exact) {
-      setChosen([exact.value])
+      change([exact.value])
       setQuery(exact.label)
       setProblem(null)
       return
@@ -474,7 +501,10 @@ export function Combobox({
     }
   }
 
-  const describedBy = [describedByProp, field?.describedBy].filter(Boolean).join(' ') || undefined
+  // A Form shows the problem itself, on the Field. Outside one, the field does.
+  const ownProblem = !form && onValueChange ? problem : null
+  const invalid = Boolean(field?.invalid) || ownProblem !== null
+  const describedBy = [describedByProp, field?.describedBy, ownProblem && `${made}-problem`].filter(Boolean).join(' ') || undefined
   const formValue = multiple ? JSON.stringify(withDefault ? { values: chosen, default: fallback } : { values: chosen }) : (chosen[0] ?? '')
 
   // Before the island runs: the server's own select, or a plain field for a list looked up on the server.
@@ -730,6 +760,12 @@ export function Combobox({
         <Icon name="chevrons-up-down" className="pointer-events-none mr-3 text-muted-foreground" />
         {panel}
       </div>
+      {ownProblem && (
+        <p id={`${made}-problem`} className="mt-1 text-sm font-medium text-danger">
+          <span className="sr-only">{t('ui.errorPrefix')} </span>
+          {ownProblem}
+        </p>
+      )}
       {multiple && chosen.length > 0 && (
         <ul aria-label={t('ui.combo.chosen', { label })} className={cn('mt-2', withDefault ? 'flex flex-col divide-y rounded-md border' : 'flex flex-wrap gap-1.5')}>
           {chosen.map((item) =>
