@@ -470,7 +470,8 @@ export function Form({
       void latest.current()
     }
     const onKey = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 's') {
+      // With Shift it is the browser's own screenshot shortcut.
+      if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 's') {
         event.preventDefault()
         void latest.current()
       }

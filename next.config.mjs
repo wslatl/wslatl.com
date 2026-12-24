@@ -17,11 +17,6 @@ const legalSlugs = [
   'backups',
 ]
 
-// React needs eval() in development for its debugging tools. Production
-// never does, so it only gets 'unsafe-eval' while running `next dev`
-// (config/security-headers.mjs, where the headers themselves are).
-const isDev = process.env.NODE_ENV === 'development'
-
 /** The pictures under public/email/, which every app's emails load from here. */
 const emailPictures = ['wslatl-wide-dark.png', 'wslatl-mark.png']
 
@@ -94,7 +89,8 @@ const nextConfig = {
       },
       // The public policy everywhere but the admin, whose pages get a
       // stricter one with a nonce of their own from the kit's proxy
-      // (proxy.ts). Two policies on one page would both apply, and the scan
+      // (proxy.ts), which also puts each public page's own in place of
+      // this. Two policies on one page would both apply, and the scan
       // would rightly flag the looser one.
       // The kit's withoutUpgrade leaves upgrade-insecure-requests out only for the browser
       // check's build in GitHub Actions, which serves plain HTTP on localhost. No server
@@ -103,7 +99,7 @@ const nextConfig = {
       // from here would beat the route's, and the stylesheet it loads needs it.
       {
         source: '/((?!admin(?:/|$)|sitemap[.]xml$).*)',
-        headers: [{ key: 'Content-Security-Policy', value: withoutUpgrade(publicPolicy({ dev: isDev })) }],
+        headers: [{ key: 'Content-Security-Policy', value: withoutUpgrade(publicPolicy()) }],
       },
       // The styled sitemap's policy, the kit's SITEMAP_CSP written out, since this
       // file can't import the kit's TypeScript; tests/seo.test.ts keeps the two equal.

@@ -3,23 +3,21 @@
 // outside the admin. The admin's own, stricter policy is the kit's
 // (adminPolicy in platform/admin/proxy.ts), which proxy.ts gives it.
 //
-// Two policies, because there are two kinds of page:
+// No page allows inline scripts it does not name ('unsafe-inline'), though
+// Next writes each page's data into it as inline scripts:
 //
-//   - Every public page is built ahead of time, the same for everyone, and
-//     Next writes each page's data into it as inline scripts. A nonce has to
-//     be new for every request, which a page built once cannot be, so the
-//     public policy allows inline scripts. No public page shows anything a
-//     visitor sent, or anything from outside this repository.
+//   - Every public page is built ahead of time, the same for everyone, so
+//     proxy.ts sends each one the public policy with that page's own scripts
+//     named by hash (platform/csp/README.md). The few drawn for each request
+//     (the careers pages, the 404, where a missing picture lands too) get a
+//     nonce instead.
 //   - The admin's pages are rendered for each request, hold the session, and
 //     show text from GitHub (the release notes). Each one gets a fresh nonce
-//     (the kit's secureRequest, in proxy.ts), and only the scripts that carry
-//     it run: no 'unsafe-inline'
-//     for scripts or styles. tests/http and the ZAP scan in
-//     .github/workflows/security.yml check both.
+//     (the kit's secureRequest, in proxy.ts), for its styles as well.
+//   - Everything else (routes, refusals) has no inline script to run,
+//     and gets the public policy as it is.
 //
-// React needs eval() in development for its debugging tools. Production never
-// does, so `dev` adds 'unsafe-eval' only while running `next dev`. Nothing in
-// here reads the environment: next.config.mjs passes `dev` in.
+// tests/http and the ZAP scan in .github/workflows/security.yml check them.
 
 /** Sent with every response, the admin's included. */
 export const securityHeaders = [
@@ -34,23 +32,23 @@ export const securityHeaders = [
 ]
 
 /**
- * The policy of every page outside the admin.
- * @param {{ dev?: boolean }} [options]
+ * The policy of everything outside the admin.
+ * @param {string} [scripts] the script sources: a page's own, from the kit's proxy
  */
-export function publicPolicy({ dev = false } = {}) {
+export function publicPolicy(scripts = "'self'") {
   return [
     "default-src 'self'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
     "style-src 'self' 'unsafe-inline'",
-    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
+    `script-src ${scripts}`,
     "connect-src 'self'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
     // The browser check's build leaves this out through the kit's withoutUpgrade
-    // (next.config.mjs); nothing here reads the environment.
+    // (next.config.mjs, proxy.ts); nothing here reads the environment.
     'upgrade-insecure-requests',
   ].join('; ')
 }

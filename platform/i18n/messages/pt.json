@@ -751,6 +751,8 @@
         "restore": "Restaurar",
         "discard": "Descartar",
         "discarded": "Alterações não salvas descartadas",
+        "notRestored": "Não foi restaurado",
+        "typedSince": "O que você digitou depois foi mantido.",
         "resolveTitle": "Restaurar suas alterações",
         "mine": "Sua cópia",
         "theirs": "Versão mais recente"

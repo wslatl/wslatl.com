@@ -13,6 +13,7 @@ import type { AdminRoute, Json } from '../form/types'
 import { Icon } from '../icon'
 import { IconButton } from '../icon-button'
 import { Kbd } from '../kbd'
+import { openDialogCount } from '../modal'
 import { revealEvent } from '../reveal-target'
 import { tones } from '../tone'
 import { writeView, type ViewPref } from './view'
@@ -113,7 +114,7 @@ export type EditorFrameProps = {
  *
  * The save state is said once and in words, here and in EditorSaveBadge in
  * the header: from a Form around it when there is one, else from the
- * page. Ctrl or Cmd + S saves.
+ * page. Ctrl or Cmd + S saves, wherever on the page the focus is.
  */
 export function EditorFrame({ id, header, source, preview, details, save, issues, extras, view }: EditorFrameProps) {
   const { t, locale } = useAdminText()
@@ -197,20 +198,21 @@ export function EditorFrame({ id, header, source, preview, details, save, issues
     button?.click()
   }, [])
 
-  // Without a Form around it, Ctrl or Cmd + S here presses the primary button; a Form does it itself.
+  // Ctrl or Cmd + S anywhere on the page saves, so the browser's "Save page as" never opens over an editor. A Form saves
+  // for a key pressed inside it and prevents the default; one pressed outside is handed to it, so it queues the same way.
+  const inForm = form !== null
   useEffect(() => {
-    if (form) return
-    const element = root.current
-    if (!element) return
     const key = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 's') {
-        event.preventDefault()
-        clickSave()
-      }
+      if (event.defaultPrevented || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 's') return
+      event.preventDefault()
+      // Not from behind a dialog, unless it is the one the editor is in.
+      if (openDialogCount() > (root.current?.closest('dialog') ? 1 : 0)) return
+      if (inForm) root.current?.closest('form')?.requestSubmit()
+      else clickSave()
     }
-    element.addEventListener('keydown', key)
-    return () => element.removeEventListener('keydown', key)
-  }, [form, clickSave])
+    document.addEventListener('keydown', key)
+    return () => document.removeEventListener('keydown', key)
+  }, [inForm, clickSave])
 
   const remember = (next: ViewPref) => writeView(id, { split, tabs, folded, ...next })
 
@@ -399,6 +401,7 @@ export function EditorFrame({ id, header, source, preview, details, save, issues
                 aria-valuemin={30}
                 aria-valuemax={70}
                 aria-controls={`${ids.source} ${ids.preview}`}
+                // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the same splitter; from oxlint 1.98 the rule reports here
                 tabIndex={0}
                 onKeyDown={onKey}
                 onPointerDown={onPointerDown}

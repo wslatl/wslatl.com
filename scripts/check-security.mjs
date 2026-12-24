@@ -61,7 +61,7 @@ export function cspProblems(value, { admin = false, nonce = false } = {}) {
     scripts.includes("'unsafe-eval'") && "scripts may use eval ('unsafe-eval')",
     [...directives.values()].some((sources) => sources.includes('*') || sources.includes('http:') || sources.includes('https:')) &&
       'a directive allows any address',
-    admin && scripts.includes("'unsafe-inline'") && "the admin allows inline scripts ('unsafe-inline')",
+    scripts.includes("'unsafe-inline'") && "it allows every inline script ('unsafe-inline')",
     admin && styles.includes("'unsafe-inline'") && "the admin allows inline styles ('unsafe-inline')",
     nonce && !scripts.some((source) => /^'nonce-[A-Za-z0-9+/=]{16,}'$/.test(source)) && 'the admin page has no nonce',
   ].filter(Boolean)

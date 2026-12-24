@@ -72,7 +72,7 @@ export function Timeline({ items, order = 'newest-first', density = 'comfortable
           return (
             <li key={item.id} className={cn('relative grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3', !last && (density === 'compact' ? 'pb-3' : 'pb-5'))}>
               {!last && <span aria-hidden="true" className="absolute top-6 bottom-0 left-2.5 w-px -translate-x-1/2 bg-border" />}
-              <span aria-hidden="true" className="relative z-[1] flex size-5 items-center justify-center bg-card">
+              <span aria-hidden="true" className="flex size-5 items-center justify-center">
                 {item.icon ? <Icon name={item.icon} className={cn('size-5', tones[tone].text)} /> : <span className={cn('size-2.5 rounded-full', tone === 'neutral' ? 'bg-input' : tones[tone].dot)} />}
               </span>
               <div className="min-w-0">

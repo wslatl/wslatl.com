@@ -9,8 +9,8 @@ import { themeInitScript } from './init-script.mjs'
  *     <head><ThemeScript /></head>
  *
  * On a page whose policy carries a nonce (the admin's), pass it, as
- * pageNonce() reads it. The public pages' policy allows inline script, so
- * they pass none.
+ * pageNonce() reads it. The public pages' policy names this script by its
+ * hash (../csp/pages.ts) or allows inline script, so they pass none.
  */
 export function ThemeScript({ nonce }: { nonce?: string }) {
   // The script is a constant of the kit's own; nothing from the request goes into it.

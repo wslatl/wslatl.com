@@ -162,7 +162,7 @@ export function handOn(request: Request): { request: { headers: Headers } } | un
 }
 
 /** 128 random bits, base64, so it cannot be guessed. */
-function newNonce(): string {
+export function newNonce(): string {
   return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))))
 }
 

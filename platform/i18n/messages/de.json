@@ -751,6 +751,8 @@
         "restore": "Wiederherstellen",
         "discard": "Verwerfen",
         "discarded": "Nicht gespeicherte Änderungen verworfen",
+        "notRestored": "Nicht wiederhergestellt",
+        "typedSince": "Was du seitdem geschrieben hast, bleibt erhalten.",
         "resolveTitle": "Deine Änderungen wiederherstellen",
         "mine": "Deine Kopie",
         "theirs": "Neuere Version"

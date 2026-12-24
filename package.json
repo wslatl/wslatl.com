@@ -7,7 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/keep-old-assets.mjs save",
     "build": "next build",
-    "postbuild": "node scripts/keep-old-assets.mjs restore",
+    "postbuild": "node scripts/keep-old-assets.mjs restore && node platform/csp/hash-inline.mjs",
     "start": "next start",
     "serve": "node scripts/serve.mjs",
     "admin:hash": "node platform/admin/hash-password.mjs",

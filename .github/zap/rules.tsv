@@ -11,13 +11,12 @@
 # https://www.zaproxy.org/docs/alerts/
 #
 # 10055, Content Security Policy, on the public pages only. They allow inline
-# scripts and styles ('unsafe-inline'). Every public page is built once,
-# ahead of time and the same for everyone, and Next writes each page's data
-# into it as inline scripts; a nonce, which would replace 'unsafe-inline',
-# has to be new for every request, and so cannot be in a page built once. No
-# public page shows anything a visitor sent. The admin, the one place with a
-# session, gets a nonce and no 'unsafe-inline' (platform/admin/proxy.ts),
-# and this rule stays on for it: the pattern leaves out /admin and
+# styles (style-src 'unsafe-inline'), which Next and React write into them.
+# Inline scripts are not allowed unless the page's policy names them
+# (platform/csp/README.md), and tests/http checks that on every page. The
+# admin, the one place with a session, allows neither
+# (platform/admin/proxy.ts), and this rule stays on for it: the pattern
+# leaves out /admin and
 # everything under it.
 10055	OUTOFSCOPE	http://localhost:3100/(?!admin(/|\?|$))
 #
