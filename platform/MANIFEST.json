@@ -1,6 +1,6 @@
 {
-  "version": "v0.4.15",
-  "commit": "54e3995513b735a8d17c9420da1f643207dd28a6",
+  "version": "v0.4.16",
+  "commit": "d77db563d07faad33a129925f5fb0f6eedd16f71",
   "files": {
     "platform/README.md": {
       "sha256": "38a3a5c7fc988f3ba6648674a1a364a37519ad53014215e3463d671e46e9885b"
@@ -822,10 +822,10 @@
       "sha256": "23c855efff7fe17327da1a591c92dab96c2ad3f27a14bcc84bba5e43b1ab886b"
     },
     "platform/csp/README.md": {
-      "sha256": "4ebe3c60a329a70ce6d1f7a45042ec3e5108b2a05b717ba6839c3d04790f306e"
+      "sha256": "30708c274e1c34e8585499a831e9de5e449892cc5fcc584c558d5208a80a27ee"
     },
     "platform/csp/hash-inline.mjs": {
-      "sha256": "7ec6f0ef6b6ca6077aa97e1acb0f53db1208c0d287d91757b61c43a258546d30"
+      "sha256": "0e8527f5b1707582684d26d8ca00fa131ee33bbe24816949bd0277f8f9fc2a70"
     },
     "platform/csp/pages.ts": {
       "sha256": "7eb6bbb26fbfa3cd64c2246243e0b65aeb7e2fdcefd86b467f904b2e86449b00"
@@ -915,7 +915,7 @@
       "sha256": "6487af060b59fb4235ae7882b01373faac14a039b4c6ed27c7532667b670400b"
     },
     "platform/i18n/proxy.ts": {
-      "sha256": "7d057407905615dc9d59bf48ba73df0d9b6a067bea93490309cffce20a73e54e"
+      "sha256": "4b1455d37970f0e09eb420b082d817165f8650c582678f910ceb709e807fe0e1"
     },
     "platform/i18n/request-locale.ts": {
       "sha256": "fea725997afc766865ef8e8b39b2e0ba5529827be38d4f340e9d55e098a1bb0e"

@@ -24,7 +24,7 @@ const runs = /^(?:module|importmap|speculationrules|(?:text|application)\/(?:jav
  */
 export function inlineScriptSources(html) {
   const sources = new Set()
-  for (const [, attributes, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+  for (const [, attributes, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     if (/\ssrc\s*=/i.test(attributes)) continue
     const type = /\stype\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]*))/i.exec(attributes)
     if (!runs.test((type?.[1] ?? type?.[2] ?? type?.[3] ?? '').trim())) continue

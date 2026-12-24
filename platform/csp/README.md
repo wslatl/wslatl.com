@@ -22,9 +22,9 @@ The admin is not part of this: it has its own, stricter policy (`platform/admin/
    export const publicPolicy = (scripts) => ["default-src 'self'", `script-src ${scripts}`, "object-src 'none'" /* ... */].join('; ')
    ```
 
-3. **`proxy.ts`**: `createProxy({ url: platform.url, isFile, pagePolicy: publicPolicy })`. Each page then gets its own policy, which replaces the one from `next.config.mjs`. For an app that leaves `upgrade-insecure-requests` out of the browser check, that is `(scripts) => withoutUpgrade(publicPolicy(scripts))`, in both files.
+3. **`proxy.ts`**: `createProxy({ url: platform.url, isFile, pagePolicy: publicPolicy })`. Each page then gets its own policy, which replaces the one from `next.config.mjs`. For an app that leaves `upgrade-insecure-requests` out of the browser check, that is `(scripts) => withoutUpgrade(publicPolicy(scripts))`, in both files. The policy applies in `next dev` too, where `upgrade-insecure-requests` has Safari ask for HTTPS on localhost: leave it out there.
 
-4. **`next.config.mjs`** keeps sending the policy for everything else (routes, the files Next writes, Next's own assets), with no inline script at all: `publicPolicy("'self'")`. A path `isFile` names gets the nonce, since a picture that is gone lands on the app's 404 page.
+4. **`next.config.mjs`** keeps sending the policy for everything else (the files Next writes, Next's own assets), with no inline script at all: `publicPolicy("'self'")`. Any address under `/api` or `/.well-known`, and any path `isFile` names, gets the nonce, since one that is gone lands on the app's 404 page. A 404 under `/_next/` that a `matcher` keeps from the proxy does not, so draw that page to be read without scripts.
 
 An app with languages of its own, and so no `createProxy`, does the same two steps itself:
 
@@ -44,6 +44,6 @@ return pages.finish(request, NextResponse.rewrite(url, { request: { headers } })
 
 - **No page made again while the site runs.** A page with `revalidate` gets new scripts the list has never seen, so `hash-inline.mjs` stops the build for one. A page made on demand (an address `generateStaticParams` left out) is not in the list either and cannot carry a nonce: turn such addresses away in the proxy, set `dynamicParams = false`, or draw the page for each request.
 - **No inline event handlers** (`onclick="..."` in the HTML). React writes none.
-- **The list.** In production a build without it answers every page with an error that says what to run, rather than pages whose scripts are refused. The updater's trial start then fails and the release never goes live, as long as the page it asks for is a public one (`updater.checkPath`, `/` unless set), not a route such as `/api/health`.
+- **The list.** In production a build without it answers every page with an error that says what to run, rather than pages whose scripts are refused. The updater's trial start then fails and the release never goes live, as long as the address it asks for (`updater.checkPath`, `/` unless set) gets its policy from here: a public page or, with `createProxy`, a route under `/api`. In an app with its own proxy, a route it asks for calls `createPagePolicy(publicPolicy).start()` itself.
 
 A page's policy is a few kilobytes, about 50 bytes for each inline script. A request a page makes itself, as Next does ahead of each link in view, gets the short policy with the nonce, since no document opens from it, and is marked `private` so no shared cache hands it to a visitor. Node's own `fetch` counts as one, so a test that compares a page with its policy asks with `node:http`. A reverse proxy with small header buffers (nginx's `proxy_buffer_size` is 4 or 8 KB by default) needs room for it; Cloudflare's limit is far above.

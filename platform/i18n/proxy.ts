@@ -282,10 +282,11 @@ export function createLocaleRouting(options: LocaleRoutingOptions): (request: Ne
       return isAdminPathInAnyCase(pathname) ? refused(pathname, development) : NextResponse.next(handOnPlain(request))
     }
     if (hasDotSegment(pathname)) return refused(pathname, development)
-    if (hasNoLanguage(pathname)) return NextResponse.next(handOnPlain(request))
+    const mayBeGone = !kitFiles.includes(pathname) && (isApiPath(pathname) || under(pathname, '/.well-known') || isFile?.(pathname) === true)
+    if (!mayBeGone && hasNoLanguage(pathname)) return NextResponse.next(handOnPlain(request))
     const started = policies?.start()
-    if (isFile?.(pathname)) {
-      // isFile goes by the address alone, so a picture that is gone lands on
+    if (mayBeGone) {
+      // By the address alone: a picture or a route that is not there lands on
       // the app's 404 page, which has scripts to name like any other page.
       return started === undefined ? NextResponse.next(handOnPlain(request)) : withPolicy(request, NextResponse.next({ request: { headers: withoutDropped(request.headers, started) } }), started)
     }
