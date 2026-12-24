@@ -5,6 +5,7 @@ import { PricingJsonLd } from '@/components/seo/pricing-json-ld'
 import { shortLinks } from '@/config/links'
 import { productLines } from '@/data/pricing'
 import { defaultLocale, locales, openGraphLocales } from '@/i18n/config'
+import { shareCardUrl } from '@/lib/metadata'
 import {
   alternateKeys,
   brand,
@@ -304,6 +305,8 @@ const offer = (price: string, extra: Record<string, unknown> = { availability: '
   '@type': 'Product',
   name: 'Premium VPS P-VPS-2',
   sku: 'P-VPS-2',
+  image: `${origin}/og?path=/pricing`,
+  brand: { '@type': 'Brand', name: 'WSLATL' },
   offers: { '@type': 'Offer', price, priceCurrency: 'USD', ...extra },
 })
 
@@ -323,8 +326,9 @@ describe('the Organization rules', () => {
       expect.stringContaining('1 Organization block(s) on an inner page'),
     ])
     // An id reference is not a second copy of the company.
-    expect(problemsOf({ jsonLd: [trail, { '@context': 'https://schema.org', '@type': 'Product', name: 'A', sku: 'A', brand: { '@id': `${origin}/#organization` } }] })).toEqual([
+    expect(problemsOf({ jsonLd: [trail, { '@context': 'https://schema.org', '@type': 'Product', name: 'A', sku: 'A', image: `${origin}/a.png`, brand: { '@id': `${origin}/#organization` } }] })).toEqual([
       'Product A has no offers',
+      'Product A has no brand name',
     ])
   })
 
@@ -545,6 +549,8 @@ describe('the structured data rules', () => {
     expect(check([...onPricing, { '@type': 'Product', name: 'P-VPS-2', sku: 'P-VPS-2' }])).toEqual([
       'the pricing page has plans but no Offer data',
       'Product P-VPS-2 has no offers',
+      'Product P-VPS-2 has no image (a full https address)',
+      'Product P-VPS-2 has no brand name',
     ])
   })
 
@@ -567,6 +573,17 @@ describe('the structured data rules', () => {
     expect(new Set(data.itemListElement.map((entry) => entry.item.offers.priceCurrency))).toEqual(new Set(['USD']))
     expect(new Set(data.itemListElement.map((entry) => entry.item.offers.availability))).toEqual(new Set(['https://schema.org/InStock']))
     for (const entry of data.itemListElement) expect(entry.item.name).toContain(entry.item.sku)
+  })
+
+  it.each(locales)('gives every plan a picture and a brand by name in %s', (locale) => {
+    const html = renderToStaticMarkup(createElement(PricingJsonLd, { lines: productLines, locale }))
+    const { itemListElement } = readPage(html).jsonLd[0].data as { itemListElement: { item: { image: string; brand: { name: string } } }[] }
+    expect(itemListElement.length).toBe(productLines.flatMap((line) => line.groups.flatMap((group) => group.plans)).length)
+    for (const { item } of itemListElement) {
+      // The page's own share card, which tests/share-card.test.ts draws.
+      expect(item.image).toBe(`${origin}${shareCardUrl('/pricing', locale)}`)
+      expect(item.brand.name).toBe(brand)
+    }
   })
 })
 

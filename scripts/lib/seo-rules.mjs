@@ -285,6 +285,9 @@ export function checkStructuredData(page, { url, origin, path, locale }) {
     if (!product.name) problems.push('Product has no name')
     if (!product.sku) problems.push(`Product ${product.name ?? ''} has no sku`)
     if (!product.offers) problems.push(`Product ${product.name ?? ''} has no offers`)
+    // Google drops a plan without a picture from its results, and asks for the brand by name.
+    if (!String(product.image ?? '').startsWith('https://')) problems.push(`Product ${product.name ?? ''} has no image (a full https address)`)
+    if (!product.brand?.name) problems.push(`Product ${product.name ?? ''} has no brand name`)
   }
   return problems
 }
