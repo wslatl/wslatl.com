@@ -120,11 +120,18 @@ export default function TermsContent() {
             The following applies to overdue accounts:
           </p>
           <ul>
+            <li>If an invoice is still unpaid <strong>3 days</strong> after its due date, we may add a one-time late fee of <strong>10%</strong> of the amount still owed, before tax</li>
             <li>Services may be suspended if payment is not received within <strong>7 days</strong> of the due date</li>
             <li>Suspended services may be terminated and data permanently deleted if payment is not received within <strong>14 days</strong> of suspension</li>
             <li>WSLATL is not liable for data loss, business interruption, or any other damages resulting from service suspension or termination due to non-payment</li>
-            <li>A reactivation fee may apply to services that were suspended for non-payment</li>
+            <li>When a service is suspended for non-payment, we may add a reactivation fee of <strong>10%</strong> of that service&rsquo;s price on the overdue invoice, before tax. It is charged once per suspension and must be paid, with the rest of the invoice, before the service is restored</li>
           </ul>
+          <p>
+            An invoice gets at most one late fee, and neither fee is ever calculated on the other or
+            is more than the law allows. If you cannot pay on time, contact us at{' '}
+            <Email name="support" /> before the due date. We can agree to waive either fee. Neither
+            fee applies to credit top-ups.
+          </p>
         </LegalSubSection>
 
         <LegalSubSection title="4.4 Refund Policy">
@@ -305,7 +312,7 @@ export default function TermsContent() {
           </p>
           <ul>
             <li>You violate these Terms, the Acceptable Use Policy, or our Privacy Policy</li>
-            <li>You have outstanding unpaid invoices past the grace period (see Section 4.3)</li>
+            <li>You have outstanding unpaid invoices past the 7-day period in Section 4.3</li>
             <li>Your activities pose an active risk to our network infrastructure, other clients, or third parties on the internet</li>
             <li>We receive a valid legal order requiring termination or suspension</li>
             <li>Continued provision of services would expose WSLATL LLC to legal liability</li>

@@ -120,11 +120,20 @@ export default function TermsContent() {
             Ce qui suit s&rsquo;applique aux comptes en retard de paiement&nbsp;:
           </p>
           <ul>
+            <li>Si une facture reste impayée <strong>3 jours</strong> après sa date d&rsquo;échéance, nous pouvons ajouter des frais de retard uniques de <strong>10&nbsp;%</strong> du montant restant dû, avant taxes</li>
             <li>Les services peuvent être suspendus si le paiement n&rsquo;est pas reçu dans les <strong>7 jours</strong> suivant la date d&rsquo;échéance</li>
             <li>Les services suspendus peuvent être résiliés et les données définitivement supprimées si le paiement n&rsquo;est pas reçu dans les <strong>14 jours</strong> suivant la suspension</li>
             <li>WSLATL n&rsquo;est pas responsable de la perte de données, de l&rsquo;interruption d&rsquo;activité ni de tout autre dommage résultant de la suspension ou de la résiliation d&rsquo;un service pour défaut de paiement</li>
-            <li>Des frais de réactivation peuvent s&rsquo;appliquer aux services qui ont été suspendus pour défaut de paiement</li>
+            <li>Lorsqu&rsquo;un service est suspendu pour défaut de paiement, nous pouvons ajouter des frais de réactivation de <strong>10&nbsp;%</strong> du prix de ce service sur la facture en retard, avant taxes. Ils sont facturés une fois par suspension et doivent être payés, avec le reste de la facture, avant le rétablissement du service</li>
           </ul>
+          <p>
+            Une facture ne reçoit des frais de retard qu&rsquo;une seule fois. Les frais de retard
+            et les frais de réactivation ne sont jamais calculés les uns sur les autres et ne
+            dépassent jamais ce que la loi autorise. Si vous ne pouvez pas payer à temps,
+            écrivez-nous à <Email name="support" /> avant la date d&rsquo;échéance. Nous pouvons
+            accepter de renoncer aux uns ou aux autres. Aucun de ces frais ne s&rsquo;applique aux
+            recharges de crédit.
+          </p>
         </LegalSubSection>
 
         <LegalSubSection title="4.4 Politique de remboursement">
@@ -308,7 +317,7 @@ export default function TermsContent() {
           </p>
           <ul>
             <li>Vous enfreignez les présentes Conditions, la Politique d&rsquo;usage acceptable ou notre Politique de confidentialité</li>
-            <li>Vous avez des factures impayées au-delà du délai de grâce (voir la section 4.3)</li>
+            <li>Vous avez des factures impayées au-delà du délai de 7 jours prévu à la section 4.3</li>
             <li>Vos activités présentent un risque actif pour notre infrastructure réseau, pour d&rsquo;autres clients ou pour des tiers sur internet</li>
             <li>Nous recevons une injonction légale valable exigeant la résiliation ou la suspension</li>
             <li>La poursuite de la fourniture des services exposerait WSLATL LLC à une responsabilité juridique</li>
