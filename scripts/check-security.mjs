@@ -90,6 +90,9 @@ export function headerProblems(headers, { admin = false, page = false, sitemap =
     !headers.get('referrer-policy') && 'no Referrer-Policy',
     !headers.get('permissions-policy') && 'no Permissions-Policy',
     headers.get('cross-origin-opener-policy') !== 'same-origin' && 'no Cross-Origin-Opener-Policy: same-origin',
+    !['same-origin', 'cross-origin'].includes(headers.get('cross-origin-resource-policy') ?? '') && 'no Cross-Origin-Resource-Policy: same-origin or cross-origin',
+    admin && headers.get('cross-origin-resource-policy') !== 'same-origin' && 'other sites may load the admin (Cross-Origin-Resource-Policy is not same-origin)',
+    headers.get('x-dns-prefetch-control') === 'on' && 'X-DNS-Prefetch-Control is on',
     headers.has('x-powered-by') && 'X-Powered-By names the server software',
     admin && !/noindex/.test(headers.get('x-robots-tag') ?? '') && 'the admin is not marked noindex',
   ].filter(Boolean)
@@ -171,7 +174,8 @@ async function main() {
       if (path === '/') {
         const asset = /\/_next\/static\/[^"']+\.(?:js|css)/.exec(await response.text())?.[0]
         if (asset) {
-          const file = await get(asset)
+          // Past Cloudflare's copy, which can be a year old and keeps the headers of its day.
+          const file = await get(`${asset}?check=${Date.now()}`)
           await file.body?.cancel()
           record('A script or stylesheet of the page', headerProblems(file.headers), `${file.status}, every header in place`)
         }

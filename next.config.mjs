@@ -1,6 +1,6 @@
 import createNextIntlPlugin from 'next-intl/plugin'
 import shortLinks from './config/links.json' with { type: 'json' }
-import { publicPolicy, securityHeaders } from './config/security-headers.mjs'
+import { ownOriginOnly, publicPolicy, securityHeaders } from './config/security-headers.mjs'
 import { adminHeaders, buildInfoEnv } from './platform/admin/next.mjs'
 import { withoutUpgrade } from './platform/quality/plain-http.mjs'
 
@@ -87,6 +87,7 @@ const nextConfig = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      ...ownOriginOnly,
       // The public policy everywhere but the admin, whose pages get a
       // stricter one with a nonce of their own from the kit's proxy
       // (proxy.ts), which also puts each public page's own in place of

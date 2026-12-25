@@ -189,12 +189,25 @@ describe('the security headers', () => {
   })
 })
 
+describe('what other sites may load', () => {
+  it('is the public pages and pictures, and never the API', async () => {
+    for (const path of ['/', '/logo.png', '/og?path=/pricing&locale=en', '/company.json']) {
+      expect((await ask(path)).headers.get('cross-origin-resource-policy'), path).toBe('cross-origin')
+    }
+    for (const path of ['/api', '/api/careers/apply', '/api/nothing']) {
+      expect((await ask(path)).headers.get('cross-origin-resource-policy'), path).toBe('same-origin')
+    }
+  })
+})
+
 describe('the shared email pictures', () => {
   it('are kept for a year, and a missing one or anything else under /email/ is never kept', async () => {
     for (const path of ['/email/wslatl-wide-dark.png', '/email/wslatl-mark.png']) {
       const response = await ask(`${path}?v=20261121`)
       expect(response.status, path).toBe(200)
       expect(response.headers.get('cache-control'), path).toBe('public, max-age=31536000, immutable')
+      // Loaded by mail clients, so any site may show them.
+      expect(response.headers.get('cross-origin-resource-policy'), path).toBe('cross-origin')
     }
     const missing = await ask('/email/missing.png')
     expect(missing.status).toBe(404)
