@@ -117,6 +117,16 @@ The visitor's `Content-Security-Policy` headers, which Next would take a page's 
 
 **The pages' policy.** With `pagePolicy`, each page's `Content-Security-Policy` comes from here and names that page's own scripts, so the app needs no `'unsafe-inline'` for them (`platform/csp/README.md`).
 
+**Private pages.** `privatePages: ['/login', '/invite']` names the pages that are one person's own: sign-in, and any page whose address carries a code. Each counts with everything under it, in every language. As every admin page does, they get `Cache-Control: private, no-store, no-transform`, so nothing caches them and Cloudflare is asked to send them on without its Web Analytics script, which reports the page's address; and `Referrer-Policy: strict-origin`, so the next page never learns that address either.
+
+- **A proxy with its own code after the kit's** passes these answers through `asPrivatePage(response)` from `@/platform/admin/proxy`, or does not set either header on them.
+- **Link to a page with a code with a plain `<a>`, never `Link`.** In-page navigation keeps the script the first page loaded, and it reports the new address.
+- **A form on one must not count on `Referer`,** which now says only the site. Show a refusal in the page, or answer the post with the page itself: a redirect back to `Referer` would send the person to the home page.
+- **A route can be named too,** such as an unsubscribe page under `/api`. Both headers then replace its own.
+- **nginx has to compress them.** Neither Cloudflare nor Next compresses a `no-transform` answer: `gzip on; gzip_vary on; gzip_proxied any; gzip_types text/x-component;` (HTML always is; `text/x-component` is what Next sends for in-page navigation).
+- **An address no route matches** keeps the header Next gives every such 404, without `no-transform`. A page of the app's own that calls `notFound()` keeps the kit's.
+- **Check it live.** Cloudflare documents only `public, no-transform`, so look for `cloudflareinsights` in a live page's source after the first release with this. A Cloudflare Configuration Rule that disables Real User Monitoring on the same addresses, compared in lower case, does not depend on the header.
+
 A `proxy.ts` with work of its own calls the steps apart: `secureRequest(request, { url }) ?? createLocaleRouting({ url, isFile })(request)`.
 
 **Behind Cloudflare.** Every request reaches the app with Host set to its own address and `X-Forwarded-Proto: https`, and Next on plain HTTP builds the address it hands the proxy from them. Each language's rewrite is built on that same address, which Next keeps inside the app; the test app's smoke checks and `tests/i18n/proxy.test.ts` ask exactly that. Start the app with `next start` alone, as the updater does. Bound with `--hostname 127.0.0.1`, Next hands the proxy an address on `localhost` while the request names `127.0.0.1`, then takes every rewrite for another host and proxies it out: English pages loop, or answer 500 with EPROTO behind Cloudflare. That comes from Next, not the kit, and an app's own rewrites do the same.

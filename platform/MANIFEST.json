@@ -1,12 +1,12 @@
 {
-  "version": "v0.4.16",
-  "commit": "d77db563d07faad33a129925f5fb0f6eedd16f71",
+  "version": "v0.4.17",
+  "commit": "0946f5ea7d1c3ee6b81d971242145fbde40e4479",
   "files": {
     "platform/README.md": {
       "sha256": "38a3a5c7fc988f3ba6648674a1a364a37519ad53014215e3463d671e46e9885b"
     },
     "platform/admin/README.md": {
-      "sha256": "f80a43655c967723f65c3ff986fba7b30675ec36923e284ac57dbe5d9ef2ccc6"
+      "sha256": "35b3d0d90fa1ab503d47e9dcfb8e9574bd11c785e7f7e12267c5c29330dcc2e5"
     },
     "platform/admin/admin.css": {
       "sha256": "c82a586c5db0a2ce3c39009ab7de3fb04e935490336f1f9e310a185b50a7d68c"
@@ -129,7 +129,7 @@
       "sha256": "89999455a253a9b54270b6630af3217e45bb0b61d579faa6837ee362831ca085"
     },
     "platform/admin/proxy.ts": {
-      "sha256": "e867117cc1faadea9167e7dc4bf415e3b23ac6c57043aa094a418d62260e48d1"
+      "sha256": "742fba71005a8891d956971ca0fb7c39af3b0b417638b060805fa6370a0371a6"
     },
     "platform/admin/routes/adopt-updater.ts": {
       "sha256": "a0a1ce04d3a5f7fb6991502e4771f8dcd77bf24c8a28125ae7804c9d427bddf7"
@@ -876,7 +876,7 @@
       "sha256": "b8c2b525457738f8f17a0338562273a9f49acf6d41413cb59152471b3935afb3"
     },
     "platform/i18n/README.md": {
-      "sha256": "91066cda2f27486734a2cd0806302bf737403657c29d870a403c2bd23ecd7159"
+      "sha256": "4b9386b83284f13de7a51a3decedfaf1bf63d03708bc4b891c9639f125144e9b"
     },
     "platform/i18n/admin-locale.ts": {
       "sha256": "7a6ce3e629e50d998c203a4c59e27d38ba2927e71c01e6f2a48957d6f218c5ff"
@@ -915,7 +915,7 @@
       "sha256": "6487af060b59fb4235ae7882b01373faac14a039b4c6ed27c7532667b670400b"
     },
     "platform/i18n/proxy.ts": {
-      "sha256": "4b1455d37970f0e09eb420b082d817165f8650c582678f910ceb709e807fe0e1"
+      "sha256": "2466a65958469a07d418a1c1661d838d7c676d4e47b8b73b1eacf761e5325cbd"
     },
     "platform/i18n/request-locale.ts": {
       "sha256": "fea725997afc766865ef8e8b39b2e0ba5529827be38d4f340e9d55e098a1bb0e"
@@ -934,6 +934,9 @@
     },
     "platform/lib/cookies.ts": {
       "sha256": "5ed563c1b55c48ee9d0cab63ab3d7b756b830d971e24b1dfcc320299129a5baf"
+    },
+    "platform/lib/security-txt.ts": {
+      "sha256": "8393a0f07a8c33a4716d9efebd5e1a1de2dc9b4bd553fc0140ca3fb9587b0850"
     },
     "platform/og/README.md": {
       "sha256": "7b1803ffbaec28b6d429133962e8db6fe5e84871a82ba141f322bfeb4de69842"

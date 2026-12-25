@@ -112,6 +112,26 @@ export function redirectToHttps(request: Request, url: string): Response | null 
   return NextResponse.redirect(`https://${new URL(url).host}${pathname}${search}`, 308)
 }
 
+// ----- Private pages -----
+
+/**
+ * The headers of a page that is one person's own: the admin's, and those an
+ * app names (privatePages in ../i18n/proxy.ts). Both keep the page's address,
+ * a reset link's code included, from Cloudflare's Web Analytics:
+ *
+ * - no-transform asks Cloudflare to send the page on as it is. Without it,
+ *   Cloudflare writes its script into the page with the page's own nonce,
+ *   and the script reports the address;
+ * - strict-origin keeps the address from the next page, which would find it
+ *   in document.referrer. (no-referrer can turn a form post's Origin into
+ *   "null", which sameOrigin refuses.)
+ */
+export function asPrivatePage<Answer extends Response>(response: Answer): Answer {
+  response.headers.set('Cache-Control', 'private, no-store, no-transform')
+  response.headers.set('Referrer-Policy', 'strict-origin')
+  return response
+}
+
 // ----- The admin's Content Security Policy -----
 
 /**
@@ -187,7 +207,8 @@ function withNonce(request: Request, development: boolean): NextResponse {
   headers.set('content-security-policy', policy)
   const response = NextResponse.next({ request: { headers } })
   response.headers.set('Content-Security-Policy', policy)
-  return response
+  // Pages only: Next would let this win over a route's own Cache-Control.
+  return new URL(request.url).pathname.startsWith('/admin/api/') ? response : asPrivatePage(response)
 }
 
 // ----- Methods -----

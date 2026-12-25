@@ -187,6 +187,31 @@ describe('the security headers', () => {
       expect(response.headers.get('x-robots-tag'), path).toMatch(/noindex/)
     }
   })
+
+  it('ask Cloudflare to add no script to an admin page, and tell the next page only the site', async () => {
+    const { cookie } = await signIn()
+    for (const [path, headers] of [
+      ['/admin/login', {}],
+      ['/admin', { cookie }],
+    ] as const) {
+      const response = await ask(path, { headers })
+      expect(response.headers.get('cache-control'), path).toBe('private, no-store, no-transform')
+      expect(response.headers.get('referrer-policy'), path).toBe('strict-origin')
+    }
+  })
+})
+
+describe('security.txt', () => {
+  it('says where to report a problem, with a date still ahead, and leaves the rest of /.well-known/ a 404', async () => {
+    const response = await ask('/.well-known/security.txt')
+    const text = await response.text()
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8')
+    expect(text).toContain('Contact: mailto:support@wslatl.com?subject=Security\n')
+    expect(text).toContain('Canonical: https://wslatl.com/.well-known/security.txt\n')
+    expect(Date.parse(/^Expires: (.+)$/m.exec(text)?.[1] ?? '')).toBeGreaterThan(Date.now())
+    expect((await ask('/.well-known/anything')).status).toBe(404)
+  })
 })
 
 describe('what other sites may load', () => {
