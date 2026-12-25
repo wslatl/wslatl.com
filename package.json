@@ -1,6 +1,6 @@
 {
   "name": "WSLATL-SITE",
-  "version": "1.6.19",
+  "version": "1.6.20",
   "packageManager": "npm@10.9.9",
   "private": true,
   "scripts": {
