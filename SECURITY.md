@@ -5,7 +5,7 @@
 If you find a way to break into this site, its admin or its updates, please tell us privately first, before anyone else.
 
 - **On GitHub:** the repository's Security tab, then **Report a vulnerability**. Only the maintainers see it.
-- **By email:** write to support at wslatl.com, with "Security" in the subject.
+- **By email:** write to support at wslatl.com, with "Security" in the subject. `/.well-known/security.txt` on the site gives the same address.
 
 Please do not open a public issue for it. Tell us what you found, how to make it happen, and what it lets someone do. We aim to answer within a few days and to keep you posted while we fix it, and the release that fixes it says so, with your name if you would like that. Please only ever test against a copy you run yourself (`npm run build` and `npm start`, see the README), never against wslatl.com or its visitors.
 

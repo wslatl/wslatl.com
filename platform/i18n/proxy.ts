@@ -1,6 +1,6 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
-import { adminPolicy, isAdminPath, isAdminPathInAnyCase, redirectToHttps, refuseUnsafeRequests, secureRequest, type SecureOptions } from '../admin/proxy'
+import { adminPolicy, asPrivatePage, isAdminPath, isAdminPathInAnyCase, redirectToHttps, refuseUnsafeRequests, secureRequest, type SecureOptions } from '../admin/proxy'
 import { createPagePolicy, type PagePolicy } from '../csp/pages'
 import { isLocale } from './config'
 import { routing } from './routing'
@@ -94,6 +94,13 @@ export type LocaleRoutingOptions = {
    * next.config.mjs sends the app's own.
    */
   pagePolicy?: PagePolicy
+  /**
+   * The app's pages that are one person's own, each with everything under it
+   * and in every language: ['/login', '/invite'] is /es/login and
+   * /invite/<code> too. They are never cached, and their address is kept
+   * from Cloudflare's analytics (asPrivatePage). The admin always is one.
+   */
+  privatePages?: readonly string[]
   /** Keeps a redirect on the request's own address, as `next dev` on localhost needs. NODE_ENV=development unless set. */
   development?: boolean
 }
@@ -191,6 +198,15 @@ function staysUnderLanguage(rewrite: string, request: NextRequest): boolean {
   return isLocale(path.split('/')[1])
 }
 
+/** True for an address at or under one of `pages`, in any language, letter case or percent-encoding. */
+function isPrivatePage(pathname: string, pages: readonly string[]): boolean {
+  if (!decodable(pathname)) return false
+  const path = decodeURI(pathname).toLowerCase()
+  const [, first] = path.split('/')
+  const plain = isLocale(first) ? path.slice(first.length + 1) : path
+  return pages.some((page) => under(plain, page.toLowerCase()))
+}
+
 /** True for an address with a literal percent sign in it (%25). */
 const hasPercentSign = (pathname: string) => /%25/i.test(pathname)
 
@@ -258,7 +274,7 @@ const refused = (pathname: string, development: boolean) =>
  * to the broken address too, which secureRequest alone would not.
  */
 export function createLocaleRouting(options: LocaleRoutingOptions): (request: NextRequest) => Response {
-  const { url, isFile, brokenAddress, pagePolicy, development = process.env.NODE_ENV === 'development' } = options
+  const { url, isFile, brokenAddress, pagePolicy, privatePages = [], development = process.env.NODE_ENV === 'development' } = options
   const middleware = createMiddleware(routing)
   const policies = pagePolicy && createPagePolicy(pagePolicy, { development })
   /** A page's answer with its policy: the page is where the answer lands, the request's own address unless it is a rewrite. */
@@ -269,7 +285,7 @@ export function createLocaleRouting(options: LocaleRoutingOptions): (request: Ne
     const page = basePath && lands.startsWith(`${basePath}/`) ? lands.slice(basePath.length) : lands
     return policies.finish(request, response, page, started)
   }
-  return function routeLocale(request) {
+  const route = (request: NextRequest): Response => {
     const { pathname } = request.nextUrl
     // In development the redirect stays on localhost; anywhere else, on the app's own address.
     const base = development ? request.nextUrl.origin : new URL(url).origin
@@ -319,6 +335,10 @@ export function createLocaleRouting(options: LocaleRoutingOptions): (request: Ne
     if (target.origin !== request.nextUrl.origin) return refused(pathname, development)
     return redirectOnSite(`${target.pathname}${target.search}`, base, response.status) ?? refused(pathname, development)
   }
+  return function routeLocale(request) {
+    const response = route(request)
+    return isPrivatePage(request.nextUrl.pathname, privatePages) ? asPrivatePage(response) : response
+  }
 }
 
 export type ProxyOptions = SecureOptions & Omit<LocaleRoutingOptions, 'url' | 'development'>
@@ -326,11 +346,11 @@ export type ProxyOptions = SecureOptions & Omit<LocaleRoutingOptions, 'url' | 'd
 /**
  * The app's whole proxy: the kit's own rules, then the languages. Takes
  * what secureRequest takes (url, and postRoutes or serverActions for an
- * app that needs them), isFile, brokenAddress and pagePolicy.
+ * app that needs them), isFile, brokenAddress, pagePolicy and privatePages.
  */
-export function createProxy({ isFile, brokenAddress, pagePolicy, ...secure }: ProxyOptions): (request: NextRequest) => Response {
+export function createProxy({ isFile, brokenAddress, pagePolicy, privatePages, ...secure }: ProxyOptions): (request: NextRequest) => Response {
   const development = secure.development ?? process.env.NODE_ENV === 'development'
-  const routeLocale = createLocaleRouting({ url: secure.url, isFile, brokenAddress, pagePolicy, development })
+  const routeLocale = createLocaleRouting({ url: secure.url, isFile, brokenAddress, pagePolicy, privatePages, development })
   return function proxy(request) {
     // An address that cannot be decoded is no page and no admin page: the
     // kit's HTTPS and method rules, then the app's broken-address page.
