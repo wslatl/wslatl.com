@@ -465,6 +465,12 @@ export default function PrivacyContent() {
           sur wslatl.com. Vous pouvez gérer ou désactiver les cookies dans les réglages de votre navigateur, mais cela peut
           affecter le fonctionnement des espaces authentifiés comme notre portail de facturation et nos panneaux d&rsquo;hébergement.
         </p>
+        <p>
+          Certains de nos sites web utilisent Cloudflare Web Analytics pour compter les visites et mesurer la vitesse de chargement
+          des pages. Il nous montre des totaux, comme les pages vues, le site de provenance, le pays, le navigateur et le type
+          d&rsquo;appareil. Cloudflare déclare ne pas utiliser de cookies ni de stockage local à cette fin, et ne pas prendre
+          d&rsquo;empreinte numérique des visiteurs.
+        </p>
       </LegalSection>
 
       <LegalSection number="8" title="Vos droits et vos choix">

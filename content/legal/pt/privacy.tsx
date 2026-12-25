@@ -454,6 +454,12 @@ export default function PrivacyContent() {
           configurações do seu navegador, mas fazer isso pode afetar o funcionamento de áreas
           autenticadas, como o nosso portal de faturamento e os painéis de hospedagem.
         </p>
+        <p>
+          Alguns dos nossos sites usam o Cloudflare Web Analytics para contar visitas e medir a rapidez com
+          que as páginas carregam. Ele nos mostra totais, como as páginas vistas, o site de origem, o país, o
+          navegador e o tipo de dispositivo. A Cloudflare declara que não usa cookies nem armazenamento local
+          para isso e que não cria impressões digitais dos visitantes.
+        </p>
       </LegalSection>
 
       <LegalSection number="8" title="Os Seus Direitos e Escolhas">

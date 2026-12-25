@@ -468,6 +468,12 @@ export default function PrivacyContent() {
           verwalten oder deaktivieren, was jedoch die Funktion angemeldeter Bereiche wie unseres
           Abrechnungsportals und der Hosting-Panels beeinträchtigen kann.
         </p>
+        <p>
+          Einige unserer Websites nutzen Cloudflare Web Analytics, um Besuche zu zählen und zu messen, wie
+          schnell Seiten laden. Es zeigt uns Summen, zum Beispiel aufgerufene Seiten, die verweisende Website,
+          Land, Browser und Gerätetyp. Cloudflare gibt an, dafür weder Cookies noch lokalen Speicher zu
+          verwenden und keine digitalen Fingerabdrücke von Besuchern zu erstellen.
+        </p>
       </LegalSection>
 
       <LegalSection number="8" title="Ihre Rechte & Wahlmöglichkeiten">
