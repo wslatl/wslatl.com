@@ -21,7 +21,8 @@
 
 /** Sent with every response, the admin's included. */
 export const securityHeaders = [
-  { key: 'X-DNS-Prefetch-Control', value: 'on' },
+  // No looking up the names of other sites a page links to before anyone clicks.
+  { key: 'X-DNS-Prefetch-Control', value: 'off' },
   // Two years, every subdomain, and ready for the browsers' preload list.
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -29,7 +30,16 @@ export const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  // Cross-origin on purpose: every app's emails, link previews and other sites
+  // show our pictures. ownOriginOnly takes it back for the admin and the API.
+  { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
 ]
+
+/** For the admin and the API, which nothing outside the site has a reason to load. After securityHeaders, since the later rule wins. */
+export const ownOriginOnly = ['/admin', '/admin/:path*', '/api/:path*'].map((source) => ({
+  source,
+  headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'same-origin' }],
+}))
 
 /**
  * The policy of everything outside the admin.
