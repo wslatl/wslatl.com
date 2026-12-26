@@ -9,7 +9,8 @@
 // What it checks:
 //   - every kind of page and file sends the security headers, with HSTS long
 //     enough for the browsers' preload list and a Content Security Policy
-//     that refuses framing, plugins and eval
+//     that refuses framing, plugins, eval and scripts from other hosts,
+//     apart from Cloudflare's statistics on the public pages
 //   - the admin's own policy: a nonce, and no inline script or style
 //   - every cookie any of them sets is Secure, HttpOnly and SameSite, and
 //     the admin's is a __Host- cookie on SameSite=Strict
@@ -21,6 +22,7 @@
 // tests/http checks a build against the same ones in CI.
 import tls from 'node:tls'
 import { pathToFileURL } from 'node:url'
+import { cloudflareAnalytics } from '../config/security-headers.mjs'
 
 const yearSeconds = 365 * 24 * 60 * 60
 
@@ -62,6 +64,8 @@ export function cspProblems(value, { admin = false, nonce = false } = {}) {
     [...directives.values()].some((sources) => sources.includes('*') || sources.includes('http:') || sources.includes('https:')) &&
       'a directive allows any address',
     scripts.includes("'unsafe-inline'") && "it allows every inline script ('unsafe-inline')",
+    // Every keyword, nonce and hash is in quotes; anything else names a host or a scheme.
+    scripts.some((source) => !source.startsWith("'") && (admin || source !== cloudflareAnalytics)) && 'it allows scripts from another host',
     admin && styles.includes("'unsafe-inline'") && "the admin allows inline styles ('unsafe-inline')",
     nonce && !scripts.some((source) => /^'nonce-[A-Za-z0-9+/=]{16,}'$/.test(source)) && 'the admin page has no nonce',
   ].filter(Boolean)

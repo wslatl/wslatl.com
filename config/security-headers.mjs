@@ -42,6 +42,15 @@ export const ownOriginOnly = ['/admin', '/admin/:path*', '/api/:path*'].map((sou
 }))
 
 /**
+ * Cloudflare Web Analytics, the one script from another host, and only on the
+ * public pages (proxy.ts). Cloudflare adds it on the way to a browser, so no
+ * build has it. The slash at the end allows every version under that path and
+ * nothing else on the host. It reports to this site's own /cdn-cgi/rum, so
+ * connect-src stays 'self'.
+ */
+export const cloudflareAnalytics = 'https://static.cloudflareinsights.com/beacon.min.js/'
+
+/**
  * The policy of everything outside the admin.
  * @param {string} [scripts] the script sources: a page's own, from the kit's proxy
  */

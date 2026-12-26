@@ -1,6 +1,8 @@
 import { NextRequest } from 'next/server'
 import { describe, expect, it } from 'vitest'
+import { publicPolicy } from '@/config/security-headers.mjs'
 import { proxy } from '@/proxy'
+import { cspProblems } from '../../scripts/check-security.mjs'
 
 const origin = 'https://wslatl.com'
 
@@ -130,6 +132,7 @@ describe('the admin\'s Content Security Policy', () => {
       const styles = /style-src ([^;]*)/.exec(policy)?.[1] ?? ''
       expect(scripts).not.toContain("'unsafe-inline'")
       expect(scripts).not.toContain("'unsafe-eval'")
+      expect(scripts).not.toContain('http')
       expect(styles).not.toContain("'unsafe-inline'")
       expect(policy).toContain("frame-ancestors 'none'")
       expect(policy).toContain("object-src 'none'")
@@ -169,6 +172,28 @@ describe('the admin\'s Content Security Policy', () => {
     const response = proxy(request('/admin/api/update', { method: 'DELETE' }))
     expect(response.status).toBe(405)
     expect(policyOf(response)).toMatch(/default-src 'self'.*script-src 'self'(;|$)/)
+  })
+})
+
+describe('the public pages\' Content Security Policy', () => {
+  const statistics = 'https://static.cloudflareinsights.com/beacon.min.js/'
+
+  it('allows one script from another host, Cloudflare\'s statistics', () => {
+    for (const path of ['/', '/es/pricing', '/careers', '/no-such-page', '/games/no-such-game']) {
+      expect(policyOf(proxy(request(path))).match(/https?:[^\s;]+/g), path).toEqual([statistics])
+    }
+  })
+
+  it('is held to that by the security check: no other address on that host, and never in the admin', () => {
+    const problem = 'it allows scripts from another host'
+    const own = publicPolicy(`'self' ${statistics}`)
+    expect(cspProblems(own)).toEqual([])
+    for (const other of ['https://static.cloudflareinsights.com', 'https://static.cloudflareinsights.com/', 'cdn.example', 'data:']) {
+      expect(cspProblems(own.replace(statistics, other)), other).toEqual([problem])
+    }
+    const admin = policyOf(proxy(request('/admin/login')))
+    expect(cspProblems(admin, { admin: true, nonce: true })).toEqual([])
+    expect(cspProblems(admin.replace("script-src 'self'", `script-src 'self' ${statistics}`), { admin: true, nonce: true })).toEqual([problem])
   })
 })
 

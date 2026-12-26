@@ -95,6 +95,8 @@ describe('the security headers', () => {
       ['a share card that does not exist', '/og?path=/nope', {}, {}],
       ['the company profile', '/company.json', {}, {}],
       ['robots.txt', '/robots.txt', {}, {}],
+      ['security.txt', '/.well-known/security.txt', {}, {}],
+      ['the careers page', '/careers', {}, {}],
       ['the sitemap', '/sitemap.xml', {}, { sitemap: true }],
       // Not the redirects of moved pages and short links: Next sends those
       // without the headers of next.config.mjs. They have no content, the
@@ -160,6 +162,7 @@ describe('the security headers', () => {
       expect(refused.map(([, , code]) => code.slice(0, 80)), path).toEqual([])
       expect(policy, path).not.toContain(',')
       expect(sources, path).not.toContain("'unsafe-inline'")
+      expect(sources.filter((source) => !source.startsWith("'")), path).toEqual(['https://static.cloudflareinsights.com/beacon.min.js/'])
       expect(sources.some((source) => source.startsWith("'nonce-")), path).toBe(drawn.includes(path))
     }
     const all = [...pages, ...drawn]
