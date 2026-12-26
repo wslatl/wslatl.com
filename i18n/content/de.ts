@@ -489,14 +489,6 @@ export const de: ContentTranslation = {
         },
       ],
     },
-    muck: {
-      tagline: 'Schnelles, chaotisches Roguelike-Survival im Koop.',
-      description:
-        'Ein Roguelike-Survival-Spiel für kurze Sessions, gemacht für kurze, chaotische Koop-Runs. Minimale Ansprüche ans Hosting.',
-      popularFor: ['Koop-Gruppen für kurze Sessions'],
-      setups: ['2-4 Spieler'],
-      faqs: [],
-    },
     unturned: {
       tagline: 'Kostenloses klötzchenhaftes Zombie-Survival mit riesiger Modding-Szene.',
       description:

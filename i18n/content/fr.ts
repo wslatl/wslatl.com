@@ -493,14 +493,6 @@ export const fr: ContentTranslation = {
         },
       ],
     },
-    muck: {
-      tagline: "Survie roguelike coopérative, rapide et chaotique.",
-      description:
-        "Un roguelike de survie en sessions courtes, pensé pour des parties coopératives brèves et chaotiques. Besoins d'hébergement minimes.",
-      popularFor: ["groupes coopératifs en sessions courtes"],
-      setups: ["2-4 joueurs"],
-      faqs: [],
-    },
     unturned: {
       tagline: "Survie zombie cubique free-to-play, avec une énorme scène de modding.",
       description:

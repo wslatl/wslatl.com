@@ -431,13 +431,6 @@ export const es: ContentTranslation = {
       setups: ['2-8 jugadores, principio de partida', 'fábricas grandes de partida avanzada'],
       faqs: [{ q: '¿Por qué Factorio necesita núcleos rápidos más que RAM?', a: 'La simulación de Factorio es de un solo hilo y depende de la CPU según crece tu fábrica, así que la velocidad por núcleo mantiene estables los UPS durante más tiempo que simplemente añadir RAM. Para una fábrica grande, elige Premium (AMD Ryzen 9 3900X) en vez de los planes Budget, que funcionan con una CPU más antigua y más cargada.' }],
     },
-    muck: {
-      tagline: 'Supervivencia roguelike en cooperativo, rápida y caótica.',
-      description: 'Un juego de supervivencia roguelike de sesiones cortas, pensado para partidas cooperativas breves y caóticas. Requisitos de alojamiento mínimos.',
-      popularFor: ['grupos cooperativos de partidas rápidas'],
-      setups: ['2-4 jugadores'],
-      faqs: [],
-    },
     unturned: {
       tagline: 'Supervivencia zombi de bloques y gratuita, con una enorme escena de mods.',
       description: 'Un sandbox gratuito de supervivencia zombi con estética de bloques y una escena de mods activa en el Workshop, a través de los frameworks de plugins Rocket y Unturned 3.x.',
