@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { publicPolicy } from './config/security-headers.mjs'
+import { cloudflareAnalytics, publicPolicy } from './config/security-headers.mjs'
 import platform from './platform.config.mjs'
 import { adminPostRoutes } from '@/platform/admin/proxy'
 import { createProxy } from '@/platform/i18n/proxy'
@@ -27,7 +27,8 @@ import { brokenAddress, isRootFile, unlistedPage } from '@/i18n/routing'
  *    has two addresses. A rewrite only ever lands under one of the five
  *    languages, and an address that would climb out of its language once
  *    decoded is a 404. Each page gets the public Content Security Policy
- *    with its own inline scripts named in it (platform/csp/README.md).
+ *    with its own inline scripts named in it (platform/csp/README.md), and
+ *    Cloudflare's statistics script allowed.
  *
  * A Content-Security-Policy the visitor sent, which Next would take a page's
  * nonce from, and a language named in a header, never reach a page. An
@@ -70,7 +71,7 @@ const routeRequest = createProxy({
   isFile: isRootFile,
   brokenAddress,
   postRoutes,
-  pagePolicy: (scripts) => withoutUpgrade(publicPolicy(scripts)),
+  pagePolicy: (scripts) => withoutUpgrade(publicPolicy(`${scripts} ${cloudflareAnalytics}`)),
 })
 
 const development = process.env.NODE_ENV === 'development'
