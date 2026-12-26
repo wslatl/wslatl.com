@@ -73,6 +73,12 @@ export default function SubprocessorsContent() {
                 <td>Vereinigte Staaten, mit einem globalen Edge-Netzwerk</td>
               </tr>
               <tr>
+                <td className="font-medium text-foreground">Cloudflare (Web Analytics)</td>
+                <td>Zählen von Besuchen und Messen der Ladezeit von Seiten auf einigen unserer Websites</td>
+                <td>IP-Adresse, Adresse der Seite, verweisende Website, Land, Browser, Gerätetyp, Ladezeiten der Seite</td>
+                <td>Vereinigte Staaten, mit einem globalen Edge-Netzwerk</td>
+              </tr>
+              <tr>
                 <td className="font-medium text-foreground">WSLATL Mail-Gateway (smtp.wslatl.com)</td>
                 <td>Zustellung transaktionaler E-Mails wie Rechnungen, Kontomitteilungen und Passwort-Zurücksetzungen</td>
                 <td>Name, E-Mail-Adresse und der Inhalt der Nachrichten, die wir Ihnen senden</td>
