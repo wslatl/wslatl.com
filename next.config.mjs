@@ -122,6 +122,10 @@ const nextConfig = {
   async redirects() {
     // cwgaming32 left on 2026-11-29; VulnRadar is WSLATL's own since 2026-12-20 (the home page's Also from WSLATL).
     const formerPartners = ['cwgaming32', 'vulnradar']
+    // Neither of the first two can be hosted by a third party (EA runs
+    // Battlefield 2042 Portal servers; Hell Let Loose servers are only rented
+    // through its licensed partners). Muck was taken off the list on 2026-12-25.
+    const formerGames = ['battlefield-2042-portal', 'hell-let-loose', 'muck']
     const moved = [
       // Legal documents moved from the site root to /legal on 2026-09-19. Old
       // links live on in emails, forms, the billing portal, and search results,
@@ -130,11 +134,8 @@ const nextConfig = {
       ...legalSlugs.map((slug) => ({ source: `/${slug}`, destination: `/legal/${slug}`, permanent: true })),
       // This page always described BeamMP; the old slug was a leftover.
       { source: '/games/rust-console', destination: '/games/beammp', permanent: true },
-      // Neither game can be hosted by a third party (EA runs Battlefield 2042
-      // Portal servers; Hell Let Loose servers are only rented through its
-      // licensed partners), so their pages are gone.
-      { source: '/games/battlefield-2042-portal', destination: '/games', permanent: true },
-      { source: '/games/hell-let-loose', destination: '/games', permanent: true },
+      // Games no longer offered go to the list.
+      ...formerGames.map((slug) => ({ source: `/games/${slug}`, destination: '/games', permanent: true })),
       // Partners who are no longer one: their profile goes to the list.
       ...formerPartners.map((slug) => ({ source: `/partners/${slug}`, destination: '/partners', permanent: true })),
       // The old logo's SVG icon went with it on 2026-11-07. The new logo ships
@@ -149,6 +150,7 @@ const nextConfig = {
       ...moved.map((rule) => ({ ...rule, source: `/en${rule.source}` })),
       // And in the other languages, to that language's list.
       ...formerPartners.map((slug) => ({ source: `/:locale([a-z]{2})/partners/${slug}`, destination: '/:locale/partners', permanent: true })),
+      ...formerGames.map((slug) => ({ source: `/:locale([a-z]{2})/games/${slug}`, destination: '/:locale/games', permanent: true })),
       // English is served at the plain paths (proxy.ts rewrites them),
       // so /en/... would be a second address for the same page.
       { source: '/en', destination: '/', permanent: true },

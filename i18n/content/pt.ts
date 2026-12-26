@@ -505,14 +505,6 @@ export const pt: ContentTranslation = {
         },
       ],
     },
-    muck: {
-      tagline: 'Sobrevivência roguelike cooperativa, rápida e caótica.',
-      description:
-        'Um roguelike de sobrevivência de sessões curtas, feito para partidas cooperativas rápidas e caóticas. Exigências mínimas de hospedagem.',
-      popularFor: ['grupos cooperativos de sessão rápida'],
-      setups: ['2-4 jogadores'],
-      faqs: [],
-    },
     unturned: {
       tagline: 'Sobrevivência zumbi em blocos, gratuita e com uma cena de mods enorme.',
       description:
