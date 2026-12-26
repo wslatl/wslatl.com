@@ -140,7 +140,7 @@ describe('the security headers', () => {
     expect(seen.size).toBe(4)
   })
 
-  it('name every inline script of every public page, and allow no other', async () => {
+  it('name every inline script of every public page, allow no other, and leave no inline style to block', async () => {
     // What a browser does with the policy: an inline script runs only when
     // its hash or its nonce is in it.
     const built = Object.keys(JSON.parse(readFileSync(join(root, '.next', 'prerender-manifest.json'), 'utf8')).routes)
@@ -162,6 +162,8 @@ describe('the security headers', () => {
       expect(refused.map(([, , code]) => code.slice(0, 80)), path).toEqual([])
       expect(policy, path).not.toContain(',')
       expect(sources, path).not.toContain("'unsafe-inline'")
+      expect(policy, path).toContain("style-src 'self';")
+      expect(response.body.match(/<[a-z][^>]*\sstyle=|<style\b/gi) ?? [], path).toEqual([])
       expect(sources.filter((source) => !source.startsWith("'")), path).toEqual(['https://static.cloudflareinsights.com/beacon.min.js/'])
       expect(sources.some((source) => source.startsWith("'nonce-")), path).toBe(drawn.includes(path))
     }

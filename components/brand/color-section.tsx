@@ -1,13 +1,13 @@
 import { BrandSection, Prose, SubSection } from '@/components/brand/brand-section'
 import { CopyButton, type CopyButtonLabels } from '@/platform/components/copy-button'
 import {
-  gradientCss,
   gradients,
   interfaceColors,
   logoColors,
   type Swatch,
 } from '@/data/brand'
 import { listOf, words } from '@/i18n/words'
+import { cn } from '@/lib/utils'
 
 const rgbText = (rgb: readonly number[]) => `RGB ${rgb.join(', ')}`
 
@@ -21,10 +21,11 @@ function SwatchCard({ swatch, use, labels }: { swatch: Swatch; use: string; labe
   return (
     <li className="flex gap-4 rounded-xl border bg-card/30 p-3 sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
       {/* The ring keeps a swatch near the page colour, black or white, from melting into it. */}
-      <div
+      {/* An empty SVG for its color attribute: the pages' policy allows no style attribute. */}
+      <svg
         aria-hidden="true"
-        className="size-16 shrink-0 rounded-lg ring-1 ring-border-strong ring-inset sm:h-24 sm:w-full sm:rounded-none"
-        style={{ backgroundColor: swatch.hex }}
+        className="size-16 shrink-0 rounded-lg bg-current ring-1 ring-border-strong ring-inset sm:h-24 sm:w-full sm:rounded-none"
+        color={swatch.hex}
       />
       <div className="min-w-0 flex-1 sm:p-4">
         <p lang="en" translate="no" className="font-semibold text-foreground">
@@ -55,7 +56,7 @@ function GradientCard({
   ]
   return (
     <li className="overflow-hidden rounded-xl border bg-card/30">
-      <div aria-hidden="true" className="h-16" style={{ backgroundImage: gradientCss(gradient) }} />
+      <div aria-hidden="true" className={cn('h-16', gradient.bar)} />
       <div className="p-4 sm:p-5">
         <p lang="en" translate="no" className="font-semibold text-foreground">
           {gradient.name}

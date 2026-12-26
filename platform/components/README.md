@@ -176,6 +176,8 @@ The header is a Server Component, so none of the code that builds its class name
 />
 ```
 
+**Picture** is `next/image` without the `style="color:transparent"` it writes on every picture, which a policy with no inline styles blocks (`../csp/README.md`). Use it wherever a page the server draws shows a picture. It takes the same props, apart from the ones `next/image` draws with inline styles (`fill`, `placeholder`) and `style` itself.
+
 **Field** and **Input**: a label, a control, a hint and an error, tied together. `error` is shown in words and marks the control invalid. Pass a function as the child to receive the props to spread, or pass an `Input` with the same `id`.
 
 ```tsx
@@ -264,7 +266,7 @@ WebKit (Safari, every iPhone browser) gives a grid or flex item a minimum width 
 
 - `base.css` gives every direct child of `.grid` and `.inline-grid` `min-width: 0`, so a grid item can shrink below its content. An item that must not shrink says so with a `min-w-*` utility, which wins.
 - A grid with no `grid-cols-*` at the smallest width has one `auto` column, which grows to its widest item. Write `grid-cols-1` (Tailwind's is `minmax(0, 1fr)`), and `minmax(0, 1fr)` instead of a bare `1fr` in a column template.
-- A picture that may be wider than its box is taken out of the flow (`absolute inset-0 size-full`, as `BannerCard` does inside its 3:1 box) or has `max-w-full`. Do not set an inline `maxWidth` to the picture's own width on one that also has `w-full`: it restores the natural width as the minimum.
+- A picture that may be wider than its box is taken out of the flow (`absolute inset-0 size-full`, as `BannerCard` does inside its 3:1 box) or has `max-w-full`. Do not set a `max-width` of the picture's own width on one that also has `w-full`: it restores the natural width as the minimum.
 
 ### Wide tables
 

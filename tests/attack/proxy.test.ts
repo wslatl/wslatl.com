@@ -188,6 +188,7 @@ describe('the public pages\' Content Security Policy', () => {
     const problem = 'it allows scripts from another host'
     const own = publicPolicy(`'self' ${statistics}`)
     expect(cspProblems(own)).toEqual([])
+    expect(cspProblems(own.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'"))).toEqual(["it allows inline styles ('unsafe-inline')"])
     for (const other of ['https://static.cloudflareinsights.com', 'https://static.cloudflareinsights.com/', 'cdn.example', 'data:']) {
       expect(cspProblems(own.replace(statistics, other)), other).toEqual([problem])
     }

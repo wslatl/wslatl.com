@@ -69,5 +69,5 @@ export async function register(): Promise<void> {
   quietRouterStateErrors()
   const { admin } = await import('./app')
   // An app with its own accounts checks its own admin instead (above).
-  if (admin.app.auth === 'password') await admin.settings()
+  if (admin.app.auth !== 'custom') await admin.settings()
 }

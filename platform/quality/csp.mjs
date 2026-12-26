@@ -3,6 +3,8 @@
 // a Content-Security-Policy with upgrade-insecure-requests. It has no exception
 // of its own: a build that both variables reached would also have them set for
 // its check, so the check refuses to run where they are set instead.
+import http from 'node:http'
+import https from 'node:https'
 import { pathToFileURL } from 'node:url'
 import { loadQuality } from './config.mjs'
 import { isUpgrade, plainHttp } from './plain-http.mjs'
@@ -17,7 +19,25 @@ export function upgradeProblem(policy) {
 }
 
 /**
- * Fetches each key page and lists the ones whose policy lacks the directive.
+ * The policy a browser gets when it opens the page. Not with fetch, which
+ * always says it is a page's own request, and those get another policy
+ * (../csp/pages.ts).
+ * @param {string} address
+ * @returns {Promise<string | undefined>}
+ */
+function openedPolicy(address) {
+  return new Promise((resolve, reject) => {
+    const { get } = address.startsWith('https:') ? https : http
+    const asked = get(address, { headers: { 'sec-fetch-mode': 'navigate' }, timeout: 30_000 }, (response) => {
+      response.resume()
+      resolve(response.headers['content-security-policy']?.toString())
+    })
+    asked.on('timeout', () => asked.destroy(new Error(`${address} did not answer in 30 seconds.`))).on('error', reject)
+  })
+}
+
+/**
+ * Opens each key page and lists the ones whose policy lacks the directive.
  * Throws in the plain-HTTP browser job, whose build leaves it out on purpose.
  * @param {string} [appRoot]
  * @param {Record<string, string | undefined>} [env]
@@ -31,8 +51,7 @@ export async function runCspCheck(appRoot = process.cwd(), env = process.env) {
   /** @type {string[]} */
   const failures = []
   for (const { path } of pages) {
-    const response = await fetch(`${base}${path}`, { redirect: 'manual' })
-    const problem = upgradeProblem(response.headers.get('content-security-policy'))
+    const problem = upgradeProblem(await openedPolicy(`${base}${path}`))
     if (problem) failures.push(`${path} ${problem}`)
   }
   return failures

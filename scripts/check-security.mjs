@@ -66,7 +66,7 @@ export function cspProblems(value, { admin = false, nonce = false } = {}) {
     scripts.includes("'unsafe-inline'") && "it allows every inline script ('unsafe-inline')",
     // Every keyword, nonce and hash is in quotes; anything else names a host or a scheme.
     scripts.some((source) => !source.startsWith("'") && (admin || source !== cloudflareAnalytics)) && 'it allows scripts from another host',
-    admin && styles.includes("'unsafe-inline'") && "the admin allows inline styles ('unsafe-inline')",
+    styles.includes("'unsafe-inline'") && "it allows inline styles ('unsafe-inline')",
     nonce && !scripts.some((source) => /^'nonce-[A-Za-z0-9+/=]{16,}'$/.test(source)) && 'the admin page has no nonce',
   ].filter(Boolean)
 }

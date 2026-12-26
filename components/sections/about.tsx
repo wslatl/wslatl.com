@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Picture } from '@/platform/components/picture'
 import { listOf, words } from '@/i18n/words'
 import { localizedTeam } from '@/i18n/content'
 
@@ -30,7 +30,7 @@ export function About() {
           <ul className="mt-4 grid gap-6 sm:grid-cols-2">
             {team.map((member) => (
               <li key={member.name} className="flex items-start gap-3.5">
-                <Image
+                <Picture
                   src={member.photo}
                   alt=""
                   width={56}

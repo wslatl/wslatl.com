@@ -4,13 +4,11 @@ import { WithEnglish } from '@/components/brand/with-english'
 import { Button } from '@/platform/components/button'
 import {
   downloadsPath,
-  gradientCss,
   gradients,
   ink,
   lockupDownloads,
   markDownloads,
   markSizes,
-  pictures,
   subline,
   type Download,
   type PictureId,
@@ -37,17 +35,15 @@ function Specimen({
       <div
         className={cn(
           'relative flex min-h-60 min-w-0 items-center justify-center px-6 py-12 sm:px-10',
-          surface === 'white' && 'bg-white',
+          surface === 'white' ? 'bg-white' : 'bg-[#0F090B]',
         )}
-        style={surface === 'ink' ? { backgroundColor: ink.hex } : undefined}
       >
         <BrandPicture id={picture} alt={alt} />
         {/* The guide's own example: an Ink panel with the gradient as an accent bar along its edge. Never behind the logo. */}
         {surface === 'ink' && (
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-1"
-            style={{ backgroundImage: gradientCss(gradients[0]) }}
+            className={cn('absolute inset-x-0 bottom-0 h-1', gradients[0].bar)}
           />
         )}
       </div>
@@ -137,10 +133,17 @@ function Specimens() {
   )
 }
 
+/** Each diagram's own width (data/brand.ts), which it never grows past. */
+const diagramWidths = {
+  clearSpaceMark: 'max-w-[306px]',
+  clearSpaceLockup: 'max-w-[618px]',
+  minimumSizes: 'max-w-[634px]',
+} as const satisfies Partial<Record<PictureId, string>>
+
 /** A diagram from the guide, on the white it was drawn on, with what it shows written under it. */
-function Diagram({ id, alt, caption }: { id: PictureId; alt: string; caption?: string }) {
+function Diagram({ id, alt, caption }: { id: keyof typeof diagramWidths; alt: string; caption?: string }) {
   return (
-    <figure style={{ maxWidth: pictures[id].width }} className="w-full min-w-0">
+    <figure className={cn('w-full min-w-0', diagramWidths[id])}>
       <div className="overflow-hidden rounded-xl border bg-white">
         <BrandPicture id={id} alt={alt} />
       </div>

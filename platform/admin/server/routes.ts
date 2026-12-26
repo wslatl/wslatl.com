@@ -1,5 +1,6 @@
 import 'server-only'
 import { isLocale, type Locale } from '../../i18n/config'
+import { accessSignIn, accessSignOut } from './access'
 import { adoptUpdater } from './adopt-updater'
 import { adminRequest } from './auth'
 import type { AdminCore, AdminSettings, SignedIn } from './core'
@@ -18,7 +19,7 @@ import { requestUpdate, updaterStatus } from './updater'
  * while the admin is off, whatever is sent. Every POST then checks where it
  * came from (checkPost), and every GET that reads anything (checkRead),
  * before it reads a cookie or acts on anything. The sign-in and sign-out
- * routes are the shared password's alone; an app with its own accounts
+ * routes are the shared password's and Access's; an app with its own accounts
  * keeps its own. The update and adopt-updater routes need the GitHub
  * settings as well: while one is missing or broken they say so, and why, to
  * whoever is signed in, with a 503, and do nothing.
@@ -26,7 +27,7 @@ import { requestUpdate, updaterStatus } from './updater'
 export type Handler = (request: Request) => Promise<Response>
 
 export type AdminRoutes = {
-  /** POST /admin/api/login: the shared password, for a session cookie. */
+  /** POST /admin/api/login: the shared password, for a session cookie. GET, on Access: there and back (access.ts). */
   login: { GET: Handler; POST: Handler }
   /** POST /admin/api/logout: ends the shared password's session on the server, so a copy of its cookie stops working too. */
   logout: { GET: Handler; POST: Handler }
@@ -67,10 +68,11 @@ function updatesOffAnswer(core: AdminCore, settings: AdminSettings, locale: Loca
 
 export function adminRoutes(core: AdminCore): AdminRoutes {
   const passwordOnly = () => core.auth?.kind === 'password'
+  const throughAccess = () => core.auth?.kind === 'access'
 
   /** GET on a route that only takes POST: 404 while the admin is off, as everywhere, and 405 once it is on. */
   const postOnly = (shared: boolean): Handler => async () => {
-    if (!(await core.settings()) || (shared && !passwordOnly())) return bare(404)
+    if (!(await core.settings()) || (shared && !passwordOnly() && !throughAccess())) return bare(404)
     return bare(405, { Allow: 'POST' })
   }
 
@@ -85,7 +87,10 @@ export function adminRoutes(core: AdminCore): AdminRoutes {
 
   return {
     login: {
-      GET: postOnly(true),
+      async GET(request) {
+        if (throughAccess() && (await core.settings())) return accessSignIn(request, core.app.url, process.env)
+        return postOnly(true)(request)
+      },
       async POST(request) {
         if (!(await core.settings()) || !passwordOnly()) return bare(404)
         const check = await checkPost(request, { site: core.app.url })
@@ -157,9 +162,10 @@ export function adminRoutes(core: AdminCore): AdminRoutes {
        * (ended-sessions.ts), and clears the cookie. The device cookie stays.
        */
       async POST(request) {
-        if (!(await core.settings()) || !passwordOnly()) return bare(404)
+        if (!(await core.settings()) || (!passwordOnly() && !throughAccess())) return bare(404)
         const check = await checkPost(request, { site: core.app.url })
         if (!check.ok) return check.response
+        if (throughAccess()) return json({ ok: true }, { headers: { 'Set-Cookie': await accessSignOut(request, process.env) } })
         const { keys } = signInSettings(process.env)
         if (!keys) return bare(404)
         if (endSession(readCookie(request.headers.get('cookie'), SESSION_COOKIE), keys)) adminLog(`logout from ${whoFrom(request.headers)}`)

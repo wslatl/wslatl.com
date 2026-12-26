@@ -45,6 +45,24 @@ export async function POST(request: Request) {
 
 **Moving onto the kit:** the password is normalised to NFC before scrypt, so one hashed by older code that did not do that, with a decomposed accent or a character such as the Angstrom sign, stops matching until it is hashed again with `npm run admin:hash`.
 
+## On WSLATL Access
+
+`admin: { auth: 'access' }`: staff sign in with their own account in Access, the same files as on the shared password. Until `ACCESS_URL` is set in `.env`, the shared password goes on working, so take the release first and connect after.
+
+1. In Access, an owner opens Apps and chooses Connect on the app. Its address there must have the app's own host.
+2. Put the three lines it shows in `.env`, and restart: `ACCESS_URL`, `ACCESS_CLIENT_ID`, `ACCESS_CLIENT_SECRET`.
+3. In Access, give each person a role in the app: an editor gets `user.mayUpdate` false, an admin true. Updates check it already; an app checks it on whatever else only an admin may do.
+
+Access is asked about each session at most once a minute, so a change there, a sign-out included, works here within a minute. While Access cannot be reached, someone it had let in stays for up to 10 minutes after its last answer, and nobody new gets in. **If Access is down and the admin is needed,** take `ACCESS_URL` out of `.env` and restart: the shared password works again, if its two settings are still there. With `ACCESS_URL` set, the password never works.
+
+A session here lasts 12 hours at most, counted by the site from a signed time in the cookie, whatever Access says of its token. A sign-out ends it for good, and under `npm run serve` past a restart too, even if Access could not be told. Sign-ins coming back from Access are counted per address before Access is asked: 10 that fail in 15 minutes, and the next waits.
+
+An app with accounts of its own keeps `auth: 'custom'` and wraps its check, `createAdmin({ config, auth: accessOr(staffCheck) })`: Access once `ACCESS_URL` is set, its own sign-in until then. It adds `app/admin/login/page.tsx` (`admin.SignIn`, `admin.signInMetadata`) and the routes `app/admin/api/login` and `logout` (`admin.routes.login`, `admin.routes.logout`), which answer 404 until then. `accessOr`'s second argument turns who Access says it is into who they are in the app. It can take updates away from them, and never give them. Code that reads the app's own session cookie outside the kit, such as a Server Action, asks `accessUser(cookie, env)` for the `ACCESS_COOKIE` while `usesAccess(env)`.
+
+A change a stolen session must not make on its own asks for the password again. On Access there is none to ask for: `accessConfirmed(cookie, env)` says whether they had signed in to Access in the last 15 minutes when this session was made, and `accessConfirmUrl(env)` is the address on this site where they do it again, which ends in a new session here. The time is fixed when a session is made, so signing in again never vouches for an old copy. The kit's own `stepUp` dialog asks for a password only, so an app shows that link itself.
+
+Signing out ends the session here, and not the one in Access, which other apps may be using. The sign-in page says so, with a link to sign out there too.
+
 ## On the app's own accounts
 
 `admin: { auth: 'custom' }`: the status site, whose staff accounts have 2FA. The app writes its check once, as an `AdminAuth`:
@@ -395,7 +413,7 @@ export const admin = createAdmin({
 
 | Setting | What it does |
 | --- | --- |
-| `auth` | `"password"` or `"custom"`, as above. |
+| `auth` | `"password"`, `"access"` or `"custom"`, as above. |
 | `nav` | The admin's own pages in the sidebar, flat or in groups (below). Left out, the sidebar lists none, as on the main website. |
 | `wide` | `true` for pages the whole content area wide unless a page chooses its own width with `<Page width>`, for an admin with tables. |
 | `languages` | The languages the app's own admin words (`messages/admin/<locale>.json`) are complete in, English always among them. All five unless set. |
@@ -418,7 +436,7 @@ Every label here, and `signInText`, is one string for every language, as in kit 
 - **HTTPS before anything else.** A visitor who reached Cloudflare over plain HTTP (its `CF-Visitor` header says `"scheme":"http"`) gets a 308 to the same path and query on HTTPS, on the host in the app's own `url`, never the request's Host, so the redirect cannot be bent to another site.
 - **Its own Content Security Policy.** Every admin page and route gets the admin's policy from the proxy, with a nonce of 128 random bits that is new for every request: no inline script or style without the nonce, no eval, nothing from another site, no frames (`frame-ancestors 'none'`), `base-uri 'none'` and `object-src 'none'`. Next stamps the nonce on its own scripts. The proxy's own answers on an admin address carry the policy without a nonce. So does the admin's address in another case, `/ADMIN` or `/Admin/login`: Next matches the sources in `next.config.mjs` without case, so `outsideAdmin` keeps the app's own policy off it, and its routes match case for case, so no page is there. The proxy answers it with a 404 under the admin's policy, where it used to go out with none. The public pages are built once, the same for everyone, so they cannot carry a nonce, and keep the app's own policy.
 - **Every POST** must come from a page on the same site (Origin, and Sec-Fetch-Site when the browser sends it) and be JSON before any cookie is read, and its body must be an object of 4 KB at most (an app's own routes, through `signedInPost`, read the body only once someone is signed in). Origin must be the app's `url` from platform.config.mjs, or the Host the request was sent to, for a local run or a trial; X-Forwarded-Host is never read, since any client can write it. All of this happens only once the admin is on: while it is off, every admin address answers 404 to anything at all, an app's own routes included through `signedInRoute` and `signedInPost`. **Every GET that reads something** (the update status, and an app's own routes through `signedInRoute`) is refused with a 403 when another site's page asked for it.
-- **Every page is sent as it is.** The proxy gives each `Cache-Control: private, no-store, no-transform`, which asks Cloudflare not to add its analytics script, and `Referrer-Policy: strict-origin` (`platform/i18n/README.md`, "Private pages", has why, and what it needs from nginx).
+- **Every page is sent as it is.** The proxy gives each `Cache-Control: private, no-store, no-transform`, which asks Cloudflare not to add its analytics script, and `Referrer-Policy: strict-origin` (`platform/i18n/README.md`, "Private pages", has why, and what it needs from nginx). An address under `/admin/api/` opened as a page gets both too, since one that is no route lands on the 404 page; a route that a page asks keeps its own headers.
 - **Every answer from a route** carries `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow`. Every page carries a robots meta tag, and next.mjs adds the header.
 - **A router state header nobody can read fills no log.** Anyone can send a `Next-Router-State-Tree` header Next cannot read, with `RSC: 1` or to an address ending in `.rsc`, to any page Next renders on request: every admin page, every made-up address, `/_next/` ones included. Next answers 500, with every security header, and logs the error twice with its stack, so a flood of them would bury what the owner reads the log for. The proxy cannot turn them away, since Next takes that header off before the proxy runs and puts it back after, and the proxy never sees `/_next/`. So `quietRouterStateErrors()`, which `register()` calls, drops Next's three errors for such a header from `console.error`, matched word for word, and nothing else. The answer is still Next's 500. The test app's smoke run sends such headers to the built app and reads its log, so a Next that words them otherwise fails there.
 - **Nothing public names the admin.** Nothing outside `platform/admin/` imports it, so no public page's script carries any of it.

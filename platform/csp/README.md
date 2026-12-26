@@ -2,7 +2,7 @@
 
 Next writes each page's data into it as inline scripts, so a public policy usually allows every inline script (`'unsafe-inline'`), which gives up most of what a policy is for. This folder names each page's own scripts instead, and the pages the build made stay static:
 
-- **A page the build made** is the same for everyone, so its scripts are named by their SHA-256. `hash-inline.mjs` lists them after the build, in `.next/inline-scripts.json`.
+- **A page the build made** is the same for everyone, so its scripts are named by their SHA-256. `hash-inline.mjs` lists them after the build, in `.next/inline-scripts.json`. The scripts of the error page, which Next answers with when a page fails, are named beside them.
 - **A page drawn for each request** gets a nonce that is new every time. Next takes it from the request and puts it on every script it writes.
 
 The admin is not part of this: it has its own, stricter policy (`platform/admin/README.md`).
@@ -39,6 +39,10 @@ return pages.finish(request, NextResponse.rewrite(url, { request: { headers } })
 ```
 
 `finish` takes the page's address inside the app, where the rewrite lands (`/en/pricing`), not the visitor's.
+
+## Styles
+
+The kit's components send no style attribute and no `<style>`, so an app's policy can hold styles to its own files as well: `style-src 'self'`, with `'unsafe-inline'` added only for `next dev`. The browser then drops any the app's own pages send, and says so in its console alone, so first turn each into a class or an SVG attribute (`fill`, `width`, `stop-color`) and show pictures with the kit's `Picture`. A style a script sets in the browser, React's included, is not held to this. Two pages are the exception: Next's own error page, for a page that fails on the server, which then shows in the browser's plain style, and `GlobalErrorPage`, which only ever draws in the browser.
 
 ## What it needs from the app
 

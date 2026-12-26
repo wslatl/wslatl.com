@@ -115,6 +115,21 @@
       "unreachable": {
         "title": "Could not reach the server",
         "detail": "Check the connection and try again."
+      },
+      "access": {
+        "submit": "Sign in with Access",
+        "signedOut": {
+          "title": "Signed out of this app",
+          "detail": "This did not sign you out of Access. On a shared computer, <link>sign out there too</link>."
+        },
+        "denied": {
+          "title": "No access to this app",
+          "detail": "Your account is not on the list for it. Ask an Access owner."
+        },
+        "failed": {
+          "title": "Could not sign in",
+          "detail": "Try again. If it goes on, Access may be down."
+        }
       }
     },
     "updates": {

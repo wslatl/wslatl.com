@@ -115,6 +115,21 @@
       "unreachable": {
         "title": "Server nicht erreichbar",
         "detail": "Prüf die Verbindung und versuch es noch einmal."
+      },
+      "access": {
+        "submit": "Mit Access anmelden",
+        "signedOut": {
+          "title": "Von dieser App abgemeldet",
+          "detail": "Bei Access bist du damit nicht abgemeldet. Melde dich an einem gemeinsam genutzten Computer <link>auch dort ab</link>."
+        },
+        "denied": {
+          "title": "Kein Zugriff auf diese App",
+          "detail": "Dein Konto steht nicht auf ihrer Liste. Frag einen Inhaber von Access."
+        },
+        "failed": {
+          "title": "Anmeldung fehlgeschlagen",
+          "detail": "Versuche es noch einmal. Klappt es weiter nicht, ist Access vielleicht nicht erreichbar."
+        }
       }
     },
     "updates": {

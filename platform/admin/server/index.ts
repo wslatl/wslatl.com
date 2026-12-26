@@ -14,7 +14,8 @@ import 'server-only'
  * browser's cookie, for an app's own part that draws them from the server.
  */
 export { createAdmin, type Admin } from '../admin'
-export { adminRequest, sharedPassword, type AdminAuth, type AdminRequest, type AdminUser } from './auth'
+export { ACCESS_COOKIE, accessConfirmed, accessConfirmUrl, accessUser, usesAccess } from './access'
+export { accessOr, adminRequest, sharedPassword, type AdminAuth, type AdminRequest, type AdminUser } from './auth'
 export type { AdminApp, AdminSettings, SignedIn } from './core'
 export { adminLog, bare, checkPost, clientIp, json, readCookie, sameOrigin, type PostCheck } from './request'
 export { revealAnswer } from './reveal'

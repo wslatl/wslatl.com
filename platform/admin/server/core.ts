@@ -22,7 +22,7 @@ export type AdminApp = {
   /** The repository its releases come from. */
   repo: string
   /** Which check platform.config.mjs asks for. */
-  auth: 'password' | 'custom'
+  auth: 'password' | 'access' | 'custom'
   /** admin.nav as the config has it, pages and groups, for the request's own nav to fall back to. */
   nav: readonly NavEntry[]
   wide: boolean
@@ -128,7 +128,10 @@ export function adminCore(config: PlatformConfig, auth: AdminAuth | null): Admin
       ]
     }
     const found: string[] = []
-    if (auth.kind !== app.auth) {
+    // "access" is the shared password until ACCESS_URL is set (accessAuth), and
+    // an app's own check is Access once it is (accessOr).
+    const either = (app.auth === 'access' && auth.kind === 'password') || (app.auth === 'custom' && auth.kind === 'access')
+    if (auth.kind !== app.auth && !either) {
       found.push(`admin.auth is "${app.auth}" in platform.config.mjs, but the admin was made with a "${auth.kind}" check.`)
     }
     try {
@@ -142,8 +145,13 @@ export function adminCore(config: PlatformConfig, auth: AdminAuth | null): Admin
   return {
     app,
     auth,
-    signInPath: auth?.signInPath ?? '/admin/login',
-    signOutPath: auth?.signOutPath ?? '/admin/api/logout',
+    // Read each time: accessOr's depend on a setting.
+    get signInPath() {
+      return auth?.signInPath ?? '/admin/login'
+    },
+    get signOutPath() {
+      return auth?.signOutPath ?? '/admin/api/logout'
+    },
     async settings() {
       const found = await problems()
       if (found.length > 0) {

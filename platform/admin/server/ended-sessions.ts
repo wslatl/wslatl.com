@@ -6,7 +6,7 @@ import { adminLog } from './request'
 import { updaterDir } from './updater'
 
 /**
- * The shared password's sessions a sign-out ended, by id, each kept until
+ * The sessions a sign-out ended, on the shared password or on Access, by id, each kept until
  * the moment it would have run out anyway (session.ts). A signed cookie is
  * good until it expires, so without this list a copy of one taken before
  * the sign-out would still open the admin.
@@ -16,8 +16,8 @@ import { updaterDir } from './updater'
  * every update is, does not bring an ended session back. Started some other
  * way, the list lasts as long as the process. Only a live session can be
  * ended, so only someone signed in can add to it, and it holds at most the
- * sessions of the last two hours. The file and its format are the main
- * website's own.
+ * sessions of the last two hours, or 12 on Access. The file and its format
+ * are the main website's own.
  */
 type Ended = Map<string, number>
 

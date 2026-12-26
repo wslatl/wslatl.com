@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import { cn } from '../lib/cn'
+import { Picture } from './picture'
 
 /** Two letters for the round picture when there is no image: the first letters of the first two words. */
 export function initialsOf(name: string): string {
@@ -99,7 +99,7 @@ export function BannerCard({
       */}
       <div className="relative aspect-[3/1] w-full min-w-0 overflow-hidden bg-card">
         {bannerSrc ? (
-          <Image
+          <Picture
             src={bannerSrc}
             alt=""
             width={1500}
@@ -126,7 +126,7 @@ export function BannerCard({
 
       <div className="flex min-w-0 flex-1 flex-col px-5 pb-5">
         {pictureSrc ? (
-          <Image
+          <Picture
             src={pictureSrc}
             alt=""
             width={256}

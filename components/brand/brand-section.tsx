@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Picture } from '@/platform/components/picture'
 import { cn } from '@/lib/utils'
 import { pictures, type PictureId } from '@/data/brand'
 
@@ -63,7 +63,7 @@ export function Prose({ className, children }: { className?: string; children: R
 export function BrandPicture({ id, alt, className }: { id: PictureId; alt: string; className?: string }) {
   const { src, width, height } = pictures[id]
   return (
-    <Image
+    <Picture
       src={src}
       alt={alt}
       width={width}

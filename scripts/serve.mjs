@@ -619,7 +619,10 @@ process.on('unhandledRejection', (error) => print(`Unexpected error, carrying on
 // its own way has no password to check here.
 function reportSettings() {
   const problems = []
-  if (served.found?.adminAuth !== 'custom') {
+  if (served.found?.adminAuth === 'access' && setting('ACCESS_URL')) {
+    if (!setting('ACCESS_CLIENT_ID')) problems.push('ACCESS_CLIENT_ID')
+    if (!/^[\w-]{43}$/.test(setting('ACCESS_CLIENT_SECRET'))) problems.push('ACCESS_CLIENT_SECRET')
+  } else if (served.found?.adminAuth !== 'custom') {
     if (!/^scrypt:\d+:\d+:\d+:[\w-]{16,}:[\w-]{43,}$/.test(setting('ADMIN_PASSWORD_HASH'))) problems.push('ADMIN_PASSWORD_HASH')
     if (setting('ADMIN_SESSION_SECRET').length < 32) problems.push('ADMIN_SESSION_SECRET')
   }

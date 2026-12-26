@@ -59,7 +59,8 @@ export function publicPolicy(scripts = "'self'") {
     "default-src 'self'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    "style-src 'self' 'unsafe-inline'",
+    // No page has a style attribute or element. `next dev` adds its own.
+    `style-src 'self'${process.env.NODE_ENV === 'development' ? " 'unsafe-inline'" : ''}`,
     `script-src ${scripts}`,
     "connect-src 'self'",
     "frame-ancestors 'none'",
@@ -67,7 +68,7 @@ export function publicPolicy(scripts = "'self'") {
     "form-action 'self'",
     "object-src 'none'",
     // The browser check's build leaves this out through the kit's withoutUpgrade
-    // (next.config.mjs, proxy.ts); nothing here reads the environment.
+    // (next.config.mjs, proxy.ts); nothing here reads the environment for it.
     'upgrade-insecure-requests',
   ].join('; ')
 }

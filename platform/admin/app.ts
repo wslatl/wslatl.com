@@ -6,7 +6,7 @@ import 'server-only'
 import platformConfig from '../../platform.config.mjs'
 import type { PlatformConfig } from '../config.mjs'
 import { createAdmin } from './admin'
-import { sharedPassword } from './server/auth'
+import { accessAuth, sharedPassword } from './server/auth'
 import { adminApp } from './server/core'
 
 const config = platformConfig as PlatformConfig
@@ -16,7 +16,8 @@ export const app = adminApp(config)
 
 /**
  * The app's admin as the ready-made files under pages/ and routes/ use it:
- * the shared password when platform.config.mjs says admin.auth "password".
+ * the shared password when platform.config.mjs says admin.auth "password",
+ * and WSLATL Access when it says "access".
  * With "custom" it is off, and the app makes its own with createAdmin.
  */
-export const admin = createAdmin({ config, auth: config.admin.auth === 'password' ? sharedPassword : null })
+export const admin = createAdmin({ config, auth: { password: sharedPassword, access: accessAuth, custom: null }[config.admin.auth] })

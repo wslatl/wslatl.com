@@ -10,16 +10,6 @@
 # the rule does not apply. The rule ids are listed at
 # https://www.zaproxy.org/docs/alerts/
 #
-# 10055, Content Security Policy, on the public pages only. They allow inline
-# styles (style-src 'unsafe-inline'), which Next and React write into them.
-# Inline scripts are not allowed unless the page's policy names them
-# (platform/csp/README.md), and tests/http checks that on every page. The
-# admin, the one place with a session, allows neither
-# (platform/admin/proxy.ts), and this rule stays on for it: the pattern
-# leaves out /admin and
-# everything under it.
-10055	OUTOFSCOPE	http://localhost:3100/(?!admin(/|\?|$))
-#
 # 10202, Absence of Anti-CSRF Tokens, on the admin's sign-in page only. Its
 # form carries no token because the admin does not rely on tokens against
 # requests from other sites: every admin route refuses one whose Origin or

@@ -14,10 +14,13 @@ import { AdminShell } from './components/admin-shell'
 import { AdminTextProvider } from './components/admin-text'
 import { AdminCard } from './components/card'
 import { LanguageMenu } from './components/language-menu'
+import { AccessSignIn } from './components/access-sign-in'
 import { LoginForm } from './components/login-form'
+import { Notice } from './components/notice'
 import { Logo } from '../components/logo'
-import { hidden } from './components/tags'
+import { hidden, linkTo } from './components/tags'
 import { Updates } from './components/updates'
+import { accessHome } from './server/access'
 import type { AdminAuth } from './server/auth'
 import { navIn, type NavEntry } from './nav'
 import { adminCore, linksIn, type AdminCore, type AdminSettings, type SignedIn } from './server/core'
@@ -41,6 +44,9 @@ import { Page } from './ui/page'
  *
  * and its files under app/admin/ use that instead (README.md).
  */
+/** What Next gives the sign-in page. */
+type SignInProps = { searchParams?: Promise<Record<string, string | string[] | undefined>> }
+
 export type Admin = AdminCore & {
   routes: AdminRoutes
   /**
@@ -103,8 +109,8 @@ export type Admin = AdminCore & {
   /** The Updates page, and its tab title. */
   Updates(): Promise<React.JSX.Element>
   updatesMetadata(): Promise<Metadata>
-  /** The shared password's sign-in page, and its tab title. A 404 for an app whose check is its own. */
-  SignIn(): Promise<React.JSX.Element>
+  /** The kit's own sign-in page, for the shared password or for Access, and its tab title. A 404 for an app whose check is its own. */
+  SignIn(props?: SignInProps): Promise<React.JSX.Element>
   signInMetadata(): Promise<Metadata>
 }
 
@@ -242,7 +248,8 @@ export function createAdmin({ config, auth, navFor, version, features = {} }: Cr
   }
 
   const isOn = async () => (await core.settings()) !== null
-  const sharedPasswordOn = async () => core.auth?.kind === 'password' && (await isOn())
+  /** The kit's own sign-in page: for the shared password, and for Access. */
+  const signInOn = async () => core.auth !== null && core.auth.kind !== 'custom' && (await isOn())
 
   /** A tab title that only exists while the admin is on, so a 404 never says what the page would have been. */
   const titled = (title: LocalizedText | ((t: ReturnType<typeof adminText>) => string), ready: () => Promise<boolean>) => async (): Promise<Metadata> => {
@@ -256,6 +263,13 @@ export function createAdmin({ config, auth, navFor, version, features = {} }: Cr
 
   return {
     ...core,
+    // Read each time, which the spread above would do once.
+    get signInPath() {
+      return core.signInPath
+    },
+    get signOutPath() {
+      return core.signOutPath
+    },
     routes: adminRoutes(core),
     locale,
     async contentLocale() {
@@ -297,7 +311,7 @@ export function createAdmin({ config, auth, navFor, version, features = {} }: Cr
       // chosen, whatever the root layout around it chose.
       // And how the app runs, so a setting's restart sentence and the
       // password asked again are worded for it on every page.
-      const setup = { restartHow: app.restartHow, signIn: auth?.kind === 'custom' ? 'account' : 'shared', signInPath: core.signInPath } as const
+      const setup = { restartHow: app.restartHow, signIn: auth?.kind === 'password' ? 'shared' : 'account', signInPath: core.signInPath } as const
       return (
         <AdminTextProvider locale={language} messages={adminMessages(language)}>
           <AdminSetupProvider value={setup}>
@@ -308,7 +322,7 @@ export function createAdmin({ config, auth, navFor, version, features = {} }: Cr
               version={shown}
               wide={app.wide}
               signOutPath={core.signOutPath}
-              signInPath={core.signInPath}
+              signInPath={auth?.kind === 'access' ? `${core.signInPath}?signed-out=1` : core.signInPath}
               locale={language}
             >
               {children}
@@ -336,12 +350,15 @@ export function createAdmin({ config, auth, navFor, version, features = {} }: Cr
     },
     updatesMetadata: titled((t) => t('updates.title'), isOn),
 
-    async SignIn() {
+    async SignIn({ searchParams } = {}) {
       await connection()
-      if (!(await sharedPasswordOn())) notFound()
+      if (!(await signInOn())) notFound()
       if (await core.user(await headers())) redirect('/admin')
       const language = await locale()
       const t = adminText(language)
+      const access = core.auth?.kind === 'access'
+      const asked = access ? await searchParams : undefined
+      const problem = asked?.problem === 'denied' || asked?.problem === 'failed' ? asked.problem : null
       // The mark once, on the card's solid surface, with the gradient only
       // as the bar along the card's top edge.
       return (
@@ -353,11 +370,31 @@ export function createAdmin({ config, auth, navFor, version, features = {} }: Cr
             </h1>
           </div>
           <p className="mt-3 text-sm text-muted-foreground">{app.signInText === null ? t('signIn.text') : textIn(app.signInText, language)}</p>
-          <LoginForm />
+          {access ? (
+            <>
+              {problem && (
+                <div role="alert" className="mt-6">
+                  <Notice tone="danger" title={t(`signIn.access.${problem}.title`)}>
+                    {t(`signIn.access.${problem}.detail`)}
+                  </Notice>
+                </div>
+              )}
+              {!problem && asked?.['signed-out'] && (
+                <output className="mt-6 block">
+                  <Notice tone="info" title={t('signIn.access.signedOut.title')}>
+                    {t.rich('signIn.access.signedOut.detail', { link: linkTo(accessHome(process.env) ?? '/') })}
+                  </Notice>
+                </output>
+              )}
+              <AccessSignIn auto={!problem && !asked?.['signed-out']} label={t('signIn.access.submit')} />
+            </>
+          ) : (
+            <LoginForm />
+          )}
           <LanguageMenu variant="row" className="mt-6 border-t pt-4" />
         </AdminCard>
       )
     },
-    signInMetadata: titled((t) => t('signIn.title'), sharedPasswordOn),
+    signInMetadata: titled((t) => t('signIn.title'), signInOn),
   }
 }

@@ -27,21 +27,9 @@ describe('the ZAP gate', () => {
     ])
   })
 
-  it('sets the policy alert aside on the public pages, and keeps it on for every admin address', () => {
-    const csp = alert(
-      '10055',
-      2,
-      'http://localhost:3100/',
-      'http://localhost:3100/pricing',
-      'http://localhost:3100/es/pricing',
-      'http://localhost:3100/administrator',
-      'http://localhost:3100/admin',
-      'http://localhost:3100/admin/login',
-      'http://localhost:3100/admin?x=1',
-    )
-    const found = findings(report(csp), rules)
-    expect(found).toHaveLength(1)
-    expect(found[0].uris).toEqual(['http://localhost:3100/admin', 'http://localhost:3100/admin/login', 'http://localhost:3100/admin?x=1'])
+  it('keeps the policy alert on for every address, the public pages included', () => {
+    const uris = ['http://localhost:3100/', 'http://localhost:3100/es/pricing', 'http://localhost:3100/admin/login']
+    expect(findings(report(alert('10055', 2, ...uris)), rules).map((finding) => finding.uris)).toEqual([uris])
   })
 
   it('sets the missing-token alert aside on the sign-in page alone, where the admin refuses other sites another way', () => {

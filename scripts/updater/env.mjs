@@ -15,7 +15,7 @@ import { parseEnv } from 'node:util'
 const windows = process.platform === 'win32'
 
 /** The kit's own secrets, kept from npm, every build and the database step, wherever they are set. */
-export const kitSecrets = Object.freeze(['ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'GITHUB_TOKEN'])
+export const kitSecrets = Object.freeze(['ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'ACCESS_CLIENT_SECRET', 'GITHUB_TOKEN'])
 
 /** Only the supervisor and the live website use these. A process beside the website, the database step and a trial never get them, but for the website's trial, which is given UPDATER_DIR alone (scripts/serve.mjs). */
 export const supervisorOnly = Object.freeze(['GITHUB_TOKEN', 'UPDATER_DIR'])
