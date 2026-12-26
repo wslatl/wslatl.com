@@ -73,7 +73,7 @@ export default function SubprocessorsContent() {
               <tr>
                 <td className="font-medium text-foreground">Cloudflare (Web Analytics)</td>
                 <td>Contagem de visitas e medição da rapidez com que as páginas carregam em alguns dos nossos sites</td>
-                <td>Endereço IP, endereço da página, site de origem, país, navegador, tipo de dispositivo, tempos de carregamento da página</td>
+                <td>Endereço IP, endereço da página, site de origem, país, navegador, sistema operacional, tipo de dispositivo, tempos de carregamento da página</td>
                 <td>Estados Unidos, com uma rede de edge global</td>
               </tr>
               <tr>
