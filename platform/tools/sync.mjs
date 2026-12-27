@@ -33,8 +33,6 @@ export function readKitVersion(kitRoot, version) {
   const maxBuffer = 256 * 1024 * 1024
   /** @param {string[]} args */
   const text = (args) => execFileSync('git', ['-C', kitRoot, ...args], { maxBuffer, stdio, encoding: 'utf8' })
-  /** @param {string[]} args */
-  const bytes = (args) => execFileSync('git', ['-C', kitRoot, ...args], { maxBuffer, stdio, encoding: 'buffer' })
 
   let commit
   try {
@@ -53,11 +51,26 @@ export function readKitVersion(kitRoot, version) {
   } catch {
     throw new Error(`The commit of ${version} is not on main, so an app would sync code that was never merged. Nothing was synced.`)
   }
+  /** Each file's place in an app and its object in git. @type {[string, string][]} */
+  const wanted = []
+  for (const entry of text(['ls-tree', '-r', '-z', commit]).split('\0')) {
+    // "<mode> blob <id>", a tab, the name.
+    const destination = entry ? destinationFor(entry.slice(entry.indexOf('\t') + 1)) : null
+    if (destination) wanted.push([destination, entry.split(/[ \t]/)[2]])
+  }
+  // Every file from one git process: one for each took minutes on a busy Windows PC.
+  const all = execFileSync('git', ['-C', kitRoot, 'cat-file', '--batch'], { maxBuffer, input: wanted.map(([, id]) => `${id}\n`).join('') })
   /** @type {Map<string, Buffer>} */
   const files = new Map()
-  for (const name of text(['ls-tree', '-r', '-z', '--name-only', commit]).split('\0')) {
-    const destination = name ? destinationFor(name) : null
-    if (destination) files.set(destination, bytes(['show', `${commit}:${name}`]))
+  let at = 0
+  for (const [destination, id] of wanted) {
+    // "<id> blob <size>", a line break, the file, a line break.
+    const start = all.indexOf(10, at) + 1
+    const [found, type, size] = all.toString('utf8', at, start - 1).split(' ')
+    const end = start + Number(size)
+    if (found !== id || type !== 'blob' || !(end < all.length)) throw new Error(`Git did not give the whole of ${destination} at ${version}. Nothing was synced.`)
+    files.set(destination, all.subarray(start, end))
+    at = end + 1
   }
   return { commit, files }
 }

@@ -114,7 +114,7 @@ export function PlanPicker({ products, action, method = 'get', continueHref, lab
       aria-label={labels.form}
       className={`card overflow-hidden shadow-raised${className ? ` ${className}` : ''}`}
     >
-      <div role="tablist" aria-label={labels.products} className="grid border-b" style={{ gridTemplateColumns: `repeat(${products.length}, 1fr)` }}>
+      <div role="tablist" aria-label={labels.products} className="grid auto-cols-[1fr] grid-flow-col border-b">
         {products.map((p, index) => (
           <button
             key={p.id}

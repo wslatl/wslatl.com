@@ -1,6 +1,6 @@
 import { Check, X } from 'lucide-react'
 import { BrandPicture, BrandSection, Prose } from '@/components/brand/brand-section'
-import { pictures, tiles } from '@/data/brand'
+import { tiles } from '@/data/brand'
 import { listOf, words } from '@/i18n/words'
 
 /** The guide's rules for the logo, as two short lists. Each is headed by its word and each line carries an icon: right and wrong never differ by color alone. */
@@ -29,8 +29,6 @@ function Verdict({ verdict, heading, items }: { verdict: 'do' | 'dont'; heading:
  */
 export function DosSection() {
   const t = words('brand.dos')
-  // The six pictures are laid out three across at the size they were drawn for, on every screen that has the room.
-  const width = pictures.doOriginal.width * 3 + 16 * 2
 
   return (
     <BrandSection id="dos-and-donts" number="5" title={t('heading')} intro={t('intro')}>
@@ -41,7 +39,8 @@ export function DosSection() {
 
       {/* The rule that matters most, beside the pictures of it on a wide screen and under them on a phone. */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <ul style={{ maxWidth: width }} className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        {/* Three across at the size they were drawn for (190 each, and two gaps of 16), on every screen that has the room. */}
+        <ul className="grid max-w-[602px] grid-cols-2 gap-4 sm:grid-cols-3">
           {tiles.map((tile) => {
             const Icon = tile.verdict === 'do' ? Check : X
             return (

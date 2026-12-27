@@ -15,7 +15,7 @@ import { ErrorPage, errorLinkClassName } from '@/platform/components/error-page'
  * visitor on the site, in their own language: the language is read from the
  * URL, since a boundary this deep gets no props.
  */
-export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function Error({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   const first = usePathname().split('/')[1]
   const locale = isLocale(first) ? first : defaultLocale
   const t = errorCopy[locale]
@@ -33,7 +33,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       heading={t.heading}
       actions={
         <>
-          <button type="button" onClick={reset} className={buttonClass()}>
+          <button type="button" onClick={() => retry()} className={buttonClass()}>
             {t.tryAgain}
           </button>
           <Link href={localePath(locale, '/')} className={buttonClass('outline')}>

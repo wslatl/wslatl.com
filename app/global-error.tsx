@@ -5,9 +5,9 @@ import { siteConfig } from '@/config/site'
 import { defaultLocale, isLocale, localePath } from '@/i18n/config'
 import { errorCopy } from '@/i18n/error-copy'
 import { GlobalErrorPage, globalErrorLinkStyle } from '@/platform/components/global-error-page'
-// The site's stylesheet as well as the page's inline styles: under /admin,
-// the admin's Content Security Policy (style-src 'self') refuses inline style
-// attributes, and the stylesheet still gives the page its colours and type.
+// The site's stylesheet as well as the page's inline styles, which are there
+// for when the stylesheet is gone. No policy blocks them: React sets them in
+// the browser, and style-src holds only what the server sends.
 import './globals.css'
 
 /**
@@ -17,7 +17,7 @@ import './globals.css'
  * (app/[locale]/error.tsx, app/admin/error.tsx). The language comes from the
  * address, and the admin has none, so it reads as English.
  */
-export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function GlobalError({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
   const first = usePathname()?.split('/')[1]
   const locale = first && isLocale(first) ? first : defaultLocale
   const t = errorCopy[locale]
@@ -28,13 +28,12 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
       title={`${t.heading} | ${siteConfig.brand}`}
       heading={t.heading}
       retryLabel={t.tryAgain}
-      onRetry={reset}
+      onRetry={retry}
       homeHref={localePath(locale, '/')}
       homeLabel={t.home}
     >
       {t.bodyPrefix}{' '}
-      {/* Classes and inline styles both: the classes where the admin's
-          policy refuses inline styles, the inline styles where the
+      {/* Classes and inline styles both: the inline styles for when the
           stylesheet itself is gone. */}
       <a
         href={siteConfig.links.discord}

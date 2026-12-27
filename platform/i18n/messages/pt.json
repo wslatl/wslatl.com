@@ -115,6 +115,21 @@
       "unreachable": {
         "title": "Não foi possível conectar ao servidor",
         "detail": "Confira a conexão e tente de novo."
+      },
+      "access": {
+        "submit": "Entrar com o Access",
+        "signedOut": {
+          "title": "Você saiu deste aplicativo",
+          "detail": "Isso não encerra sua sessão no Access. Em um computador compartilhado, <link>encerre-a também lá</link>."
+        },
+        "denied": {
+          "title": "Sem acesso a este aplicativo",
+          "detail": "Sua conta não está na lista dele. Peça a um proprietário do Access."
+        },
+        "failed": {
+          "title": "Não foi possível entrar",
+          "detail": "Tente de novo. Se continuar, o Access pode estar fora do ar."
+        }
       }
     },
     "updates": {
@@ -751,8 +766,6 @@
         "restore": "Restaurar",
         "discard": "Descartar",
         "discarded": "Alterações não salvas descartadas",
-        "notRestored": "Não foi restaurado",
-        "typedSince": "O que você digitou depois foi mantido.",
         "resolveTitle": "Restaurar suas alterações",
         "mine": "Sua cópia",
         "theirs": "Versão mais recente"

@@ -207,8 +207,10 @@ function withNonce(request: Request, development: boolean): NextResponse {
   headers.set('content-security-policy', policy)
   const response = NextResponse.next({ request: { headers } })
   response.headers.set('Content-Security-Policy', policy)
-  // Pages only: Next would let this win over a route's own Cache-Control.
-  return new URL(request.url).pathname.startsWith('/admin/api/') ? response : asPrivatePage(response)
+  // A route a page asks keeps its own Cache-Control, which Next would let this
+  // win over. One opened as a page may be no route at all: the app's 404 page.
+  const asked = (request.headers.get('sec-fetch-mode') ?? 'navigate') !== 'navigate'
+  return asked && new URL(request.url).pathname.startsWith('/admin/api/') ? response : asPrivatePage(response)
 }
 
 // ----- Methods -----

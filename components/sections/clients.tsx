@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Picture } from '@/platform/components/picture'
 import { PartnerAvatar } from '@/components/partners/partner-pictures'
 import type { Partner } from '@/data/partners'
 import { clientStrip, type StripEntry } from '@/lib/clients'
@@ -16,7 +16,7 @@ function PartnerMark({ partner }: { partner: Partner }) {
   return (
     <span className="flex items-center gap-2.5 opacity-85 grayscale">
       {picture ? (
-        <Image src={picture} alt="" width={stripAvatarSize} height={stripAvatarSize} className="size-8 rounded-full sm:size-9" />
+        <Picture src={picture} alt="" width={stripAvatarSize} height={stripAvatarSize} className="size-8 rounded-full sm:size-9" />
       ) : (
         <PartnerAvatar name={partner.name} alt="" className="size-8 text-[0.5rem] ring-0 sm:size-9 sm:text-[0.625rem]" />
       )}
@@ -46,7 +46,7 @@ export function Clients() {
           {strip.map((entry) => (
             <li key={entryKey(entry)}>
               {entry.kind === 'client' ? (
-                <Image
+                <Picture
                   src={entry.client.logo}
                   alt={entry.client.name}
                   width={entry.client.width}

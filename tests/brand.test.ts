@@ -110,6 +110,7 @@ describe('the colors', () => {
         expect(stop.hex, gradient.name).toMatch(/^#[0-9A-F]{6}$/)
         expect([...stop.rgb], gradient.name).toEqual(hexToRgb(stop.hex))
       }
+      expect(gradient.bar, gradient.name).toBe(`bg-[linear-gradient(to_right,${gradient.from.hex},${gradient.to.hex})]`)
     }
   })
 
@@ -298,6 +299,7 @@ describe('the page', () => {
         const where = `${locale} ${swatch.name}`
         expect(html, where).toContain(`lang="en" translate="no" class="font-semibold text-foreground">${swatch.name}</p>`)
         expect(html, where).toContain(`>${swatch.hex}</code>`)
+        expect(html, where).toContain(`color="${swatch.hex}"`)
         expect(html, where).toContain(`RGB ${swatch.rgb.join(', ')}`)
         expect(html, where).toContain(`${t.copy}<span class="sr-only"> ${swatch.hex}</span>`)
         expect(html, where).toContain(htmlEscape(t.uses[swatch.id]))
@@ -320,6 +322,14 @@ describe('the page', () => {
       expect(bars, locale).toHaveLength(gradients.length + 2)
       for (const tag of bars) expect(tag, locale).toContain('aria-hidden="true"')
     }
+  })
+
+  it('writes its colors and widths as classes that match the data, since the policy allows no style attribute', () => {
+    const html = render(defaultLocale)
+    expect(html).not.toContain('style=')
+    expect(count(html, `bg-[${ink.hex}]`)).toBe(2)
+    for (const { width } of [pictures.clearSpaceMark, pictures.clearSpaceLockup, pictures.minimumSizes]) expect(html).toContain(`max-w-[${width}px]`)
+    expect(html).toContain(`max-w-[${pictures.doOriginal.width * 3 + 16 * 2}px]`)
   })
 
   it('keeps the English examples in English, marked lang="en", in every language', () => {

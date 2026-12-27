@@ -6,6 +6,7 @@ export { ErrorPage, errorLinkClassName, type ErrorDestination, type ErrorPagePro
 export { Field, Input, type FieldControlProps, type FieldProps } from './field'
 export { GlobalErrorPage, globalErrorLinkStyle, type GlobalErrorPageProps } from './global-error-page'
 export { Logo } from './logo'
+export { Picture, type PictureProps } from './picture'
 export { PlanPicker, type PickerPlan, type PickerProduct, type PickerTier, type PlanPickerProps } from './plan-picker'
 export { perUnit } from './per-unit'
 export { PricingTable, type PricingRow, type PricingTableProps } from './pricing-table'

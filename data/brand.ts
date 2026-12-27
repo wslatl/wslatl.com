@@ -63,28 +63,25 @@ export type InterfaceColorId = (typeof interfaceColors)[number]['id']
 /** The Ink panel the logo sits on in the dark specimens, from the palette above. */
 export const ink = interfaceColors.find((color) => color.id === 'ink')!
 
-/** Two stops, drawn left to right. */
+/** Two stops, drawn left to right. `bar` is the class that draws it, written out whole so Tailwind finds it (tests/brand.test.ts holds it to the stops). */
 export const gradients = [
   {
     id: 'wordmark',
     name: 'Wordmark gradient',
     from: { hex: '#7879F2', rgb: [120, 121, 242] },
     to: { hex: '#23C7E5', rgb: [35, 199, 229] },
+    bar: 'bg-[linear-gradient(to_right,#7879F2,#23C7E5)]',
   },
   {
     id: 'subline',
     name: 'Subline gradient',
     from: { hex: '#59DAE3', rgb: [89, 218, 227] },
     to: { hex: '#024DAE', rgb: [2, 77, 174] },
+    bar: 'bg-[linear-gradient(to_right,#59DAE3,#024DAE)]',
   },
 ] as const
 
 export type GradientId = (typeof gradients)[number]['id']
-
-/** The CSS for a gradient: the two stops, left to right. */
-export function gradientCss(gradient: (typeof gradients)[number]): string {
-  return `linear-gradient(to right, ${gradient.from.hex}, ${gradient.to.hex})`
-}
 
 /**
  * The files people download, in public/brand/downloads/, copied from the kit

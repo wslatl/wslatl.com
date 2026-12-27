@@ -115,6 +115,21 @@
       "unreachable": {
         "title": "Serveur injoignable",
         "detail": "Vérifiez la connexion et réessayez."
+      },
+      "access": {
+        "submit": "Se connecter avec Access",
+        "signedOut": {
+          "title": "Session fermée dans cette application",
+          "detail": "Cela ne ferme pas votre session Access. Sur un ordinateur partagé, <link>fermez-la aussi</link>."
+        },
+        "denied": {
+          "title": "Pas d'accès à cette application",
+          "detail": "Votre compte n'est pas sur sa liste. Demandez à un propriétaire d'Access."
+        },
+        "failed": {
+          "title": "Connexion impossible",
+          "detail": "Réessayez. Si le problème continue, Access est peut-être indisponible."
+        }
       }
     },
     "updates": {
@@ -751,8 +766,6 @@
         "restore": "Restaurer",
         "discard": "Ignorer",
         "discarded": "Modifications non enregistrées ignorées",
-        "notRestored": "Non restauré",
-        "typedSince": "Ce que vous avez saisi depuis a été conservé.",
         "resolveTitle": "Restaurer vos modifications",
         "mine": "Votre copie",
         "theirs": "Version plus récente"

@@ -102,6 +102,8 @@ export type AdminLimits = {
   perDevice: RateLimiter
   /** Password checks at once: 2, since each holds 32 MB while scrypt works. */
   check: ReturnType<typeof atMost>
+  /** Sign-ins coming back from WSLATL Access, per address: 10 every 15 minutes, so nobody can make the site flood Access. */
+  access: RateLimiter
   /** Presses of "Copy the new updater": one does it, so 10 an hour stops a page or script stuck in a loop. */
   adopt: RateLimiter
 }
@@ -117,6 +119,7 @@ export function adminLimits(): AdminLimits {
     everyone: rateLimiter({ limit: 30, windowMs: fifteenMinutes }),
     perDevice: rateLimiter({ limit: 5, windowMs: fifteenMinutes }),
     check: atMost(2),
+    access: rateLimiter({ limit: 10, windowMs: fifteenMinutes }),
     adopt: rateLimiter({ limit: 10, windowMs: anHour }),
   }
   return store[adminLimitsKey]

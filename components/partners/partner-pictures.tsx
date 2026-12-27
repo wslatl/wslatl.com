@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Picture } from '@/platform/components/picture'
 import { partnerInitials } from '@/lib/partners'
 import { cn } from '@/lib/utils'
 
@@ -23,7 +23,7 @@ export function PartnerAvatar({
 }) {
   if (src) {
     return (
-      <Image
+      <Picture
         src={src}
         alt={alt}
         width={256}
@@ -64,7 +64,7 @@ export function PartnerBanner({
 }) {
   if (src) {
     return (
-      <Image
+      <Picture
         src={src}
         alt={alt}
         width={1500}

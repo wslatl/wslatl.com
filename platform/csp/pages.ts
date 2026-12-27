@@ -60,14 +60,14 @@ function pageAt(pathname: string): string {
 export function createPagePolicy(policy: PagePolicy, { development = process.env.NODE_ENV === 'development', hashes }: PagePolicyOptions = {}) {
   let list = hashes
   const pages = () => (list ??= builtHashes())
+  // Next answers a page that fails with the error page the build made, on the policy the page had.
+  const errorPage = () => pages()['/_global-error'] ?? []
   return {
     /** The policy for the request handed on to a page, as its Content-Security-Policy header: a new nonce for the page to use. */
     start(): string {
       // React's debugging tools need eval(), and the dev server adds scripts of its own.
       if (development) return policy("'self' 'unsafe-inline' 'unsafe-eval'")
-      // Next answers a page that fails with the error page the build made, on the same policy.
-      const error = pages()['/_global-error'] ?? []
-      return policy(["'self'", `'nonce-${newNonce()}'`, ...new Set([themeScriptSource, ...error])].join(' '))
+      return policy(["'self'", `'nonce-${newNonce()}'`, ...new Set([themeScriptSource, ...errorPage()])].join(' '))
     },
     /**
      * Puts the policy on the answer, for the page at `pathname` inside the
@@ -81,7 +81,7 @@ export function createPagePolicy(policy: PagePolicy, { development = process.env
       const path = pageAt(pathname)
       const scripts = !development && Object.hasOwn(pages(), path) ? pages()[path] : undefined
       const fetched = request.headers.get('sec-fetch-mode') === 'cors'
-      answer.headers.set('Content-Security-Policy', scripts && !fetched ? policy(["'self'", ...scripts].join(' ')) : started)
+      answer.headers.set('Content-Security-Policy', scripts && !fetched ? policy(["'self'", ...new Set([...scripts, ...errorPage()])].join(' ')) : started)
       if (scripts && fetched) answer.headers.set('Cache-Control', 'private, no-cache')
       return answer
     },

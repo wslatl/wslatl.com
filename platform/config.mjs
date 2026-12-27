@@ -15,7 +15,7 @@
  * @property {I18nConfig} [i18n] Where the app keeps its translations, for platform/tools/i18n-check.mjs.
  *
  * @typedef {object} AdminConfig
- * @property {'password' | 'custom'} auth "password" is the kit's one shared password. "custom" means the app plugs in its own check, such as staff accounts. platform/admin/README.md has both.
+ * @property {'password' | 'access' | 'custom'} auth "password" is the kit's one shared password. "access" is WSLATL Access, where staff have accounts of their own, once ACCESS_URL is set in .env, and the shared password until then. "custom" means the app plugs in its own check, such as staff accounts. platform/admin/README.md has all three.
  * @property {AdminNavEntry[]} [nav] The admin's own pages, in the order its sidebar lists them, when it has more than Updates: pages (each { href, label, icon?, exact? }) and groups of pages ({ group?, items }). A flat list of pages works as ever, each page ungrouped. Left out, the sidebar lists none, as on the main website. platform/admin/README.md has the shapes.
  * @property {boolean} [wide] Pages the whole content area wide unless a page chooses its own width, for an admin with tables.
  * @property {LocalizedText} [signInText] The line on the sign-in card under "Admin". "Sign in to update the site.", in the admin's language, unless set.
@@ -65,7 +65,7 @@
  *   what the main website's always has. Nothing here runs through a shell.
  * @property {string[]} [afterInstall] npm scripts from the release's package.json, by name, run in order after `npm ci`, such as "db:generate". They see what the build sees.
  * @property {string[]} [installScripts] Packages allowed to run their own install scripts, such as "better-sqlite3": `npm rebuild` runs them after `npm ci`, which installs everything with --ignore-scripts.
- * @property {string[]} [buildEnv] Settings from `.env` or the panel that the after-install scripts and the build may see, by name, such as "DATABASE_PROVIDER". Nothing else from `.env` reaches a build, and the kit's own secrets (GITHUB_TOKEN, ADMIN_PASSWORD_HASH, ADMIN_SESSION_SECRET) can never be listed.
+ * @property {string[]} [buildEnv] Settings from `.env` or the panel that the after-install scripts and the build may see, by name, such as "DATABASE_PROVIDER". Nothing else from `.env` reaches a build, and the kit's own secrets (GITHUB_TOKEN, ADMIN_PASSWORD_HASH, ADMIN_SESSION_SECRET, ACCESS_CLIENT_SECRET) can never be listed.
  * @property {ProcessConfig[]} [processes] Processes kept running beside the website, such as a mail server: each tried on spare ports before a switch, given time to finish its work before it is stopped, and started again when it stops, as the website is.
  * @property {Record<string, string>} [trialEnv] Settings for every trial start, over the live ones, such as { DISABLE_SCHEDULER: "1" }, so a trial never runs migrations, schedulers or alerts against live data. A trial also gets PLATFORM_TRIAL=1.
  * @property {MigrateConfig} [migrate] A database step after the build and before the trial start and the switch, with a backup first. Every change must be additive: the version running before goes on running on the changed database until the switch, and again after any rollback.
@@ -240,7 +240,7 @@ const updaterKeys = ['afterInstall', 'installScripts', 'buildEnv', 'processes', 
 const processKeys = ['name', 'command', 'args', 'ports', 'drainSeconds']
 const migrateKeys = ['backup', 'apply']
 /** The kit's own secrets, which never go into a build. */
-const kitSecrets = ['ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'GITHUB_TOKEN']
+const kitSecrets = ['ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'ACCESS_CLIENT_SECRET', 'GITHUB_TOKEN']
 /** Set by the updater itself in a trial start and the database step. */
 const updaterSets = ['GITHUB_TOKEN', 'UPDATER_DIR', 'PLATFORM_TRIAL', 'PLATFORM_BACKUP_DIR']
 const settingName = /^[A-Za-z_][A-Za-z0-9_]*$/
@@ -427,7 +427,7 @@ export function definePlatformConfig(config) {
     problems.push('url must be the full address the app is live at, such as "https://knowledge.wslatl.com".')
   }
   if (typeof config?.repo !== 'string' || !repoPattern.test(config.repo)) problems.push('repo must be "owner/name", such as "wslatl/knowledge.wslatl.com".')
-  if (config?.admin?.auth !== 'password' && config?.admin?.auth !== 'custom') problems.push('admin.auth must be "password" or "custom".')
+  if (!['password', 'access', 'custom'].includes(config?.admin?.auth)) problems.push('admin.auth must be "password", "access" or "custom".')
   problems.push(...adminProblems(config?.admin ?? {}))
   problems.push(...updaterProblems(config?.updater))
   problems.push(...i18nProblems(config?.i18n))
