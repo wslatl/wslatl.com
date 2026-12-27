@@ -1,15 +1,15 @@
 /**
  * The careers form's browser check: a small sum the visitor's browser does in
- * the background, so an application only comes from something that ran the
- * page's script. It asks nothing of the visitor and nothing of another company.
+ * the background, so a script that fills in and posts any form it finds is
+ * refused. It asks nothing of the visitor and nothing of another company.
  *
  * The browser looks for a number that, hashed with the page's own signed
  * token, starts with 12 zero bits: about 4,000 tries for it, one for the
- * server to check. Having to run the script is what stops a bot, not the
- * size of the sum, so it is small enough for an old phone. The token works
- * for one application (the form's route).
+ * server to check. Having to do it at all is what stops a bot, not the size
+ * of the sum, so it is small enough for an old phone. The token works for
+ * one application (the form's route).
  *
- * shortcut: a script driving a real browser passes, put Cloudflare Turnstile here if those come.
+ * shortcut: a real browser driven by a script passes, and so does one written for this form, put Cloudflare Turnstile here if those come.
  */
 export async function isSolved(token: string, proof: unknown): Promise<boolean> {
   if (typeof proof !== 'string' || !/^(0|[1-9]\d{0,8})$/.test(proof)) return false

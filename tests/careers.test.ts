@@ -14,6 +14,11 @@ import { billingStaffInvite } from '@/lib/careers/types'
 import { checkApplication, limits } from '@/lib/careers/validate'
 
 vi.mock('server-only', () => ({}))
+// The real store, with one function a test can make fail.
+vi.mock('@/lib/careers/store', async (original) => {
+  const real = await original<typeof store>()
+  return { ...real, addApplication: vi.fn<typeof real.addApplication>(real.addApplication) }
+})
 
 const key = Buffer.alloc(32, 7)
 const keyText = key.toString('base64')
@@ -354,6 +359,14 @@ describe('the store and the form', () => {
       expect((await send(fields)).headers.get('location')).toContain('sent=1')
     })
 
+    it('lets a page send again after the store failed', async () => {
+      vi.spyOn(console, 'error').mockImplementationOnce(() => {})
+      vi.mocked(store.addApplication).mockRejectedValueOnce(new store.CareersError('The disk is full.'))
+      const fields = form()
+      expect((await send(fields)).headers.get('location')).toContain('error=closed')
+      expect((await send(fields)).headers.get('location')).toContain('sent=1')
+    })
+
     it('asks a page left open over a day to reload', async () => {
       const response = await send(form({ token: formToken(key, Date.now() - 25 * 60 * 60 * 1000) }))
       expect(response.headers.get('location')).toContain('error=expired')
@@ -372,6 +385,21 @@ describe('the store and the form', () => {
       const sixth = await send(form())
       expect(sixth.headers.get('location')).toContain('error=busy')
       expect(Number(sixth.headers.get('retry-after'))).toBeGreaterThan(0)
+    })
+
+    it('lets a page send again once the hour is over for everyone', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      try {
+        // An hour later, so the limit for everyone is this test's own.
+        vi.setSystemTime(Date.now() + 61 * 60 * 1000)
+        for (let i = 0; i < 30; i++) expect((await send(form(), { 'CF-Connecting-IP': `192.0.2.${i}` })).headers.get('location')).toContain('sent=1')
+        const fields = form()
+        expect((await send(fields)).headers.get('location')).toContain('error=busy')
+        vi.setSystemTime(Date.now() + 61 * 60 * 1000)
+        expect((await send(fields)).headers.get('location')).toContain('sent=1')
+      } finally {
+        vi.useRealTimers()
+      }
     })
 
     it('says applications are closed without the key, and keeps nothing', async () => {

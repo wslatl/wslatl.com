@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Field, Input } from '@/platform/components/field'
 import { buttonClass } from '@/platform/components/button-styles'
 import { solve } from '@/lib/careers/proof'
@@ -66,7 +67,7 @@ const selectClass =
  * sent, stays on the page, and marks each field the server refused. Without
  * script the form says it needs it, and the server refuses what it posts.
  */
-export function ApplyForm({ locale, token, roles, timezones, limits, words, initial }: ApplyFormProps) {
+export function ApplyForm({ locale, token: drawn, roles, timezones, limits, words, initial }: ApplyFormProps) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>(initial === 'sent' ? 'sent' : 'idle')
   const [problem, setProblem] = useState<Problem | null>(initial === 'sent' ? null : initial)
   const [errors, setErrors] = useState<Partial<Record<FieldName, FieldError>>>({})
@@ -75,6 +76,10 @@ export function ApplyForm({ locale, token, roles, timezones, limits, words, init
   const summary = useRef<HTMLDivElement>(null)
   const done = useRef<HTMLOutputElement>(null)
   const zone = useRef<HTMLSelectElement>(null)
+  const router = useRouter()
+  // The form's first token: a link to this same page draws it again with a new
+  // one and keeps what was typed, and the check goes with the token it was for.
+  const [token] = useState(drawn)
   const proof = useRef<Promise<string>>(null)
   // Empty when the browser cannot, and then the server refuses the form.
   const check = () => (proof.current ??= solve(token).catch(() => ''))
@@ -114,6 +119,8 @@ export function ApplyForm({ locale, token, roles, timezones, limits, words, init
       const result = (await response.json().catch(() => null)) as { outcome?: string; errors?: Partial<Record<FieldName, FieldError>> } | null
       if (result?.outcome === 'sent') {
         setState('sent')
+        // Back from another page would show this one as it was, its token used.
+        router.refresh()
         return
       }
       setState('idle')
