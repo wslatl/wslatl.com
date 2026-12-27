@@ -176,9 +176,10 @@ export function setUp(admin: Admin, env: Record<string, string> = {}) {
 /**
  * What the kit's admin keeps in memory, on globalThis under these names:
  * the sign-in counts, the sessions a sign-out ended, the problems it has
- * logged, and a copy of the updater in progress.
+ * logged, what Access last said about a session, and a copy of the updater
+ * in progress.
  */
-const inMemory = ['wslatl.admin.copyingUpdater', 'wslatl.admin.endedSessions', 'wslatl.admin.limits', 'wslatl.admin.problemsLogged']
+const inMemory = ['wslatl.admin.accessKnown', 'wslatl.admin.copyingUpdater', 'wslatl.admin.endedSessions', 'wslatl.admin.limits', 'wslatl.admin.problemsLogged']
 
 /**
  * Names the kit's admin uses that are not memory on globalThis, so a restart

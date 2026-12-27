@@ -9,9 +9,9 @@
 // What it checks:
 //   - every kind of page and file sends the security headers, with HSTS long
 //     enough for the browsers' preload list and a Content Security Policy
-//     that refuses framing, plugins, eval and scripts from other hosts,
-//     apart from Cloudflare's statistics on the public pages
-//   - the admin's own policy: a nonce, and no inline script or style
+//     that refuses framing, plugins, eval, inline styles and scripts from
+//     other hosts, apart from Cloudflare's statistics on the public pages
+//   - the admin's own policy: a nonce, and no inline script
 //   - every cookie any of them sets is Secure, HttpOnly and SameSite, and
 //     the admin's is a __Host- cookie on SameSite=Strict
 //   - plain HTTP goes straight to HTTPS

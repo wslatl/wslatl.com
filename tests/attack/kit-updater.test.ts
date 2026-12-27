@@ -156,13 +156,14 @@ describe('what npm and the build may see', () => {
   const panel = {
     ADMIN_PASSWORD_HASH: 'canary-password-hash-from-the-panel',
     ADMIN_SESSION_SECRET: 'canary-session-secret-from-the-panel',
+    ACCESS_CLIENT_SECRET: 'canary-access-secret-from-the-panel',
     GITHUB_TOKEN: 'canary-github-token-from-the-panel',
     SITE_DB_PASSWORD: 'canary-setting-also-named-in-the-env-file',
   }
   const fileEnv = { SITE_DB_PASSWORD: 'canary-value-in-the-env-file', ADMIN_PASSWORD_HASH: 'canary-hash-in-the-env-file' }
 
-  it("count the password hash, the session secret and the token as the kit's secrets", () => {
-    expect([...kitSecrets].toSorted()).toEqual(['ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'GITHUB_TOKEN'])
+  it("count the password hash, the session secret, Access's secret and the token as the kit's secrets", () => {
+    expect([...kitSecrets].toSorted()).toEqual(['ACCESS_CLIENT_SECRET', 'ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'GITHUB_TOKEN'])
   })
 
   it('gives npm ci, the build and npm prune none of them, nor anything named in .env', async () => {
@@ -185,7 +186,7 @@ describe('what npm and the build may see', () => {
 
   it("refuses a release whose platform.config.mjs would hand a kit secret to its build, in any case", async () => {
     // Windows reads setting names in any case, so github_token is the token there.
-    for (const name of ['GITHUB_TOKEN', 'ADMIN_SESSION_SECRET', 'ADMIN_PASSWORD_HASH', 'github_token']) {
+    for (const name of ['GITHUB_TOKEN', 'ADMIN_SESSION_SECRET', 'ADMIN_PASSWORD_HASH', 'ACCESS_CLIENT_SECRET', 'github_token']) {
       expect(() => updaterSettings({ buildEnv: [name] }), name).toThrow(/kit's own secrets never go into a build/)
     }
     // The same, read from the release itself the way the supervisor reads it.

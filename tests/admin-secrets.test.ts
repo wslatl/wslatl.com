@@ -38,8 +38,8 @@ describe('admin secrets', () => {
 
   it("are read by the kit's admin alone, never by the site's own code", () => {
     // The careers modules read their own settings (CAREERS_*, SMTP_*), on
-    // the server alone, and never one of the admin's.
-    const readers = siteFiles.filter((file) => /process\.env/.test(read(file))).map(rel)
+    // the server alone, and never one of the admin's. NODE_ENV is no setting.
+    const readers = siteFiles.filter((file) => /process\.env(?!\.NODE_ENV\b)/.test(read(file))).map(rel)
     expect(readers).toEqual(careersReaders)
     for (const file of careersReaders) {
       const text = read(join(root, file))

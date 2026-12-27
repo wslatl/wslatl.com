@@ -59,7 +59,8 @@ export function publicPolicy(scripts = "'self'") {
     "default-src 'self'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    // No page has a style attribute or element. `next dev` adds its own.
+    // No page has a style attribute or element, apart from Next's own 500
+    // page, which then shows plain. `next dev` adds its own.
     `style-src 'self'${process.env.NODE_ENV === 'development' ? " 'unsafe-inline'" : ''}`,
     `script-src ${scripts}`,
     "connect-src 'self'",
