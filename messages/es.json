@@ -439,7 +439,8 @@
       "why": "¿Por qué tú?",
       "whyHint": "Qué te hace encajar bien y qué esperas sacar de ello.",
       "submit": "Enviar solicitud",
-      "sending": "Enviando..."
+      "sending": "Enviando...",
+      "needsScript": "Este formulario necesita JavaScript para frenar a los bots. Actívalo y recarga la página."
     },
     "sent": {
       "title": "Gracias, recibimos tu solicitud.",
@@ -454,7 +455,7 @@
       "busy": "Demasiadas solicitudes desde tu conexión ahora mismo. Inténtalo de nuevo en una hora.",
       "closed": "Las solicitudes están cerradas ahora mismo. Inténtalo más tarde.",
       "refused": "No llegó bien. Recarga la página e inténtalo de nuevo.",
-      "expired": "Esta página llevaba abierta más de un día. Recárgala y vuelve a enviar tu solicitud.",
+      "expired": "Esta página ya no está al día. Recárgala y vuelve a enviar tu solicitud.",
       "network": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
       "checkAgain": "Algo del formulario no se aceptó. Revisa cada campo y vuelve a enviarlo."
     },

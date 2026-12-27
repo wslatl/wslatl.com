@@ -439,7 +439,8 @@
       "why": "Por que você?",
       "whyHint": "O que faz você se encaixar bem e o que espera tirar disso.",
       "submit": "Enviar candidatura",
-      "sending": "Enviando..."
+      "sending": "Enviando...",
+      "needsScript": "Este formulário precisa de JavaScript para barrar bots. Ative-o e recarregue a página."
     },
     "sent": {
       "title": "Obrigado, recebemos sua candidatura.",
@@ -454,7 +455,7 @@
       "busy": "Muitas candidaturas da sua conexão agora. Tente de novo em uma hora.",
       "closed": "As candidaturas estão fechadas no momento. Tente mais tarde.",
       "refused": "Não chegou. Recarregue a página e tente de novo.",
-      "expired": "Esta página ficou aberta por mais de um dia. Recarregue e envie sua candidatura de novo.",
+      "expired": "Esta página está desatualizada. Recarregue e envie sua candidatura de novo.",
       "network": "Não foi possível enviar. Verifique sua conexão e tente de novo.",
       "checkAgain": "Algo no formulário não foi aceito. Confira cada campo e envie de novo."
     },

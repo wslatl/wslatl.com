@@ -439,7 +439,8 @@
       "why": "Warum du?",
       "whyHint": "Was dich passend macht und was du dir davon erhoffst.",
       "submit": "Bewerbung senden",
-      "sending": "Wird gesendet..."
+      "sending": "Wird gesendet...",
+      "needsScript": "Dieses Formular braucht JavaScript, um Bots fernzuhalten. Bitte schalte es ein und lade die Seite neu."
     },
     "sent": {
       "title": "Danke, deine Bewerbung ist angekommen.",
@@ -454,7 +455,7 @@
       "busy": "Gerade kamen zu viele Bewerbungen von deiner Verbindung. Bitte versuch es in einer Stunde noch einmal.",
       "closed": "Bewerbungen sind gerade geschlossen. Bitte versuch es später noch einmal.",
       "refused": "Das ist nicht angekommen. Bitte lade die Seite neu und versuch es noch einmal.",
-      "expired": "Diese Seite war über einen Tag geöffnet. Bitte lade sie neu und sende deine Bewerbung noch einmal.",
+      "expired": "Diese Seite ist nicht mehr aktuell. Bitte lade sie neu und sende deine Bewerbung noch einmal.",
       "network": "Das Senden hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
       "checkAgain": "Etwas im Formular wurde nicht angenommen. Bitte prüf jedes Feld und sende es noch einmal."
     },

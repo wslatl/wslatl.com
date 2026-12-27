@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -6,6 +7,7 @@ import { POST } from '@/app/api/careers/apply/route'
 import { firstSeedIds, seedRoles } from '@/data/careers'
 import { careersKey, careersKeyProblem, checkFormToken, formToken, keyInDotEnv } from '@/lib/careers/key'
 import { applicationEmail, confirmationEmail } from '@/lib/careers/notify'
+import { isSolved, solve } from '@/lib/careers/proof'
 import { checkRole } from '@/lib/careers/roles'
 import * as store from '@/lib/careers/store'
 import { billingStaffInvite } from '@/lib/careers/types'
@@ -16,6 +18,11 @@ vi.mock('server-only', () => ({}))
 const key = Buffer.alloc(32, 7)
 const keyText = key.toString('base64')
 const env = (vars: Record<string, string>) => vars as unknown as NodeJS.ProcessEnv
+
+/** The browser check worked out here, on its own: far quicker than the page's way, and a second look at the rule. */
+const solved = (token: string) => {
+  for (let n = 0; ; n++) if (createHash('sha256').update(`${token}:${n}`).digest().readUInt16BE() < 16) return String(n)
+}
 
 const valid = {
   roleId: 'support-agent',
@@ -60,6 +67,23 @@ describe('the key', () => {
     writeFileSync(join(folder, '.env'), `CAREERS_KEY=${keyText}\n`)
     expect(await keyInDotEnv(folder)).toBe(true)
     rmSync(folder, { recursive: true, force: true })
+  })
+})
+
+describe('the browser check', () => {
+  it('takes the answer worked out for this token, and no other', async () => {
+    const token = formToken(key)
+    const proof = await solve(token)
+    expect(proof).toBe(solved(token))
+    expect(await isSolved(token, proof)).toBe(true)
+    expect(await isSolved(formToken(key, 1_000_000_000_000), proof)).toBe(false)
+    for (const made of [undefined, '', '-1', '1e3', ` ${proof}`, `0${proof}`, '9'.repeat(400), [proof]]) expect(await isSolved(token, made), String(made).slice(0, 20)).toBe(false)
+  })
+
+  it('takes thousands of tries, so a guess does not pass', async () => {
+    const token = formToken(key, 1_000_000_000_000)
+    const passed = (await Promise.all(Array.from({ length: 2000 }, (_, n) => isSolved(token, String(n))))).filter(Boolean)
+    expect(passed.length).toBeLessThan(8)
   })
 })
 
@@ -268,7 +292,12 @@ describe('the store and the form', () => {
           body: new URLSearchParams(fields),
         }),
       )
-    const form = (extra: Record<string, string> = {}) => ({ ...valid, locale: 'es', token: formToken(key, Date.now() - 10_000), leave_blank: '', ...extra })
+    // As a browser sends it: a page of its own each time, with its check worked out.
+    let page = 0
+    const form = (extra: Record<string, string> = {}) => {
+      const token = extra.token ?? formToken(key, Date.now() - 10_000 - page++)
+      return { ...valid, locale: 'es', token, proof: solved(token), leave_blank: '', ...extra }
+    }
     beforeEach(() => {
       address++
     })
@@ -294,6 +323,32 @@ describe('the store and the form', () => {
         expect(response.headers.get('location'), JSON.stringify(extra)).toContain('sent=1')
       }
       expect(await store.listApplications()).toHaveLength(0)
+    })
+
+    it('refuses a form whose browser check is missing or made up, and keeps nothing', async () => {
+      const tries: Record<string, string>[] = [{ proof: '' }, { proof: 'made up' }]
+      for (const extra of tries) {
+        const response = await send(form(extra), { Accept: 'application/json' })
+        expect(response.status).toBe(403)
+        expect(await response.json()).toEqual({ ok: false, outcome: 'refused' })
+      }
+      expect(await store.listApplications()).toHaveLength(0)
+    })
+
+    it('takes one application from each page, however many addresses send it', async () => {
+      const fields = form()
+      const from = (n: number) => send(fields, { 'CF-Connecting-IP': `198.51.100.${n}` })
+      // At the same moment too, not only one after the other.
+      const answers = (await Promise.all([from(1), from(2), from(3)])).map((response) => new URL(response.headers.get('location') ?? '').search)
+      expect(answers.toSorted()).toEqual(['?error=expired', '?error=expired', '?sent=1'])
+      expect((await from(4)).headers.get('location')).toContain('error=expired')
+      expect(await store.listApplications()).toHaveLength(1)
+    })
+
+    it('lets a page send again after a field was refused', async () => {
+      const fields = form()
+      expect((await send({ ...fields, email: 'nope' })).headers.get('location')).toContain('error=invalid')
+      expect((await send(fields)).headers.get('location')).toContain('sent=1')
     })
 
     it('asks a page left open over a day to reload', async () => {
