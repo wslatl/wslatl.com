@@ -1,5 +1,7 @@
 # wslatl.com
 
+[![wslatl.com security badge](https://vulnradar.dev/api/badge/1737d114770074ceab99eca92d0b1ff2e93059ea8764ee9dc994c2854d705159)](https://vulnradar.dev/shared/1737d114770074ceab99eca92d0b1ff2e93059ea8764ee9dc994c2854d705159)
+
 The public website for WSLATL LLC. Private hosting based in Missouri: VPS hosting, game server hosting, dedicated servers, and web hosting. Built with Next.js 16, React 19, Tailwind v4, and a small set of shadcn/ui primitives.
 
 ---
