@@ -1,8 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Field, Input } from '@/platform/components/field'
 import { buttonClass } from '@/platform/components/button-styles'
+import { solve } from '@/lib/careers/proof'
 
 export type ApplyWords = {
   role: string
@@ -22,6 +24,7 @@ export type ApplyWords = {
   sending: string
   sentTitle: string
   sentBody: string
+  needsScript: string
   errors: {
     required: string
     tooLong: string
@@ -59,11 +62,12 @@ const selectClass =
   'block h-11 w-full rounded-md border border-input bg-background px-3 text-base text-foreground transition-colors hover:border-muted-foreground focus-visible:border-ring aria-invalid:border-danger'
 
 /**
- * The apply form. Without script it posts like any form, and the server
- * sends the browser back here with the outcome. With script it sends the
- * same thing, stays on the page, and marks each field the server refused.
+ * The apply form. The script works out the browser check (lib/careers/proof)
+ * from the first field filled in, so it is ready long before the form is
+ * sent, stays on the page, and marks each field the server refused. Without
+ * script the form says it needs it, and the server refuses what it posts.
  */
-export function ApplyForm({ locale, token, roles, timezones, limits, words, initial }: ApplyFormProps) {
+export function ApplyForm({ locale, token: drawn, roles, timezones, limits, words, initial }: ApplyFormProps) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>(initial === 'sent' ? 'sent' : 'idle')
   const [problem, setProblem] = useState<Problem | null>(initial === 'sent' ? null : initial)
   const [errors, setErrors] = useState<Partial<Record<FieldName, FieldError>>>({})
@@ -72,6 +76,13 @@ export function ApplyForm({ locale, token, roles, timezones, limits, words, init
   const summary = useRef<HTMLDivElement>(null)
   const done = useRef<HTMLOutputElement>(null)
   const zone = useRef<HTMLSelectElement>(null)
+  const router = useRouter()
+  // The form's first token: a link to this same page draws it again with a new
+  // one and keeps what was typed, and the check goes with the token it was for.
+  const [token] = useState(drawn)
+  const proof = useRef<Promise<string>>(null)
+  // Empty when the browser cannot, and then the server refuses the form.
+  const check = () => (proof.current ??= solve(token).catch(() => ''))
 
   // Start on the visitor's own zone when the list has it.
   useEffect(() => {
@@ -98,6 +109,7 @@ export function ApplyForm({ locale, token, roles, timezones, limits, words, init
     setErrors({})
     try {
       const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>)
+      body.set('proof', await check())
       const response = await fetch(form.action, {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -107,6 +119,8 @@ export function ApplyForm({ locale, token, roles, timezones, limits, words, init
       const result = (await response.json().catch(() => null)) as { outcome?: string; errors?: Partial<Record<FieldName, FieldError>> } | null
       if (result?.outcome === 'sent') {
         setState('sent')
+        // Back from another page would show this one as it was, its token used.
+        router.refresh()
         return
       }
       setState('idle')
@@ -137,7 +151,7 @@ export function ApplyForm({ locale, token, roles, timezones, limits, words, init
   const problemText = problem === 'invalid' ? (marked ? words.errors.summary : words.errors.checkAgain) : problem ? words.errors[problem] : null
 
   return (
-    <form action="/api/careers/apply" method="post" onSubmit={submit} noValidate={false} className="grid gap-5">
+    <form action="/api/careers/apply" method="post" onSubmit={submit} onChange={check} noValidate={false} className="grid gap-5">
       <div ref={summary} tabIndex={-1} className="outline-none" aria-live="polite">
         {problemText && (
           <p role="alert" className="rounded-md border border-danger/40 bg-danger/8 p-3 text-sm font-medium text-danger">
@@ -145,6 +159,9 @@ export function ApplyForm({ locale, token, roles, timezones, limits, words, init
           </p>
         )}
       </div>
+      <noscript>
+        <p className="rounded-md border border-danger/40 bg-danger/8 p-3 text-sm font-medium text-danger">{words.needsScript}</p>
+      </noscript>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="token" value={token} />
       {/* A trap for scripts: people never see or reach this field, and its name is none a browser fills in. */}

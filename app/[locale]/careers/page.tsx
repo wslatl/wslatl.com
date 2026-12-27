@@ -60,6 +60,7 @@ export default async function CareersPage({ params, searchParams }: PageProps) {
     sending: t('form.sending'),
     sentTitle: t('sent.title'),
     sentBody: t('sent.body'),
+    needsScript: t('form.needsScript'),
     errors: {
       required: t('errors.required'),
       tooLong: t.raw('errors.tooLong') as string,

@@ -439,7 +439,8 @@
       "why": "Pourquoi vous ?",
       "whyHint": "Ce qui fait que vous convenez, et ce que vous espérez en retirer.",
       "submit": "Envoyer la candidature",
-      "sending": "Envoi..."
+      "sending": "Envoi...",
+      "needsScript": "Ce formulaire a besoin de JavaScript pour écarter les robots. Activez-le et rechargez la page."
     },
     "sent": {
       "title": "Merci, nous avons bien reçu votre candidature.",
@@ -454,7 +455,7 @@
       "busy": "Trop de candidatures depuis votre connexion pour le moment. Réessayez dans une heure.",
       "closed": "Les candidatures sont fermées pour le moment. Réessayez plus tard.",
       "refused": "L'envoi n'a pas abouti. Rechargez la page et réessayez.",
-      "expired": "Cette page était ouverte depuis plus d'un jour. Rechargez-la et renvoyez votre candidature.",
+      "expired": "Cette page n'est plus à jour. Rechargez-la et renvoyez votre candidature.",
       "network": "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
       "checkAgain": "Une partie du formulaire n'a pas été acceptée. Vérifiez chaque champ et renvoyez-le."
     },

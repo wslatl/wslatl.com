@@ -439,7 +439,8 @@
       "why": "Why you?",
       "whyHint": "What makes you a good fit, and what you hope to get out of it.",
       "submit": "Send application",
-      "sending": "Sending..."
+      "sending": "Sending...",
+      "needsScript": "This form needs JavaScript, to keep bots out. Please turn it on and reload the page."
     },
     "sent": {
       "title": "Thanks, we got your application.",
@@ -454,7 +455,7 @@
       "busy": "Too many applications from your connection just now. Please try again in an hour.",
       "closed": "Applications are closed right now. Please try again later.",
       "refused": "That did not come through. Please reload the page and try again.",
-      "expired": "This page was open for over a day. Please reload it and send your application again.",
+      "expired": "This page is out of date. Please reload it and send your application again.",
       "network": "That did not go through. Check your connection and try again.",
       "checkAgain": "Something in the form was not accepted. Please check each field and send it again."
     },
