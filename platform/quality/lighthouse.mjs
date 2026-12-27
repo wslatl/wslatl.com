@@ -129,6 +129,24 @@ async function autorun(config, name) {
 }
 
 /**
+ * Runs one preset, and once more when it failed before lhci judged any page:
+ * Chrome sometimes records no trace on a busy runner (NO_NAVSTART), and lhci
+ * stops once a run has crashed three times. It writes its results file only
+ * once it has judged the pages, so a missed score or budget is never retried.
+ * @param {() => Promise<number>} run gives lhci's exit code
+ * @param {string} [appRoot]
+ * @returns {Promise<number>}
+ */
+export async function retryCrash(run, appRoot = process.cwd()) {
+  const judged = join(appRoot, '.lighthouseci', 'assertion-results.json')
+  await rm(judged, { force: true })
+  const code = await run()
+  if (code === 0 || existsSync(judged)) return code
+  console.error('\nLighthouse stopped before it judged any page. Trying this preset once more.\n')
+  return run()
+}
+
+/**
  * The presets to run: --preset=mobile or --preset=desktop, else both.
  * @param {string[]} args
  * @returns {('mobile' | 'desktop')[]}
@@ -146,7 +164,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     let failed = false
     for (const preset of presetsFrom(process.argv.slice(2))) {
       console.log(`\nLighthouse, ${preset} preset, ${quality.pages.length} pages\n`)
-      const code = await autorun(lhciConfig(quality, preset, { ci: Boolean(process.env.CI) }), preset)
+      const code = await retryCrash(() => autorun(lhciConfig(quality, preset, { ci: Boolean(process.env.CI) }), preset))
       if (code !== 0) failed = true
     }
     process.exit(failed ? 1 : 0)

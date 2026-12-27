@@ -9,8 +9,8 @@
  * address, and never the error itself.
  *
  *   'use client'
- *   export default function GlobalError({ reset }: { reset: () => void }) {
- *     return <GlobalErrorPage lang="en" title="Something went wrong | WSLATL" heading="Something went wrong" retryLabel="Try again" onRetry={reset} homeHref="/" homeLabel="Go home">...</GlobalErrorPage>
+ *   export default function GlobalError({ retry }: { retry: () => void }) {
+ *     return <GlobalErrorPage lang="en" title="Something went wrong | WSLATL" heading="Something went wrong" retryLabel="Try again" onRetry={retry} homeHref="/" homeLabel="Go home">...</GlobalErrorPage>
  *   }
  */
 export interface GlobalErrorPageProps {
@@ -22,7 +22,7 @@ export interface GlobalErrorPageProps {
   /** One or two plain sentences, such as where to ask for help. */
   children: React.ReactNode
   retryLabel: string
-  /** Next's `reset`, which tries the page again. */
+  /** Next's `retry`, which fetches the page again (`reset` only draws it again). */
   onRetry: () => void
   homeHref: string
   homeLabel: string

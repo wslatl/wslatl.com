@@ -70,6 +70,19 @@ export function newDraftId(): string {
 }
 
 /**
+ * A key of its own beside another, for a second text of the same page or new
+ * text: what is typed while an older one is on offer. keptToOffer finds both.
+ */
+export function besideKey(key: string): string {
+  return `${key}|${newDraftId()}`
+}
+
+/** The key itself, or one beside it while a text is kept there, so nothing is written over a text that waits to be decided. */
+export function freeKey(key: string, store: Pick<Storage, 'getItem'> | null = browserStorage()): string {
+  return readKept(key, store) ? besideKey(key) : key
+}
+
+/**
  * The text kept under key, or null. Never throws: storage can be off, and an
  * entry can be broken, or from before the version was recorded, in which
  * case restoring it could overwrite a newer one.
@@ -103,23 +116,20 @@ export function forget(key: string, store: Store | null = browserStorage()): voi
 
 /**
  * The text a newly opened editor offers to restore, with the key it is kept
- * under: what this path kept, or for a new text the newest kept by one
- * opened with the same category, name and language. Null when there is
+ * under: the newest this path kept, or for a new text the newest kept by
+ * one opened with the same category, name and language. Null when there is
  * none. Never throws.
  */
 export function keptToOffer(
   opened: { path: string | null; category?: string; slug?: string; locale?: string; prefix?: string },
   store: Listing | null = browserStorage(),
 ): Offer | null {
-  if (opened.path) {
-    const key = unsavedKey({ path: opened.path, prefix: opened.prefix })
-    const kept = readKept(key, store)
-    return kept ? { key, kept } : null
-  }
   if (!store) return null
-  // Every new text opened this way has a key that starts with this.
-  const start = unsavedKey({ ...opened, path: null })
-  let newest: Offer | null = null
+  // Every new text opened this way has a key that starts with this. A path has its own key, and those beside it.
+  const first = unsavedKey(opened)
+  const start = opened.path ? `${first}|` : first
+  const own = readKept(first, store)
+  let newest: Offer | null = own && { key: first, kept: own }
   try {
     for (let index = 0; index < store.length; index++) {
       const key = store.key(index)
@@ -128,51 +138,9 @@ export function keptToOffer(
       if (kept && (!newest || kept.savedAt > newest.kept.savedAt)) newest = { key, kept }
     }
   } catch {
-    return null
+    // Storage that will not list its keys: what was found is the offer.
   }
   return newest
-}
-
-/**
- * Where the editor keeps what is typed: under its own key, except while
- * that key's text is the one on offer, which nothing replaces before Restore
- * or Discard decides it. A text opened from the server shares its key with
- * what it offers, so it keeps nothing until then; a new one has a key of its
- * own, so its text is kept from the first change.
- */
-export function keepUnder({ own, offered }: { own: string; offered: string | null }): string | null {
-  return own === offered ? null : own
-}
-
-/**
- * What a save that answered does to the kept text. The text is on the server
- * at path now, so from here on it is kept under that path, where the page it
- * opens under looks: what was typed while the save was on its way waits
- * there, and with nothing typed, what was kept there goes. A new text's own
- * key is done with. The key on offer is never touched, whoever's it is,
- * since only Restore or Discard decides that text.
- */
-export function afterSave({
-  path,
-  own,
-  offered,
-  typed,
-  prefix,
-}: {
-  path: string
-  own: string
-  offered: string | null
-  typed: boolean
-  prefix?: string
-}): {
-  forget: string[]
-  keep: string | null
-  own: string
-} {
-  const onServer = unsavedKey({ path, prefix })
-  const done = own !== onServer && own !== offered ? [own] : []
-  if (onServer === offered) return { forget: done, keep: null, own: onServer }
-  return { forget: typed ? done : [...done, onServer], keep: typed ? onServer : null, own: onServer }
 }
 
 /**

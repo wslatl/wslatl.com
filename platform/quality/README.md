@@ -135,6 +135,8 @@ npm run quality -- axe                         # both colour schemes
 npm run quality -- psi                         # the live site, via Google; --strategy=mobile or --strategy=desktop for one
 ```
 
+A Lighthouse run that stops before it judged any page, as when Chrome records no trace on a busy runner (`NO_NAVSTART`), is tried once more. A missed score or budget fails at once.
+
 Reports: `lighthouse-reports/mobile/` and `lighthouse-reports/desktop/` (Lighthouse's HTML and JSON), `quality-report/html/` (Playwright's report, in CI). Keep `lighthouse-reports/`, `.lighthouseci/`, `quality-report/` and `test-results/` out of git.
 
 The `@lhci/cli` install brings `chrome-launcher@0.13`, which depends on `rimraf@3`, `glob@7` and `inflight`, all deprecated; npm's `overrides` moves `rimraf` to 6, which the old launcher still works with. An app's `package.json` has `"overrides": { "rimraf": "6.1.4" }` for it, or `node platform/tools/clean-install.mjs` fails.

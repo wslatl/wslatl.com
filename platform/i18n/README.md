@@ -228,7 +228,7 @@ import { localePath } from '@/platform/i18n/config'
 // locale: from the address, as the page has no params here.
 const words = crashWords[locale]
 const { before, link, after } = linkParts(words.body)
-<GlobalErrorPage lang={locale} title={`${words.title} | WSLATL`} heading={words.heading} retryLabel={words.retry} onRetry={reset} homeHref={localePath(locale, '/')} homeLabel={words.home}>
+<GlobalErrorPage lang={locale} title={`${words.title} | WSLATL`} heading={words.heading} retryLabel={words.retry} onRetry={retry} homeHref={localePath(locale, '/')} homeLabel={words.home}>
   {before}<a href="/discord" style={globalErrorLinkStyle}>{link}</a>{after}
 </GlobalErrorPage>
 ```

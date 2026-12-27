@@ -176,7 +176,7 @@ The header is a Server Component, so none of the code that builds its class name
 />
 ```
 
-**Picture** is `next/image` without the `style="color:transparent"` it writes on every picture, which a policy with no inline styles blocks (`../csp/README.md`). Use it wherever a page the server draws shows a picture. It takes the same props, apart from the ones `next/image` draws with inline styles (`fill`, `placeholder`) and `style` itself.
+**Picture** is `next/image` without the `style="color:transparent"` it writes on every picture, which a policy with no inline styles blocks (`../csp/README.md`). Use it wherever a page the server draws shows a picture. It takes the same props, apart from `style`, the ones `next/image` draws with inline styles (`fill`, `placeholder`) and the load and error handlers.
 
 **Field** and **Input**: a label, a control, a hint and an error, tied together. `error` is shown in words and marks the control invalid. Pass a function as the child to receive the props to spread, or pass an `Input` with the same `id`.
 
@@ -239,7 +239,7 @@ import { ConfirmDialog } from '@/platform/components/dialog'
 <ErrorPage
   variant="crash"
   heading="Something broke on our side"
-  actions={<Button type="button" onClick={reset}>Try again</Button>}
+  actions={<Button type="button" onClick={() => retry()}>Try again</Button>}
 >
   Please try again, or tell us on <a href="/discord" className={errorLinkClassName}>Discord</a>.
 </ErrorPage>
@@ -249,9 +249,9 @@ import { ConfirmDialog } from '@/platform/components/dialog'
 
 ```tsx
 'use client'
-export default function GlobalError({ reset }: { reset: () => void }) {
+export default function GlobalError({ retry }: { retry: () => void }) {
   return (
-    <GlobalErrorPage lang="en" title="Something went wrong | WSLATL" heading="Something went wrong" retryLabel="Try again" onRetry={reset} homeHref="/" homeLabel="Back to the home page">
+    <GlobalErrorPage lang="en" title="Something went wrong | WSLATL" heading="Something went wrong" retryLabel="Try again" onRetry={retry} homeHref="/" homeLabel="Back to the home page">
       Please try again, or tell us on <a href="/discord" style={globalErrorLinkStyle}>Discord</a>.
     </GlobalErrorPage>
   )

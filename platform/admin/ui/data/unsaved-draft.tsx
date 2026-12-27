@@ -7,7 +7,7 @@ import { Button } from '../button'
 import { toast } from '../toast'
 import { diffLines } from './diff'
 import { DiffResolve } from './diff-resolve'
-import { afterSave, browserStorage, forget, keep, readKept, keepUnder, keptToOffer, needsResolve, newDraftId, unsavedKey, type Kept, type Listing, type Offer } from './unsaved'
+import { besideKey, browserStorage, forget, freeKey, keep, keptToOffer, needsResolve, newDraftId, unsavedKey, type Kept, type Listing, type Offer } from './unsaved'
 
 export type UnsavedDraftOptions = {
   /** How the editor was opened: a path on the server, or for a new text its category, name and language. It only makes the key; what is kept is `meta`. */
@@ -35,12 +35,14 @@ export type UnsavedDraftOptions = {
  *
  * Rules it keeps, each with a test:
  * - While a kept text is on offer nothing replaces it; Restore or Discard
- *   decides. A text opened from the server keeps nothing until then; a new
- *   one has a key of its own and keeps from its first change.
+ *   decides. What is typed meanwhile is kept beside it from the first change,
+ *   and Restore leaves that to be offered on the next visit.
+ * - A kept text that is the same as the one the editor opened with is
+ *   forgotten, not offered.
  * - Restore onto the version the text was typed on puts it back. Onto a
  *   different one it opens the diff to decide change by change, never
  *   replacing the newer text unseen.
- * - Discard is an Undo toast, never a silent loss.
+ * - Discard is an Undo toast, never a silent loss, whatever was typed since.
  * - Storage that is blocked or full loses the convenience and nothing else.
  *
  * Draw the offer with <UnsavedDraftOffer draft={...} serverText={...} />.
@@ -51,6 +53,9 @@ const keepAfter = 500
 export function useUnsavedDraft({ opened, prefix, text, baseText, meta, sha, onRestore, storage }: UnsavedDraftOptions) {
   const { t } = useAdminText()
   const [initialKey] = useState(() => unsavedKey({ ...opened, prefix, draft: opened.path ? '' : newDraftId() }))
+  // Where this text is kept when nothing else is, and where it is kept now: beside that while another text is
+  // there, so no kept text is written over or forgotten before it is decided.
+  const home = useRef(initialKey)
   const own = useRef(initialKey)
   const offeredKey = useRef<string | null>(null)
   const wasDirty = useRef(false)
@@ -63,7 +68,18 @@ export function useUnsavedDraft({ opened, prefix, text, baseText, meta, sha, onR
   const store = useCallback(() => storage ?? browserStorage(), [storage])
 
   // Opened once; a later change of `opened` is a different editor, so the lookup reads it as it is now, not as a dependency.
-  const lookUp = useEffectEvent(() => keptToOffer({ ...opened, prefix }, store()))
+  const lookUp = useEffectEvent(() => {
+    let found = keptToOffer({ ...opened, prefix }, store())
+    // The same as the text the editor opened with: nothing to decide.
+    while (found?.kept.source === baseText) {
+      forget(found.key, store())
+      const next = keptToOffer({ ...opened, prefix }, store())
+      // Storage that will not forget would offer it for ever.
+      found = next?.key === found.key ? null : next
+    }
+    own.current = freeKey(home.current, store())
+    return found
+  })
 
   // Once, in the browser: storage is not there on the server, so the offer cannot be part of the first render.
   useEffect(() => {
@@ -74,7 +90,7 @@ export function useUnsavedDraft({ opened, prefix, text, baseText, meta, sha, onR
     setLooked(true)
   }, [])
 
-  // Keep what is typed, under the editor's own key unless that key's text is on offer, half a second after typing stops.
+  // Keep what is typed, under a key no other text has, half a second after typing stops.
   // Nothing is kept before the offer lookup has run, so a kept text is never overwritten before it is offered.
   const { category, slug, locale } = meta ?? {}
   useEffect(() => {
@@ -82,8 +98,7 @@ export function useUnsavedDraft({ opened, prefix, text, baseText, meta, sha, onR
     // Whatever was waiting belongs to older text; this run's own write replaces it.
     pending.current = null
     if (!looked) return
-    const under = keepUnder({ own: own.current, offered: offer?.key ?? null })
-    if (!under) return
+    const under = own.current
     const write = () => {
       if (pending.current !== write) return
       pending.current = null
@@ -100,7 +115,7 @@ export function useUnsavedDraft({ opened, prefix, text, baseText, meta, sha, onR
     pending.current = write
     const timer = setTimeout(write, keepAfter)
     return () => clearTimeout(timer)
-  }, [looked, text, baseText, sha, offer, category, slug, locale, store])
+  }, [looked, text, baseText, sha, category, slug, locale, store])
 
   // Leaving inside the half second must not lose the last typing: moving to another admin page unmounts the editor
   // with no pagehide, and a phone may close a hidden tab without one.
@@ -128,44 +143,49 @@ export function useUnsavedDraft({ opened, prefix, text, baseText, meta, sha, onR
     [store],
   )
 
+  /** Puts a text in the editor. What was typed there stays under its key, to be offered next; the new text gets another. */
+  const putIn = useCallback(
+    (source: string, { key, kept }: Offer) => {
+      pending.current?.()
+      clear(key)
+      own.current = freeKey(home.current, store())
+      wasDirty.current = false
+      onRestore(source, kept)
+    },
+    [clear, store, onRestore],
+  )
+
   const restore = useCallback(() => {
     if (!offer) return
     if (needsResolve(offer.kept, sha)) setResolving(true)
-    else {
-      clear(offer.key)
-      onRestore(offer.kept.source, offer.kept)
-    }
-  }, [offer, sha, clear, onRestore])
+    else putIn(offer.kept.source, offer)
+  }, [offer, sha, putIn])
 
   /** The owner decided every change in the diff: the merged text goes into the editor. */
   const resolve = useCallback(
     (merged: string) => {
-      if (!offer) return
-      clear(offer.key)
-      onRestore(merged, offer.kept)
+      if (offer) putIn(merged, offer)
     },
-    [offer, clear, onRestore],
+    [offer, putIn],
   )
 
   const discard = useCallback(() => {
     if (!offer) return
     const { key, kept } = offer
+    pending.current?.()
     clear(key)
+    if (editing.current.text === editing.current.baseText) own.current = freeKey(home.current, store())
     toast({
       tone: 'neutral',
       title: t('ui.draft.discarded'),
       action: {
         label: t('ui.toast.undo'),
         run: () => {
-          // Typing since the Discard is kept under this key now and is newer: Undo must not write over it.
-          // Typing under 500 ms old is not in storage yet, but it is in the editor.
-          if (readKept(key, store()) || (key === own.current && editing.current.text !== editing.current.baseText)) {
-            toast({ tone: 'neutral', title: t('ui.draft.notRestored'), body: t('ui.draft.typedSince') })
-            return
-          }
-          keep(key, kept, store())
-          offeredKey.current = key
-          setOffer({ key, kept })
+          // Its old key may be in use by now, by this editor or by one opened since, so it comes back beside it.
+          const back = besideKey(key)
+          keep(back, kept, store())
+          offeredKey.current = back
+          setOffer({ key: back, kept })
         },
       },
     })
@@ -178,13 +198,15 @@ export function useUnsavedDraft({ opened, prefix, text, baseText, meta, sha, onR
    */
   const saved = useCallback(
     ({ path, sha: savedSha, latest }: { path: string; sha: string | null; latest: string | null }) => {
-      // A write still waiting was meant for the key before the save; latest
-      // below is what is kept from now on, under the saved path.
+      // A write still waiting was meant for the text before the save; latest is what is kept from now on.
       pending.current = null
-      const done = afterSave({ path, own: own.current, offered: offeredKey.current, typed: latest !== null, prefix })
-      for (const key of done.forget) forget(key, store())
-      if (done.keep && latest !== null) keep(done.keep, { source: latest, sha: savedSha, savedAt: Date.now(), category, slug, locale }, store())
-      own.current = done.own
+      forget(own.current, store())
+      // The text is on the server at path now, so it is kept there, where the page it opens under looks.
+      home.current = unsavedKey({ path, prefix })
+      // The offer may be gone from storage, discarded in another tab, and its key is still the offer's here.
+      own.current = home.current === offeredKey.current ? besideKey(home.current) : freeKey(home.current, store())
+      wasDirty.current = latest !== null
+      if (latest !== null) keep(own.current, { source: latest, sha: savedSha, savedAt: Date.now(), category, slug, locale }, store())
     },
     [prefix, store, category, slug, locale],
   )

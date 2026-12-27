@@ -42,7 +42,7 @@ return pages.finish(request, NextResponse.rewrite(url, { request: { headers } })
 
 ## Styles
 
-The kit's components send no style attribute and no `<style>`, so an app's policy can hold styles to its own files as well: `style-src 'self'`, with `'unsafe-inline'` added only for `next dev`. The browser then drops any the app's own pages send, and says so in its console alone, so first turn each into a class or an SVG attribute (`fill`, `width`, `stop-color`) and show pictures with the kit's `Picture`. A style a script sets in the browser, React's included, is not held to this. Two pages are the exception: Next's own error page, for a page that fails on the server, which then shows in the browser's plain style, and `GlobalErrorPage`, which only ever draws in the browser.
+The kit's components send no style attribute and no `<style>`, so an app's policy can hold styles to its own files as well: `style-src 'self'`, with `'unsafe-inline'` added only for `next dev`. The browser then drops any the app's own pages send, and says so in its console alone, so first turn each into a class or an SVG attribute (`fill`, `width`, `stop-color`) and show pictures with the kit's `Picture`. A style a script sets in the browser, React's included, is not held to this. `GlobalErrorPage` relies on that: it only ever draws in the browser, so it keeps its inline styles. Next's own error page, sent when not even that one can be drawn, loses its styling and still reads.
 
 ## What it needs from the app
 

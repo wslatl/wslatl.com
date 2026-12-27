@@ -58,7 +58,7 @@ export function IssueList({ issues, busy = false, title, helpHref, helpLabel, on
             const look = issue.level === 'error' ? tones.danger : tones.warning
             const word = t(issue.level === 'error' ? 'ui.issues.problem' : 'ui.issues.warning')
             return (
-              <li key={at} className="flex min-w-0 flex-col gap-1 text-sm sm:flex-row sm:items-start sm:gap-3">
+              <li key={at} data-severity={issue.level} className="flex min-w-0 flex-col gap-1 text-sm sm:flex-row sm:items-start sm:gap-3">
                 <span className="flex min-w-0 flex-1 items-start gap-2">
                   <Icon name={look.icon} className={cn('mt-0.5', look.text)} />
                   <span className="min-w-0 text-pretty break-words">
