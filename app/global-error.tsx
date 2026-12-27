@@ -17,7 +17,7 @@ import './globals.css'
  * (app/[locale]/error.tsx, app/admin/error.tsx). The language comes from the
  * address, and the admin has none, so it reads as English.
  */
-export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function GlobalError({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
   const first = usePathname()?.split('/')[1]
   const locale = first && isLocale(first) ? first : defaultLocale
   const t = errorCopy[locale]
@@ -28,7 +28,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
       title={`${t.heading} | ${siteConfig.brand}`}
       heading={t.heading}
       retryLabel={t.tryAgain}
-      onRetry={reset}
+      onRetry={retry}
       homeHref={localePath(locale, '/')}
       homeLabel={t.home}
     >
