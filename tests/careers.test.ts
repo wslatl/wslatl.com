@@ -55,6 +55,9 @@ describe('the key', () => {
     expect(checkFormToken(key, token, drawn + 25 * 60 * 60 * 1000)).toBe('old')
     expect(checkFormToken(Buffer.alloc(32, 8), token, drawn + 5000)).toBe('bad')
     expect(checkFormToken(key, `${drawn - 10_000}.${token.split('.')[1]}`, drawn + 5000)).toBe('bad')
+    // The same token written another way would count as another page.
+    const [at, mac] = token.split('.')
+    for (const other of [`${token}.1`, `0${token}`, `+${token}`, ` ${token}`, `1e12.${mac}`, `${at}.${mac}=`]) expect(checkFormToken(key, other, drawn + 5000), other).toBe('bad')
     expect(checkFormToken(key, undefined)).toBe('bad')
     expect(checkFormToken(key, 'x'.repeat(500))).toBe('bad')
   })

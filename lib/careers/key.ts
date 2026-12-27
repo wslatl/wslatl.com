@@ -44,11 +44,11 @@ export function formToken(key: Buffer, now = Date.now()): string {
  */
 export function checkFormToken(key: Buffer, token: unknown, now = Date.now()): 'ok' | 'old' | 'bad' {
   if (typeof token !== 'string' || token.length > 100) return 'bad'
-  const [at, mac] = token.split('.')
-  const time = Number(at)
-  if (!Number.isSafeInteger(time) || typeof mac !== 'string') return 'bad'
-  const expected = Buffer.from(sign(key, time))
-  const given = Buffer.from(mac)
+  const time = Number(token.split('.')[0])
+  if (!Number.isSafeInteger(time)) return 'bad'
+  // The whole token, letter for letter: the form's route counts each one once.
+  const expected = Buffer.from(formToken(key, time))
+  const given = Buffer.from(token)
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) return 'bad'
   const age = now - time
   if (age < MIN_MS) return 'bad'
