@@ -35,4 +35,7 @@ exclude = [
   # only resolve in a browser. Pages built since September 2026 carry no
   # mailto link at all, so these disappear as the site is deployed.
   '/cdn-cgi/l/email-protection',
+  # The careers form sends to this address, which takes a sent form and answers
+  # 405 to anyone who opens it. The checker reads a form's address as a link.
+  '^https://wslatl\.com/api/careers/apply$',
 ]
