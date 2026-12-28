@@ -25,6 +25,7 @@ describe('the company profile', () => {
         'description',
         'faqs',
         'legal',
+        'legalDates',
         'legalName',
         'links',
         'location',
@@ -82,6 +83,13 @@ describe('the company profile', () => {
     expect(Object.keys(profile.legal).toSorted()).toEqual(legalPages.map(legalSlug).toSorted())
     for (const [slug, url] of Object.entries(profile.legal)) {
       expect(url).toBe(`https://wslatl.com/legal/${slug}`)
+    }
+  })
+
+  it('dates every legal document as its page does', () => {
+    expect(Object.keys(profile.legalDates).toSorted()).toEqual(Object.keys(profile.legal).toSorted())
+    for (const page of legalPages) {
+      expect(profile.legalDates[legalSlug(page)]).toBe(siteConfig.legal.effectiveDates[page.key])
     }
   })
 
@@ -158,7 +166,7 @@ describe('the shape the billing panel reads', () => {
     const profile = buildCompanyProfile()
     expect(profile.version).toBe(1)
     expect(Object.keys(profile).toSorted()).toEqual([
-      'about', 'description', 'faqs', 'legal', 'legalName', 'links', 'location',
+      'about', 'description', 'faqs', 'legal', 'legalDates', 'legalName', 'links', 'location',
       'name', 'shortDescription', 'team', 'updatedAt', 'version', 'website',
     ])
     expect(Object.keys(profile.links).toSorted()).toEqual([

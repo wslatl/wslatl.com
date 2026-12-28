@@ -64,6 +64,10 @@ export const siteConfig = {
      * does not silently re-date the others. When you change the substance of
      * a document, bump ONLY that document's entry to the date the revision
      * actually takes effect.
+     *
+     * The billing panel reads these dates from /company.json. A later date
+     * asks every client to accept that policy again, so never bump one for
+     * a typo.
      */
     effectiveDates: {
       privacy:        '2026-12-25',
