@@ -102,6 +102,11 @@ export const fr: ContentTranslation = {
       answer:
         "Oui. La protection DDoS est incluse sans supplément sur chaque offre de serveur de jeu. Elle est toujours active, ce n'est pas quelque chose à activer ou à payer en plus par la suite.",
     },
+    'wslatl-net': {
+      question: "wslatl.net, c'est vraiment vous ?",
+      answer:
+        "Oui. wslatl.com et wslatl.net sont tous les deux à nous, et notre site est wslatl.com. Quand vous répondez à l'un de nos e-mails de ticket, votre réponse peut partir vers une adresse qui se termine par @wslatl.net, et c'est bien nous. Si un e-mail vous semble bizarre, ne cliquez sur rien. Ouvrez un ticket dans le portail de facturation ou demandez-nous sur Discord, et nous le vérifierons avec vous.",
+    },
   },
   team: {
     'Liam Henry': {
