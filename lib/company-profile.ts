@@ -1,4 +1,4 @@
-import { siteConfig } from '@/config/site'
+import { legalEffectiveDate, siteConfig } from '@/config/site'
 import { shortLinks } from '@/config/links'
 import { legalPages, legalSlug } from '@/data/legal'
 import { team } from '@/data/team'
@@ -32,6 +32,8 @@ export interface CompanyProfile {
   about: { heading: string; paragraphs: string[]; closing: string }
   links: Record<string, string>
   legal: Record<string, string>
+  /** When each legal document takes effect (YYYY-MM-DD). The billing panel publishes a policy again when its date changes. */
+  legalDates: Record<string, string>
   faqs: { id: string; question: string; answer: string }[]
   updatedAt: string
 }
@@ -69,6 +71,7 @@ export function buildCompanyProfile(now: Date = new Date()): CompanyProfile {
         .map(([key, link]) => [key, link.url]),
     ),
     legal: Object.fromEntries(legalPages.map((page) => [legalSlug(page), `${siteConfig.siteUrl}${page.href}`])),
+    legalDates: Object.fromEntries(legalPages.map((page) => [legalSlug(page), legalEffectiveDate(page.key)])),
     faqs: faqs.map(({ id, question, answer }) => ({ id, question, answer: fillPrices(answer) })),
     updatedAt: now.toISOString(),
   }
