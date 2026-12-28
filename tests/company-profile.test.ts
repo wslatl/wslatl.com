@@ -172,6 +172,7 @@ describe('the shape the billing panel reads', () => {
     expect(profile.faqs.map((faq) => faq.id)).toEqual([
       'getting-started', 'what-makes-you-different', 'supported-games', 'game-server-cost',
       'response-time', 'managed-hosting', 'changes-later', 'vps-vs-shared', 'ddos-protection',
+      'wslatl-net',
     ])
   })
 })

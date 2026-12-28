@@ -105,7 +105,7 @@ export const fr: ContentTranslation = {
     'wslatl-net': {
       question: "wslatl.net, c'est vraiment vous ?",
       answer:
-        "Oui. wslatl.com et wslatl.net sont tous les deux à nous, et notre site est wslatl.com. Quand vous répondez à l'un de nos e-mails de ticket, votre réponse peut partir vers une adresse qui se termine par @wslatl.net, et c'est bien nous. Si un e-mail vous semble bizarre, ne cliquez sur rien. Ouvrez un ticket dans le portail de facturation ou demandez-nous sur Discord, et nous le vérifierons avec vous.",
+        "Oui. wslatl.com et wslatl.net sont tous les deux à nous, et notre site est wslatl.com. Quand vous répondez à l'un de nos e-mails de ticket, votre réponse peut partir vers une adresse qui se termine par wslatl.net, et c'est bien nous. Si un e-mail vous semble bizarre, ne cliquez sur rien. Ouvrez un ticket dans le portail de facturation ou demandez-nous sur Discord, et nous le vérifierons avec vous.",
     },
   },
   team: {
