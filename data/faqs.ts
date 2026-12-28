@@ -64,4 +64,10 @@ export const faqs: Faq[] = [
     answer:
       'Yes. DDoS protection is included on every game server plan at no extra cost. It is always on, not something you have to enable or pay to add later.',
   },
+  {
+    id: 'wslatl-net',
+    question: 'Is wslatl.net really you?',
+    answer:
+      'Yes. wslatl.com and wslatl.net are both ours, and our website is wslatl.com. When you reply to one of our ticket emails, your reply can go to an address ending in wslatl.net, and that is us. If an email ever looks odd to you, do not click anything in it. Open a ticket in the billing portal or ask us on Discord, and we will check it with you.',
+  },
 ]

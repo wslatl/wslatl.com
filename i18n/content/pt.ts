@@ -112,6 +112,11 @@ export const pt: ContentTranslation = {
       answer:
         'Sim. A proteção DDoS está incluída em todo plano de servidor de jogos, sem custo extra. Ela fica sempre ligada, não é algo que você precise ativar ou pagar para adicionar depois.',
     },
+    'wslatl-net': {
+      question: 'O wslatl.net é mesmo de vocês?',
+      answer:
+        'Sim. wslatl.com e wslatl.net são nossos, e o nosso site é wslatl.com. Quando você responde a um dos nossos e-mails de ticket, sua resposta pode ir para um endereço que termina em wslatl.net, e somos nós. Se um e-mail parecer estranho, não clique em nada nele. Abra um ticket no portal de faturamento ou pergunte no Discord, e nós verificamos com você.',
+    },
   },
   team: {
     'Liam Henry': {

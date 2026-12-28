@@ -101,6 +101,11 @@ export const de: ContentTranslation = {
       answer:
         'Ja. DDoS-Schutz ist in jedem Gameserver-Tarif ohne Aufpreis enthalten. Er ist immer aktiv, nicht etwas, das du erst einschalten oder später dazubuchen musst.',
     },
+    'wslatl-net': {
+      question: 'Gehört wslatl.net wirklich zu euch?',
+      answer:
+        'Ja. wslatl.com und wslatl.net gehören beide uns, und unsere Website ist wslatl.com. Wenn du auf eine unserer Ticket-E-Mails antwortest, kann deine Antwort an eine Adresse gehen, die auf wslatl.net endet, und das sind wir. Kommt dir eine E-Mail komisch vor, klick nichts darin an. Öffne ein Ticket im Abrechnungsportal oder frag uns auf Discord, dann prüfen wir sie mit dir.',
+    },
   },
   team: {
     'Liam Henry': {
