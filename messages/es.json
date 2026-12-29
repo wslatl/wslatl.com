@@ -96,7 +96,7 @@
         "game": "Servidores de juego",
         "other": "Servidores dedicados"
       },
-      "from": "desde {price}/mes",
+      "from": "desde {price} al mes",
       "quoted": "Presupuesto según tu configuración",
       "facts": {
         "sameDay": "La mayoría de los servidores se activan el mismo día",
@@ -109,7 +109,7 @@
         "tiers": "Hardware",
         "plans": "Plan",
         "continue": "Continuar con {plan}",
-        "per": "/mes, facturado mensualmente",
+        "per": "al mes, facturado mensualmente",
         "note": "Solo con solicitud. Una persona lee cada solicitud y la mayoría se aprueba el mismo día.",
         "budget": {
           "label": "Budget",
@@ -269,7 +269,7 @@
   },
   "games": {
     "metaTitle": "Servidores de juego: Minecraft, Rust, ARK y {more}+ más",
-    "metaDescription": "Servidores de juego desde {price}/mes, con precio por RAM y no por juego. Minecraft, Rust, ARK, CS2, FiveM, Valheim, Palworld y más en un panel Pterodactyl.",
+    "metaDescription": "Servidores de juego desde {price} al mes, con precio por RAM y no por juego. Minecraft, Rust, ARK, CS2, FiveM, Valheim, Palworld y más en un panel Pterodactyl.",
     "heading": "Hosting de servidores de juego",
     "crumb": "Juegos",
     "introPrefix": "Todos los juegos funcionan con los mismos planes con Pterodactyl: eliges la RAM, no un paquete atado a un juego. Busca tu juego para ver una recomendación realista de RAM y luego compara los",
@@ -284,7 +284,7 @@
     "noMatchHelp": "Si tiene servidor dedicado, casi siempre podemos ejecutarlo con los mismos planes.",
     "askOnDiscord": "Pregúntanos en Discord",
     "featured": "Juegos destacados",
-    "fromPrice": "desde {price}/mes",
+    "fromPrice": "desde {price} al mes",
     "toStart": "{ram} para empezar",
     "detail": {
       "metaTitle": "Hosting de servidor de {game}",
@@ -776,7 +776,7 @@
       "whyHeading": "Por qué WSLATL",
       "startHeading": "Empieza aquí",
       "andMore": "y {n} más",
-      "hostingFrom": "Hosting desde {price}/mes",
+      "hostingFrom": "Hosting desde {price} al mes",
       "gamesIntro": "Todos los juegos funcionan con los mismos planes: eliges la RAM, no un paquete atado a un juego.",
       "gamesMore": "{count} juegos compatibles, y si tiene servidor dedicado casi siempre podemos ejecutarlo.",
       "pricingIntro": "Precios mensuales publicados en dólares estadounidenses. Sin trampas de precio en la renovación."
