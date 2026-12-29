@@ -207,6 +207,16 @@ describe('the security headers', () => {
   })
 })
 
+describe('llms.txt', () => {
+  it('is served as plain text at the root, and nowhere under a language', async () => {
+    const response = await ask('/llms.txt')
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8')
+    expect(await response.text()).toMatch(/^# WSLATL\n/)
+    expect((await ask('/es/llms.txt')).status).toBe(404)
+  })
+})
+
 describe('security.txt', () => {
   it('says where to report a problem, with a date still ahead, and leaves the rest of /.well-known/ a 404', async () => {
     const response = await ask('/.well-known/security.txt')

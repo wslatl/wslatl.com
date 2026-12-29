@@ -48,7 +48,8 @@ export function buildLlmsText(): string {
     pricing('web.build'),
     'How ordering works:',
     (['0', '1', '2'] as const).map((n) => `- ${home(`howItWorks.steps.${n}.title`)}: ${home(`howItWorks.steps.${n}.description`)}`).join('\n'),
-    `Prices: ${pricing('intro')}`,
+    // Not the pricing page's intro, which speaks of monthly billing only: Terms 4.1 (billing cycles), 4.6 (taxes).
+    'Prices are per month in US dollars, before any tax. Services are billed in advance on the billing cycle the client picks at signup, and the cycles on offer depend on the service. Any price increase comes with at least 30 days of written notice.',
     ...productLines.flatMap((line) => line.groups.map((group) => groupLines(line, group))),
     `${pricing('lines.web')}. ${pricing('web.intro')}`,
     webHosting.plans
