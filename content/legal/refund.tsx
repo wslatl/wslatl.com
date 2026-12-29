@@ -121,10 +121,56 @@ export default function RefundContent() {
             </li>
           </ul>
           <p>
-            We tell you in your ticket when work starts. Hosting and monthly care plans are not
-            part of the project and follow the normal windows. Where Section 4 or 7.3 says
-            something else, this section applies to website projects. Nothing here limits rights
-            the law gives you.
+            We tell you in your ticket when work starts. Hosting is not part of the project and
+            follows the normal windows. The website add-on follows Section 2.4. Where Section 4 or
+            7.3 says something else, this section applies to website projects. Nothing here limits
+            rights the law gives you.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.4 Website Fixes &amp; the Website Add-On">
+          <p>
+            When we have finished a website we built for you, this is what is included, what the
+            add-on covers, and what needs a new quote:
+          </p>
+          <ul>
+            <li>
+              <strong>Included with every website:</strong>{' '}
+              security updates, software and package updates, and bug fixes. We do not charge for
+              these.
+            </li>
+            <li>
+              <strong>With the website add-on:</strong>{' '}
+              you pay one fee, once. It covers new themes, new pages, and new features for the
+              website you bought, and we do not charge you again for each one.
+            </li>
+            <li>
+              <strong>Without the add-on:</strong>{' '}
+              each new theme, page, or feature is a custom quote. We start only after you accept it.
+            </li>
+            <li>
+              <strong>Always a new quote:</strong>{' '}
+              turning your website into a bigger type of website, like an online store. The add-on
+              covers changes to the website you bought, not a different one.
+            </li>
+          </ul>
+          <p>
+            <strong>It starts with a ticket from you.</strong> We do not make changes to your
+            website on our own. This does not limit our Abuse or DMCA policies. For a fix, an
+            update, or work under the add-on, open a ticket in our billing portal and tell us what
+            you need.
+          </p>
+          <p>
+            <strong>It lasts while we host the website.</strong> The included fixes and the add-on
+            both end if you move the website to another host or its hosting with us ends. You can
+            buy the add-on only before your website is finished.
+          </p>
+          <p>
+            <strong>Refunds for the add-on:</strong> the windows in 2.1 and 2.2 do not apply to the
+            add-on. We refund it in full if you ask within 48 hours of buying it and we have not
+            started any work under it. After that it is not refundable. If we cancel your project or
+            cannot deliver it, we refund the add-on too. Billing errors still follow Section 3.2,
+            and nothing here limits rights the law gives you.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -216,7 +262,8 @@ export default function RefundContent() {
             <strong>Setup fees and custom provisioning:</strong>{' '}
             One-time setup fees, operating system installation, custom configuration work, manual
             migrations, and similar non-recurring charges. These cover labor and resources that
-            cannot be recovered once performed. Website projects follow Section 2.3.
+            cannot be recovered once performed.
+            Website projects follow Section 2.3, and the website add-on follows Section 2.4.
           </li>
           <li>
             <strong>Third-party license fees:</strong>{' '}
@@ -232,7 +279,7 @@ export default function RefundContent() {
             <strong>Add-ons already consumed:</strong>{' '}
             Additional IP addresses, bandwidth overages, backup restores, and any other
             consumption-based or one-time add-on charges that have already been delivered or
-            incurred by the time of the refund request.
+            incurred by the time of the refund request. The website add-on follows Section 2.4.
           </li>
           <li>
             <strong>Services terminated for AUP or Terms violations:</strong>{' '}
