@@ -409,14 +409,6 @@ export const de: ContentTranslation = {
       setups: ['2-8 Spieler'],
       faqs: [],
     },
-    grounded: {
-      tagline: 'Survival im Hinterhof, auf Insektengröße.',
-      description:
-        'Obsidians geschrumpftes Survival-Spiel im Hinterhof. Ein Dedicated Server hält die Welt für eine Familie oder Freundesgruppe über verschiedene Spielsessions hinweg am Leben.',
-      popularFor: ['Koop für Familien und kleine Gruppen'],
-      setups: ['2-4 Spieler'],
-      faqs: [],
-    },
     scum: {
       tagline: 'Hardcore-Open-World-Survival mit tiefer Charaktersimulation.',
       description:
@@ -584,14 +576,6 @@ export const de: ContentTranslation = {
       setups: ['32-64 Spieler'],
       faqs: [],
     },
-    'no-more-room-in-hell': {
-      tagline: 'Kostenloser Koop-Survival-Horror auf der Source-Engine.',
-      description:
-        'Ein kostenloser, angespannter Koop-Zombie-Survival-Horror-Shooter auf Basis von Source. Leicht bei den Serverressourcen.',
-      popularFor: ['Koop-Horror-Szenarien'],
-      setups: ['8 Spieler'],
-      faqs: [],
-    },
     mordhau: {
       tagline: 'Mittelalterlicher Nahkampf in großem Maßstab.',
       description:
@@ -658,14 +642,6 @@ export const de: ContentTranslation = {
           a: 'Ja, Mods für eigene Karten funktionieren genauso wie auf einem selbst gehosteten DayZ-Server. Richte den RAM nur nach der Modliste aus, nicht nach der Vanilla-Basis.',
         },
       ],
-    },
-    atlas: {
-      tagline: 'Piraten-MMO-Survival im ganz großen Maßstab.',
-      description:
-        'Ein weitläufiges Piraten-Survival-MMO auf Basis der ARK-Engine, das ein riesiges Ozean-Raster umspannt. Bei vollem Raster einer der anspruchsvolleren Titel hier.',
-      popularFor: ['von Companys betriebene Piratenserver'],
-      setups: ['Eine Rasterzelle', 'Volles Raster aus mehreren Zellen'],
-      faqs: [],
     },
   },
   ramLabels: {

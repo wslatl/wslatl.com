@@ -425,14 +425,6 @@ export const pt: ContentTranslation = {
       setups: ['2-8 jogadores'],
       faqs: [],
     },
-    grounded: {
-      tagline: 'Sobrevivência no quintal, em escala de inseto.',
-      description:
-        'O jogo de sobrevivência da Obsidian no quintal encolhido. Um servidor dedicado mantém o mundo vivo para uma família ou um grupo de amigos entre sessões diferentes.',
-      popularFor: ['cooperativo em família e em grupos pequenos'],
-      setups: ['2-4 jogadores'],
-      faqs: [],
-    },
     scum: {
       tagline: 'Sobrevivência hardcore em mundo aberto, com simulação profunda do personagem.',
       description:
@@ -604,14 +596,6 @@ export const pt: ContentTranslation = {
       setups: ['32-64 jogadores'],
       faqs: [],
     },
-    'no-more-room-in-hell': {
-      tagline: 'Survival horror cooperativo e gratuito, na engine Source.',
-      description:
-        'Um shooter gratuito e tenso de survival horror com zumbis, construído na Source. Leve nos recursos do servidor.',
-      popularFor: ['cenários de terror cooperativo'],
-      setups: ['8 jogadores'],
-      faqs: [],
-    },
     mordhau: {
       tagline: 'Combate corpo a corpo medieval em escala.',
       description:
@@ -678,14 +662,6 @@ export const pt: ContentTranslation = {
           a: 'Dá, os mods de mapa customizado funcionam do mesmo jeito que em um servidor de DayZ hospedado por conta própria. Só dimensione a RAM pela lista de mods, e não pela base vanilla.',
         },
       ],
-    },
-    atlas: {
-      tagline: 'MMO de sobrevivência pirata em escala gigante.',
-      description:
-        'Um MMO de sobrevivência com tema pirata construído na engine do ARK, espalhado por uma grade oceânica enorme. Um dos títulos mais exigentes daqui na escala de grade completa.',
-      popularFor: ['servidores piratas tocados por companhias'],
-      setups: ['Uma célula da grade', 'Grade completa, com várias células'],
-      faqs: [],
     },
   },
   ramLabels: {

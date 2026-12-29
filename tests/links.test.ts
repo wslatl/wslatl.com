@@ -157,7 +157,7 @@ describe('links', () => {
 
   it('sends a game no longer offered to the list, in the page\'s language', async () => {
     const redirects = await nextConfig.redirects!()
-    for (const slug of ['battlefield-2042-portal', 'hell-let-loose', 'muck']) {
+    for (const slug of ['battlefield-2042-portal', 'hell-let-loose', 'muck', 'grounded', 'no-more-room-in-hell', 'atlas']) {
       expect(games.map((game) => game.slug)).not.toContain(slug)
       expect(redirects).toContainEqual({ source: `/games/${slug}`, destination: '/games', permanent: true })
       expect(redirects).toContainEqual({ source: `/:locale([a-z]{2})/games/${slug}`, destination: '/:locale/games', permanent: true })

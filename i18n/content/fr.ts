@@ -413,14 +413,6 @@ export const fr: ContentTranslation = {
       setups: ["2-8 joueurs"],
       faqs: [],
     },
-    grounded: {
-      tagline: "Survie dans le jardin, à l'échelle des insectes.",
-      description:
-        "Le jeu de survie miniature d'Obsidian, au fond du jardin. Un serveur dédié garde le monde en vie pour une famille ou un groupe d'amis d'une session à l'autre.",
-      popularFor: ["coopération en famille et en petit groupe"],
-      setups: ["2-4 joueurs"],
-      faqs: [],
-    },
     scum: {
       tagline: "Survie hardcore en monde ouvert, avec une simulation de personnage poussée.",
       description:
@@ -588,14 +580,6 @@ export const fr: ContentTranslation = {
       setups: ["32-64 joueurs"],
       faqs: [],
     },
-    'no-more-room-in-hell': {
-      tagline: "Horreur et survie coopératives gratuites, sur moteur Source.",
-      description:
-        "Un shooter d'horreur et de survie zombie coopératif, gratuit et sous tension, bâti sur Source. Léger en ressources serveur.",
-      popularFor: ["scénarios d'horreur en coopération"],
-      setups: ["8 joueurs"],
-      faqs: [],
-    },
     mordhau: {
       tagline: "Combat médiéval au corps à corps, à grande échelle.",
       description:
@@ -662,14 +646,6 @@ export const fr: ContentTranslation = {
           a: "Oui, les mods de cartes personnalisées fonctionnent comme sur un serveur DayZ auto-hébergé. Dimensionnez simplement la RAM selon la liste de mods, pas selon la base vanilla.",
         },
       ],
-    },
-    atlas: {
-      tagline: "Survie MMO pirate à très grande échelle.",
-      description:
-        "Un vaste MMO de survie sur thème pirate bâti sur le moteur d'ARK, qui s'étend sur une immense grille océanique. L'un des titres les plus exigeants d'ici à pleine échelle de grille.",
-      popularFor: ["serveurs pirates gérés par une compagnie"],
-      setups: ["Une seule cellule de grille", "Grille complète multi-cellules"],
-      faqs: [],
     },
   },
   gameCategories: {
