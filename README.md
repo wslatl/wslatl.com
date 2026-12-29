@@ -28,6 +28,7 @@ app/
   sitemap.ts, robots.ts    Every page in every language, from the same data the pages use.
   manifest.ts              /manifest.webmanifest: the name and icons for a home-screen shortcut.
   company.json/route.ts    /company.json: the company profile for the billing panel, written at build time.
+  llms.txt/route.ts        /llms.txt: the site in short for AI assistants, written at build time (lib/llms-text.ts).
   og/route.tsx             /og: the share card of every page but the home page, drawn on request by the kit (see Images).
   admin/                   The admin, the kit's: one-line files that hand each page and route to platform/admin/ (see Admin and updates).
   [locale]/                Every page, once, for all five languages (see Languages).
@@ -103,6 +104,7 @@ Some facts appear on many pages. Each one is defined exactly once, and everythin
 | Panel, portal, and profile URLs | `config/links.json` | Every button and link (through short links), redirects, structured data |
 | Email addresses | `config/emails.ts` | Every address on the site, through `<Email>` |
 | Company profile (owners, story, links, questions) | `lib/company-profile.ts`, built from the files above | `/company.json`, read by the billing panel. Its shape is versioned, so change it with care |
+| Summary for AI assistants (services, prices, links) | `lib/llms-text.ts`, built from the files above | `/llms.txt`, linked in the footer |
 
 Never type a price, a plan spec, or an uptime figure anywhere else. Format prices with `formatPrice()` from `lib/pricing.ts`.
 

@@ -39,6 +39,8 @@ export function footerColumns(t: Translator, locale: Locale, legalPages: LegalPa
         { label: t('footer.links.discord'), href: siteConfig.links.discord },
         { label: t('footer.links.status'), href: siteConfig.links.status },
         { label: t('footer.links.guides'), href: knowledgeBaseUrl(locale) },
+        // A plain file, not a page: `external` keeps it off the client-side router.
+        { label: 'llms.txt', href: '/llms.txt', external: true },
       ],
     },
     {

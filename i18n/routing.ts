@@ -27,12 +27,14 @@ export const rootFiles: readonly string[] = [
   '/og-image.png',
   // Generated from app/: robots.ts, the sitemap.xml and sitemap.css routes
   // (the kit's styled sitemap), manifest.ts and the company.json route (the
-  // company profile for the billing panel).
+  // company profile for the billing panel) and the llms.txt route (the site
+  // in short for AI assistants).
   '/robots.txt',
   '/sitemap.xml',
   '/sitemap.css',
   '/manifest.webmanifest',
   '/company.json',
+  '/llms.txt',
   // The share card of every page, in every language, drawn by app/og/route.tsx
   // from its query string. Given a language prefix, it would be looked up as a
   // page called "og" and answer 404 instead of an image.

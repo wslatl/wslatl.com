@@ -167,6 +167,7 @@ async function main() {
     ['A page that does not exist', `/no-such-page-${Date.now()}`, {}],
     ['A share card', '/og?path=/pricing&locale=en', {}],
     ['The company profile', '/company.json', {}],
+    ['llms.txt', '/llms.txt', {}],
     ['robots.txt', '/robots.txt', {}],
   ]
   for (const [check, path, options] of pages) {
