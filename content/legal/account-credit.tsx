@@ -22,6 +22,12 @@ export default function AccountCreditContent() {
           governs whether the refund is approved and these terms govern what the resulting credit
           balance is and how it behaves.
         </p>
+        <p>
+          Credit from a Supporter Pack also follows our{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Supporter Pack Terms</Link>.
+          Where those terms say something different, for example about refunds, gifting, or what the
+          credit can be spent on, they apply to that credit.
+        </p>
         <p>Credit can reach your account in four ways:</p>
         <ul>
           <li>You purchase it directly as a top-up through the billing portal</li>

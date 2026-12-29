@@ -24,6 +24,12 @@ export default function AccountCreditContent() {
           ob die Erstattung genehmigt wird, und diese Bedingungen regeln, was das daraus
           entstehende Guthaben ist und wie es sich verhält.
         </p>
+        <p>
+          Für Guthaben aus einem Supporter Pack gelten außerdem unsere{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Bedingungen für Supporter Packs</Link>.
+          Wo sie etwas anderes sagen, zum Beispiel zu Erstattungen, zum Verschenken oder dazu, wofür
+          das Guthaben ausgegeben werden kann, gelten sie für dieses Guthaben.
+        </p>
         <p>Guthaben kann auf vier Wegen auf Ihr Konto gelangen:</p>
         <ul>
           <li>Sie kaufen es direkt als Aufladung über das Abrechnungsportal</li>

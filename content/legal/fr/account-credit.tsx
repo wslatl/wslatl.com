@@ -25,6 +25,12 @@ export default function AccountCreditContent() {
           détermine si le remboursement est approuvé et les présentes conditions déterminent ce
           qu&rsquo;est le solde d&rsquo;avoir qui en résulte et comment il se comporte.
         </p>
+        <p>
+          L&rsquo;avoir issu d&rsquo;un Supporter Pack suit aussi nos{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Conditions des Supporter Packs</Link>.
+          Lorsque ces conditions prévoient autre chose, par exemple sur les remboursements, les dons
+          ou ce que l&rsquo;avoir peut payer, ce sont elles qui s&rsquo;appliquent à cet avoir.
+        </p>
         <p>L&rsquo;avoir peut arriver sur votre compte de quatre façons&nbsp;:</p>
         <ul>
           <li>Vous l&rsquo;achetez directement sous forme de recharge via le portail de facturation</li>

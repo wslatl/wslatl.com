@@ -24,6 +24,12 @@ export default function AccountCreditContent() {
           rige si el reembolso se aprueba, y estas condiciones rigen qué es el saldo de crédito
           resultante y cómo se comporta.
         </p>
+        <p>
+          El crédito de un Supporter Pack se rige también por nuestras{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Condiciones de los Supporter Packs</Link>.
+          Cuando esas condiciones digan algo distinto, por ejemplo sobre los reembolsos, los regalos
+          o en qué se puede gastar el crédito, son las que se aplican a ese crédito.
+        </p>
         <p>El crédito puede llegar a tu cuenta de cuatro formas:</p>
         <ul>
           <li>Lo compras directamente como recarga a través del portal de facturación</li>

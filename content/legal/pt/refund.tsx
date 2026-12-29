@@ -24,6 +24,10 @@ export default function RefundContent() {
           documento da WSLATL, prevalece esta Política de Reembolso.
         </p>
         <p>
+          A única exceção são os Supporter Packs. Os reembolsos deles seguem os nossos{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Termos dos Supporter Packs</Link>.
+        </p>
+        <p>
           Somos uma empresa de hospedagem pequena e privada. Esta política existe para ser justa,
           não para criar disputa. Sempre trataremos os pedidos de reembolso com honestidade e
           boa-fé. Se algo não estiver coberto abaixo, fale com a gente e resolveremos com você
