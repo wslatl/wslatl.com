@@ -88,6 +88,7 @@ export default function SupporterTermsContent() {
         <p>
           Bei den Services, für die es gilt, wird das Guthaben wie jedes andere Guthaben auf Ihre
           Rechnungen angerechnet.
+          Zuerst wird Ihr bezahltes Guthaben verbraucht, zuletzt das Bonusguthaben.
         </p>
       </LegalSection>
 
@@ -161,6 +162,8 @@ export default function SupporterTermsContent() {
           Wenn mit Ihrem Kauf etwas nicht stimmt, wenden Sie sich zuerst an uns. Leiten Sie
           stattdessen einen Chargeback ein, entfernen wir das Guthaben und Ihre Rollen und können Ihr
           Konto sperren.
+          Haben Sie bereits einen Teil des Guthabens ausgegeben, wird der ausgegebene Betrag auf Ihrem
+          Konto fällig.
         </p>
       </LegalSection>
 

@@ -85,6 +85,7 @@ export default function SupporterTermsContent() {
         <p>
           On the services it covers, the credit is applied to your invoices like any other account
           credit.
+          Your paid credit is spent first and your bonus credit last.
         </p>
       </LegalSection>
 
@@ -151,6 +152,8 @@ export default function SupporterTermsContent() {
         <p>
           If something is wrong with your purchase, contact us first. If you file a chargeback
           instead, we will remove the credit and your roles, and we may suspend your account.
+          If you have already spent some of
+          the credit, what you spent becomes an amount due on your account.
         </p>
       </LegalSection>
 

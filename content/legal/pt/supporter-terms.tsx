@@ -86,6 +86,7 @@ export default function SupporterTermsContent() {
         <p>
           Nos serviços que ele cobre, o crédito é aplicado às suas faturas como qualquer outro
           crédito na conta.
+          O crédito pago é gasto primeiro e o crédito bônus por último.
         </p>
       </LegalSection>
 
@@ -156,6 +157,8 @@ export default function SupporterTermsContent() {
         <p>
           Se houver algo errado com a sua compra, fale conosco primeiro. Se, em vez disso, você abrir
           um chargeback, removeremos o crédito e os seus cargos e poderemos suspender a sua conta.
+          Se você já tiver gastado parte do crédito, o valor gasto passa a ser um valor devido na sua
+          conta.
         </p>
       </LegalSection>
 

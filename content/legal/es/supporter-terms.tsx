@@ -86,6 +86,7 @@ export default function SupporterTermsContent() {
         <p>
           En los servicios que cubre, el crédito se aplica a tus facturas como cualquier otro
           crédito de cuenta.
+          Primero se gasta el crédito pagado y al final el crédito extra.
         </p>
       </LegalSection>
 
@@ -155,6 +156,8 @@ export default function SupporterTermsContent() {
         <p>
           Si hay algún problema con tu compra, contacta primero con nosotros. Si en lugar de eso
           presentas un contracargo, retiraremos el crédito y tus roles, y podemos suspender tu
+          cuenta.
+          Si ya has gastado parte del crédito, lo que gastaste pasa a ser un importe pendiente en tu
           cuenta.
         </p>
       </LegalSection>

@@ -90,6 +90,7 @@ export default function SupporterTermsContent() {
         <p>
           Pour les services qu&rsquo;il couvre, l&rsquo;avoir est imputé sur vos factures comme tout
           autre avoir de compte.
+          L&rsquo;avoir acheté est utilisé en premier et l&rsquo;avoir bonus en dernier.
         </p>
       </LegalSection>
 
@@ -162,6 +163,8 @@ export default function SupporterTermsContent() {
           En cas de problème avec votre achat, contactez-nous d&rsquo;abord. Si vous déposez plutôt
           un chargeback, nous retirerons l&rsquo;avoir et vos rôles, et nous pourrons suspendre votre
           compte.
+          Si vous avez déjà dépensé une partie de l&rsquo;avoir, le montant dépensé devient un montant dû
+          sur votre compte.
         </p>
       </LegalSection>
 
