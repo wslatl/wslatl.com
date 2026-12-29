@@ -125,10 +125,56 @@ export default function RefundContent() {
             </li>
           </ul>
           <p>
-            Avisamos você no seu ticket quando o trabalho começar. A hospedagem e os planos
-            mensais de manutenção não fazem parte do projeto e seguem os prazos normais. Se a
-            Seção 4 ou a 7.3 disser algo diferente, esta seção se aplica aos projetos de sites.
-            Nada aqui limita os direitos que a lei garante a você.
+            Avisamos você no seu ticket quando o trabalho começar. A hospedagem não faz parte do
+            projeto e segue os prazos normais. O adicional para sites segue a Seção 2.4. Se a Seção
+            4 ou a 7.3 disser algo diferente, esta seção se aplica aos projetos de sites. Nada aqui
+            limita os direitos que a lei garante a você.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.4 Correções e o Adicional para Sites">
+          <p>
+            Quando terminamos um site que criamos para você, isto é o que está incluído, o que o
+            adicional cobre e o que precisa de um novo orçamento:
+          </p>
+          <ul>
+            <li>
+              <strong>Incluído em todo site:</strong>{' '}
+              atualizações de segurança, atualizações de software e pacotes, e correção de erros.
+              Não cobramos por isso.
+            </li>
+            <li>
+              <strong>Com o adicional para sites:</strong>{' '}
+              você paga uma taxa, uma única vez. Ele cobre novos temas, novas páginas e novos
+              recursos para o site que você comprou, e não cobramos de novo por cada um.
+            </li>
+            <li>
+              <strong>Sem o adicional:</strong>{' '}
+              cada novo tema, página ou recurso é um orçamento sob medida. Só começamos depois que
+              você o aceitar.
+            </li>
+            <li>
+              <strong>Sempre um novo orçamento:</strong>{' '}
+              transformar o seu site em um tipo maior de site, como uma loja virtual. O adicional
+              cobre mudanças no site que você comprou, não um site diferente.
+            </li>
+          </ul>
+          <p>
+            <strong>Tudo começa com um ticket seu.</strong> Não fazemos mudanças no seu site por
+            conta própria. Para uma correção, uma atualização ou um trabalho coberto pelo adicional,
+            abra um ticket no nosso portal de faturamento e diga do que você precisa.
+          </p>
+          <p>
+            <strong>Vale enquanto hospedamos o site.</strong> As correções incluídas e o adicional
+            terminam se você mudar o site para outra hospedagem ou se a hospedagem dele conosco
+            terminar. Você só pode comprar o adicional antes de o seu site ficar pronto.
+          </p>
+          <p>
+            <strong>Reembolso do adicional:</strong> reembolsamos o valor integral se você pedir em
+            até 48 horas após a compra e não tivermos começado nenhum trabalho coberto por ele.
+            Depois disso, ele não é reembolsável. Se cancelarmos o seu projeto ou não pudermos
+            entregá-lo, reembolsamos também o adicional. Erros de faturamento continuam seguindo a
+            Seção 3.2, e nada aqui limita os direitos que a lei garante a você.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -224,7 +270,8 @@ export default function RefundContent() {
             <strong>Taxas de instalação e provisionamento personalizado:</strong>{' '}
             Taxas de instalação pagas uma única vez, instalação do sistema operacional, trabalho de
             configuração personalizada, migrações manuais e cobranças não recorrentes semelhantes.
-            Elas cobrem mão de obra e recursos que não podem ser recuperados depois de executados. Projetos de sites seguem a Seção 2.3.
+            Elas cobrem mão de obra e recursos que não podem ser recuperados depois de executados.
+            Projetos de sites seguem a Seção 2.3, e o adicional para sites segue a Seção 2.4.
           </li>
           <li>
             <strong>Taxas de licença de terceiros:</strong>{' '}

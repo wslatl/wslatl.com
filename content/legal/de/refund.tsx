@@ -128,11 +128,62 @@ export default function RefundContent() {
             </li>
           </ul>
           <p>
-            Wir teilen Ihnen in Ihrem Ticket mit, wann die Arbeit beginnt. Hosting und
-            monatliche Betreuungstarife sind nicht Teil des Projekts und unterliegen den
-            normalen Fristen. Soweit Abschnitt 4 oder 7.3 etwas anderes
-            bestimmt, gilt für Website-Projekte dieser Abschnitt. Nichts in diesem Abschnitt
-            schränkt Ihre gesetzlichen Rechte ein.
+            Wir teilen Ihnen in Ihrem Ticket mit, wann die Arbeit beginnt. Hosting ist nicht Teil
+            des Projekts und unterliegt den normalen Fristen. Für die Website-Zusatzleistung gilt
+            Abschnitt 2.4. Soweit Abschnitt 4 oder 7.3 etwas anderes bestimmt, gilt für
+            Website-Projekte dieser Abschnitt. Nichts in diesem Abschnitt schränkt Ihre gesetzlichen
+            Rechte ein.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.4 Korrekturen &amp; Website-Zusatzleistung">
+          <p>
+            Wenn wir eine Website für Sie fertiggestellt haben, gilt Folgendes: was enthalten ist,
+            was die Zusatzleistung abdeckt und wofür ein neues Angebot nötig ist.
+          </p>
+          <ul>
+            <li>
+              <strong>Bei jeder Website enthalten:</strong>{' '}
+              Sicherheitsupdates, Software- und Paketupdates sowie Fehlerbehebungen. Dafür berechnen
+              wir nichts.
+            </li>
+            <li>
+              <strong>Mit der Website-Zusatzleistung:</strong>{' '}
+              Sie zahlen ein einmaliges Entgelt. Es deckt neue Designs, neue Seiten und neue
+              Funktionen für die Website ab, die Sie gekauft haben, und wir berechnen sie Ihnen
+              nicht noch einmal einzeln.
+            </li>
+            <li>
+              <strong>Ohne die Zusatzleistung:</strong>{' '}
+              Für jedes neue Design, jede neue Seite und jede neue Funktion erstellen wir ein
+              individuelles Angebot. Wir beginnen erst, wenn Sie es angenommen haben.
+            </li>
+            <li>
+              <strong>Immer ein neues Angebot:</strong>{' '}
+              der Ausbau Ihrer Website zu einer größeren Art von Website, etwa einem Onlineshop. Die
+              Zusatzleistung deckt Änderungen an der Website ab, die Sie gekauft haben, nicht eine
+              andere Website.
+            </li>
+          </ul>
+          <p>
+            <strong>Es beginnt mit einem Ticket von Ihnen.</strong> Wir ändern Ihre Website nicht
+            von uns aus. Für eine Korrektur, ein Update oder Arbeiten im Rahmen der Zusatzleistung
+            öffnen Sie bitte ein Ticket in unserem Abrechnungsportal und schreiben uns, was Sie
+            brauchen.
+          </p>
+          <p>
+            <strong>Es gilt, solange wir die Website hosten.</strong> Die enthaltenen Korrekturen
+            und die Zusatzleistung enden, wenn Sie mit der Website zu einem anderen Hoster umziehen
+            oder ihr Hosting bei uns endet. Sie können die Zusatzleistung nur kaufen, bevor Ihre
+            Website fertig ist.
+          </p>
+          <p>
+            <strong>Erstattung der Zusatzleistung:</strong> Wir erstatten sie in voller Höhe, wenn
+            Sie das innerhalb von 48 Stunden nach dem Kauf verlangen und wir noch keine Arbeiten in
+            ihrem Rahmen begonnen haben. Danach ist sie nicht erstattungsfähig. Wenn wir Ihr Projekt
+            absagen oder nicht liefern können, erstatten wir auch die Zusatzleistung. Für
+            Abrechnungsfehler gilt weiterhin Abschnitt 3.2, und nichts in diesem Abschnitt schränkt
+            Ihre gesetzlichen Rechte ein.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -235,7 +286,8 @@ export default function RefundContent() {
             Einmalige Einrichtungsgebühren, Installation des Betriebssystems, individuelle
             Konfigurationsarbeiten, manuelle Migrationen und ähnliche einmalige Entgelte. Diese
             decken Arbeit und Ressourcen ab, die sich nach der Ausführung nicht
-            zurückgewinnen lassen. Für Website-Projekte gilt Abschnitt 2.3.
+            zurückgewinnen lassen.
+            Für Website-Projekte gilt Abschnitt 2.3, für die Website-Zusatzleistung Abschnitt 2.4.
           </li>
           <li>
             <strong>Lizenzgebühren Dritter:</strong>{' '}
