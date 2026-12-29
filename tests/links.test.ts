@@ -88,7 +88,7 @@ function brokenReason(href: string): string | null {
   const [path, hash] = href.split('#')
   const route = path === '' ? '/' : path
   if (isShortLink(route)) return null
-  if (!routes.has(route)) return `no route for ${href}`
+  if (!exists(route)) return `no route for ${href}`
   if (hash && route === '/' && !sectionIds.has(hash)) return `no #${hash} on the home page`
   if (hash && route === '/pricing' && !pricingAnchors.has(hash)) return `no #${hash} on /pricing`
   return null

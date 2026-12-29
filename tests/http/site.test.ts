@@ -94,6 +94,7 @@ describe('the security headers', () => {
       ['a share card', '/og?path=/pricing&locale=en', {}, {}],
       ['a share card that does not exist', '/og?path=/nope', {}, {}],
       ['the company profile', '/company.json', {}, {}],
+      ['llms.txt', '/llms.txt', {}, {}],
       ['robots.txt', '/robots.txt', {}, {}],
       ['security.txt', '/.well-known/security.txt', {}, {}],
       ['the careers page', '/careers', {}, {}],
