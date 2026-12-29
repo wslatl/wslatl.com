@@ -181,7 +181,7 @@ export function voiceExamples(): VoiceExample[] {
   return [
     {
       insteadOf: 'We are excited to announce our new VPS plans',
-      write: `New VPS plans. AMD Ryzen 9 3900X, NVMe, from ${vpsFrom}/mo.`,
+      write: `New VPS plans. AMD Ryzen 9 3900X, NVMe, from ${vpsFrom} a month.`,
     },
     { insteadOf: 'Our support team provides exceptional service', write: 'You talk to a real person. Every time.' },
     { insteadOf: 'We offer a wide range of solutions', write: 'Game servers, VPS, dedicated, web hosting.' },

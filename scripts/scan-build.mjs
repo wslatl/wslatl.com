@@ -12,9 +12,10 @@
 //     that is. Every public page is static but /careers, whose roles are
 //     edited in the admin and whose form carries the time it was drawn;
 //     only it and /admin render per request.
-//   - a price unit such as "/mo" as a string of its own in what the site
-//     serves. Google reads one in a page's inline data as a link, and lists
-//     /mo, /Monat and the rest as 404s. Draw units with the kit's perUnit.
+//   - a price unit such as "/mo" that starts a string, or follows a price in
+//     one ("from $8.18/mo"), in what the site serves. Google reads one in a
+//     page's inline data as a link, and lists /mo, /Monat and the rest as
+//     404s. Draw units with the kit's perUnit, or write "a month".
 //
 //   npm run build && npm run scan:build
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -85,12 +86,14 @@ const leaves = (value) => (typeof value === 'string' ? [value] : Object.values(v
 const units = [...new Set(locales.flatMap((locale) => leaves(JSON.parse(readFileSync(`messages/${locale}.json`, 'utf8')))))].filter((value) =>
   /^\/[^\s/]+$/.test(value),
 )
+// A served price is $8.18 or still a {price} the browser fills in.
+const unitLink = new RegExp(String.raw`(?:"|\d[.,]\d\d|\{\w+\})(?:${units.join('|')})(?!\p{L})`, 'gu')
 const unitLinks = []
 for (const file of servedFiles) {
   if (file.endsWith('.map')) continue
   const text = readFileSync(file, 'utf8')
-  const found = units.filter((unit) => text.includes(`"${unit}"`) || text.includes(`"${unit}\\"`))
-  if (found.length) unitLinks.push(`${relative('.', file)}: ${found.join(', ')}`)
+  const found = text.match(unitLink)
+  if (found) unitLinks.push(`${relative('.', file)}: ${[...new Set(found)].join(', ')}`)
 }
 
 // Public pages drawn per request on purpose, in every language.
@@ -117,7 +120,7 @@ if (!units.length) {
   failed = true
 }
 if (unitLinks.length) {
-  console.error(`Price units as strings of their own, which Google reads as links (draw them with perUnit from the kit):\n${unitLinks.slice(0, 40).join('\n')}`)
+  console.error(`Price units Google reads as links (draw them with perUnit from the kit, or write "a month"):\n${unitLinks.slice(0, 40).join('\n')}`)
   failed = true
 }
 if (notStatic.length) {
@@ -133,4 +136,4 @@ if (failed) process.exit(1)
 console.log(`No email addresses in ${scanned} served files.`)
 console.log(`No admin secrets in the ${builtFiles.length} files of the build${secrets.length ? `, including the ${secrets.length} from .env` : ''}.`)
 console.log(`All ${pages.length} pages in the sitemap are prerendered.`)
-console.log(`No price unit (${units.join(', ')}) stands alone in a served file.`)
+console.log(`No price unit (${units.join(', ')}) is left as a link in a served file.`)
