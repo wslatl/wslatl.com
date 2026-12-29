@@ -138,8 +138,8 @@ export default function RefundContent() {
 
         <LegalSubSection title="2.4 Korrekturen &amp; Website-Zusatzleistung">
           <p>
-            Wenn wir eine Website für Sie fertiggestellt haben, gilt Folgendes: was enthalten ist,
-            was die Zusatzleistung abdeckt und wofür ein neues Angebot nötig ist.
+            Wenn wir eine für Sie erstellte Website fertiggestellt haben, ist hier geregelt, was
+            enthalten ist, was die Zusatzleistung abdeckt und wofür ein neues Angebot nötig ist:
           </p>
           <ul>
             <li>

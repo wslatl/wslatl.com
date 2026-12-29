@@ -138,7 +138,7 @@ export default function RefundContent() {
 
         <LegalSubSection title="2.4 Corrections et option site web">
           <p>
-            Une fois terminé un site web que nous avons réalisé pour vous, voici ce qui est inclus,
+            Une fois que nous avons terminé un site web réalisé pour vous, voici ce qui est inclus,
             ce que couvre l&rsquo;option et ce qui nécessite un nouveau devis&nbsp;:
           </p>
           <ul>
@@ -151,7 +151,7 @@ export default function RefundContent() {
               <strong>Avec l&rsquo;option site web&nbsp;:</strong>{' '}
               vous payez des frais uniques, une seule fois. L&rsquo;option couvre les nouveaux
               thèmes, les nouvelles pages et les nouvelles fonctionnalités du site web que vous avez
-              acheté, et nous ne vous facturons plus chacun de ces ajouts.
+              acheté, et aucun de ces ajouts ne vous est facturé en supplément.
             </li>
             <li>
               <strong>Sans l&rsquo;option&nbsp;:</strong>{' '}

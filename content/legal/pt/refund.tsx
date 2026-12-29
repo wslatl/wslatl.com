@@ -150,8 +150,8 @@ export default function RefundContent() {
             </li>
             <li>
               <strong>Sem o adicional:</strong>{' '}
-              cada novo tema, página ou recurso é um orçamento sob medida. Só começamos depois que
-              você o aceitar.
+              cada novo tema, página ou recurso exige um orçamento sob medida. Só começamos depois
+              que você o aceitar.
             </li>
             <li>
               <strong>Sempre um novo orçamento:</strong>{' '}

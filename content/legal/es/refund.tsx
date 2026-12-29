@@ -149,12 +149,12 @@ export default function RefundContent() {
             <li>
               <strong>Con el extra para sitios web:</strong>{' '}
               pagas una tarifa, una sola vez. Cubre temas nuevos, páginas nuevas y funciones nuevas
-              para el sitio web que compraste, y no te volvemos a cobrar por cada una.
+              para el sitio web que compraste, y no te volvemos a cobrar por cada uno de ellos.
             </li>
             <li>
               <strong>Sin el extra:</strong>{' '}
-              cada tema, página o función nueva es un presupuesto a medida. Empezamos solo después
-              de que lo aceptes.
+              cada tema nuevo, página nueva o función nueva requiere un presupuesto a medida.
+              Empezamos solo después de que lo aceptes.
             </li>
             <li>
               <strong>Siempre un presupuesto nuevo:</strong>{' '}
