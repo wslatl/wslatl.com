@@ -161,8 +161,9 @@ export default function RefundContent() {
           </ul>
           <p>
             <strong>Tudo começa com um ticket seu.</strong> Não fazemos mudanças no seu site por
-            conta própria. Para uma correção, uma atualização ou um trabalho coberto pelo adicional,
-            abra um ticket no nosso portal de faturamento e diga do que você precisa.
+            conta própria. Isso não limita a nossa Política de Abuso nem a nossa Política de DMCA.
+            Para uma correção, uma atualização ou um trabalho coberto pelo adicional, abra um ticket
+            no nosso portal de faturamento e diga do que você precisa.
           </p>
           <p>
             <strong>Vale enquanto hospedamos o site.</strong> As correções incluídas e o adicional
@@ -170,11 +171,12 @@ export default function RefundContent() {
             terminar. Você só pode comprar o adicional antes de o seu site ficar pronto.
           </p>
           <p>
-            <strong>Reembolso do adicional:</strong> reembolsamos o valor integral se você pedir em
-            até 48 horas após a compra e não tivermos começado nenhum trabalho coberto por ele.
-            Depois disso, ele não é reembolsável. Se cancelarmos o seu projeto ou não pudermos
-            entregá-lo, reembolsamos também o adicional. Erros de faturamento continuam seguindo a
-            Seção 3.2, e nada aqui limita os direitos que a lei garante a você.
+            <strong>Reembolso do adicional:</strong> os prazos de 2.1 e 2.2 não se aplicam ao
+            adicional. Reembolsamos o valor integral se você pedir em até 48 horas após a compra e
+            não tivermos começado nenhum trabalho coberto por ele. Depois disso, ele não é
+            reembolsável. Se cancelarmos o seu projeto ou não pudermos entregá-lo, reembolsamos
+            também o adicional. Erros de faturamento continuam seguindo a Seção 3.2, e nada aqui
+            limita os direitos que a lei garante a você.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -289,7 +291,7 @@ export default function RefundContent() {
             <strong>Adicionais já consumidos:</strong>{' '}
             Endereços IP adicionais, excedentes de banda, restaurações de backup e quaisquer outras
             cobranças de adicionais por consumo ou de cobrança única que já tenham sido entregues ou
-            incorridas no momento do pedido de reembolso.
+            incorridas no momento do pedido de reembolso. O adicional para sites segue a Seção 2.4.
           </li>
           <li>
             <strong>Serviços rescindidos por violação da Política de Uso Aceitável ou dos Termos:</strong>{' '}

@@ -164,8 +164,9 @@ export default function RefundContent() {
           </ul>
           <p>
             <strong>Todo empieza con un ticket tuyo.</strong> No hacemos cambios en tu sitio web por
-            nuestra cuenta. Para una corrección, una actualización o un trabajo cubierto por el
-            extra, abre un ticket en nuestro portal de facturación y dinos qué necesitas.
+            nuestra cuenta. Esto no limita nuestra Política de abuso ni nuestra Política DMCA. Para
+            una corrección, una actualización o un trabajo cubierto por el extra, abre un ticket en
+            nuestro portal de facturación y dinos qué necesitas.
           </p>
           <p>
             <strong>Dura mientras alojamos el sitio web.</strong> Las correcciones incluidas y el
@@ -173,11 +174,12 @@ export default function RefundContent() {
             nosotros. Solo puedes comprar el extra antes de que tu sitio web esté terminado.
           </p>
           <p>
-            <strong>Reembolsos del extra:</strong> te lo reembolsamos íntegro si lo pides dentro de
-            las 48 horas siguientes a la compra y no hemos empezado ningún trabajo cubierto por él.
-            Después no es reembolsable. Si cancelamos tu proyecto o no podemos entregarlo, también
-            te reembolsamos el extra. Los errores de facturación siguen rigiéndose por la Sección
-            3.2, y nada de lo aquí dispuesto limita los derechos que te concede la ley.
+            <strong>Reembolsos del extra:</strong> los plazos de 2.1 y 2.2 no se aplican al extra.
+            Te lo reembolsamos íntegro si lo pides dentro de las 48 horas siguientes a la compra y
+            no hemos empezado ningún trabajo cubierto por él. Después no es reembolsable. Si
+            cancelamos tu proyecto o no podemos entregarlo, también te reembolsamos el extra. Los
+            errores de facturación siguen rigiéndose por la Sección 3.2, y nada de lo aquí dispuesto
+            limita los derechos que te concede la ley.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -294,7 +296,8 @@ export default function RefundContent() {
             <strong>Extras ya consumidos:</strong>{' '}
             Las direcciones IP adicionales, los excesos de ancho de banda, las restauraciones de
             copias de seguridad y cualquier otro cargo por extras de consumo o de pago único que ya
-            se haya entregado o contraído en el momento de la solicitud de reembolso.
+            se haya entregado o contraído en el momento de la solicitud de reembolso. El extra para
+            sitios web se rige por la Sección 2.4.
           </li>
           <li>
             <strong>Servicios cancelados por vulnerar la Política de uso aceptable o las Condiciones:</strong>{' '}

@@ -156,8 +156,9 @@ export default function RefundContent() {
           </ul>
           <p>
             <strong>It starts with a ticket from you.</strong> We do not make changes to your
-            website on our own. For a fix, an update, or work under the add-on, open a ticket in our
-            billing portal and tell us what you need.
+            website on our own. This does not limit our Abuse or DMCA policies. For a fix, an
+            update, or work under the add-on, open a ticket in our billing portal and tell us what
+            you need.
           </p>
           <p>
             <strong>It lasts while we host the website.</strong> The included fixes and the add-on
@@ -165,10 +166,11 @@ export default function RefundContent() {
             buy the add-on only before your website is finished.
           </p>
           <p>
-            <strong>Refunds for the add-on:</strong> we refund it in full if you ask within 48 hours
-            of buying it and we have not started any work under it. After that it is not refundable.
-            If we cancel your project or cannot deliver it, we refund the add-on too. Billing errors
-            still follow Section 3.2, and nothing here limits rights the law gives you.
+            <strong>Refunds for the add-on:</strong> the windows in 2.1 and 2.2 do not apply to the
+            add-on. We refund it in full if you ask within 48 hours of buying it and we have not
+            started any work under it. After that it is not refundable. If we cancel your project or
+            cannot deliver it, we refund the add-on too. Billing errors still follow Section 3.2,
+            and nothing here limits rights the law gives you.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -277,7 +279,7 @@ export default function RefundContent() {
             <strong>Add-ons already consumed:</strong>{' '}
             Additional IP addresses, bandwidth overages, backup restores, and any other
             consumption-based or one-time add-on charges that have already been delivered or
-            incurred by the time of the refund request.
+            incurred by the time of the refund request. The website add-on follows Section 2.4.
           </li>
           <li>
             <strong>Services terminated for AUP or Terms violations:</strong>{' '}

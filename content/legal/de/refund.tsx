@@ -167,7 +167,8 @@ export default function RefundContent() {
           </ul>
           <p>
             <strong>Es beginnt mit einem Ticket von Ihnen.</strong> Wir ändern Ihre Website nicht
-            von uns aus. Für eine Korrektur, ein Update oder Arbeiten im Rahmen der Zusatzleistung
+            von uns aus. Unsere Missbrauchsrichtlinie und unsere DMCA-Richtlinie bleiben davon
+            unberührt. Für eine Korrektur, ein Update oder Arbeiten im Rahmen der Zusatzleistung
             öffnen Sie bitte ein Ticket in unserem Abrechnungsportal und schreiben uns, was Sie
             brauchen.
           </p>
@@ -178,12 +179,13 @@ export default function RefundContent() {
             Website fertig ist.
           </p>
           <p>
-            <strong>Erstattung der Zusatzleistung:</strong> Wir erstatten sie in voller Höhe, wenn
-            Sie das innerhalb von 48 Stunden nach dem Kauf verlangen und wir noch keine Arbeiten in
-            ihrem Rahmen begonnen haben. Danach ist sie nicht erstattungsfähig. Wenn wir Ihr Projekt
-            absagen oder nicht liefern können, erstatten wir auch die Zusatzleistung. Für
-            Abrechnungsfehler gilt weiterhin Abschnitt 3.2, und nichts in diesem Abschnitt schränkt
-            Ihre gesetzlichen Rechte ein.
+            <strong>Erstattung der Zusatzleistung:</strong> Die Fristen in 2.1 und 2.2 gelten für
+            die Zusatzleistung nicht. Wir erstatten sie in voller Höhe, wenn Sie das innerhalb von
+            48 Stunden nach dem Kauf verlangen und wir noch keine Arbeiten in ihrem Rahmen begonnen
+            haben. Danach ist sie nicht erstattungsfähig. Wenn wir Ihr Projekt absagen oder nicht
+            liefern können, erstatten wir auch die Zusatzleistung. Für Abrechnungsfehler gilt
+            weiterhin Abschnitt 3.2, und nichts in diesem Abschnitt schränkt Ihre gesetzlichen
+            Rechte ein.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -302,10 +304,10 @@ export default function RefundContent() {
           </li>
           <li>
             <strong>Bereits verbrauchte Zusatzleistungen:</strong>{' '}
-            Zusätzliche IP-Adressen, Bandbreitenüberschreitungen, Wiederherstellungen aus
-            Backups und alle anderen verbrauchsabhängigen oder einmaligen Entgelte für
-            Zusatzleistungen, die zum Zeitpunkt der Erstattungsanfrage bereits erbracht oder
-            angefallen sind.
+            Zusätzliche IP-Adressen, Bandbreitenüberschreitungen, Wiederherstellungen aus Backups
+            und alle anderen verbrauchsabhängigen oder einmaligen Entgelte für Zusatzleistungen, die
+            zum Zeitpunkt der Erstattungsanfrage bereits erbracht oder angefallen sind. Für die
+            Website-Zusatzleistung gilt Abschnitt 2.4.
           </li>
           <li>
             <strong>Services, die wegen Verstößen gegen die Richtlinie zur zulässigen Nutzung oder die Nutzungsbedingungen gekündigt wurden:</strong>{' '}
