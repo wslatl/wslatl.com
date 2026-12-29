@@ -292,8 +292,9 @@ export default function AccountCreditContent() {
         </Callout>
 
         <p>
-          O crédito dos Supporter Packs já tem uma regra: você tem 14 dias após o encerramento da sua
-          conta para pedir o crédito de volta. Veja a Seção 5 dos nossos{' '}
+          O crédito dos Supporter Packs já tem uma regra: você tem 14 dias a partir do
+          dia em que aprovamos o encerramento para pedir que reabramos a sua conta e recuperar o
+          crédito. Veja a Seção 5 dos nossos{' '}
           <Link href={siteConfig.paths.supporterTerms}>Termos dos Supporter Packs</Link>.
         </p>
 

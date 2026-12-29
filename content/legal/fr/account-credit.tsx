@@ -310,8 +310,9 @@ export default function AccountCreditContent() {
         </Callout>
 
         <p>
-          L&rsquo;avoir des Supporter Packs a déjà sa règle&nbsp;: vous avez 14 jours après la clôture
-          de votre compte pour demander à le récupérer. Voir la section 5 de nos{' '}
+          L&rsquo;avoir des Supporter Packs a déjà sa règle&nbsp;: vous avez 14 jours à compter
+          du jour où nous approuvons la clôture pour nous demander de rouvrir votre compte et
+          récupérer l&rsquo;avoir. Voir la section 5 de nos{' '}
           <Link href={siteConfig.paths.supporterTerms}>Conditions des Supporter Packs</Link>.
         </p>
 

@@ -283,8 +283,8 @@ export default function AccountCreditContent() {
         </Callout>
 
         <p>
-          Supporter Pack credit already has a rule: you have 14 days after closing your account to ask
-          for it back. See Section 5 of our{' '}
+          Supporter Pack credit already has a rule: you have 14 days from the day we
+          approve the closure to ask us to reopen your account and get the credit back. See Section 5 of our{' '}
           <Link href={siteConfig.paths.supporterTerms}>Supporter Pack Terms</Link>.
         </p>
 

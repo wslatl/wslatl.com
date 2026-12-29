@@ -100,7 +100,7 @@ export default function SupporterTermsContent() {
         </p>
         <p>
           <strong>Si vous fermez vous-même votre compte&nbsp;:</strong> vous avez 14 jours à compter du
-          jour de la fermeture pour nous demander de le rouvrir. Si nous le rouvrons, vous retrouvez
+          jour où nous approuvons la fermeture pour nous demander de le rouvrir. Si nous le rouvrons, vous retrouvez
           votre avoir non utilisé. Passé ces 14 jours, vous perdez l&rsquo;avoir non utilisé, sauf si la
           loi en dispose autrement. Si vous ne comptez pas revenir, utilisez votre avoir avant de
           fermer votre compte.
