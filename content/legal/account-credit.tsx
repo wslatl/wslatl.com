@@ -283,6 +283,12 @@ export default function AccountCreditContent() {
         </Callout>
 
         <p>
+          Supporter Pack credit already has a rule: you have 14 days after closing your account to ask
+          for it back. See Section 5 of our{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Supporter Pack Terms</Link>.
+        </p>
+
+        <p>
           Nothing in this section limits our right to reverse credit under Section 6, or to apply
           a credit balance against invoices that are outstanding at the time of closure. Amounts
           you owe us at closure remain due and payable under Section 9.3 of our Terms of Service.

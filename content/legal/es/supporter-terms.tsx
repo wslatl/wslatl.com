@@ -94,7 +94,12 @@ export default function SupporterTermsContent() {
         <p>
           Tu crédito no caduca mientras tu cuenta siga activa y en regla.
         </p>
-        <p>Si cierras tu cuenta por decisión propia, el crédito que no hayas usado se queda en ella.</p>
+        <p>
+          <strong>Si cierras tu cuenta por decisión propia:</strong> tienes 14 días desde el día del
+          cierre para pedirnos que la reabramos. Si lo hacemos, recuperas con ella el crédito que no
+          hayas usado. Pasados esos 14 días pierdes el crédito no usado, salvo que la ley exija otra
+          cosa. Si no piensas volver, usa tu crédito antes de cerrar la cuenta.
+        </p>
         <p>
           Si tu cuenta se cierra por incumplir nuestras{' '}
           <Link href={siteConfig.paths.terms}>Condiciones del servicio</Link>, pierdes el crédito

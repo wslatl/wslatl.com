@@ -93,7 +93,12 @@ export default function SupporterTermsContent() {
         <p>
           Your credit does not expire as long as your account stays active and in good standing.
         </p>
-        <p>If you close your account yourself, your unused credit stays on it.</p>
+        <p>
+          <strong>If you close your account yourself:</strong> you have 14 days from the day it is
+          closed to ask us to reopen it. If we do, your unused credit comes back with it. After those
+          14 days you lose the unused credit, except where the law requires otherwise. Use your credit
+          before you close your account if you do not plan to come back.
+        </p>
         <p>
           If your account is closed for breaking our{' '}
           <Link href={siteConfig.paths.terms}>Terms of Service</Link>, you lose any unused credit,

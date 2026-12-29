@@ -94,7 +94,12 @@ export default function SupporterTermsContent() {
         <p>
           O seu crédito não expira enquanto a sua conta estiver ativa e em situação regular.
         </p>
-        <p>Se você mesmo encerrar a sua conta, o crédito não utilizado permanece nela.</p>
+        <p>
+          <strong>Se você mesmo encerrar a sua conta:</strong> você tem 14 dias a partir do dia do
+          encerramento para pedir que a reabramos. Se reabrirmos, o crédito não utilizado volta com
+          ela. Passados esses 14 dias, você perde o crédito não utilizado, exceto quando a lei exigir o
+          contrário. Se não pretende voltar, use o seu crédito antes de encerrar a conta.
+        </p>
         <p>
           Se a sua conta for encerrada por violar os nossos{' '}
           <Link href={siteConfig.paths.terms}>Termos de Serviço</Link>, você perde o crédito não

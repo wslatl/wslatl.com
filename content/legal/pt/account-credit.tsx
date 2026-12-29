@@ -292,6 +292,12 @@ export default function AccountCreditContent() {
         </Callout>
 
         <p>
+          O crédito dos Supporter Packs já tem uma regra: você tem 14 dias após o encerramento da sua
+          conta para pedir o crédito de volta. Veja a Seção 5 dos nossos{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Termos dos Supporter Packs</Link>.
+        </p>
+
+        <p>
           Nada nesta seção limita o nosso direito de estornar crédito sob a Seção 6, nem de aplicar
           um saldo de crédito em faturas em aberto no momento do encerramento. Os valores que você
           nos deve no encerramento continuam devidos e exigíveis sob a Seção 9.3 dos nossos Termos

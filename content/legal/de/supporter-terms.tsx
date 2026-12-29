@@ -96,7 +96,13 @@ export default function SupporterTermsContent() {
         <p>
           Ihr Guthaben verfällt nicht, solange Ihr Konto aktiv und in einwandfreiem Status ist.
         </p>
-        <p>Wenn Sie Ihr Konto selbst schließen, bleibt nicht genutztes Guthaben darauf bestehen.</p>
+        <p>
+          <strong>Wenn Sie Ihr Konto selbst schließen:</strong> Sie haben ab dem Tag der Schließung 14
+          Tage Zeit, uns um die Wiedereröffnung zu bitten. Eröffnen wir es wieder, erhalten Sie Ihr
+          nicht genutztes Guthaben zurück. Nach diesen 14 Tagen verlieren Sie das nicht genutzte
+          Guthaben, soweit das Gesetz nichts anderes verlangt. Wenn Sie nicht zurückkommen möchten,
+          nutzen Sie Ihr Guthaben, bevor Sie Ihr Konto schließen.
+        </p>
         <p>
           Wird Ihr Konto wegen eines Verstoßes gegen unsere{' '}
           <Link href={siteConfig.paths.terms}>Nutzungsbedingungen</Link>{' '}

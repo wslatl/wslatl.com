@@ -310,6 +310,12 @@ export default function AccountCreditContent() {
         </Callout>
 
         <p>
+          L&rsquo;avoir des Supporter Packs a déjà sa règle&nbsp;: vous avez 14 jours après la clôture
+          de votre compte pour demander à le récupérer. Voir la section 5 de nos{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Conditions des Supporter Packs</Link>.
+        </p>
+
+        <p>
           Rien dans la présente section ne limite notre droit d&rsquo;annuler un avoir au titre de
           la section 6, ni d&rsquo;imputer un solde d&rsquo;avoir sur les factures impayées au
           moment de la clôture. Les sommes que vous nous devez à la clôture restent dues et

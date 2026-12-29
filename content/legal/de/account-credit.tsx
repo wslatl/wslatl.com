@@ -305,6 +305,12 @@ export default function AccountCreditContent() {
         </Callout>
 
         <p>
+          Für Guthaben aus Supporter Packs gibt es bereits eine Regel: Sie können es innerhalb von 14
+          Tagen nach der Schließung Ihres Kontos zurückverlangen. Siehe Abschnitt 5 unserer{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Bedingungen für Supporter Packs</Link>.
+        </p>
+
+        <p>
           Nichts in diesem Abschnitt beschränkt unser Recht, Guthaben nach Abschnitt 6 zu
           stornieren oder ein Guthaben auf Rechnungen anzurechnen, die zum Zeitpunkt der
           Schließung offen sind. Beträge, die Sie uns bei der Schließung schulden, bleiben nach

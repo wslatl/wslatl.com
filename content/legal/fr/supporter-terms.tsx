@@ -98,7 +98,13 @@ export default function SupporterTermsContent() {
         <p>
           Votre avoir n&rsquo;expire pas tant que votre compte reste actif et en règle.
         </p>
-        <p>Si vous fermez vous-même votre compte, l&rsquo;avoir non utilisé y reste.</p>
+        <p>
+          <strong>Si vous fermez vous-même votre compte&nbsp;:</strong> vous avez 14 jours à compter du
+          jour de la fermeture pour nous demander de le rouvrir. Si nous le rouvrons, vous retrouvez
+          votre avoir non utilisé. Passé ces 14 jours, vous perdez l&rsquo;avoir non utilisé, sauf si la
+          loi en dispose autrement. Si vous ne comptez pas revenir, utilisez votre avoir avant de
+          fermer votre compte.
+        </p>
         <p>
           Si votre compte est fermé pour non-respect de nos{' '}
           <Link href={siteConfig.paths.terms}>Conditions de service</Link>, vous perdez

@@ -291,6 +291,12 @@ export default function AccountCreditContent() {
         </Callout>
 
         <p>
+          El crédito de los Supporter Packs ya tiene una regla: tienes 14 días desde el cierre de tu
+          cuenta para pedir recuperarlo. Consulta la Sección 5 de nuestras{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Condiciones de los Supporter Packs</Link>.
+        </p>
+
+        <p>
           Nada de lo que dice esta sección limita nuestro derecho a revertir crédito conforme a la
           Sección 6, ni a aplicar un saldo de crédito a las facturas pendientes en el momento del
           cierre. Los importes que nos debas al cierre siguen siendo exigibles y pagaderos conforme
