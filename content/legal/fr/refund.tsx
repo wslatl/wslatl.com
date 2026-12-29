@@ -24,8 +24,10 @@ export default function RefundContent() {
           tout autre document WSLATL, c&rsquo;est la présente politique de remboursement qui prévaut.
         </p>
         <p>
-          Seule exception&nbsp;: les Supporter Packs. Leurs remboursements suivent nos{' '}
+          Seule exception&nbsp;: les Supporter Packs, qui suivent aussi nos{' '}
           <Link href={siteConfig.paths.supporterTerms}>Conditions des Supporter Packs</Link>.
+          Lorsque ces conditions prévoient autre chose sur les remboursements, ce sont elles qui
+          s&rsquo;appliquent au pack.
         </p>
         <p>
           Nous sommes un petit hébergeur privé. La présente politique existe pour être équitable,

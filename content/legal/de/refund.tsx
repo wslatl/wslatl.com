@@ -25,8 +25,9 @@ export default function RefundContent() {
           Erstattungsrichtlinie maßgeblich.
         </p>
         <p>
-          Die einzige Ausnahme sind Supporter Packs. Für deren Erstattung gelten unsere{' '}
+          Die einzige Ausnahme sind Supporter Packs. Für sie gelten außerdem unsere{' '}
           <Link href={siteConfig.paths.supporterTerms}>Bedingungen für Supporter Packs</Link>.
+          Wo sie zu Erstattungen etwas anderes sagen, gelten sie für das Pack.
         </p>
         <p>
           Wir sind ein kleines, privates Hosting-Unternehmen. Diese Richtlinie gibt es, um fair
