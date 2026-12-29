@@ -124,8 +124,9 @@ const nextConfig = {
     const formerPartners = ['cwgaming32', 'vulnradar']
     // Neither of the first two can be hosted by a third party (EA runs
     // Battlefield 2042 Portal servers; Hell Let Loose servers are only rented
-    // through its licensed partners). Muck was taken off the list on 2026-12-25.
-    const formerGames = ['battlefield-2042-portal', 'hell-let-loose', 'muck']
+    // through its licensed partners). Muck was taken off the list on 2026-12-25,
+    // the last three on 2026-12-28.
+    const formerGames = ['battlefield-2042-portal', 'hell-let-loose', 'muck', 'grounded', 'no-more-room-in-hell', 'atlas']
     const moved = [
       // Legal documents moved from the site root to /legal on 2026-09-19. Old
       // links live on in emails, forms, the billing portal, and search results,

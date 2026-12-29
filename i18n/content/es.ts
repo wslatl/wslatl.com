@@ -366,13 +366,6 @@ export const es: ContentTranslation = {
       setups: ['2-8 jugadores'],
       faqs: [],
     },
-    grounded: {
-      tagline: 'Supervivencia en el jardín a escala de insecto.',
-      description: 'El juego de supervivencia en miniatura de Obsidian, ambientado en un jardín trasero. Un servidor dedicado mantiene vivo el mundo para una familia o un grupo de amigos entre una sesión y otra.',
-      popularFor: ['cooperativo en familia y en grupos pequeños'],
-      setups: ['2-4 jugadores'],
-      faqs: [],
-    },
     scum: {
       tagline: 'Supervivencia hardcore en mundo abierto con una simulación de personaje muy detallada.',
       description: 'Uno de los juegos de supervivencia más exigentes de esta lista: la simulación detallada del metabolismo y de los vehículos añade carga real en el servidor cuando sube el número de jugadores.',
@@ -509,13 +502,6 @@ export const es: ContentTranslation = {
       setups: ['32-64 jugadores'],
       faqs: [],
     },
-    'no-more-room-in-hell': {
-      tagline: 'Terror y supervivencia en cooperativo, gratis y en el motor Source.',
-      description: 'Un shooter gratuito de terror y supervivencia zombi en cooperativo, tenso y construido sobre Source. Ligero en recursos de servidor.',
-      popularFor: ['escenarios de terror en cooperativo'],
-      setups: ['8 jugadores'],
-      faqs: [],
-    },
     mordhau: {
       tagline: 'Combate medieval cuerpo a cuerpo a gran escala.',
       description: 'Combate cuerpo a cuerpo a gran escala con esgrima basada en físicas. La carga del servidor sube sobre todo con el número de jugadores y el tamaño del mapa.',
@@ -564,13 +550,6 @@ export const es: ContentTranslation = {
       popularFor: ['servidores de comunidad con mods', 'servidores hardcore casi vanilla'],
       setups: ['Vanilla, 40-60 jugadores', 'Con muchos mods (CF, mapas personalizados)'],
       faqs: [{ q: '¿Puedo usar mapas personalizados como Namalsk o Deer Isle?', a: 'Sí, los mods de mapas personalizados funcionan igual que en un servidor de DayZ propio. Solo calcula la RAM para tu lista de mods, no para la base de vanilla.' }],
-    },
-    atlas: {
-      tagline: 'Supervivencia MMO pirata a escala descomunal.',
-      description: 'Un MMO de supervivencia pirata inmenso, construido sobre el motor de ARK y repartido por una enorme cuadrícula oceánica. Uno de los títulos más exigentes de aquí cuando se usa la cuadrícula completa.',
-      popularFor: ['servidores piratas gestionados por compañías'],
-      setups: ['Una celda de la cuadrícula', 'Cuadrícula completa de varias celdas'],
-      faqs: [],
     },
   },
   gameCategories: {
