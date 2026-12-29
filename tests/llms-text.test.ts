@@ -42,7 +42,7 @@ describe('/llms.txt', () => {
     for (const { name, price } of plans) {
       const line = lines.filter((entry) => entry.startsWith(`- ${name}: `))
       expect(line, name).toHaveLength(1)
-      expect(line[0]).toMatch(new RegExp(`, ${formatPrice(price).replace(/[$.]/g, '\\$&')} a month$`))
+      expect(line[0].endsWith(`, ${formatPrice(price)} a month`), line[0]).toBe(true)
     }
     // No price in it that is not a plan's or a starting price of one.
     const known = new Set(plans.map(({ price }) => formatPrice(price)))
