@@ -93,6 +93,7 @@ export default function SupporterTermsContent() {
         <p>
           Your credit does not expire as long as your account stays active and in good standing.
         </p>
+        <p>If you close your account yourself, your unused credit stays on it.</p>
         <p>
           If your account is closed for breaking our{' '}
           <Link href={siteConfig.paths.terms}>Terms of Service</Link>, you lose any unused credit,
@@ -152,8 +153,8 @@ export default function SupporterTermsContent() {
         <p>
           If something is wrong with your purchase, contact us first. If you file a chargeback
           instead, we will remove the credit and your roles, and we may suspend your account.
-          If you have already spent some of
-          the credit, what you spent becomes an amount due on your account.
+          If you have already spent some of the credit, what you spent becomes an amount due on your
+          account.
         </p>
       </LegalSection>
 

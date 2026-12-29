@@ -98,6 +98,7 @@ export default function SupporterTermsContent() {
         <p>
           Votre avoir n&rsquo;expire pas tant que votre compte reste actif et en règle.
         </p>
+        <p>Si vous fermez vous-même votre compte, l&rsquo;avoir non utilisé y reste.</p>
         <p>
           Si votre compte est fermé pour non-respect de nos{' '}
           <Link href={siteConfig.paths.terms}>Conditions de service</Link>, vous perdez

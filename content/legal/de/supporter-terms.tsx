@@ -96,6 +96,7 @@ export default function SupporterTermsContent() {
         <p>
           Ihr Guthaben verfällt nicht, solange Ihr Konto aktiv und in einwandfreiem Status ist.
         </p>
+        <p>Wenn Sie Ihr Konto selbst schließen, bleibt nicht genutztes Guthaben darauf bestehen.</p>
         <p>
           Wird Ihr Konto wegen eines Verstoßes gegen unsere{' '}
           <Link href={siteConfig.paths.terms}>Nutzungsbedingungen</Link>{' '}

@@ -94,6 +94,7 @@ export default function SupporterTermsContent() {
         <p>
           O seu crédito não expira enquanto a sua conta estiver ativa e em situação regular.
         </p>
+        <p>Se você mesmo encerrar a sua conta, o crédito não utilizado permanece nela.</p>
         <p>
           Se a sua conta for encerrada por violar os nossos{' '}
           <Link href={siteConfig.paths.terms}>Termos de Serviço</Link>, você perde o crédito não

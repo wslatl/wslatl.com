@@ -94,6 +94,7 @@ export default function SupporterTermsContent() {
         <p>
           Tu crédito no caduca mientras tu cuenta siga activa y en regla.
         </p>
+        <p>Si cierras tu cuenta por decisión propia, el crédito que no hayas usado se queda en ella.</p>
         <p>
           Si tu cuenta se cierra por incumplir nuestras{' '}
           <Link href={siteConfig.paths.terms}>Condiciones del servicio</Link>, pierdes el crédito
