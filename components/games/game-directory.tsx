@@ -85,7 +85,7 @@ function GameGrid({
               {game.name}
             </span>
             <span className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{game.tagline}</span>
-            <span className="mt-auto flex items-baseline justify-between gap-3 pt-4 text-sm text-muted-foreground tabular-nums">
+            <span className="mt-auto flex items-baseline justify-between flex-wrap gap-x-3 gap-y-1 pt-4 text-sm text-muted-foreground tabular-nums">
               <span>{fill(labels.toStart, { ram: game.startingRam.replace(/GB/g, ' GB') })}</span>
               {game.fromPrice && <span>{fill(labels.fromPrice, { price: game.fromPrice })}</span>}
             </span>
