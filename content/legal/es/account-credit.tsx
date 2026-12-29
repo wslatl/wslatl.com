@@ -135,7 +135,7 @@ export default function AccountCreditContent() {
             <strong>no es reembolsable</strong>. Una vez que una
             recarga se ha añadido a tu saldo, no revertimos la compra ni devolvemos el dinero a tu
             método de pago. Como el crédito no caduca, un saldo sin usar sigue siendo tuyo para
-            gastarlo en servicios de WSLATL en lugar de perderse.
+            gastarlo en servicios de WSLATL mientras tu cuenta esté abierta, en lugar de perderse.
           </p>
           <p>
             El crédito que te hemos emitido nosotros, y no el que has comprado, tampoco se puede
@@ -275,7 +275,8 @@ export default function AccountCreditContent() {
         <p>
           Si tienes ese crédito anterior, o si somos nosotros quienes cerramos tu cuenta, escríbenos a{' '}
           <Email name="support" /> y resolveremos lo de tu saldo contigo directamente y de buena fe. Para el
-          crédito de un Supporter Pack en una cuenta que cerramos nosotros, se aplica la Sección 5 de
+          crédito de un Supporter Pack en una cuenta que cerramos por incumplir
+          nuestras Condiciones del servicio, se aplica la Sección 5 de
           nuestras{' '}
           <Link href={siteConfig.paths.supporterTerms}>Condiciones de los Supporter Packs</Link>.
         </p>

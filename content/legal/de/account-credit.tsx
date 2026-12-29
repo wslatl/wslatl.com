@@ -139,8 +139,8 @@ export default function AccountCreditContent() {
             <strong>nicht erstattungsfähig</strong>. Sobald eine
             Aufladung Ihrem Saldo gutgeschrieben wurde, machen wir den Kauf nicht rückgängig und
             zahlen das Geld nicht auf Ihr Zahlungsmittel zurück. Weil Guthaben nicht verfällt,
-            bleibt ein ungenutzter Saldo Ihrer, um ihn für WSLATL Services auszugeben, statt zu
-            verfallen.
+            bleibt ein ungenutzter Saldo Ihrer, um ihn für WSLATL Services auszugeben, solange Ihr Konto
+            offen ist, statt zu verfallen.
           </p>
           <p>
             Guthaben, das wir Ihnen gewährt haben, und nicht Guthaben, das Sie gekauft haben,
@@ -273,7 +273,7 @@ export default function AccountCreditContent() {
           offen ist, auch wenn Sie keine aktiven Services haben.
         </p>
 
-        <Callout tone="caution" title="14 Tage, um Ihr Guthaben zurückzuerhalten">
+        <Callout tone="caution" title="14 Tage, um nach Ihrem Guthaben zu fragen">
           Wenn Sie Ihr Konto schließen, haben Sie ab dem Tag, an dem wir die Schließung genehmigen, 14
           Tage Zeit, uns um die Wiedereröffnung zu bitten. Eröffnen wir es wieder, erhalten Sie Ihr
           nicht genutztes Guthaben zurück. Nach diesen 14 Tagen ist das nicht genutzte Guthaben
@@ -283,13 +283,14 @@ export default function AccountCreditContent() {
 
         <p>
           Das gilt für jedes Guthaben, auch für Guthaben aus einem Supporter Pack. Guthaben, das bereits
-          auf Ihrem Konto war, als diese Regel in Kraft trat, behält eine günstigere Behandlung, wie in
-          Abschnitt 9 beschrieben.
+          auf Ihrem Konto war, als diese Regel in Kraft trat, behält seine bisherige Behandlung, wenn
+          diese günstiger war, wie in Abschnitt 9 beschrieben.
         </p>
         <p>
           Wenn Sie solches älteres Guthaben haben oder wenn wir Ihr Konto schließen, wenden Sie sich an
           uns unter <Email name="support" />, und wir regeln Ihr Guthaben direkt und nach Treu und Glauben
-          mit Ihnen. Für Guthaben aus einem Supporter Pack auf einem Konto, das wir schließen, gilt
+          mit Ihnen. Für Guthaben aus einem Supporter Pack auf einem Konto, das wir wegen
+          eines Verstoßes gegen unsere Nutzungsbedingungen schließen, gilt
           Abschnitt 5 unserer{' '}
           <Link href={siteConfig.paths.supporterTerms}>Bedingungen für Supporter Packs</Link>.
         </p>

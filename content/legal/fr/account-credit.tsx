@@ -142,7 +142,7 @@ export default function AccountCreditContent() {
             qu&rsquo;une recharge a été ajoutée à votre solde, nous n&rsquo;annulons pas
             l&rsquo;achat et ne restituons pas l&rsquo;argent sur votre moyen de paiement. Comme
             l&rsquo;avoir n&rsquo;expire pas, un solde inutilisé reste le vôtre, à dépenser sur les
-            services WSLATL plutôt qu&rsquo;à être perdu.
+            services WSLATL tant que votre compte est ouvert, plutôt que d&rsquo;être perdu.
           </p>
           <p>
             L&rsquo;avoir que nous vous avons émis, par opposition à l&rsquo;avoir que vous avez
@@ -288,13 +288,13 @@ export default function AccountCreditContent() {
         <p>
           Cela vaut pour tout avoir de compte, y compris celui d&rsquo;un Supporter Pack. L&rsquo;avoir
           qui se trouvait déjà sur votre compte lorsque cette règle est entrée en vigueur conserve le
-          traitement plus favorable dont il bénéficiait, comme l&rsquo;indique la section 9.
+          traitement dont il bénéficiait si celui-ci était plus favorable, comme l&rsquo;indique la section 9.
         </p>
         <p>
           Si vous détenez un tel avoir antérieur, ou si c&rsquo;est nous qui clôturons votre compte,
           contactez-nous à <Email name="support" /> et nous traiterons votre solde avec vous directement et
-          de bonne foi. Pour l&rsquo;avoir d&rsquo;un Supporter Pack sur un compte que nous clôturons, la
-          section 5 de nos{' '}
+          de bonne foi. Pour l&rsquo;avoir d&rsquo;un Supporter Pack sur un compte que nous clôturons pour
+          non-respect de nos Conditions de service, la section 5 de nos{' '}
           <Link href={siteConfig.paths.supporterTerms}>Conditions des Supporter Packs</Link> s&rsquo;applique.
         </p>
 

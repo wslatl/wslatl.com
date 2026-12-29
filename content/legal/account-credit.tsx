@@ -129,7 +129,7 @@ export default function AccountCreditContent() {
             <strong>non-refundable</strong>. Once a top-up has
             been added to your balance, we do not reverse the purchase or return the money to your
             payment method. Because credit does not expire, an unused balance remains yours to
-            spend on WSLATL services rather than being forfeited.
+            spend on WSLATL services for as long as your account is open, rather than being forfeited.
           </p>
           <p>
             Credit that we issued to you, rather than credit you purchased, is likewise not
@@ -268,7 +268,7 @@ export default function AccountCreditContent() {
         <p>
           If you have such older credit, or if we close your account, contact us at{' '}
           <Email name="support" /> and we will handle your balance with you directly and in good faith. For
-          Supporter Pack credit on an account we close, Section 5 of our{' '}
+          Supporter Pack credit on an account we close for breaking our Terms of Service, Section 5 of our{' '}
           <Link href={siteConfig.paths.supporterTerms}>Supporter Pack Terms</Link> applies.
         </p>
 
