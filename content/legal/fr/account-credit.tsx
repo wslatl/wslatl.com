@@ -278,42 +278,24 @@ export default function AccountCreditContent() {
           compte est ouvert, y compris lorsque vous n&rsquo;avez aucun service actif.
         </p>
 
-        {/*
-          OWNER DECISION NEEDED: what happens to a remaining credit balance on account closure.
-
-          This has to be decided before publication because the answer has real consequences and
-          there is no defensible default to fall back on. The realistic options are:
-
-            (a) Balance is forfeited on closure. Simplest operationally, but forfeiture of
-                prepaid stored value is restricted or prohibited in a number of US states and is
-                the option most likely to attract unclaimed-property exposure.
-            (b) Balance is paid out to the client on closure. Most client-friendly, but it turns
-                credit into something cash-redeemable, which conflicts with the non-redeemable
-                position taken in Section 2 and changes the analysis of what the product is.
-            (c) Balance is held for a defined period after closure and restored if the client
-                returns, then handled under the applicable state unclaimed-property law.
-
-          Whichever is chosen, the text must also say who initiates closure (client request
-          versus termination for cause) because the answer may differ between the two. Counsel
-          should confirm the Missouri unclaimed-property treatment, and the treatment for any
-          state where a meaningful number of clients are located, before this is filled in.
-
-          Do not publish a number, a holding period, or a forfeiture rule here until that
-          decision is made.
-        */}
-        <Callout tone="caution" title="Solde à la clôture : en attente">
-          Le traitement d&rsquo;un solde d&rsquo;avoir restant lors de la clôture d&rsquo;un compte
-          est en cours de finalisation et n&rsquo;est pas encore indiqué dans le présent document.
-          Tant qu&rsquo;il n&rsquo;est pas publié ici, si vous clôturez votre compte en détenant un
-          solde, contactez-nous à <Email name="support" /> et nous le traiterons avec vous
-          directement et de bonne foi.
+        <Callout tone="caution" title="14 jours pour demander à récupérer votre avoir">
+          Si vous clôturez votre compte, vous avez 14 jours à compter du jour où nous approuvons la
+          clôture pour nous demander de le rouvrir. Si nous le rouvrons, vous retrouvez votre avoir non
+          utilisé. Passé ces 14 jours, l&rsquo;avoir non utilisé est perdu, sauf si la loi en dispose
+          autrement. Si vous ne comptez pas revenir, dépensez-le avant de clôturer votre compte.
         </Callout>
 
         <p>
-          L&rsquo;avoir des Supporter Packs a déjà sa règle&nbsp;: vous avez 14 jours à compter
-          du jour où nous approuvons la clôture pour nous demander de rouvrir votre compte et
-          récupérer l&rsquo;avoir. Voir la section 5 de nos{' '}
-          <Link href={siteConfig.paths.supporterTerms}>Conditions des Supporter Packs</Link>.
+          Cela vaut pour tout avoir de compte, y compris celui d&rsquo;un Supporter Pack. L&rsquo;avoir
+          qui se trouvait déjà sur votre compte lorsque cette règle est entrée en vigueur conserve le
+          traitement plus favorable dont il bénéficiait, comme l&rsquo;indique la section 9.
+        </p>
+        <p>
+          Si vous détenez un tel avoir antérieur, ou si c&rsquo;est nous qui clôturons votre compte,
+          contactez-nous à <Email name="support" /> et nous traiterons votre solde avec vous directement et
+          de bonne foi. Pour l&rsquo;avoir d&rsquo;un Supporter Pack sur un compte que nous clôturons, la
+          section 5 de nos{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Conditions des Supporter Packs</Link> s&rsquo;applique.
         </p>
 
         <p>

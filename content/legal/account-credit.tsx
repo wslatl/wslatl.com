@@ -252,40 +252,24 @@ export default function AccountCreditContent() {
           including when you have no active services.
         </p>
 
-        {/*
-          OWNER DECISION NEEDED: what happens to a remaining credit balance on account closure.
-
-          This has to be decided before publication because the answer has real consequences and
-          there is no defensible default to fall back on. The realistic options are:
-
-            (a) Balance is forfeited on closure. Simplest operationally, but forfeiture of
-                prepaid stored value is restricted or prohibited in a number of US states and is
-                the option most likely to attract unclaimed-property exposure.
-            (b) Balance is paid out to the client on closure. Most client-friendly, but it turns
-                credit into something cash-redeemable, which conflicts with the non-redeemable
-                position taken in Section 2 and changes the analysis of what the product is.
-            (c) Balance is held for a defined period after closure and restored if the client
-                returns, then handled under the applicable state unclaimed-property law.
-
-          Whichever is chosen, the text must also say who initiates closure (client request
-          versus termination for cause) because the answer may differ between the two. Counsel
-          should confirm the Missouri unclaimed-property treatment, and the treatment for any
-          state where a meaningful number of clients are located, before this is filled in.
-
-          Do not publish a number, a holding period, or a forfeiture rule here until that
-          decision is made.
-        */}
-        <Callout tone="caution" title="Balance on closure: pending">
-          The treatment of a remaining credit balance when an account is closed is being
-          finalized and is not yet stated in this document. Until it is published here, if you
-          close your account holding a balance, contact us at <Email name="support" /> and we
-          will handle it with you directly and in good faith.
+        {/* Counsel should confirm the 14 days against state unclaimed property law. */}
+        <Callout tone="caution" title="14 days to ask for your credit back">
+          If you close your account, you have 14 days from the day we approve the closure to ask us to
+          reopen it. If we do, your unused credit comes back with it. After those 14 days the unused
+          credit is gone, except where the law requires otherwise. Spend it before you close your
+          account if you do not plan to come back.
         </Callout>
 
         <p>
-          Supporter Pack credit already has a rule: you have 14 days from the day we
-          approve the closure to ask us to reopen your account and get the credit back. See Section 5 of our{' '}
-          <Link href={siteConfig.paths.supporterTerms}>Supporter Pack Terms</Link>.
+          This covers all account credit, including credit from a Supporter Pack. Credit that was already
+          in your account when this rule took effect keeps any better treatment it had, as Section 9
+          says.
+        </p>
+        <p>
+          If you have such older credit, or if we close your account, contact us at{' '}
+          <Email name="support" /> and we will handle your balance with you directly and in good faith. For
+          Supporter Pack credit on an account we close, Section 5 of our{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Supporter Pack Terms</Link> applies.
         </p>
 
         <p>

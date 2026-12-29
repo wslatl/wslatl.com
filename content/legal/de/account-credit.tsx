@@ -273,41 +273,24 @@ export default function AccountCreditContent() {
           offen ist, auch wenn Sie keine aktiven Services haben.
         </p>
 
-        {/*
-          OWNER DECISION NEEDED: what happens to a remaining credit balance on account closure.
-
-          This has to be decided before publication because the answer has real consequences and
-          there is no defensible default to fall back on. The realistic options are:
-
-            (a) Balance is forfeited on closure. Simplest operationally, but forfeiture of
-                prepaid stored value is restricted or prohibited in a number of US states and is
-                the option most likely to attract unclaimed-property exposure.
-            (b) Balance is paid out to the client on closure. Most client-friendly, but it turns
-                credit into something cash-redeemable, which conflicts with the non-redeemable
-                position taken in Section 2 and changes the analysis of what the product is.
-            (c) Balance is held for a defined period after closure and restored if the client
-                returns, then handled under the applicable state unclaimed-property law.
-
-          Whichever is chosen, the text must also say who initiates closure (client request
-          versus termination for cause) because the answer may differ between the two. Counsel
-          should confirm the Missouri unclaimed-property treatment, and the treatment for any
-          state where a meaningful number of clients are located, before this is filled in.
-
-          Do not publish a number, a holding period, or a forfeiture rule here until that
-          decision is made.
-        */}
-        <Callout tone="caution" title="Saldo bei Schließung: offen">
-          Wie ein verbleibendes Guthaben behandelt wird, wenn ein Konto geschlossen wird, wird
-          derzeit final geklärt und ist in diesem Dokument noch nicht festgelegt. Bis es hier
-          veröffentlicht ist gilt: Wenn Sie Ihr Konto mit einem Saldo schließen, wenden Sie sich
-          an uns unter <Email name="support" />, und wir regeln das direkt und nach Treu und
-          Glauben mit Ihnen.
+        <Callout tone="caution" title="14 Tage, um Ihr Guthaben zurückzuerhalten">
+          Wenn Sie Ihr Konto schließen, haben Sie ab dem Tag, an dem wir die Schließung genehmigen, 14
+          Tage Zeit, uns um die Wiedereröffnung zu bitten. Eröffnen wir es wieder, erhalten Sie Ihr
+          nicht genutztes Guthaben zurück. Nach diesen 14 Tagen ist das nicht genutzte Guthaben
+          verloren, soweit das Gesetz nichts anderes verlangt. Wenn Sie nicht zurückkommen möchten,
+          geben Sie es aus, bevor Sie Ihr Konto schließen.
         </Callout>
 
         <p>
-          Für Guthaben aus Supporter Packs gibt es bereits eine Regel: Sie haben ab dem Tag, an
-          dem wir die Schließung genehmigen, 14 Tage Zeit, uns um die Wiedereröffnung Ihres Kontos zu
-          bitten und das Guthaben zurückzuerhalten. Siehe Abschnitt 5 unserer{' '}
+          Das gilt für jedes Guthaben, auch für Guthaben aus einem Supporter Pack. Guthaben, das bereits
+          auf Ihrem Konto war, als diese Regel in Kraft trat, behält eine günstigere Behandlung, wie in
+          Abschnitt 9 beschrieben.
+        </p>
+        <p>
+          Wenn Sie solches älteres Guthaben haben oder wenn wir Ihr Konto schließen, wenden Sie sich an
+          uns unter <Email name="support" />, und wir regeln Ihr Guthaben direkt und nach Treu und Glauben
+          mit Ihnen. Für Guthaben aus einem Supporter Pack auf einem Konto, das wir schließen, gilt
+          Abschnitt 5 unserer{' '}
           <Link href={siteConfig.paths.supporterTerms}>Bedingungen für Supporter Packs</Link>.
         </p>
 

@@ -261,40 +261,22 @@ export default function AccountCreditContent() {
           conta estiver aberta, inclusive quando você não tiver serviços ativos.
         </p>
 
-        {/*
-          OWNER DECISION NEEDED: what happens to a remaining credit balance on account closure.
-
-          This has to be decided before publication because the answer has real consequences and
-          there is no defensible default to fall back on. The realistic options are:
-
-            (a) Balance is forfeited on closure. Simplest operationally, but forfeiture of
-                prepaid stored value is restricted or prohibited in a number of US states and is
-                the option most likely to attract unclaimed-property exposure.
-            (b) Balance is paid out to the client on closure. Most client-friendly, but it turns
-                credit into something cash-redeemable, which conflicts with the non-redeemable
-                position taken in Section 2 and changes the analysis of what the product is.
-            (c) Balance is held for a defined period after closure and restored if the client
-                returns, then handled under the applicable state unclaimed-property law.
-
-          Whichever is chosen, the text must also say who initiates closure (client request
-          versus termination for cause) because the answer may differ between the two. Counsel
-          should confirm the Missouri unclaimed-property treatment, and the treatment for any
-          state where a meaningful number of clients are located, before this is filled in.
-
-          Do not publish a number, a holding period, or a forfeiture rule here until that
-          decision is made.
-        */}
-        <Callout tone="caution" title="Saldo no encerramento: pendente">
-          O tratamento de um saldo de crédito remanescente quando uma conta é encerrada está sendo
-          finalizado e ainda não está declarado neste documento. Até que seja publicado aqui, se
-          você encerrar a sua conta com saldo, entre em contato conosco em <Email name="support" /> e
-          cuidaremos disso com você diretamente e de boa-fé.
+        <Callout tone="caution" title="14 dias para pedir o seu crédito de volta">
+          Se você encerrar a sua conta, tem 14 dias a partir do dia em que aprovamos o encerramento para
+          pedir que a reabramos. Se reabrirmos, o crédito não utilizado volta com ela. Passados esses 14
+          dias, o crédito não utilizado é perdido, exceto quando a lei exigir o contrário. Se não
+          pretende voltar, gaste-o antes de encerrar a conta.
         </Callout>
 
         <p>
-          O crédito dos Supporter Packs já tem uma regra: você tem 14 dias a partir do
-          dia em que aprovamos o encerramento para pedir que reabramos a sua conta e recuperar o
-          crédito. Veja a Seção 5 dos nossos{' '}
+          Isso vale para todo o crédito na conta, inclusive o de um Supporter Pack. O crédito que já
+          estava na sua conta quando esta regra entrou em vigor mantém o tratamento mais favorável que
+          tinha, como diz a Seção 9.
+        </p>
+        <p>
+          Se você tem esse crédito mais antigo, ou se nós encerrarmos a sua conta, fale conosco em{' '}
+          <Email name="support" /> e cuidaremos do seu saldo com você diretamente e de boa-fé. Para o
+          crédito de um Supporter Pack em uma conta que nós encerramos, vale a Seção 5 dos nossos{' '}
           <Link href={siteConfig.paths.supporterTerms}>Termos dos Supporter Packs</Link>.
         </p>
 
