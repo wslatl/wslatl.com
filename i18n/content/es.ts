@@ -648,6 +648,14 @@ export const es: ContentTranslation = {
       intro:
         'El crédito de cuenta es saldo prepagado que gastas en servicios de WSLATL. No caduca y no se puede canjear por dinero. Esto es exactamente cómo funciona.',
     },
+    supporterTerms: {
+      label: 'Condiciones de los Supporter Packs',
+      title: 'Condiciones de los Supporter Packs',
+      metaDescription:
+        'Qué incluye un Supporter Pack de WSLATL, quién puede comprarlo, cómo funciona el crédito prepagado de hosting y cuándo puedes obtener un reembolso.',
+      intro:
+        'Los Supporter Packs son crédito prepagado de hosting con algunas ventajas en Discord. Esto es lo que recibes, cómo funciona el crédito y cuándo puedes obtener un reembolso.',
+    },
     subprocessors: {
       label: 'Subencargados',
       title: 'Subencargados',

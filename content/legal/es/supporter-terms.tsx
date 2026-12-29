@@ -1,0 +1,193 @@
+import { Link } from '@/components/legal/doc-link'
+import { LegalSection } from '@/components/layout/legal-layout'
+import { siteConfig } from '@/config/site'
+import { Callout, CompanyContact } from '@/components/legal/blocks'
+import { ShortLink } from '@/components/ui/short-link'
+
+export default function SupporterTermsContent() {
+  return (
+    <>
+      <LegalSection number="1" title="Qué es un Supporter Pack">
+        <p>
+          Un Supporter Pack es crédito prepagado para servicios de WSLATL, más algunas ventajas en
+          nuestro Discord. Comprar uno es comprar hosting futuro y nada más. Los packs los vende
+          WSLATL LLC, una sociedad de responsabilidad limitada de Missouri
+          (&ldquo;WSLATL&rdquo;, &ldquo;nosotros&rdquo;, &ldquo;nuestro&rdquo; o
+          &ldquo;nos&rdquo;), a través de nuestro portal de facturación en{' '}
+          <ShortLink name="billing" />.
+        </p>
+        <p>Hay tres packs:</p>
+        <ul>
+          <li>
+            <strong>Supporter, $25:</strong> $25 de crédito de cuenta y un rol Supporter en nuestro
+            Discord
+          </li>
+          <li>
+            <strong>Backer, $50:</strong> $55 de crédito de cuenta, un rol Backer en nuestro Discord
+            y acceso anticipado a los planes nuevos
+          </li>
+          <li>
+            <strong>Champion, $100:</strong> $115 de crédito de cuenta, todas las ventajas
+            anteriores y un voto en las encuestas sobre funciones de nuestro Discord
+          </li>
+        </ul>
+        <p>
+          En estas condiciones, el <strong>crédito pagado</strong> es la parte del crédito que
+          equivale al precio que pagaste. El <strong>crédito extra</strong> es lo que se añade por
+          encima: $5 con Backer y $15 con Champion. El pack Supporter no tiene crédito extra.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="2" title="Ni donación ni inversión">
+        <Callout tone="caution" title="Estás comprando crédito de hosting">
+          Un Supporter Pack no es una donación benéfica y no es deducible de impuestos. No es una
+          inversión ni un valor negociable.
+        </Callout>
+        <p>Comprar un pack no te da:</p>
+        <ul>
+          <li>Ninguna participación en la propiedad de WSLATL LLC</li>
+          <li>Ninguna parte de nuestros beneficios o ingresos</li>
+          <li>Ningún derecho de voto en la empresa</li>
+          <li>Ningún tipo de rendimiento económico</li>
+          <li>Ningún derecho a dirigir el negocio</li>
+        </ul>
+        <p>
+          Los votos en las encuestas sobre funciones son solo opiniones. Nos ayudan a saber qué
+          quieres, pero no nos obligan a nada.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="3" title="Quién puede comprar">
+        <ul>
+          <li>
+            <strong>Solo clientes aprobados.</strong> Necesitas una cuenta de WSLATL aprobada antes
+            de poder comprar un pack.
+          </li>
+          <li>
+            <strong>Un pack por cliente.</strong> Puedes comprar un pack, de cualquier tipo.
+          </li>
+          <li>
+            <strong>10 packs en total.</strong> Venderemos 10 packs en total, contando los tres
+            tipos. Cuando se agoten, no se venderán más.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection number="4" title="Uso del crédito">
+        <p>
+          Añadimos el crédito a tu cuenta en nuestro portal de facturación. Puedes usarlo{' '}
+          <strong>solo en servicios de servidores de juego y VPS</strong>. No puedes usarlo para:
+        </p>
+        <ul>
+          <li>Trabajos de diseño o desarrollo web</li>
+          <li>Registros de dominios</li>
+          <li>Tarifas de terceros</li>
+        </ul>
+        <p>
+          En los servicios que cubre, el crédito se aplica a tus facturas como cualquier otro
+          crédito de cuenta.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="5" title="Caducidad">
+        <p>
+          Tu crédito no caduca mientras tu cuenta siga activa y en regla.
+        </p>
+        <p>
+          Si tu cuenta se cierra por incumplir nuestras{' '}
+          <Link href={siteConfig.paths.terms}>Condiciones del servicio</Link>, pierdes el crédito
+          que no hayas usado, salvo que la ley exija otra cosa.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="6" title="Reembolsos">
+        <ul>
+          <li>
+            <strong>En los primeros 14 días, sin usar el crédito:</strong> si no has usado nada del
+            crédito, puedes obtener el reembolso completo del precio que pagaste. Pídelo dentro de
+            los 14 días siguientes a la compra del pack.
+          </li>
+          <li>
+            <strong>Después de 14 días, o en cuanto uses algo del crédito:</strong> el pack no es
+            reembolsable.
+          </li>
+          <li>
+            <strong>Crédito extra:</strong> nunca es reembolsable y nunca se puede canjear por
+            dinero.
+          </li>
+          <li>
+            <strong>Si cerramos:</strong> si WSLATL deja de ofrecer servicios de forma permanente,
+            te reembolsaremos el crédito pagado que no hayas usado, incluso después de los 14 días.
+            El crédito extra no está incluido.
+          </li>
+        </ul>
+        <p>
+          Cuando reembolsamos un pack, retiramos de tu cuenta su crédito y su rol de Discord.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="7" title="Ni dinero ni transferible">
+        <p>
+          El crédito no tiene valor en efectivo. No puedes retirarlo ni transferirlo a
+          otra cuenta y, salvo un reembolso según la Sección 6, no puedes cambiarlo por dinero.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="8" title="Roles y ventajas en Discord">
+        <p>
+          Los roles y las ventajas son nuestra forma de dar las gracias. No son un servicio
+          garantizado y podemos cambiarlos con el tiempo.
+        </p>
+        <p>Podemos retirarte el rol si:</p>
+        <ul>
+          <li>Obtienes un reembolso de tu pack</li>
+          <li>Presentas un contracargo</li>
+          <li>Incumples las normas de nuestro Discord o nuestras Condiciones del servicio</li>
+        </ul>
+        <p>
+          <strong>Acceso anticipado</strong> significa que puedes conseguir planes nuevos antes que
+          el público, cuando decidamos ofrecerlo. No es una promesa de ningún producto ni fecha
+          concretos.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="9" title="Contracargos">
+        <p>
+          Si hay algún problema con tu compra, contacta primero con nosotros. Si en lugar de eso
+          presentas un contracargo, retiraremos el crédito y tus roles, y podemos suspender tu
+          cuenta.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="10" title="Cambios en estas condiciones">
+        <p>
+          Podemos actualizar estas condiciones, pero un cambio nunca reducirá el crédito que ya
+          hayas comprado. Las condiciones vigentes cuando compraste tu pack son las que se aplican a
+          ese pack.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="11" title="Nuestras otras políticas">
+        <p>
+          Estas condiciones se suman a nuestras{' '}
+          <Link href={siteConfig.paths.terms}>Condiciones del servicio</Link>{' '}
+          y a nuestra{' '}
+          <Link href={siteConfig.paths.privacy}>Política de privacidad</Link>. Nuestra{' '}
+          <Link href={siteConfig.paths.refund}>Política de reembolsos</Link>{' '}
+          y nuestras{' '}
+          <Link href={siteConfig.paths.accountCredit}>Condiciones del crédito de cuenta</Link>{' '}
+          también tratan los reembolsos y el crédito en general. Si alguna de ellas entra en
+          conflicto con estas condiciones, para los Supporter Packs se aplican estas condiciones.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="12" title="Contacto">
+        <p>
+          Si tienes una pregunta sobre los Supporter Packs, abre un ticket en nuestro portal de
+          facturación en <ShortLink name="billing" /> o contáctanos aquí:
+        </p>
+        <CompanyContact />
+      </LegalSection>
+    </>
+  )
+}

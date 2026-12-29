@@ -10,6 +10,7 @@ import PrivacyContent from './privacy'
 import RefundContent from './refund'
 import SlaContent from './sla'
 import SubprocessorsContent from './subprocessors'
+import SupporterTermsContent from './supporter-terms'
 import TermsContent from './terms'
 import EsAbuse from './es/abuse'
 import EsAcceptableUse from './es/acceptable-use'
@@ -20,6 +21,7 @@ import EsPrivacy from './es/privacy'
 import EsRefund from './es/refund'
 import EsSla from './es/sla'
 import EsSubprocessors from './es/subprocessors'
+import EsSupporterTerms from './es/supporter-terms'
 import EsTerms from './es/terms'
 import FrAbuse from './fr/abuse'
 import FrAcceptableUse from './fr/acceptable-use'
@@ -30,6 +32,7 @@ import FrPrivacy from './fr/privacy'
 import FrRefund from './fr/refund'
 import FrSla from './fr/sla'
 import FrSubprocessors from './fr/subprocessors'
+import FrSupporterTerms from './fr/supporter-terms'
 import FrTerms from './fr/terms'
 import DeAbuse from './de/abuse'
 import DeAcceptableUse from './de/acceptable-use'
@@ -40,6 +43,7 @@ import DePrivacy from './de/privacy'
 import DeRefund from './de/refund'
 import DeSla from './de/sla'
 import DeSubprocessors from './de/subprocessors'
+import DeSupporterTerms from './de/supporter-terms'
 import DeTerms from './de/terms'
 import PtAbuse from './pt/abuse'
 import PtAcceptableUse from './pt/acceptable-use'
@@ -50,6 +54,7 @@ import PtPrivacy from './pt/privacy'
 import PtRefund from './pt/refund'
 import PtSla from './pt/sla'
 import PtSubprocessors from './pt/subprocessors'
+import PtSupporterTerms from './pt/supporter-terms'
 import PtTerms from './pt/terms'
 
 /**
@@ -69,6 +74,7 @@ const english: Record<LegalDocumentKey, LegalDocument> = {
   sla: SlaContent,
   dmca: DmcaContent,
   accountCredit: AccountCreditContent,
+  supporterTerms: SupporterTermsContent,
   subprocessors: SubprocessorsContent,
   backups: BackupsContent,
 }
@@ -89,6 +95,7 @@ const translations: Partial<Record<Locale, Partial<Record<LegalDocumentKey, Lega
     refund: EsRefund,
     sla: EsSla,
     subprocessors: EsSubprocessors,
+    supporterTerms: EsSupporterTerms,
     terms: EsTerms,
   },
   fr: {
@@ -101,6 +108,7 @@ const translations: Partial<Record<Locale, Partial<Record<LegalDocumentKey, Lega
     refund: FrRefund,
     sla: FrSla,
     subprocessors: FrSubprocessors,
+    supporterTerms: FrSupporterTerms,
     terms: FrTerms,
   },
   de: {
@@ -113,6 +121,7 @@ const translations: Partial<Record<Locale, Partial<Record<LegalDocumentKey, Lega
     refund: DeRefund,
     sla: DeSla,
     subprocessors: DeSubprocessors,
+    supporterTerms: DeSupporterTerms,
     terms: DeTerms,
   },
   pt: {
@@ -125,6 +134,7 @@ const translations: Partial<Record<Locale, Partial<Record<LegalDocumentKey, Lega
     refund: PtRefund,
     sla: PtSla,
     subprocessors: PtSubprocessors,
+    supporterTerms: PtSupporterTerms,
     terms: PtTerms,
   },
 }

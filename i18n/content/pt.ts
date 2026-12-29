@@ -763,6 +763,14 @@ export const pt: ContentTranslation = {
       intro:
         'O crédito na conta é um valor pré-pago que você gasta em serviços da WSLATL. Ele não expira e não é resgatável em dinheiro. Aqui está exatamente como ele funciona.',
     },
+    supporterTerms: {
+      label: 'Termos dos Supporter Packs',
+      title: 'Termos dos Supporter Packs',
+      metaDescription:
+        'O que um Supporter Pack da WSLATL inclui, quem pode comprar, como funciona o crédito pré-pago de hospedagem e quando você pode receber um reembolso.',
+      intro:
+        'Os Supporter Packs são crédito pré-pago de hospedagem com algumas vantagens no Discord. Aqui está o que você recebe, como o crédito funciona e quando você pode receber um reembolso.',
+    },
     subprocessors: {
       label: 'Subprocessadores',
       title: 'Subprocessadores',

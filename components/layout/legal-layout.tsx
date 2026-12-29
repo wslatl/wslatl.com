@@ -176,7 +176,7 @@ export function LegalLayout({ page, content }: LegalLayoutProps) {
 
             <dl className="-mt-4 mb-10 flex flex-wrap gap-x-8 gap-y-2 text-sm">
               <div className="flex gap-2">
-                <dt className="text-muted-foreground">{t('effective')}</dt>
+                <dt className="text-muted-foreground">{t(page.key === 'supporterTerms' ? 'lastUpdated' : 'effective')}</dt>
                 <dd className="font-medium text-foreground">{formatLegalDate(legalEffectiveDate(page.key))}</dd>
               </div>
               <div className="flex gap-2">

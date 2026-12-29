@@ -5,7 +5,7 @@ import { Email } from '@/components/ui/email'
 import { ShortLink } from '@/components/ui/short-link'
 
 /*
- * The building blocks every legal document is made of, so all ten look alike.
+ * The building blocks every legal document is made of, so they all look alike.
  * Spacing between blocks comes from LegalSection; lists, links, and bold text
  * are styled by .legal-body in globals.css. Documents should not need their
  * own class names.

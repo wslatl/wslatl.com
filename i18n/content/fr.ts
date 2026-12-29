@@ -747,6 +747,14 @@ export const fr: ContentTranslation = {
       intro:
         "L'avoir de compte est une valeur prépayée que vous dépensez sur les services WSLATL. Il n'expire pas et n'est pas échangeable contre des espèces. Voici exactement comment il fonctionne.",
     },
+    supporterTerms: {
+      label: "Conditions des Supporter Packs",
+      title: "Conditions des Supporter Packs",
+      metaDescription:
+        "Ce que comprend un Supporter Pack WSLATL, qui peut l'acheter, comment fonctionne l'avoir d'hébergement prépayé et quand vous pouvez être remboursé.",
+      intro:
+        "Les Supporter Packs sont un avoir d'hébergement prépayé avec quelques avantages sur Discord. Voici ce que vous recevez, comment fonctionne l'avoir et quand vous pouvez être remboursé.",
+    },
     subprocessors: {
       label: "Sous-traitants",
       title: "Sous-traitants ultérieurs",

@@ -13,6 +13,7 @@ const legalSlugs = [
   'dmca',
   'abuse',
   'account-credit',
+  'supporter-terms',
   'subprocessors',
   'backups',
 ]
