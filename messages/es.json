@@ -109,7 +109,7 @@
         "tiers": "Hardware",
         "plans": "Plan",
         "continue": "Continuar con {plan}",
-        "per": "al mes, facturado mensualmente",
+        "per": "al mes",
         "note": "Solo con solicitud. Una persona lee cada solicitud y la mayoría se aprueba el mismo día.",
         "budget": {
           "label": "Budget",
@@ -218,7 +218,7 @@
     "metaTitle": "Precios de VPS y servidores de juego, todos los planes",
     "metaDescription": "Hosting web desde {web}, VPS desde {vps} y servidores de juego desde {game} al mes, con cada especificación publicada. Sin precios gancho, y 30 días de aviso antes de cualquier subida.",
     "heading": "Precios",
-    "intro": "Todos los planes se facturan cada mes en dólares estadounidenses. Sin trampas al renovar: estos son los precios mensuales de siempre, y cualquier subida llega con al menos 30 días de aviso por escrito.",
+    "intro": "Los precios son por mes, en dólares estadounidenses. Eliges tu ciclo de facturación al darte de alta, y los ciclos disponibles dependen del servicio. Sin trampas al renovar: estos son los precios de siempre, y cualquier subida llega con al menos 30 días de aviso por escrito.",
     "orderingPrefix": "El pedido empieza con una solicitud breve, y la mayoría se aprueban el mismo día.",
     "orderingLink": "Cómo funciona el pedido",
     "lines": {
