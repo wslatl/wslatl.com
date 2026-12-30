@@ -88,7 +88,7 @@ function brokenReason(href: string): string | null {
   const [path, hash] = href.split('#')
   const route = path === '' ? '/' : path
   if (isShortLink(route)) return null
-  if (!routes.has(route)) return `no route for ${href}`
+  if (!exists(route)) return `no route for ${href}`
   if (hash && route === '/' && !sectionIds.has(hash)) return `no #${hash} on the home page`
   if (hash && route === '/pricing' && !pricingAnchors.has(hash)) return `no #${hash} on /pricing`
   return null
@@ -157,7 +157,7 @@ describe('links', () => {
 
   it('sends a game no longer offered to the list, in the page\'s language', async () => {
     const redirects = await nextConfig.redirects!()
-    for (const slug of ['battlefield-2042-portal', 'hell-let-loose', 'muck']) {
+    for (const slug of ['battlefield-2042-portal', 'hell-let-loose', 'muck', 'grounded', 'no-more-room-in-hell', 'atlas']) {
       expect(games.map((game) => game.slug)).not.toContain(slug)
       expect(redirects).toContainEqual({ source: `/games/${slug}`, destination: '/games', permanent: true })
       expect(redirects).toContainEqual({ source: `/:locale([a-z]{2})/games/${slug}`, destination: '/:locale/games', permanent: true })

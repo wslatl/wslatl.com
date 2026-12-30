@@ -145,7 +145,7 @@ describe('the voice examples', () => {
     expect(premium?.description).toContain('AMD Ryzen 9 3900X')
     expect(premium?.storageType).toBe('NVMe')
     expect(examples[0].write).toBe(
-      `New VPS plans. AMD Ryzen 9 3900X, NVMe, from ${formatPrice(startingPrice('vps', 'premium'))}/mo.`,
+      `New VPS plans. AMD Ryzen 9 3900X, NVMe, from ${formatPrice(startingPrice('vps', 'premium'))} a month.`,
     )
     expect(examples[3]).toEqual({
       insteadOf: `${uptimeTarget('vps')} uptime SLA`,

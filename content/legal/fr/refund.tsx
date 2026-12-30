@@ -134,11 +134,64 @@ export default function RefundContent() {
             </li>
           </ul>
           <p>
-            Nous vous indiquons dans votre ticket quand le travail commence. L&rsquo;hébergement
-            et les forfaits de maintenance mensuelle ne font pas partie du projet et suivent les
-            délais habituels. Si la section 4 ou 7.3 prévoit autre chose, la présente section
-            s&rsquo;applique aux projets de sites web. Rien dans la présente section ne limite
-            les droits que la loi vous accorde.
+            Nous vous indiquons dans votre ticket quand le travail commence. L&rsquo;hébergement ne
+            fait pas partie du projet et suit les délais habituels. L&rsquo;option site web relève
+            de la section 2.4. Si la section 4 ou 7.3 prévoit autre chose, la présente section
+            s&rsquo;applique aux projets de sites web. Rien dans la présente section ne limite les
+            droits que la loi vous accorde.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.4 Corrections et option site web">
+          <p>
+            Une fois que nous avons terminé un site web réalisé pour vous, voici ce qui est inclus,
+            ce que couvre l&rsquo;option et ce qui nécessite un nouveau devis&nbsp;:
+          </p>
+          <ul>
+            <li>
+              <strong>Inclus avec chaque site web&nbsp;:</strong>{' '}
+              les mises à jour de sécurité, les mises à jour des logiciels et des paquets, et la
+              correction des bugs. Nous ne les facturons pas.
+            </li>
+            <li>
+              <strong>Avec l&rsquo;option site web&nbsp;:</strong>{' '}
+              vous payez des frais uniques, une seule fois. L&rsquo;option couvre les nouveaux
+              thèmes, les nouvelles pages et les nouvelles fonctionnalités du site web que vous avez
+              acheté, et aucun de ces ajouts ne vous est facturé en supplément.
+            </li>
+            <li>
+              <strong>Sans l&rsquo;option&nbsp;:</strong>{' '}
+              chaque nouveau thème, page ou fonctionnalité fait l&rsquo;objet d&rsquo;un devis sur
+              mesure. Nous ne commençons qu&rsquo;après votre acceptation.
+            </li>
+            <li>
+              <strong>Toujours un nouveau devis&nbsp;:</strong>{' '}
+              transformer votre site web en un type de site plus important, comme une boutique en
+              ligne. L&rsquo;option couvre les modifications du site web que vous avez acheté, pas
+              un site différent.
+            </li>
+          </ul>
+          <p>
+            <strong>Tout commence par un ticket de votre part.</strong> Nous ne modifions pas votre
+            site web de notre propre initiative. Cela ne limite ni notre Politique en matière
+            d&rsquo;abus ni notre Politique DMCA. Pour une correction, une mise à jour ou un travail
+            couvert par l&rsquo;option, ouvrez un ticket dans notre portail de facturation et
+            dites-nous ce dont vous avez besoin.
+          </p>
+          <p>
+            <strong>Cela dure tant que nous hébergeons le site web.</strong> Les corrections
+            incluses et l&rsquo;option prennent fin si vous transférez le site web chez un autre
+            hébergeur ou si son hébergement chez nous prend fin. Vous ne pouvez acheter
+            l&rsquo;option qu&rsquo;avant que votre site web soit terminé.
+          </p>
+          <p>
+            <strong>Remboursement de l&rsquo;option&nbsp;:</strong> les délais prévus en 2.1 et 2.2
+            ne s&rsquo;appliquent pas à l&rsquo;option. Nous la remboursons intégralement si vous le
+            demandez dans les 48 heures suivant l&rsquo;achat et si nous n&rsquo;avons commencé
+            aucun travail couvert par elle. Passé ce délai, elle n&rsquo;est pas remboursable. Si
+            nous annulons votre projet ou ne pouvons pas le livrer, nous remboursons aussi
+            l&rsquo;option. Les erreurs de facturation relèvent toujours de la section 3.2, et rien
+            dans la présente section ne limite les droits que la loi vous accorde.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -243,7 +296,9 @@ export default function RefundContent() {
             Frais d&rsquo;installation uniques, installation du système d&rsquo;exploitation,
             travaux de configuration sur mesure, migrations manuelles et autres frais non
             récurrents similaires. Ils couvrent une main-d&rsquo;œuvre et des ressources qui ne
-            peuvent pas être récupérées une fois engagées. Les projets de sites web relèvent de la section 2.3.
+            peuvent pas être récupérées une fois engagées.
+            Les projets de sites web relèvent de la section 2.3, et l&rsquo;option site web de la
+            section 2.4.
           </li>
           <li>
             <strong>Frais de licence de tiers&nbsp;:</strong>{' '}
@@ -261,7 +316,8 @@ export default function RefundContent() {
             <strong>Options déjà consommées&nbsp;:</strong>{' '}
             Adresses IP supplémentaires, dépassements de bande passante, restaurations de
             sauvegarde, et tous autres frais d&rsquo;option à la consommation ou ponctuels déjà
-            fournis ou engagés au moment de la demande de remboursement.
+            fournis ou engagés au moment de la demande de remboursement. L&rsquo;option site web
+            relève de la section 2.4.
           </li>
           <li>
             <strong>Services résiliés pour violation de la politique d&rsquo;usage acceptable ou des Conditions&nbsp;:</strong>{' '}

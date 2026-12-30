@@ -133,10 +133,59 @@ export default function RefundContent() {
             </li>
           </ul>
           <p>
-            Te avisamos en tu ticket cuando empieza el trabajo. El hosting y los planes de
-            mantenimiento mensual no forman parte del proyecto y siguen los plazos normales.
-            Si la Sección 4 o la 7.3 dicen otra cosa, a los proyectos de sitios web se les aplica
-            esta sección. Nada de lo aquí dispuesto limita los derechos que te concede la ley.
+            Te avisamos en tu ticket cuando empieza el trabajo. El hosting no forma parte del
+            proyecto y sigue los plazos normales. El extra para sitios web se rige por la Sección
+            2.4. Si la Sección 4 o la 7.3 dicen otra cosa, a los proyectos de sitios web se les
+            aplica esta sección. Nada de lo aquí dispuesto limita los derechos que te concede la
+            ley.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="2.4 Correcciones y el extra para sitios web">
+          <p>
+            Cuando hemos terminado un sitio web que creamos para ti, esto es lo que está incluido,
+            lo que cubre el extra y lo que necesita un presupuesto nuevo:
+          </p>
+          <ul>
+            <li>
+              <strong>Incluido con cada sitio web:</strong>{' '}
+              actualizaciones de seguridad, actualizaciones de software y paquetes, y corrección de
+              errores. No cobramos por ello.
+            </li>
+            <li>
+              <strong>Con el extra para sitios web:</strong>{' '}
+              pagas una tarifa, una sola vez. Cubre temas nuevos, páginas nuevas y funciones nuevas
+              para el sitio web que compraste, y no te volvemos a cobrar por cada uno de ellos.
+            </li>
+            <li>
+              <strong>Sin el extra:</strong>{' '}
+              cada tema nuevo, página nueva o función nueva requiere un presupuesto a medida.
+              Empezamos solo después de que lo aceptes.
+            </li>
+            <li>
+              <strong>Siempre un presupuesto nuevo:</strong>{' '}
+              convertir tu sitio web en un tipo de sitio más grande, como una tienda en línea. El
+              extra cubre cambios en el sitio web que compraste, no un sitio distinto.
+            </li>
+          </ul>
+          <p>
+            <strong>Todo empieza con un ticket tuyo.</strong> No hacemos cambios en tu sitio web por
+            nuestra cuenta. Esto no limita nuestra Política de abuso ni nuestra Política DMCA. Para
+            una corrección, una actualización o un trabajo cubierto por el extra, abre un ticket en
+            nuestro portal de facturación y dinos qué necesitas.
+          </p>
+          <p>
+            <strong>Dura mientras alojamos el sitio web.</strong> Las correcciones incluidas y el
+            extra terminan si trasladas el sitio web a otro proveedor o si termina su hosting con
+            nosotros. Solo puedes comprar el extra antes de que tu sitio web esté terminado.
+          </p>
+          <p>
+            <strong>Reembolsos del extra:</strong> los plazos de 2.1 y 2.2 no se aplican al extra.
+            Te lo reembolsamos íntegro si lo pides dentro de las 48 horas siguientes a la compra y
+            no hemos empezado ningún trabajo cubierto por él. Después no es reembolsable. Si
+            cancelamos tu proyecto o no podemos entregarlo, también te reembolsamos el extra. Los
+            errores de facturación siguen rigiéndose por la Sección 3.2, y nada de lo aquí dispuesto
+            limita los derechos que te concede la ley.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -233,7 +282,9 @@ export default function RefundContent() {
             <strong>Cuotas de alta y aprovisionamiento personalizado:</strong>{' '}
             Las cuotas de alta únicas, la instalación del sistema operativo, el trabajo de
             configuración personalizada, las migraciones manuales y otros cargos no recurrentes
-            similares. Cubren mano de obra y recursos que no se pueden recuperar una vez realizados. Los proyectos de sitios web se rigen por la Sección 2.3.
+            similares. Cubren mano de obra y recursos que no se pueden recuperar una vez realizados.
+            Los proyectos de sitios web se rigen por la Sección 2.3, y el extra para sitios web por
+            la Sección 2.4.
           </li>
           <li>
             <strong>Cuotas de licencia de terceros:</strong>{' '}
@@ -251,7 +302,8 @@ export default function RefundContent() {
             <strong>Extras ya consumidos:</strong>{' '}
             Las direcciones IP adicionales, los excesos de ancho de banda, las restauraciones de
             copias de seguridad y cualquier otro cargo por extras de consumo o de pago único que ya
-            se haya entregado o contraído en el momento de la solicitud de reembolso.
+            se haya entregado o contraído en el momento de la solicitud de reembolso. El extra para
+            sitios web se rige por la Sección 2.4.
           </li>
           <li>
             <strong>Servicios cancelados por vulnerar la Política de uso aceptable o las Condiciones:</strong>{' '}

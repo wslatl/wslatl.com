@@ -270,7 +270,7 @@ describe('game ad', () => {
     const text = gameAd(ctx('en'), minecraft, gameLine.included, why)
     expect(text).toContain('## Minecraft server hosting')
     expect(text).toContain(minecraft.tagline)
-    expect(text).toMatch(/Hosting from \$\d+\.\d\d\/mo/)
+    expect(text).toMatch(/Hosting from \$\d+\.\d\d a month/)
     for (const row of minecraft.recommendedRam) expect(text).toContain(`- ${row.players}: ${row.ram}`)
     expect(text.endsWith('\nhttps://wslatl.com/games/minecraft')).toBe(true)
   })
@@ -288,7 +288,7 @@ describe('VPS ad', () => {
     expect(text).toContain('## VPS hosting')
     for (const group of vps.groups) {
       const lowest = Math.min(...group.plans.map((plan) => plan.price))
-      expect(text).toContain(`- ${group.label}: ${group.storageType}, from $${lowest.toFixed(2)}/mo`)
+      expect(text).toContain(`- ${group.label}: ${group.storageType}, from $${lowest.toFixed(2)} a month`)
     }
     expect(text.endsWith('\nhttps://wslatl.com/pricing#vps')).toBe(true)
     expect(productLineAd(ctx('fr'), vps).endsWith('\nhttps://wslatl.com/fr/pricing#vps')).toBe(true)

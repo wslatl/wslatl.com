@@ -24,7 +24,7 @@ describe('links to the knowledge base', () => {
     const slugs = new Set(games.map((game) => game.slug))
     const linked = games.filter((game) => gameGuidesUrl(game.slug, 'en'))
     expect(linked.length).toBe(41)
-    expect(gameGuidesUrl('grounded', 'en')).toBeNull()
+    expect(gameGuidesUrl('vintage-story', 'en')).toBeNull()
     expect(linked.every((game) => slugs.has(game.slug))).toBe(true)
   })
 

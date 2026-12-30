@@ -94,6 +94,7 @@ describe('the security headers', () => {
       ['a share card', '/og?path=/pricing&locale=en', {}, {}],
       ['a share card that does not exist', '/og?path=/nope', {}, {}],
       ['the company profile', '/company.json', {}, {}],
+      ['llms.txt', '/llms.txt', {}, {}],
       ['robots.txt', '/robots.txt', {}, {}],
       ['security.txt', '/.well-known/security.txt', {}, {}],
       ['the careers page', '/careers', {}, {}],
@@ -203,6 +204,16 @@ describe('the security headers', () => {
       expect(response.headers.get('cache-control'), path).toBe('private, no-store, no-transform')
       expect(response.headers.get('referrer-policy'), path).toBe('strict-origin')
     }
+  })
+})
+
+describe('llms.txt', () => {
+  it('is served as plain text at the root, and nowhere under a language', async () => {
+    const response = await ask('/llms.txt')
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8')
+    expect(await response.text()).toMatch(/^# WSLATL\n/)
+    expect((await ask('/es/llms.txt')).status).toBe(404)
   })
 })
 

@@ -96,7 +96,7 @@
         "game": "Serveurs de jeu",
         "other": "Serveurs dédiés"
       },
-      "from": "à partir de {price}/mois",
+      "from": "à partir de {price} par mois",
       "quoted": "Sur devis, selon votre configuration",
       "facts": {
         "sameDay": "La plupart des serveurs sont en ligne le jour même",
@@ -109,7 +109,7 @@
         "tiers": "Matériel",
         "plans": "Offre",
         "continue": "Continuer avec {plan}",
-        "per": "/mois, facturé mensuellement",
+        "per": "par mois",
         "note": "Sur candidature uniquement. Une personne lit chaque demande, et la plupart sont approuvées le jour même.",
         "budget": {
           "label": "Budget",
@@ -218,7 +218,7 @@
     "metaTitle": "Tarifs VPS et serveurs de jeu, tous les plans affichés",
     "metaDescription": "Hébergement web dès {web}, VPS dès {vps} et serveurs de jeu dès {game} par mois, chaque caractéristique publiée. Pas de prix d'appel, et 30 jours de préavis avant toute hausse.",
     "heading": "Tarifs",
-    "intro": "Chaque offre est facturée au mois, en dollars américains. Pas de piège au renouvellement : ce sont les tarifs mensuels habituels, et toute augmentation est annoncée par écrit au moins 30 jours à l'avance.",
+    "intro": "Les prix sont indiqués par mois, en dollars américains. Vous choisissez votre cycle de facturation à l'inscription, et les cycles proposés dépendent du service. Pas de piège au renouvellement : ce sont les tarifs habituels, et toute augmentation est annoncée par écrit au moins 30 jours à l'avance.",
     "orderingPrefix": "Une commande commence par une courte demande, et la plupart sont acceptées le jour même.",
     "orderingLink": "Comment se passe une commande",
     "lines": {
@@ -269,7 +269,7 @@
   },
   "games": {
     "metaTitle": "Serveurs de jeu : Minecraft, Rust, ARK et {more}+ autres",
-    "metaDescription": "Serveurs de jeu dès {price}/mois, facturés à la RAM et non au jeu. Minecraft, Rust, ARK, CS2, FiveM, Valheim, Palworld et d'autres sur un panneau Pterodactyl.",
+    "metaDescription": "Serveurs de jeu dès {price} par mois, facturés à la RAM et non au jeu. Minecraft, Rust, ARK, CS2, FiveM, Valheim, Palworld et d'autres sur un panneau Pterodactyl.",
     "heading": "Hébergement de serveurs de jeu",
     "crumb": "Jeux",
     "introPrefix": "Tous les jeux tournent sur les mêmes offres propulsées par Pterodactyl : vous choisissez la RAM, pas un forfait verrouillé sur un jeu. Trouvez votre jeu pour des conseils de RAM réalistes, puis comparez nos",
@@ -284,7 +284,7 @@
     "noMatchHelp": "S'il propose un serveur dédié, nous pouvons presque toujours le faire tourner sur les mêmes offres.",
     "askOnDiscord": "Posez-nous vos questions sur Discord",
     "featured": "Jeux en vedette",
-    "fromPrice": "à partir de {price}/mois",
+    "fromPrice": "à partir de {price} par mois",
     "toStart": "{ram} pour démarrer",
     "detail": {
       "metaTitle": "Hébergement serveur {game}",
@@ -777,7 +777,7 @@
       "whyHeading": "Pourquoi WSLATL",
       "startHeading": "Pour commencer",
       "andMore": "et {n} autres",
-      "hostingFrom": "Hébergement à partir de {price}/mois",
+      "hostingFrom": "Hébergement à partir de {price} par mois",
       "gamesIntro": "Chaque jeu tourne sur les mêmes offres : vous choisissez la RAM, pas un forfait lié à un jeu.",
       "gamesMore": "{count} jeux pris en charge, et s'il existe un serveur dédié, nous pouvons presque toujours le faire tourner.",
       "pricingIntro": "Tarifs mensuels publiés en dollars américains. Aucun piège de prix au renouvellement."

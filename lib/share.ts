@@ -148,7 +148,7 @@ const asSentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
  */
 export function homeAd({ t, locale }: Context, content: SiteContent): string {
   const a = wordsFor(locale, 'share.ad')
-  const from = (price: number) => `${t('pricing.from')} ${formatPrice(price)}${t('pricing.perMonth')}`
+  const from = (price: number) => t('games.fromPrice', { price: formatPrice(price) })
   const service = (id: string) => content.services.find((item) => item.id === id)
   const featured = content.games.filter((game) => game.featured).map((game) => plain(game.name))
   const game = service('game')
@@ -270,7 +270,7 @@ export function gamesIndexAd({ t, locale }: Context, games: GameEntry[]): string
 /** The ad for one plan line (VPS or game servers) on /pricing: its starting price and each group's. */
 export function productLineAd({ t, locale }: Context, line: ProductLine, why: string[] = []): string {
   const a = wordsFor(locale, 'share.ad')
-  const from = (price: number) => `${t('pricing.from')} ${formatPrice(price)}${t('pricing.perMonth')}`
+  const from = (price: number) => t('games.fromPrice', { price: formatPrice(price) })
   const lines = [
     `## ${t(`pricing.lines.${line.id}`)}`,
     a('pricingIntro'),

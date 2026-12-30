@@ -96,7 +96,7 @@
         "game": "Game servers",
         "other": "Dedicated servers"
       },
-      "from": "from {price}/mo",
+      "from": "from {price} a month",
       "quoted": "Quoted for your build",
       "facts": {
         "sameDay": "Most servers go live the same day",
@@ -109,7 +109,7 @@
         "tiers": "Hardware",
         "plans": "Plan",
         "continue": "Continue with {plan}",
-        "per": "/mo, billed monthly",
+        "per": "a month",
         "note": "Application-only. A person reads every application, and most are approved the same day.",
         "budget": {
           "label": "Budget",
@@ -218,7 +218,7 @@
     "metaTitle": "VPS and Game Server Pricing, Every Plan Listed",
     "metaDescription": "Web hosting from {web}, VPS from {vps} and game servers from {game} a month, every spec published. No teaser rates, and at least 30 days' notice before any price goes up.",
     "heading": "Pricing",
-    "intro": "Every plan is billed monthly in US dollars. No renewal price traps: these are the regular monthly prices, and any increase comes with at least 30 days of written notice.",
+    "intro": "Prices are per month in US dollars. You pick your billing cycle at signup, and the cycles on offer depend on the service. No renewal price traps: these are the regular prices, and any increase comes with at least 30 days of written notice.",
     "orderingPrefix": "Ordering starts with a short application, and most are approved the same day.",
     "orderingLink": "How ordering works",
     "lines": {
@@ -269,7 +269,7 @@
   },
   "games": {
     "metaTitle": "Game Server Hosting: Minecraft, Rust, ARK and {more}+ More",
-    "metaDescription": "Game servers from {price}/mo, priced by RAM instead of by game. Minecraft, Rust, ARK, CS2, FiveM, Valheim, Palworld and more on one Pterodactyl panel.",
+    "metaDescription": "Game servers from {price} a month, priced by RAM instead of by game. Minecraft, Rust, ARK, CS2, FiveM, Valheim, Palworld and more on one Pterodactyl panel.",
     "heading": "Game server hosting",
     "crumb": "Games",
     "introPrefix": "Every game runs on the same Pterodactyl-powered plans: you pick the RAM, not a game-locked package. Find your game for realistic RAM guidance, then compare",
@@ -284,7 +284,7 @@
     "noMatchHelp": "If it has a dedicated server, we can almost always run it on the same plans.",
     "askOnDiscord": "Ask us on Discord",
     "featured": "Featured games",
-    "fromPrice": "from {price}/mo",
+    "fromPrice": "from {price} a month",
     "toStart": "{ram} to start",
     "detail": {
       "metaTitle": "{game} Server Hosting",
@@ -777,7 +777,7 @@
       "whyHeading": "Why WSLATL",
       "startHeading": "Get started",
       "andMore": "and {n} more",
-      "hostingFrom": "Hosting from {price}/mo",
+      "hostingFrom": "Hosting from {price} a month",
       "gamesIntro": "Every game runs on the same plans: you pick the RAM, not a game-locked package.",
       "gamesMore": "{count} games supported, and if it has a dedicated server we can almost always run it.",
       "pricingIntro": "Published monthly prices in US dollars. No renewal price traps."
