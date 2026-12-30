@@ -109,7 +109,7 @@
         "tiers": "Matériel",
         "plans": "Offre",
         "continue": "Continuer avec {plan}",
-        "per": "par mois, facturé mensuellement",
+        "per": "par mois",
         "note": "Sur candidature uniquement. Une personne lit chaque demande, et la plupart sont approuvées le jour même.",
         "budget": {
           "label": "Budget",
@@ -218,7 +218,7 @@
     "metaTitle": "Tarifs VPS et serveurs de jeu, tous les plans affichés",
     "metaDescription": "Hébergement web dès {web}, VPS dès {vps} et serveurs de jeu dès {game} par mois, chaque caractéristique publiée. Pas de prix d'appel, et 30 jours de préavis avant toute hausse.",
     "heading": "Tarifs",
-    "intro": "Chaque offre est facturée au mois, en dollars américains. Pas de piège au renouvellement : ce sont les tarifs mensuels habituels, et toute augmentation est annoncée par écrit au moins 30 jours à l'avance.",
+    "intro": "Les prix sont indiqués par mois, en dollars américains. Vous choisissez votre cycle de facturation à l'inscription, et les cycles proposés dépendent du service. Pas de piège au renouvellement : ce sont les tarifs habituels, et toute augmentation est annoncée par écrit au moins 30 jours à l'avance.",
     "orderingPrefix": "Une commande commence par une courte demande, et la plupart sont acceptées le jour même.",
     "orderingLink": "Comment se passe une commande",
     "lines": {

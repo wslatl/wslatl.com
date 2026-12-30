@@ -109,7 +109,7 @@
         "tiers": "Hardware",
         "plans": "Plan",
         "continue": "Continue with {plan}",
-        "per": "a month, billed monthly",
+        "per": "a month",
         "note": "Application-only. A person reads every application, and most are approved the same day.",
         "budget": {
           "label": "Budget",
@@ -218,7 +218,7 @@
     "metaTitle": "VPS and Game Server Pricing, Every Plan Listed",
     "metaDescription": "Web hosting from {web}, VPS from {vps} and game servers from {game} a month, every spec published. No teaser rates, and at least 30 days' notice before any price goes up.",
     "heading": "Pricing",
-    "intro": "Every plan is billed monthly in US dollars. No renewal price traps: these are the regular monthly prices, and any increase comes with at least 30 days of written notice.",
+    "intro": "Prices are per month in US dollars. You pick your billing cycle at signup, and the cycles on offer depend on the service. No renewal price traps: these are the regular prices, and any increase comes with at least 30 days of written notice.",
     "orderingPrefix": "Ordering starts with a short application, and most are approved the same day.",
     "orderingLink": "How ordering works",
     "lines": {
