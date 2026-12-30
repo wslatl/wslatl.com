@@ -252,7 +252,6 @@ export default function AccountCreditContent() {
           including when you have no active services.
         </p>
 
-        {/* Counsel should confirm the 14 days against state unclaimed property law. */}
         <Callout tone="caution" title="14 days to ask for your credit back">
           If you close your account, you have 14 days from the day we approve the closure to ask us to
           reopen it. If we do, your unused credit comes back with it. After those 14 days the unused
