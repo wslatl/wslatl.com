@@ -138,8 +138,9 @@ export default function SupporterTermsContent() {
           </li>
           <li>
             <strong>Falls wir schließen:</strong> Stellt WSLATL seine Services dauerhaft ein,
-            erstatten wir Ihr nicht genutztes bezahltes Guthaben, auch nach Ablauf der 14 Tage.
-            Bonusguthaben gehört nicht dazu.
+            kündigen wir das mit angemessener Frist an, damit Sie Ihr Guthaben vorher nutzen
+            können. Bis dahin nicht genutztes Guthaben wird nicht erstattet, soweit das Gesetz
+            nichts anderes verlangt.
           </li>
           <li>
             <strong>Wenn Sie mehrere Packs haben:</strong> Wir betrachten jedes Pack einzeln.

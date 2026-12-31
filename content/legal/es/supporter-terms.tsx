@@ -133,9 +133,10 @@ export default function SupporterTermsContent() {
             dinero.
           </li>
           <li>
-            <strong>Si cerramos:</strong> si WSLATL deja de ofrecer servicios de forma permanente,
-            te reembolsaremos el crédito pagado que no hayas usado, incluso después de los 14 días.
-            El crédito extra no está incluido.
+            <strong>Si cerramos:</strong> si WSLATL deja de ofrecer servicios de forma
+            permanente, te avisaremos con una antelación razonable para que puedas usar antes tu
+            crédito. El crédito que no hayas usado para entonces no se reembolsa, salvo que la
+            ley exija otra cosa.
           </li>
           <li>
             <strong>Si tienes varios packs:</strong> miramos cada pack por separado. Usar un

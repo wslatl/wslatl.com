@@ -132,9 +132,10 @@ export default function SupporterTermsContent() {
             dinheiro.
           </li>
           <li>
-            <strong>Se encerrarmos as atividades:</strong> se a WSLATL deixar de oferecer serviços
-            permanentemente, reembolsaremos o seu crédito pago não utilizado, mesmo após os 14 dias.
-            O crédito bônus não está incluído.
+            <strong>Se encerrarmos as atividades:</strong> se a WSLATL deixar de oferecer
+            serviços permanentemente, avisaremos com antecedência razoável para que você possa
+            usar o seu crédito antes. O crédito que você não tiver usado até lá não é
+            reembolsado, exceto quando a lei exigir o contrário.
           </li>
           <li>
             <strong>Se você tiver vários packs:</strong> analisamos cada pack separadamente.
