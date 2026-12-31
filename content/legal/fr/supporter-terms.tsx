@@ -65,12 +65,18 @@ export default function SupporterTermsContent() {
             avant de pouvoir acheter un pack.
           </li>
           <li>
-            <strong>Un pack par client.</strong> Vous pouvez acheter un seul pack, quel que soit son
-            type.
+            <strong>Autant que vous voulez.</strong> Le nombre de packs que vous pouvez acheter
+            n&rsquo;est pas limité. Chacun ajoute l&rsquo;avoir qu&rsquo;il comprend.
           </li>
           <li>
-            <strong>10 packs au total.</strong> Nous vendrons 10 packs en tout, les trois types
-            compris. Une fois épuisés, il n&rsquo;en sera plus vendu.
+            <strong>Les rôles et les avantages ne comptent qu&rsquo;une fois.</strong> Un
+            deuxième pack du même type ajoute seulement de l&rsquo;avoir. Il ne donne pas
+            d&rsquo;autre rôle, d&rsquo;autre vote ni aucun autre avantage supplémentaire.
+          </li>
+          <li>
+            <strong>Les packs ne s&rsquo;additionnent pas pour atteindre un niveau
+            supérieur.</strong> Deux packs Supporter ne font pas de vous un Backer. Pour obtenir
+            le rôle et les avantages Backer ou Champion, achetez ce pack.
           </li>
         </ul>
       </LegalSection>
@@ -135,7 +141,7 @@ export default function SupporterTermsContent() {
         </ul>
         <p>
           Lorsque nous remboursons un pack, nous retirons de votre compte son avoir et son rôle
-          Discord.
+          Discord. Vous gardez le rôle si vous avez encore un autre pack qui le comprend.
         </p>
       </LegalSection>
 

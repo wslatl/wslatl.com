@@ -63,11 +63,17 @@ export default function SupporterTermsContent() {
             can buy a pack.
           </li>
           <li>
-            <strong>One pack per customer.</strong> You can buy one pack, of any kind.
+            <strong>As many as you like.</strong> There is no limit on how many packs you can
+            buy. Each one adds the credit it comes with.
           </li>
           <li>
-            <strong>10 packs in total.</strong> We will sell 10 packs altogether, counting all three
-            kinds. Once they are sold out, no more will be sold.
+            <strong>Roles and perks count once.</strong> A second pack of the same kind adds
+            credit only. It does not give you another role, another vote, or any other extra
+            perk.
+          </li>
+          <li>
+            <strong>Packs do not add up to a higher one.</strong> Two Supporter packs do not
+            make you a Backer. To get the role and perks of Backer or Champion, buy that pack.
           </li>
         </ul>
       </LegalSection>
@@ -127,6 +133,7 @@ export default function SupporterTermsContent() {
         </ul>
         <p>
           When we refund a pack, we remove its credit and its Discord role from your account.
+          You keep the role if you still have another pack that includes it.
         </p>
       </LegalSection>
 

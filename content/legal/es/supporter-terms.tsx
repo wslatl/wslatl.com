@@ -64,11 +64,18 @@ export default function SupporterTermsContent() {
             de poder comprar un pack.
           </li>
           <li>
-            <strong>Un pack por cliente.</strong> Puedes comprar un pack, de cualquier tipo.
+            <strong>Todos los que quieras.</strong> No hay límite de packs por persona. Cada uno
+            añade el crédito que incluye.
           </li>
           <li>
-            <strong>10 packs en total.</strong> Venderemos 10 packs en total, contando los tres
-            tipos. Cuando se agoten, no se venderán más.
+            <strong>Los roles y las ventajas cuentan una sola vez.</strong> Un segundo pack del
+            mismo tipo solo añade crédito. No te da otro rol, otro voto ni ninguna otra ventaja
+            adicional.
+          </li>
+          <li>
+            <strong>Los packs no se suman para llegar a uno superior.</strong> Dos packs
+            Supporter no te convierten en Backer. Para tener el rol y las ventajas de Backer o
+            Champion, compra ese pack.
           </li>
         </ul>
       </LegalSection>
@@ -130,6 +137,7 @@ export default function SupporterTermsContent() {
         </ul>
         <p>
           Cuando reembolsamos un pack, retiramos de tu cuenta su crédito y su rol de Discord.
+          Conservas el rol si todavía tienes otro pack que lo incluya.
         </p>
       </LegalSection>
 

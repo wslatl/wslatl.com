@@ -200,7 +200,7 @@ export default function PrivacyContent() {
 
         <LegalSubSection title="2.7 Bewerbungen">
           <p>
-            Wenn du dich auf unserer Karriereseite auf eine Stelle bewirbst, erheben wir, was das Formular abfragt: deinen Namen, deine E-Mail-Adresse, deine Zeitzone, deinen Discord-Benutzernamen (falls du ihn angibst), deine Erfahrung und warum du dich bewirbst. Wir nutzen diese Angaben nur, um deine Bewerbung zu prüfen und dich dazu zu kontaktieren. Nur die Personen, die WSLATL führen, können sie lesen, und sie wird verschlüsselt gespeichert. Wir löschen sie 90 Tage, nachdem wir deine Bewerbung angenommen oder abgelehnt haben, oder früher, wenn du uns darum bittest.
+            Wenn Sie sich auf unserer Karriereseite auf eine Stelle bewerben, erheben wir, was das Formular abfragt: Ihren Namen, Ihre E-Mail-Adresse, Ihre Zeitzone, Ihren Discord-Benutzernamen (falls Sie ihn angeben), Ihre Erfahrung und warum Sie sich bewerben. Wir nutzen diese Angaben nur, um Ihre Bewerbung zu prüfen und Sie dazu zu kontaktieren. Nur die Personen, die WSLATL führen, können sie lesen, und sie wird verschlüsselt gespeichert. Wir löschen sie 90 Tage, nachdem wir Ihre Bewerbung angenommen oder abgelehnt haben, oder früher, wenn Sie uns darum bitten.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -224,6 +224,7 @@ export default function PrivacyContent() {
             Rechnungen und Sicherheitshinweise sind davon nicht betroffen.
           </li>
           <li>Unsere Services und Infrastruktur anhand von Nutzungsmustern zu verbessern</li>
+          <li>Festzuhalten, welcher freigegebene Werber Sie zu uns geschickt hat, und zu zählen, wie oft Empfehlungslinks geöffnet werden</li>
         </ul>
         <p className="font-medium text-foreground">
           Wir nutzen Ihre Daten nicht für Werbung Dritter. Wir verkaufen, vermieten oder tauschen Ihre
@@ -241,7 +242,7 @@ export default function PrivacyContent() {
           <p>
             Wir arbeiten mit Anbietern Dritter zusammen, die uns helfen, unsere Services zu
             erbringen. Diese Anbieter erhalten nur die Daten, die für ihre Funktion erforderlich
-            sind, und sind, mit Ausnahme des unten beschriebenen KI-Anbieters, vertraglich
+            sind, und sind, mit Ausnahme des KI-Anbieters und von StopForumSpam, die beide unten beschrieben sind, vertraglich
             verpflichtet, diese Daten zu schützen. Dazu gehören:
           </p>
           <ul>
@@ -252,6 +253,7 @@ export default function PrivacyContent() {
             <li>Adressvervollständigung und Geocoding für Formulare zur Adresseingabe</li>
             <li>Dienste zur Statusüberwachung (z.&nbsp;B. status.wslatl.com)</li>
             <li>Ein KI-Anbieter für unseren Hilfe-Chat und die Support-Werkzeuge unserer Mitarbeiter</li>
+            <li>Prüfung neuer Bestellungen und Registrierungen auf Betrug und Missbrauch (siehe Abschnitt 4.6)</li>
           </ul>
           <p>
             Wir veröffentlichen die einzelnen Anbieter, nicht nur diese Kategorien. Jeder
@@ -343,12 +345,52 @@ export default function PrivacyContent() {
             <Link href={siteConfig.paths.subprocessors}>Unterauftragsverarbeiter</Link>.
           </p>
           <p>
+            Auch StopForumSpam ist davon nicht erfasst: Wo es Daten verarbeitet, haben wir nicht
+            bestätigt. Siehe Abschnitt 4.6.
+          </p>
+          <p>
             Die Mechanismen, die für den jeweiligen Empfänger gelten, und weitere Einzelheiten
             zu unserer Haltung bei Übermittlungen finden Sie auf unserer Seite{' '}
             <Link href={siteConfig.paths.subprocessors}>Unterauftragsverarbeiter</Link>.
             Wenn Sie einen Auftragsverarbeitungsvertrag oder eine Ausfertigung der Klauseln in
             der von uns verwendeten Fassung benötigen, wenden Sie sich an uns unter{' '}
             <Email name="support" />.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="4.6 Prüfungen auf Betrug und Missbrauch">
+          <p>
+            Externe Unternehmen helfen uns, Betrug und Missbrauch zu erkennen:
+          </p>
+          <ul>
+            <li>
+              <strong>Neue Bestellungen:</strong> MaxMind erhält Ihre IP-Adresse, Ihr
+              Rechnungsland, den Teil Ihrer E-Mail-Adresse nach dem @ und eine unkenntlich
+              gemachte (gehashte) Kopie der vollständigen Adresse. IPQualityScore erhält Ihre
+              IP-Adresse.
+            </li>
+            <li>
+              <strong>Neue Registrierungen:</strong> IPQualityScore erhält Ihre IP-Adresse.
+              StopForumSpam erhält Ihre IP-Adresse und eine unkenntlich gemachte (gehashte)
+              Kopie Ihrer E-Mail-Adresse.
+            </li>
+          </ul>
+          <p>
+            Ihren Namen, Ihre Anschrift, Ihre Telefonnummer oder Ihre Zahlungsdaten erhalten sie
+            von uns nie. MaxMind und IPQualityScore nutzen einen Teil der erhaltenen Daten auch,
+            um ihre eigene Betrugserkennung zu verbessern, auch für ihre anderen Kunden.
+          </p>
+          <p>
+            Mit StopForumSpam haben wir keinen Datenschutzvertrag. Wir haben auch nicht
+            bestätigt, wo es Daten verarbeitet und wie lange es die von uns gesendeten Daten
+            aufbewahrt.
+          </p>
+          <p>
+            Zurück kommen ein Punktwert, kurze Codes und ein Satz. Wir bewahren sie bei Ihrer
+            Bestellung oder Ihrem Antrag auf, bis diese gelöscht oder Ihre Kontodaten entfernt
+            werden. Ein Ergebnis führt nie von selbst zu einer Ablehnung: Es kann den Risikowert
+            einer Bestellung erhöhen oder eine Registrierung anhalten, und dann sieht sich ein
+            Mitglied unseres Teams den Fall an.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -447,8 +489,7 @@ export default function PrivacyContent() {
 
       <LegalSection number="7" title="Cookies">
         <p>
-          Wir setzen Cookies nur minimal und nur dort ein, wo sie nötig sind. Unser Einsatz von
-          Cookies umfasst:
+          Wir verwenden nur wenige Cookies:
         </p>
         <ul>
           <li>
@@ -461,7 +502,21 @@ export default function PrivacyContent() {
             Anzeigeeinstellungen oder Einstellungen speichern, die Sie in unseren Panels gewählt
             haben.
           </li>
+          <li>
+            <strong>Empfehlungscookie (wsl_ref):</strong> Wird auf billing.wslatl.com nur
+            gesetzt, wenn Sie einen Link von einem unserer freigegebenen Werber öffnen. Es
+            enthält nur den Empfehlungscode, damit wir bei einer Registrierung wissen, wer Sie
+            zu uns geschickt hat. Es ist unser eigenes Cookie, es ist verschlüsselt und bleibt
+            60 Tage gespeichert.
+          </li>
         </ul>
+        <p>
+          Wenn Sie sich nach dem Öffnen eines Empfehlungslinks registrieren, wird in Ihrem Konto
+          vermerkt, wer Sie empfohlen hat. Wir zählen auch, wie oft jeder Link geöffnet wird. Um
+          jeden Besucher einmal am Tag zu zählen, speichern wir einen unkenntlichen Code, der
+          aus Ihrer IP-Adresse erzeugt wird, nicht die Adresse selbst. Der Code ändert sich
+          jeden Tag und wird innerhalb von drei Tagen gelöscht.
+        </p>
         <p>
           Wir setzen auf wslatl.com keine Werbecookies Dritter, keine Tracking-Pixel und keine
           Werkzeuge zur Verhaltensanalyse ein. Sie können Cookies in Ihren Browsereinstellungen
@@ -532,7 +587,9 @@ export default function PrivacyContent() {
           der DSGVO und der UK-DSGVO, einschließlich der oben aufgeführten Rechte. Unsere
           Rechtsgrundlage für die Verarbeitung Ihrer Daten ist in erster Linie die Erfüllung
           eines Vertrags (die Bereitstellung der von Ihnen angeforderten Services) und die
-          Erfüllung rechtlicher Pflichten. Übermittlungen Ihrer Daten außerhalb des EWR oder
+          Erfüllung rechtlicher Pflichten. Bei den Prüfungen auf Betrug und Missbrauch in
+          Abschnitt 4.6 ist es unser berechtigtes Interesse, Betrug und Missbrauch zu
+          verhindern. Übermittlungen Ihrer Daten außerhalb des EWR oder
           des Vereinigten Königreichs sind in Abschnitt 4.5 beschrieben.
         </p>
 

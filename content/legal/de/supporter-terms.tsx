@@ -65,11 +65,18 @@ export default function SupporterTermsContent() {
             bevor Sie ein Pack kaufen können.
           </li>
           <li>
-            <strong>Ein Pack pro Kunde.</strong> Sie können ein Pack kaufen, egal welches.
+            <strong>So viele Sie möchten.</strong> Die Zahl der Packs, die Sie kaufen können,
+            ist nicht begrenzt. Jedes Pack fügt das Guthaben hinzu, das es enthält.
           </li>
           <li>
-            <strong>Insgesamt 10 Packs.</strong> Wir verkaufen insgesamt 10 Packs, alle drei Arten
-            zusammengezählt. Sind sie ausverkauft, werden keine weiteren verkauft.
+            <strong>Rollen und Vorteile zählen einmal.</strong> Ein zweites Pack derselben Art
+            fügt nur Guthaben hinzu. Es bringt keine weitere Rolle, keine weitere Stimme und
+            keinen anderen zusätzlichen Vorteil.
+          </li>
+          <li>
+            <strong>Packs ergeben zusammen kein höheres Pack.</strong> Zwei Supporter-Packs
+            machen Sie nicht zum Backer. Für die Rolle und die Vorteile von Backer oder Champion
+            kaufen Sie das jeweilige Pack.
           </li>
         </ul>
       </LegalSection>
@@ -134,7 +141,8 @@ export default function SupporterTermsContent() {
         </ul>
         <p>
           Wenn wir ein Pack erstatten, entfernen wir das zugehörige Guthaben und die zugehörige
-          Discord-Rolle von Ihrem Konto.
+          Discord-Rolle von Ihrem Konto. Sie behalten die Rolle, wenn Sie noch ein anderes Pack
+          haben, das sie enthält.
         </p>
       </LegalSection>
 
