@@ -129,8 +129,9 @@ export default function SupporterTermsContent() {
             cash.
           </li>
           <li>
-            <strong>If we close down:</strong> if WSLATL permanently stops offering services, we will
-            refund your unused paid credit, even after the 14 days. Bonus credit is not included.
+            <strong>If we close down:</strong> if WSLATL permanently stops offering services, we
+            will give you reasonable notice so you can use your credit first. Credit you have
+            not used by then is not refunded, except where the law requires otherwise.
           </li>
           <li>
             <strong>If you have several packs:</strong> we look at each pack on its own. Using

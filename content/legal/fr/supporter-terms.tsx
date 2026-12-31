@@ -137,9 +137,10 @@ export default function SupporterTermsContent() {
             contre des espèces.
           </li>
           <li>
-            <strong>Si nous fermons&nbsp;:</strong> si WSLATL cesse définitivement de proposer des
-            services, nous vous rembourserons votre avoir acheté non utilisé, même après les 14 jours.
-            L&rsquo;avoir bonus n&rsquo;est pas compris.
+            <strong>Si nous fermons&nbsp;:</strong> si WSLATL cesse définitivement de proposer
+            des services, nous vous donnerons un préavis raisonnable pour que vous puissiez
+            d&rsquo;abord utiliser votre avoir. L&rsquo;avoir que vous n&rsquo;aurez pas utilisé
+            d&rsquo;ici là n&rsquo;est pas remboursé, sauf si la loi en dispose autrement.
           </li>
           <li>
             <strong>Si vous avez plusieurs packs&nbsp;:</strong> nous examinons chaque pack
