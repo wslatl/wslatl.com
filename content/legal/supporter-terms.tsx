@@ -151,7 +151,7 @@ export default function SupporterTermsContent() {
         </p>
         <p>We can remove your role if you:</p>
         <ul>
-          <li>Get a refund for your pack</li>
+          <li>Get a refund for your pack and have no other pack that includes the role</li>
           <li>File a chargeback</li>
           <li>Break our Discord rules or our Terms of Service</li>
         </ul>

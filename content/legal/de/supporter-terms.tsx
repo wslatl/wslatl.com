@@ -161,7 +161,7 @@ export default function SupporterTermsContent() {
         </p>
         <p>Wir können Ihre Rolle entfernen, wenn Sie:</p>
         <ul>
-          <li>eine Erstattung für Ihr Pack erhalten</li>
+          <li>eine Erstattung für Ihr Pack erhalten und kein anderes Pack haben, das die Rolle enthält</li>
           <li>einen Chargeback einleiten</li>
           <li>gegen unsere Discord-Regeln oder unsere Nutzungsbedingungen verstoßen</li>
         </ul>

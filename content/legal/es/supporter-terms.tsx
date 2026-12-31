@@ -155,7 +155,7 @@ export default function SupporterTermsContent() {
         </p>
         <p>Podemos retirarte el rol si:</p>
         <ul>
-          <li>Obtienes un reembolso de tu pack</li>
+          <li>Obtienes un reembolso de tu pack y no tienes otro pack que incluya el rol</li>
           <li>Presentas un contracargo</li>
           <li>Incumples las normas de nuestro Discord o nuestras Condiciones del servicio</li>
         </ul>

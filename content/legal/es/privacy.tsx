@@ -371,7 +371,8 @@ export default function PrivacyContent() {
           </p>
           <p>
             Lo que recibimos es una puntuación, códigos cortos y una frase. Los conservamos con
-            tu pedido o tu solicitud hasta que se eliminen o se borren los datos de tu cuenta.
+            tu pedido o tu solicitud hasta que se elimine ese
+            pedido o esa solicitud, o se borren los datos de tu cuenta.
             Un resultado nunca te rechaza por sí solo: puede subir la puntuación de riesgo de un
             pedido o retener un registro, y entonces lo revisa una persona de nuestro equipo.
           </p>

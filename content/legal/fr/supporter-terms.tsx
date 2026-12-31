@@ -160,7 +160,7 @@ export default function SupporterTermsContent() {
         </p>
         <p>Nous pouvons retirer votre rôle si vous&nbsp;:</p>
         <ul>
-          <li>Obtenez le remboursement de votre pack</li>
+          <li>Obtenez le remboursement de votre pack et n&rsquo;avez aucun autre pack qui comprend ce rôle</li>
           <li>Déposez un chargeback</li>
           <li>Enfreignez les règles de notre Discord ou nos Conditions de service</li>
         </ul>

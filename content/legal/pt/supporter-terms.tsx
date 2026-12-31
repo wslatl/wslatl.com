@@ -155,7 +155,7 @@ export default function SupporterTermsContent() {
         </p>
         <p>Podemos remover o seu cargo se você:</p>
         <ul>
-          <li>Receber um reembolso do seu pack</li>
+          <li>Receber um reembolso do seu pack e não tiver outro pack que inclua o cargo</li>
           <li>Abrir um chargeback</li>
           <li>Violar as regras do nosso Discord ou os nossos Termos de Serviço</li>
         </ul>
