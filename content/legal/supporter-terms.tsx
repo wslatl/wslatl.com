@@ -89,9 +89,10 @@ export default function SupporterTermsContent() {
           <li>Third-party fees</li>
         </ul>
         <p>
-          On the services it covers, the credit is applied to your invoices like any other account
-          credit.
-          Your paid credit is spent first and your bonus credit last.
+          On the services it covers, the credit is applied to your invoices like any other
+          account credit. If you have several packs, the oldest one is used up first. Within a
+          pack, your paid credit is spent first and your bonus credit last. If your account pays
+          invoices from credit automatically, a new pack can be used right away.
         </p>
       </LegalSection>
 
@@ -130,6 +131,10 @@ export default function SupporterTermsContent() {
             <strong>If we close down:</strong> if WSLATL permanently stops offering services, we will
             refund your unused paid credit, even after the 14 days. Bonus credit is not included.
           </li>
+          <li>
+            <strong>If you have several packs:</strong> we look at each pack on its own. Using
+            an older pack does not affect a newer one you have not used.
+          </li>
         </ul>
         <p>
           When we refund a pack, we remove its credit and its Discord role from your account.
@@ -164,9 +169,9 @@ export default function SupporterTermsContent() {
       <LegalSection number="9" title="Chargebacks">
         <p>
           If something is wrong with your purchase, contact us first. If you file a chargeback
-          instead, we will remove the credit and your roles, and we may suspend your account.
-          If you have already spent some of the credit, what you spent becomes an amount due on your
-          account.
+          instead, we will remove that pack&rsquo;s credit and any role that no other pack of
+          yours includes, and we may suspend your account. If you have already spent some of the
+          credit, what you spent becomes an amount due on your account.
         </p>
       </LegalSection>
 

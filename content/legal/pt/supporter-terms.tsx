@@ -92,8 +92,9 @@ export default function SupporterTermsContent() {
         </ul>
         <p>
           Nos serviços que ele cobre, o crédito é aplicado às suas faturas como qualquer outro
-          crédito na conta.
-          O crédito pago é gasto primeiro e o crédito bônus por último.
+          crédito na conta. Se você tiver vários packs, o mais antigo é usado primeiro. Dentro
+          de cada pack, o crédito pago é gasto primeiro e o crédito bônus por último. Se a sua
+          conta paga faturas com crédito automaticamente, um pack novo pode ser usado na hora.
         </p>
       </LegalSection>
 
@@ -134,6 +135,10 @@ export default function SupporterTermsContent() {
             permanentemente, reembolsaremos o seu crédito pago não utilizado, mesmo após os 14 dias.
             O crédito bônus não está incluído.
           </li>
+          <li>
+            <strong>Se você tiver vários packs:</strong> analisamos cada pack separadamente.
+            Usar um pack mais antigo não afeta um mais novo que você não usou.
+          </li>
         </ul>
         <p>
           Quando reembolsamos um pack, removemos da sua conta o crédito e o cargo do Discord
@@ -168,10 +173,10 @@ export default function SupporterTermsContent() {
 
       <LegalSection number="9" title="Chargebacks">
         <p>
-          Se houver algo errado com a sua compra, fale conosco primeiro. Se, em vez disso, você abrir
-          um chargeback, removeremos o crédito e os seus cargos e poderemos suspender a sua conta.
-          Se você já tiver gastado parte do crédito, o valor gasto passa a ser um valor devido na sua
-          conta.
+          Se houver algo errado com a sua compra, fale conosco primeiro. Se, em vez disso, você
+          abrir um chargeback, removeremos o crédito desse pack e os cargos que nenhum outro
+          pack seu inclua, e poderemos suspender a sua conta. Se você já tiver gastado parte do
+          crédito, o valor gasto passa a ser um valor devido na sua conta.
         </p>
       </LegalSection>
 

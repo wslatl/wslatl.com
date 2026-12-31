@@ -94,9 +94,11 @@ export default function SupporterTermsContent() {
           <li>Des frais de tiers</li>
         </ul>
         <p>
-          Pour les services qu&rsquo;il couvre, l&rsquo;avoir est imputé sur vos factures comme tout
-          autre avoir de compte.
-          L&rsquo;avoir acheté est utilisé en premier et l&rsquo;avoir bonus en dernier.
+          Pour les services qu&rsquo;il couvre, l&rsquo;avoir est imputé sur vos factures comme
+          tout autre avoir de compte. Si vous avez plusieurs packs, le plus ancien est utilisé
+          en premier. Au sein d&rsquo;un pack, l&rsquo;avoir acheté est utilisé en premier et
+          l&rsquo;avoir bonus en dernier. Si votre compte paie les factures automatiquement avec
+          l&rsquo;avoir, un nouveau pack peut être utilisé immédiatement.
         </p>
       </LegalSection>
 
@@ -138,6 +140,11 @@ export default function SupporterTermsContent() {
             services, nous vous rembourserons votre avoir acheté non utilisé, même après les 14 jours.
             L&rsquo;avoir bonus n&rsquo;est pas compris.
           </li>
+          <li>
+            <strong>Si vous avez plusieurs packs&nbsp;:</strong> nous examinons chaque pack
+            séparément. L&rsquo;utilisation d&rsquo;un pack plus ancien n&rsquo;a pas
+            d&rsquo;effet sur un pack plus récent que vous n&rsquo;avez pas utilisé.
+          </li>
         </ul>
         <p>
           Lorsque nous remboursons un pack, nous retirons de votre compte son avoir et son rôle
@@ -173,11 +180,11 @@ export default function SupporterTermsContent() {
 
       <LegalSection number="9" title="Chargebacks">
         <p>
-          En cas de problème avec votre achat, contactez-nous d&rsquo;abord. Si vous déposez plutôt
-          un chargeback, nous retirerons l&rsquo;avoir et vos rôles, et nous pourrons suspendre votre
-          compte.
-          Si vous avez déjà dépensé une partie de l&rsquo;avoir, le montant dépensé devient un montant dû
-          sur votre compte.
+          En cas de problème avec votre achat, contactez-nous d&rsquo;abord. Si vous déposez
+          plutôt un chargeback, nous retirerons l&rsquo;avoir de ce pack et les rôles
+          qu&rsquo;aucun autre de vos packs ne comprend, et nous pourrons suspendre votre
+          compte. Si vous avez déjà dépensé une partie de l&rsquo;avoir, le montant dépensé
+          devient un montant dû sur votre compte.
         </p>
       </LegalSection>
 

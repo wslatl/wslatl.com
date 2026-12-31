@@ -92,8 +92,10 @@ export default function SupporterTermsContent() {
         </ul>
         <p>
           En los servicios que cubre, el crédito se aplica a tus facturas como cualquier otro
-          crédito de cuenta.
-          Primero se gasta el crédito pagado y al final el crédito extra.
+          crédito de cuenta. Si tienes varios packs, primero se gasta el más antiguo. Dentro de
+          cada pack, primero se gasta el crédito pagado y al final el crédito extra. Si tu
+          cuenta paga las facturas con crédito de forma automática, un pack nuevo puede usarse
+          enseguida.
         </p>
       </LegalSection>
 
@@ -134,6 +136,10 @@ export default function SupporterTermsContent() {
             te reembolsaremos el crédito pagado que no hayas usado, incluso después de los 14 días.
             El crédito extra no está incluido.
           </li>
+          <li>
+            <strong>Si tienes varios packs:</strong> miramos cada pack por separado. Usar un
+            pack más antiguo no afecta a uno más nuevo que no hayas usado.
+          </li>
         </ul>
         <p>
           Cuando reembolsamos un pack, retiramos de tu cuenta su crédito y su rol de Discord.
@@ -169,10 +175,9 @@ export default function SupporterTermsContent() {
       <LegalSection number="9" title="Contracargos">
         <p>
           Si hay algún problema con tu compra, contacta primero con nosotros. Si en lugar de eso
-          presentas un contracargo, retiraremos el crédito y tus roles, y podemos suspender tu
-          cuenta.
-          Si ya has gastado parte del crédito, lo que gastaste pasa a ser un importe pendiente en tu
-          cuenta.
+          presentas un contracargo, retiraremos el crédito de ese pack y los roles que no
+          incluya ningún otro pack tuyo, y podemos suspender tu cuenta. Si ya has gastado parte
+          del crédito, lo que gastaste pasa a ser un importe pendiente en tu cuenta.
         </p>
       </LegalSection>
 

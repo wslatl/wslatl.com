@@ -93,9 +93,11 @@ export default function SupporterTermsContent() {
           <li>Gebühren Dritter</li>
         </ul>
         <p>
-          Bei den Services, für die es gilt, wird das Guthaben wie jedes andere Guthaben auf Ihre
-          Rechnungen angerechnet.
-          Zuerst wird Ihr bezahltes Guthaben verbraucht, zuletzt das Bonusguthaben.
+          Bei den Services, für die es gilt, wird das Guthaben wie jedes andere Guthaben auf
+          Ihre Rechnungen angerechnet. Haben Sie mehrere Packs, wird das älteste zuerst
+          verbraucht. Innerhalb eines Packs wird zuerst Ihr bezahltes Guthaben verbraucht,
+          zuletzt das Bonusguthaben. Wenn Ihr Konto Rechnungen automatisch mit Guthaben bezahlt,
+          kann ein neues Pack sofort genutzt werden.
         </p>
       </LegalSection>
 
@@ -138,6 +140,11 @@ export default function SupporterTermsContent() {
             erstatten wir Ihr nicht genutztes bezahltes Guthaben, auch nach Ablauf der 14 Tage.
             Bonusguthaben gehört nicht dazu.
           </li>
+          <li>
+            <strong>Wenn Sie mehrere Packs haben:</strong> Wir betrachten jedes Pack einzeln.
+            Haben Sie ein älteres Pack genutzt, wirkt sich das nicht auf ein neueres aus, das
+            Sie nicht genutzt haben.
+          </li>
         </ul>
         <p>
           Wenn wir ein Pack erstatten, entfernen wir das zugehörige Guthaben und die zugehörige
@@ -175,9 +182,9 @@ export default function SupporterTermsContent() {
       <LegalSection number="9" title="Chargebacks">
         <p>
           Wenn mit Ihrem Kauf etwas nicht stimmt, wenden Sie sich zuerst an uns. Leiten Sie
-          stattdessen einen Chargeback ein, entfernen wir das Guthaben und Ihre Rollen und können Ihr
-          Konto sperren.
-          Haben Sie bereits einen Teil des Guthabens ausgegeben, wird der ausgegebene Betrag auf Ihrem
+          stattdessen einen Chargeback ein, entfernen wir das Guthaben dieses Packs und alle
+          Rollen, die keines Ihrer anderen Packs enthält, und können Ihr Konto sperren. Haben
+          Sie bereits einen Teil des Guthabens ausgegeben, wird der ausgegebene Betrag auf Ihrem
           Konto fällig.
         </p>
       </LegalSection>
