@@ -120,6 +120,24 @@ export default function SubprocessorsContent() {
                 <td>Ihr Vorname, Ihre Fragen an Ask Ava und die Kontodaten, die der Chat für Sie nachschlägt; Kundendatensätze und Ticketnachrichten, die unsere Mitarbeiter damit bearbeiten (siehe Abschnitt 3.5)</td>
                 <td>Siehe Abschnitt 3.5</td>
               </tr>
+              <tr>
+                <td className="font-medium text-foreground">MaxMind</td>
+                <td>Betrugsprüfung neuer Bestellungen</td>
+                <td>IP-Adresse, Rechnungsland, E-Mail-Domain, gehashte E-Mail-Adresse</td>
+                <td>Vereinigte Staaten; kann Daten auch in anderen Ländern verarbeiten</td>
+              </tr>
+              <tr>
+                <td className="font-medium text-foreground">IPQualityScore</td>
+                <td>Prüfung neuer Bestellungen und Registrierungen auf Betrug und Missbrauch</td>
+                <td>IP-Adresse</td>
+                <td>Vereinigte Staaten; veröffentlicht nicht, wo es Daten verarbeitet</td>
+              </tr>
+              <tr>
+                <td className="font-medium text-foreground">StopForumSpam</td>
+                <td>Prüfung neuer Registrierungen auf Spam und Missbrauch</td>
+                <td>IP-Adresse, gehashte E-Mail-Adresse</td>
+                <td>Nicht bestätigt (siehe Abschnitt 3.6)</td>
+              </tr>
             </tbody>
           </table>
         </ScrollTable>
@@ -254,6 +272,19 @@ export default function SubprocessorsContent() {
             und wir klären das gemeinsam mit Ihnen.
           </p>
         </LegalSubSection>
+
+        <LegalSubSection title="3.6 Prüfungen auf Betrug und Missbrauch">
+          <p>
+            Bei MaxMind, IPQualityScore und StopForumSpam rufen wir nur Auskünfte ab. Wir melden
+            ihnen nie etwas über Sie. Abschnitt 4.6 unserer Datenschutzerklärung erklärt, was
+            jedes Unternehmen erhält und wie wir die Antwort verwenden.
+          </p>
+          <p>
+            MaxMind und IPQualityScore erhalten diese Daten nach ihren Datenschutzbedingungen.
+            Mit StopForumSpam haben wir keinen solchen Vertrag, und wir haben nicht bestätigt,
+            wo es Daten verarbeitet und wie lange es die von uns gesendeten Daten aufbewahrt.
+          </p>
+        </LegalSubSection>
       </LegalSection>
 
       <LegalSection number="4" title="Internationale Übermittlungen">
@@ -298,6 +329,10 @@ export default function SubprocessorsContent() {
           Übermittlungsmechanismus für ihn gilt, haben wir noch nicht bestätigt; Daten, die er
           erhält, können daher in einem anderen Land als den Vereinigten Staaten verarbeitet
           werden. Siehe Abschnitt 3.5.
+        </p>
+        <p>
+          Auch StopForumSpam ist davon nicht erfasst: Wo es Daten verarbeitet, haben wir nicht
+          bestätigt. Siehe Abschnitt 3.6.
         </p>
 
         {/*

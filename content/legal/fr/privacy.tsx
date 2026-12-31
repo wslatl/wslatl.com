@@ -228,6 +228,7 @@ export default function PrivacyContent() {
             sécurité, ne sont pas concernés.
           </li>
           <li>Améliorer nos services et notre infrastructure à partir des usages constatés</li>
+          <li>Enregistrer quel parrain approuvé vous a envoyé et compter le nombre d&rsquo;ouvertures des liens de parrainage</li>
         </ul>
         <p className="font-medium text-foreground">
           Nous n&rsquo;utilisons pas vos données à des fins de publicité pour des tiers. Nous ne vendons, ne louons ni n&rsquo;échangeons vos informations personnelles
@@ -244,8 +245,7 @@ export default function PrivacyContent() {
         <LegalSubSection title="4.1 Prestataires de services">
           <p>
             Nous travaillons avec des fournisseurs tiers qui nous aident à fournir nos services. Ces prestataires ne reçoivent
-            que les données nécessaires à l&rsquo;exercice de leur fonction et, à l&rsquo;exception du fournisseur
-            d&rsquo;IA décrit ci-dessous, sont contractuellement tenus de protéger ces données. Cela comprend&nbsp;:
+            que les données nécessaires à l&rsquo;exercice de leur fonction et, à l&rsquo;exception du fournisseur d&rsquo;IA et de StopForumSpam, tous deux décrits ci-dessous, sont contractuellement tenus de protéger ces données. Cela comprend&nbsp;:
           </p>
           <ul>
             <li>Les prestataires de paiement (pour traiter les transactions de facturation)</li>
@@ -255,6 +255,7 @@ export default function PrivacyContent() {
             <li>La saisie automatique d&rsquo;adresse et le géocodage pour les formulaires de saisie d&rsquo;adresse</li>
             <li>Les services de supervision d&rsquo;état (par exemple status.wslatl.com)</li>
             <li>Un fournisseur d&rsquo;IA pour notre chat d&rsquo;aide et les outils de support utilisés par notre équipe</li>
+            <li>Le contrôle des fraudes et des abus lors des nouvelles commandes et inscriptions (voir la section 4.6)</li>
           </ul>
           <p>
             Nous publions les prestataires individuellement, et pas seulement ces catégories.
@@ -344,12 +345,55 @@ export default function PrivacyContent() {
             <Link href={siteConfig.paths.subprocessors}>Sous-traitants</Link>.
           </p>
           <p>
+            Cela ne couvre pas non plus StopForumSpam&nbsp;: nous n&rsquo;avons pas confirmé où
+            il traite les données. Voir la section 4.6.
+          </p>
+          <p>
             Les mécanismes applicables à chaque destinataire, ainsi que des précisions sur notre
             position en matière de transferts, sont exposés sur notre page{' '}
             <Link href={siteConfig.paths.subprocessors}>Sous-traitants</Link>.
             Si vous avez besoin d&rsquo;un accord de traitement des données ou d&rsquo;une copie des
             clauses telles que nous les appliquons, contactez-nous à{' '}
             <Email name="support" />.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="4.6 Contrôles contre la fraude et les abus">
+          <p>
+            Nous faisons appel à des sociétés externes pour nous aider à repérer la fraude et
+            les abus&nbsp;:
+          </p>
+          <ul>
+            <li>
+              <strong>Nouvelles commandes&nbsp;:</strong> MaxMind reçoit votre adresse IP, votre
+              pays de facturation, la partie de votre adresse e-mail située après le @ et une
+              copie brouillée (hachée) de l&rsquo;adresse complète. IPQualityScore reçoit votre
+              adresse IP.
+            </li>
+            <li>
+              <strong>Nouvelles inscriptions&nbsp;:</strong> IPQualityScore reçoit votre adresse
+              IP. StopForumSpam reçoit votre adresse IP et une copie brouillée (hachée) de votre
+              adresse e-mail.
+            </li>
+          </ul>
+          <p>
+            Nous ne leur transmettons jamais votre nom, votre adresse postale, votre numéro de
+            téléphone ni vos informations de paiement. MaxMind et IPQualityScore utilisent aussi
+            une partie de ce qu&rsquo;ils reçoivent pour améliorer leur propre détection de la
+            fraude, y compris pour leurs autres clients.
+          </p>
+          <p>
+            Nous n&rsquo;avons pas de contrat de protection des données avec StopForumSpam. Nous
+            n&rsquo;avons pas non plus confirmé où il traite les données, ni combien de temps il
+            conserve ce que nous lui envoyons.
+          </p>
+          <p>
+            Nous recevons en retour un score, des codes courts et une phrase. Nous les
+            conservons avec votre commande ou votre demande jusqu&rsquo;à sa suppression ou
+            jusqu&rsquo;à l&rsquo;effacement des données de votre compte. Un résultat ne vous
+            refuse jamais à lui seul&nbsp;: il peut augmenter le score de risque d&rsquo;une
+            commande ou mettre une inscription en attente, et un membre de notre équipe
+            l&rsquo;examine ensuite.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -447,7 +491,7 @@ export default function PrivacyContent() {
 
       <LegalSection number="7" title="Cookies">
         <p>
-          Nous utilisons les cookies de façon minimale et uniquement lorsque c&rsquo;est nécessaire. Notre usage des cookies comprend&nbsp;:
+          Nous n&rsquo;utilisons que quelques cookies&nbsp;:
         </p>
         <ul>
           <li>
@@ -459,7 +503,21 @@ export default function PrivacyContent() {
             <strong>Les cookies de préférence&nbsp;:</strong> peuvent stocker des préférences
             d&rsquo;affichage ou des réglages que vous avez choisis dans nos panneaux.
           </li>
+          <li>
+            <strong>Le cookie de parrainage (wsl_ref)&nbsp;:</strong> déposé sur
+            billing.wslatl.com uniquement si vous ouvrez un lien de l&rsquo;un de nos parrains
+            approuvés. Il contient seulement le code de parrainage, pour que nous sachions qui
+            vous a envoyé si vous vous inscrivez. C&rsquo;est notre propre cookie, il est
+            chiffré et il dure 60 jours.
+          </li>
         </ul>
+        <p>
+          Si vous vous inscrivez après avoir ouvert un lien de parrainage, votre compte indique
+          qui vous a parrainé. Nous comptons aussi le nombre d&rsquo;ouvertures de chaque lien.
+          Pour compter chaque visiteur une fois par jour, nous stockons un code brouillé créé à
+          partir de votre adresse IP, et non l&rsquo;adresse elle-même. Ce code change chaque
+          jour et il est supprimé dans un délai de trois jours.
+        </p>
         <p>
           Nous n&rsquo;utilisons pas de cookies publicitaires tiers, de pixels de suivi ni d&rsquo;outils d&rsquo;analyse comportementale
           sur wslatl.com. Vous pouvez gérer ou désactiver les cookies dans les réglages de votre navigateur, mais cela peut
@@ -525,8 +583,9 @@ export default function PrivacyContent() {
         <p>
           <strong>Les résidents de l&rsquo;EEE et du Royaume-Uni</strong> disposent de droits au titre du
           RGPD et du UK GDPR, dont les droits listés ci-dessus. Notre base légale pour traiter vos données
-          est principalement l&rsquo;exécution d&rsquo;un contrat (la fourniture des services que vous avez demandés) et le respect
-          d&rsquo;obligations légales. Les transferts de vos données hors de l&rsquo;EEE ou du Royaume-Uni sont décrits à la
+          est principalement l&rsquo;exécution d&rsquo;un contrat (la fourniture des services que vous avez demandés) et le respect d&rsquo;obligations légales. Pour les contrôles contre la fraude et les
+          abus de la section 4.6, il s&rsquo;agit de notre intérêt légitime à prévenir la fraude
+          et les abus. Les transferts de vos données hors de l&rsquo;EEE ou du Royaume-Uni sont décrits à la
           section 4.5.
         </p>
 

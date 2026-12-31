@@ -71,7 +71,7 @@ export const siteConfig = {
      * a typo.
      */
     effectiveDates: {
-      privacy:        '2026-12-25',
+      privacy:        '2026-12-31',
       terms:          '2027-01-15',
       acceptableUse:  '2026-09-19',
       abuse:          '2026-09-19',
@@ -79,8 +79,8 @@ export const siteConfig = {
       sla:            '2026-09-19',
       dmca:           '2026-12-20',
       accountCredit:  '2026-12-30',
-      supporterTerms: '2026-12-30',
-      subprocessors:  '2026-12-26',
+      supporterTerms: '2026-12-31',
+      subprocessors:  '2026-12-31',
       backups:        '2026-10-19',
     },
   },

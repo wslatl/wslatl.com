@@ -118,6 +118,24 @@ export default function SubprocessorsContent() {
                 <td>Your first name, your questions to Ask Ava and the account details it looks up for you; client records and ticket messages our staff work on with it (see Section 3.5)</td>
                 <td>See Section 3.5</td>
               </tr>
+              <tr>
+                <td className="font-medium text-foreground">MaxMind</td>
+                <td>Fraud screening of new orders</td>
+                <td>IP address, billing country, email domain, hashed email address</td>
+                <td>United States; may also process data in other countries</td>
+              </tr>
+              <tr>
+                <td className="font-medium text-foreground">IPQualityScore</td>
+                <td>Fraud and abuse screening of new orders and sign-ups</td>
+                <td>IP address</td>
+                <td>United States; does not publish where it processes data</td>
+              </tr>
+              <tr>
+                <td className="font-medium text-foreground">StopForumSpam</td>
+                <td>Spam and abuse screening of new sign-ups</td>
+                <td>IP address, hashed email address</td>
+                <td>Not confirmed (see Section 3.6)</td>
+              </tr>
             </tbody>
           </table>
         </ScrollTable>
@@ -250,6 +268,19 @@ export default function SubprocessorsContent() {
             and we will work through it with you.
           </p>
         </LegalSubSection>
+
+        <LegalSubSection title="3.6 Fraud and Abuse Checks">
+          <p>
+            We only look things up with MaxMind, IPQualityScore, and StopForumSpam. We never
+            report anything about you to them. Section 4.6 of our Privacy Policy explains what
+            each one receives and how we use the answer.
+          </p>
+          <p>
+            MaxMind and IPQualityScore receive this data under their data protection terms. We
+            do not have such a contract with StopForumSpam, and we have not confirmed where it
+            processes data or how long it keeps what we send.
+          </p>
+        </LegalSubSection>
       </LegalSection>
 
       <LegalSection number="4" title="International Transfers">
@@ -290,6 +321,10 @@ export default function SubprocessorsContent() {
           This does not cover our AI provider yet. We have not confirmed where it processes
           requests or which transfer mechanism applies to it, so data it receives may be
           processed in a country other than the United States. See Section 3.5.
+        </p>
+        <p>
+          It does not cover StopForumSpam either: we have not confirmed where it processes data.
+          See Section 3.6.
         </p>
 
         {/*

@@ -213,6 +213,7 @@ export default function PrivacyContent() {
             affected.
           </li>
           <li>Improve our services and infrastructure based on usage patterns</li>
+          <li>Record which approved referrer sent you, and count how often referral links are opened</li>
         </ul>
         <p className="font-medium text-foreground">
           We do not use your data for third-party advertising. We do not sell, rent, or trade your personal information
@@ -229,8 +230,7 @@ export default function PrivacyContent() {
         <LegalSubSection title="4.1 Service Providers">
           <p>
             We work with third-party vendors that help us deliver our services. These providers receive
-            only the data necessary to perform their function and, except for the AI provider
-            described below, are contractually required to protect that data. This includes:
+            only the data necessary to perform their function and, except for the AI provider and StopForumSpam, both described below, are contractually required to protect that data. This includes:
           </p>
           <ul>
             <li>Payment processors (to handle billing transactions)</li>
@@ -240,6 +240,7 @@ export default function PrivacyContent() {
             <li>Address autocomplete and geocoding for address entry forms</li>
             <li>Status monitoring services (e.g., status.wslatl.com)</li>
             <li>An AI provider for our help chat and the support tools our staff use</li>
+            <li>Fraud and abuse screening of new orders and sign-ups (see Section 4.6)</li>
           </ul>
           <p>
             We publish the individual providers, not just these categories. Each subprocessor is
@@ -321,12 +322,49 @@ export default function PrivacyContent() {
             page.
           </p>
           <p>
+            It does not cover StopForumSpam either: we have not confirmed where it processes
+            data. See Section 4.6.
+          </p>
+          <p>
             The mechanisms that apply to each recipient, and further detail on our transfer
             position, are set out on our{' '}
             <Link href={siteConfig.paths.subprocessors}>Subprocessors</Link>{' '}
             page. If you need a data processing agreement or a copy of the clauses as we apply
             them, contact us at{' '}
             <Email name="support" />.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="4.6 Fraud and Abuse Checks">
+          <p>
+            We use outside companies to help us spot fraud and abuse:
+          </p>
+          <ul>
+            <li>
+              <strong>New orders:</strong> MaxMind receives your IP address, your billing
+              country, the part of your email address after the @, and a scrambled (hashed) copy
+              of the full address. IPQualityScore receives your IP address.
+            </li>
+            <li>
+              <strong>New sign-ups:</strong> IPQualityScore receives your IP address.
+              StopForumSpam receives your IP address and a scrambled (hashed) copy of your email
+              address.
+            </li>
+          </ul>
+          <p>
+            They never receive your name, street address, phone number, or payment details from
+            us. MaxMind and IPQualityScore also use some of what they receive to improve their
+            own fraud detection, including for their other customers.
+          </p>
+          <p>
+            We do not have a data protection contract with StopForumSpam. We have also not
+            confirmed where it processes data, or how long it keeps what we send.
+          </p>
+          <p>
+            What comes back is a score, short codes, and one sentence. We keep these with your
+            order or application until it is deleted or your account data is erased. A result
+            never declines you by itself: it can raise an order&rsquo;s risk score or hold a
+            sign-up, and a member of our team then looks at it.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -420,7 +458,7 @@ export default function PrivacyContent() {
 
       <LegalSection number="7" title="Cookies">
         <p>
-          We use cookies minimally and only where necessary. Our use of cookies includes:
+          We use only a few cookies:
         </p>
         <ul>
           <li>
@@ -432,7 +470,19 @@ export default function PrivacyContent() {
             <strong>Preference cookies:</strong> May store display
             preferences or settings you have chosen within our panels.
           </li>
+          <li>
+            <strong>Referral cookie (wsl_ref):</strong> Set on billing.wslatl.com only if you
+            open a link from one of our approved referrers. It holds only the referral code, so
+            we know who sent you if you sign up. It is our own cookie, it is encrypted, and it
+            lasts 60 days.
+          </li>
         </ul>
+        <p>
+          If you sign up after opening a referral link, your account records who referred you.
+          We also count how often each link is opened. To count each visitor once a day, we
+          store a scrambled code made from your IP address, not the address itself. The code
+          changes every day and is deleted within three days.
+        </p>
         <p>
           We do not use third-party advertising cookies, tracking pixels, or behavioral analytics tools
           on wslatl.com. You can manage or disable cookies in your browser settings, but doing so may
@@ -492,8 +542,9 @@ export default function PrivacyContent() {
         <p>
           <strong>EEA/UK residents</strong> have rights under the
           GDPR and UK GDPR, including the rights listed above. Our legal basis for processing your data
-          is primarily the performance of a contract (providing services you requested) and compliance
-          with legal obligations. Transfers of your data outside the EEA or UK are described in
+          is primarily the performance of a contract (providing services you requested) and
+          compliance with legal obligations. For the fraud and abuse checks in Section 4.6, it
+          is our legitimate interest in preventing fraud and abuse. Transfers of your data outside the EEA or UK are described in
           Section 4.5.
         </p>
 

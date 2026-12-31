@@ -65,11 +65,18 @@ export default function SupporterTermsContent() {
             bevor Sie ein Pack kaufen können.
           </li>
           <li>
-            <strong>Ein Pack pro Kunde.</strong> Sie können ein Pack kaufen, egal welches.
+            <strong>So viele Sie möchten.</strong> Die Zahl der Packs, die Sie kaufen können,
+            ist nicht begrenzt. Jedes Pack fügt das Guthaben hinzu, das es enthält.
           </li>
           <li>
-            <strong>Insgesamt 10 Packs.</strong> Wir verkaufen insgesamt 10 Packs, alle drei Arten
-            zusammengezählt. Sind sie ausverkauft, werden keine weiteren verkauft.
+            <strong>Rollen und Vorteile zählen einmal.</strong> Ein zweites Pack derselben Art
+            fügt nur Guthaben hinzu. Es bringt keine weitere Rolle, keine weitere Stimme und
+            keinen anderen zusätzlichen Vorteil.
+          </li>
+          <li>
+            <strong>Packs ergeben zusammen kein höheres Pack.</strong> Zwei Supporter-Packs
+            machen Sie nicht zum Backer. Für die Rolle und die Vorteile von Backer oder Champion
+            kaufen Sie das jeweilige Pack.
           </li>
         </ul>
       </LegalSection>
@@ -86,9 +93,12 @@ export default function SupporterTermsContent() {
           <li>Gebühren Dritter</li>
         </ul>
         <p>
-          Bei den Services, für die es gilt, wird das Guthaben wie jedes andere Guthaben auf Ihre
-          Rechnungen angerechnet.
-          Zuerst wird Ihr bezahltes Guthaben verbraucht, zuletzt das Bonusguthaben.
+          Bei den Services, für die es gilt, wird das Guthaben wie jedes andere Guthaben auf
+          Ihre Rechnungen angerechnet. Haben Sie mehrere Packs, wird das älteste zuerst
+          verbraucht. Innerhalb eines Packs wird zuerst Ihr bezahltes Guthaben verbraucht,
+          zuletzt das Bonusguthaben. Wenn Ihr Konto Rechnungen automatisch mit Guthaben bezahlt,
+          kann ein neues Pack sofort für eine offene Rechnung genutzt werden und gilt dann für
+          eine Erstattung nicht mehr als ungenutzt.
         </p>
       </LegalSection>
 
@@ -131,10 +141,16 @@ export default function SupporterTermsContent() {
             erstatten wir Ihr nicht genutztes bezahltes Guthaben, auch nach Ablauf der 14 Tage.
             Bonusguthaben gehört nicht dazu.
           </li>
+          <li>
+            <strong>Wenn Sie mehrere Packs haben:</strong> Wir betrachten jedes Pack einzeln.
+            Haben Sie ein älteres Pack genutzt, wirkt sich das nicht auf ein neueres aus, das
+            Sie nicht genutzt haben.
+          </li>
         </ul>
         <p>
           Wenn wir ein Pack erstatten, entfernen wir das zugehörige Guthaben und die zugehörige
-          Discord-Rolle von Ihrem Konto.
+          Discord-Rolle von Ihrem Konto. Sie behalten die Rolle, wenn Sie noch ein anderes Pack
+          haben, das sie enthält.
         </p>
       </LegalSection>
 
@@ -153,8 +169,8 @@ export default function SupporterTermsContent() {
         </p>
         <p>Wir können Ihre Rolle entfernen, wenn Sie:</p>
         <ul>
-          <li>eine Erstattung für Ihr Pack erhalten</li>
-          <li>einen Chargeback einleiten</li>
+          <li>eine Erstattung für Ihr Pack erhalten und kein anderes Pack haben, das die Rolle enthält</li>
+          <li>für ein Pack einen Chargeback einleiten und kein anderes Pack haben, das die Rolle enthält</li>
           <li>gegen unsere Discord-Regeln oder unsere Nutzungsbedingungen verstoßen</li>
         </ul>
         <p>
@@ -167,10 +183,10 @@ export default function SupporterTermsContent() {
       <LegalSection number="9" title="Chargebacks">
         <p>
           Wenn mit Ihrem Kauf etwas nicht stimmt, wenden Sie sich zuerst an uns. Leiten Sie
-          stattdessen einen Chargeback ein, entfernen wir das Guthaben und Ihre Rollen und können Ihr
-          Konto sperren.
-          Haben Sie bereits einen Teil des Guthabens ausgegeben, wird der ausgegebene Betrag auf Ihrem
-          Konto fällig.
+          stattdessen einen Chargeback ein, entfernen wir das Guthaben dieses Packs und alle
+          Rollen, die keines Ihrer anderen Packs enthält, und können Ihr Konto sperren. Haben
+          Sie bereits einen Teil des Guthabens dieses Packs ausgegeben, wird der ausgegebene
+          Betrag auf Ihrem Konto fällig.
         </p>
       </LegalSection>
 

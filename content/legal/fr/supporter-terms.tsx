@@ -65,12 +65,18 @@ export default function SupporterTermsContent() {
             avant de pouvoir acheter un pack.
           </li>
           <li>
-            <strong>Un pack par client.</strong> Vous pouvez acheter un seul pack, quel que soit son
-            type.
+            <strong>Autant que vous voulez.</strong> Le nombre de packs que vous pouvez acheter
+            n&rsquo;est pas limité. Chacun ajoute l&rsquo;avoir qu&rsquo;il comprend.
           </li>
           <li>
-            <strong>10 packs au total.</strong> Nous vendrons 10 packs en tout, les trois types
-            compris. Une fois épuisés, il n&rsquo;en sera plus vendu.
+            <strong>Les rôles et les avantages ne comptent qu&rsquo;une fois.</strong> Un
+            deuxième pack du même type ajoute seulement de l&rsquo;avoir. Il ne donne pas
+            d&rsquo;autre rôle, d&rsquo;autre vote ni aucun autre avantage supplémentaire.
+          </li>
+          <li>
+            <strong>Les packs ne s&rsquo;additionnent pas pour atteindre un niveau
+            supérieur.</strong> Deux packs Supporter ne font pas de vous un Backer. Pour obtenir
+            le rôle et les avantages Backer ou Champion, achetez ce pack.
           </li>
         </ul>
       </LegalSection>
@@ -88,9 +94,12 @@ export default function SupporterTermsContent() {
           <li>Des frais de tiers</li>
         </ul>
         <p>
-          Pour les services qu&rsquo;il couvre, l&rsquo;avoir est imputé sur vos factures comme tout
-          autre avoir de compte.
-          L&rsquo;avoir acheté est utilisé en premier et l&rsquo;avoir bonus en dernier.
+          Pour les services qu&rsquo;il couvre, l&rsquo;avoir est imputé sur vos factures comme
+          tout autre avoir de compte. Si vous avez plusieurs packs, le plus ancien est utilisé
+          en premier. Au sein d&rsquo;un pack, l&rsquo;avoir acheté est utilisé en premier et
+          l&rsquo;avoir bonus en dernier. Si votre compte paie les factures automatiquement avec
+          l&rsquo;avoir, un nouveau pack peut être utilisé immédiatement sur une facture en
+          attente, et il ne compte alors plus comme non utilisé pour un remboursement.
         </p>
       </LegalSection>
 
@@ -132,10 +141,15 @@ export default function SupporterTermsContent() {
             services, nous vous rembourserons votre avoir acheté non utilisé, même après les 14 jours.
             L&rsquo;avoir bonus n&rsquo;est pas compris.
           </li>
+          <li>
+            <strong>Si vous avez plusieurs packs&nbsp;:</strong> nous examinons chaque pack
+            séparément. L&rsquo;utilisation d&rsquo;un pack plus ancien n&rsquo;a pas
+            d&rsquo;effet sur un pack plus récent que vous n&rsquo;avez pas utilisé.
+          </li>
         </ul>
         <p>
           Lorsque nous remboursons un pack, nous retirons de votre compte son avoir et son rôle
-          Discord.
+          Discord. Vous gardez le rôle si vous avez encore un autre pack qui le comprend.
         </p>
       </LegalSection>
 
@@ -154,8 +168,8 @@ export default function SupporterTermsContent() {
         </p>
         <p>Nous pouvons retirer votre rôle si vous&nbsp;:</p>
         <ul>
-          <li>Obtenez le remboursement de votre pack</li>
-          <li>Déposez un chargeback</li>
+          <li>Obtenez le remboursement de votre pack et n&rsquo;avez aucun autre pack qui comprend ce rôle</li>
+          <li>Déposez un chargeback sur un pack et n&rsquo;avez aucun autre pack qui comprend ce rôle</li>
           <li>Enfreignez les règles de notre Discord ou nos Conditions de service</li>
         </ul>
         <p>
@@ -167,11 +181,11 @@ export default function SupporterTermsContent() {
 
       <LegalSection number="9" title="Chargebacks">
         <p>
-          En cas de problème avec votre achat, contactez-nous d&rsquo;abord. Si vous déposez plutôt
-          un chargeback, nous retirerons l&rsquo;avoir et vos rôles, et nous pourrons suspendre votre
-          compte.
-          Si vous avez déjà dépensé une partie de l&rsquo;avoir, le montant dépensé devient un montant dû
-          sur votre compte.
+          En cas de problème avec votre achat, contactez-nous d&rsquo;abord. Si vous déposez
+          plutôt un chargeback, nous retirerons l&rsquo;avoir de ce pack et les rôles
+          qu&rsquo;aucun autre de vos packs ne comprend, et nous pourrons suspendre votre
+          compte. Si vous avez déjà dépensé une partie de l&rsquo;avoir de ce pack, le montant
+          dépensé devient un montant dû sur votre compte.
         </p>
       </LegalSection>
 

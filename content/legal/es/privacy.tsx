@@ -218,6 +218,7 @@ export default function PrivacyContent() {
             afectados.
           </li>
           <li>Mejorar nuestros servicios y nuestra infraestructura a partir de los patrones de uso</li>
+          <li>Registrar qué referidor aprobado te envió y contar cuántas veces se abren los enlaces de referido</li>
         </ul>
         <p className="font-medium text-foreground">
           No usamos tus datos para publicidad de terceros. No vendemos, alquilamos ni intercambiamos tu información
@@ -234,8 +235,7 @@ export default function PrivacyContent() {
         <LegalSubSection title="4.1 Proveedores de servicios">
           <p>
             Trabajamos con proveedores externos que nos ayudan a prestar nuestros servicios. Esos proveedores
-            reciben solo los datos necesarios para desempeñar su función y, salvo el proveedor de IA
-            descrito más abajo, están obligados por contrato a proteger esos datos. Esto incluye:
+            reciben solo los datos necesarios para desempeñar su función y, salvo el proveedor de IA y StopForumSpam, ambos descritos más abajo, están obligados por contrato a proteger esos datos. Esto incluye:
           </p>
           <ul>
             <li>Procesadores de pago (para gestionar las transacciones de facturación)</li>
@@ -245,6 +245,7 @@ export default function PrivacyContent() {
             <li>Autocompletado de direcciones y geocodificación para los formularios de introducción de direcciones</li>
             <li>Servicios de monitorización del estado (por ejemplo, status.wslatl.com)</li>
             <li>Un proveedor de IA para nuestro chat de ayuda y las herramientas de soporte que usa nuestro personal</li>
+            <li>Control de fraude y abusos en los pedidos y registros nuevos (véase la Sección 4.6)</li>
           </ul>
           <p>
             Publicamos los proveedores concretos, no solo estas categorías. Cada subencargado está
@@ -329,12 +330,51 @@ export default function PrivacyContent() {
             <Link href={siteConfig.paths.subprocessors}>Subencargados</Link>.
           </p>
           <p>
+            Tampoco cubre a StopForumSpam: no hemos confirmado dónde trata los datos. Véase la
+            Sección 4.6.
+          </p>
+          <p>
             Los mecanismos que se aplican a cada destinatario, y más detalles sobre nuestra posición
             en materia de transferencias, están expuestos en nuestra página de{' '}
             <Link href={siteConfig.paths.subprocessors}>Subencargados</Link>.
             Si necesitas un contrato de encargo de tratamiento o una copia de las cláusulas tal como
             las aplicamos, escríbenos a{' '}
             <Email name="support" />.
+          </p>
+        </LegalSubSection>
+
+        <LegalSubSection title="4.6 Controles de fraude y abusos">
+          <p>
+            Usamos empresas externas que nos ayudan a detectar fraudes y abusos:
+          </p>
+          <ul>
+            <li>
+              <strong>Pedidos nuevos:</strong> MaxMind recibe tu dirección IP, tu país de
+              facturación, la parte de tu dirección de correo que va después de la @ y una copia
+              irreconocible (con hash) de la dirección completa. IPQualityScore recibe tu
+              dirección IP.
+            </li>
+            <li>
+              <strong>Registros nuevos:</strong> IPQualityScore recibe tu dirección IP.
+              StopForumSpam recibe tu dirección IP y una copia irreconocible (con hash) de tu
+              dirección de correo.
+            </li>
+          </ul>
+          <p>
+            Nunca reciben de nosotros tu nombre, tu domicilio, tu número de teléfono ni tus
+            datos de pago. MaxMind e IPQualityScore también usan parte de lo que reciben para
+            mejorar su propia detección de fraude, también para sus demás clientes.
+          </p>
+          <p>
+            No tenemos un contrato de protección de datos con StopForumSpam. Tampoco hemos
+            confirmado dónde trata los datos ni cuánto tiempo conserva lo que le enviamos.
+          </p>
+          <p>
+            Lo que recibimos es una puntuación, códigos cortos y una frase. Los conservamos con
+            tu pedido o tu solicitud hasta que se elimine ese
+            pedido o esa solicitud, o se borren los datos de tu cuenta.
+            Un resultado nunca te rechaza por sí solo: puede subir la puntuación de riesgo de un
+            pedido o retener un registro, y entonces lo revisa una persona de nuestro equipo.
           </p>
         </LegalSubSection>
       </LegalSection>
@@ -431,7 +471,7 @@ export default function PrivacyContent() {
 
       <LegalSection number="7" title="Cookies">
         <p>
-          Usamos cookies de forma mínima y solo cuando es necesario. Nuestro uso de cookies incluye:
+          Usamos solo unas pocas cookies:
         </p>
         <ul>
           <li>
@@ -443,7 +483,20 @@ export default function PrivacyContent() {
             <strong>Cookies de preferencias:</strong> Pueden almacenar
             preferencias de visualización o ajustes que hayas elegido dentro de nuestros paneles.
           </li>
+          <li>
+            <strong>Cookie de referido (wsl_ref):</strong> Se guarda en billing.wslatl.com solo
+            si abres un enlace de uno de nuestros referidores aprobados. Contiene solo el código
+            de referido, para saber quién te envió si te registras. Es una cookie nuestra, está
+            cifrada y dura 60 días.
+          </li>
         </ul>
+        <p>
+          Si te registras después de abrir un enlace de referido, en tu cuenta queda anotado
+          quién te refirió. También contamos cuántas veces se abre cada enlace. Para contar a
+          cada visitante una vez al día, guardamos un código irreconocible creado a partir de tu
+          dirección IP, no la dirección en sí. El código cambia cada día y se elimina en un
+          plazo de tres días.
+        </p>
         <p>
           No usamos cookies publicitarias de terceros, píxeles de seguimiento ni herramientas de analítica
           del comportamiento en wslatl.com. Puedes gestionar o desactivar las cookies en los ajustes de tu
@@ -510,7 +563,8 @@ export default function PrivacyContent() {
           <strong>Los residentes del EEE y del Reino Unido</strong> tienen derechos conforme
           al RGPD y al RGPD del Reino Unido, incluidos los derechos enumerados arriba. Nuestra base jurídica
           para tratar tus datos es principalmente la ejecución de un contrato (prestar los servicios que has
-          solicitado) y el cumplimiento de obligaciones legales. Las transferencias de tus datos fuera del
+          solicitado) y el cumplimiento de obligaciones legales. Para los controles de fraude y abusos de la
+          Sección 4.6, es nuestro interés legítimo en prevenir el fraude y los abusos. Las transferencias de tus datos fuera del
           EEE o del Reino Unido se describen en la Sección 4.5.
         </p>
 

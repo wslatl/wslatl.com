@@ -64,11 +64,18 @@ export default function SupporterTermsContent() {
             de poder comprar un pack.
           </li>
           <li>
-            <strong>Un pack por cliente.</strong> Puedes comprar un pack, de cualquier tipo.
+            <strong>Todos los que quieras.</strong> No hay límite de packs por persona. Cada uno
+            añade el crédito que incluye.
           </li>
           <li>
-            <strong>10 packs en total.</strong> Venderemos 10 packs en total, contando los tres
-            tipos. Cuando se agoten, no se venderán más.
+            <strong>Los roles y las ventajas cuentan una sola vez.</strong> Un segundo pack del
+            mismo tipo solo añade crédito. No te da otro rol, otro voto ni ninguna otra ventaja
+            adicional.
+          </li>
+          <li>
+            <strong>Los packs no se suman para llegar a uno superior.</strong> Dos packs
+            Supporter no te convierten en Backer. Para tener el rol y las ventajas de Backer o
+            Champion, compra ese pack.
           </li>
         </ul>
       </LegalSection>
@@ -85,8 +92,11 @@ export default function SupporterTermsContent() {
         </ul>
         <p>
           En los servicios que cubre, el crédito se aplica a tus facturas como cualquier otro
-          crédito de cuenta.
-          Primero se gasta el crédito pagado y al final el crédito extra.
+          crédito de cuenta. Si tienes varios packs, primero se gasta el más antiguo. Dentro de
+          cada pack, primero se gasta el crédito pagado y al final el crédito extra. Si tu
+          cuenta paga las facturas con crédito de forma automática, un pack nuevo puede usarse
+          enseguida en una factura pendiente, y entonces ya no cuenta como no usado para un
+          reembolso.
         </p>
       </LegalSection>
 
@@ -127,9 +137,14 @@ export default function SupporterTermsContent() {
             te reembolsaremos el crédito pagado que no hayas usado, incluso después de los 14 días.
             El crédito extra no está incluido.
           </li>
+          <li>
+            <strong>Si tienes varios packs:</strong> miramos cada pack por separado. Usar un
+            pack más antiguo no afecta a uno más nuevo que no hayas usado.
+          </li>
         </ul>
         <p>
           Cuando reembolsamos un pack, retiramos de tu cuenta su crédito y su rol de Discord.
+          Conservas el rol si todavía tienes otro pack que lo incluya.
         </p>
       </LegalSection>
 
@@ -147,8 +162,8 @@ export default function SupporterTermsContent() {
         </p>
         <p>Podemos retirarte el rol si:</p>
         <ul>
-          <li>Obtienes un reembolso de tu pack</li>
-          <li>Presentas un contracargo</li>
+          <li>Obtienes un reembolso de tu pack y no tienes otro pack que incluya el rol</li>
+          <li>Presentas un contracargo de un pack y no tienes otro pack que incluya el rol</li>
           <li>Incumples las normas de nuestro Discord o nuestras Condiciones del servicio</li>
         </ul>
         <p>
@@ -161,10 +176,9 @@ export default function SupporterTermsContent() {
       <LegalSection number="9" title="Contracargos">
         <p>
           Si hay algún problema con tu compra, contacta primero con nosotros. Si en lugar de eso
-          presentas un contracargo, retiraremos el crédito y tus roles, y podemos suspender tu
-          cuenta.
-          Si ya has gastado parte del crédito, lo que gastaste pasa a ser un importe pendiente en tu
-          cuenta.
+          presentas un contracargo, retiraremos el crédito de ese pack y los roles que no
+          incluya ningún otro pack tuyo, y podemos suspender tu cuenta. Si ya has gastado parte
+          del crédito de ese pack, lo que gastaste pasa a ser un importe pendiente en tu cuenta.
         </p>
       </LegalSection>
 

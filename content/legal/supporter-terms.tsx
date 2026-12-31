@@ -63,11 +63,17 @@ export default function SupporterTermsContent() {
             can buy a pack.
           </li>
           <li>
-            <strong>One pack per customer.</strong> You can buy one pack, of any kind.
+            <strong>As many as you like.</strong> There is no limit on how many packs you can
+            buy. Each one adds the credit it comes with.
           </li>
           <li>
-            <strong>10 packs in total.</strong> We will sell 10 packs altogether, counting all three
-            kinds. Once they are sold out, no more will be sold.
+            <strong>Roles and perks count once.</strong> A second pack of the same kind adds
+            credit only. It does not give you another role, another vote, or any other extra
+            perk.
+          </li>
+          <li>
+            <strong>Packs do not add up to a higher one.</strong> Two Supporter packs do not
+            make you a Backer. To get the role and perks of Backer or Champion, buy that pack.
           </li>
         </ul>
       </LegalSection>
@@ -83,9 +89,11 @@ export default function SupporterTermsContent() {
           <li>Third-party fees</li>
         </ul>
         <p>
-          On the services it covers, the credit is applied to your invoices like any other account
-          credit.
-          Your paid credit is spent first and your bonus credit last.
+          On the services it covers, the credit is applied to your invoices like any other
+          account credit. If you have several packs, the oldest one is used up first. Within a
+          pack, your paid credit is spent first and your bonus credit last. If your account pays
+          invoices from credit automatically, a new pack can be used on an open invoice right
+          away, and it then no longer counts as unused for a refund.
         </p>
       </LegalSection>
 
@@ -124,9 +132,14 @@ export default function SupporterTermsContent() {
             <strong>If we close down:</strong> if WSLATL permanently stops offering services, we will
             refund your unused paid credit, even after the 14 days. Bonus credit is not included.
           </li>
+          <li>
+            <strong>If you have several packs:</strong> we look at each pack on its own. Using
+            an older pack does not affect a newer one you have not used.
+          </li>
         </ul>
         <p>
           When we refund a pack, we remove its credit and its Discord role from your account.
+          You keep the role if you still have another pack that includes it.
         </p>
       </LegalSection>
 
@@ -144,8 +157,8 @@ export default function SupporterTermsContent() {
         </p>
         <p>We can remove your role if you:</p>
         <ul>
-          <li>Get a refund for your pack</li>
-          <li>File a chargeback</li>
+          <li>Get a refund for your pack and have no other pack that includes the role</li>
+          <li>File a chargeback on a pack and have no other pack that includes the role</li>
           <li>Break our Discord rules or our Terms of Service</li>
         </ul>
         <p>
@@ -157,9 +170,9 @@ export default function SupporterTermsContent() {
       <LegalSection number="9" title="Chargebacks">
         <p>
           If something is wrong with your purchase, contact us first. If you file a chargeback
-          instead, we will remove the credit and your roles, and we may suspend your account.
-          If you have already spent some of the credit, what you spent becomes an amount due on your
-          account.
+          instead, we will remove that pack&rsquo;s credit and any role that no other pack of
+          yours includes, and we may suspend your account. If you have already spent some of
+          that pack&rsquo;s credit, what you spent becomes an amount due on your account.
         </p>
       </LegalSection>
 
