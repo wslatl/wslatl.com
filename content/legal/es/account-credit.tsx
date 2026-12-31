@@ -24,6 +24,12 @@ export default function AccountCreditContent() {
           rige si el reembolso se aprueba, y estas condiciones rigen qué es el saldo de crédito
           resultante y cómo se comporta.
         </p>
+        <p>
+          El crédito de un Supporter Pack se rige también por nuestras{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Condiciones de los Supporter Packs</Link>.
+          Cuando esas condiciones digan algo distinto, por ejemplo sobre los reembolsos, los regalos
+          o en qué se puede gastar el crédito, son las que se aplican a ese crédito.
+        </p>
         <p>El crédito puede llegar a tu cuenta de cuatro formas:</p>
         <ul>
           <li>Lo compras directamente como recarga a través del portal de facturación</li>
@@ -129,7 +135,7 @@ export default function AccountCreditContent() {
             <strong>no es reembolsable</strong>. Una vez que una
             recarga se ha añadido a tu saldo, no revertimos la compra ni devolvemos el dinero a tu
             método de pago. Como el crédito no caduca, un saldo sin usar sigue siendo tuyo para
-            gastarlo en servicios de WSLATL en lugar de perderse.
+            gastarlo en servicios de WSLATL mientras tu cuenta esté abierta, en lugar de perderse.
           </p>
           <p>
             El crédito que te hemos emitido nosotros, y no el que has comprado, tampoco se puede
@@ -254,35 +260,26 @@ export default function AccountCreditContent() {
           abierta, incluso cuando no tengas servicios activos.
         </p>
 
-        {/*
-          OWNER DECISION NEEDED: what happens to a remaining credit balance on account closure.
-
-          This has to be decided before publication because the answer has real consequences and
-          there is no defensible default to fall back on. The realistic options are:
-
-            (a) Balance is forfeited on closure. Simplest operationally, but forfeiture of
-                prepaid stored value is restricted or prohibited in a number of US states and is
-                the option most likely to attract unclaimed-property exposure.
-            (b) Balance is paid out to the client on closure. Most client-friendly, but it turns
-                credit into something cash-redeemable, which conflicts with the non-redeemable
-                position taken in Section 2 and changes the analysis of what the product is.
-            (c) Balance is held for a defined period after closure and restored if the client
-                returns, then handled under the applicable state unclaimed-property law.
-
-          Whichever is chosen, the text must also say who initiates closure (client request
-          versus termination for cause) because the answer may differ between the two. Counsel
-          should confirm the Missouri unclaimed-property treatment, and the treatment for any
-          state where a meaningful number of clients are located, before this is filled in.
-
-          Do not publish a number, a holding period, or a forfeiture rule here until that
-          decision is made.
-        */}
-        <Callout tone="caution" title="Saldo al cierre: pendiente">
-          El tratamiento del saldo de crédito restante cuando se cierra una cuenta se está
-          terminando de definir y todavía no se indica en este documento. Hasta que se publique
-          aquí, si cierras tu cuenta con saldo, escríbenos a <Email name="support" /> y lo
-          resolveremos contigo directamente y de buena fe.
+        <Callout tone="caution" title="14 días para pedir recuperar tu crédito">
+          Si cierras tu cuenta, tienes 14 días desde el día en que aprobamos el cierre para pedirnos que
+          la reabramos. Si lo hacemos, recuperas con ella el crédito que no hayas usado. Pasados esos 14
+          días, el crédito no usado se pierde, salvo que la ley exija otra cosa. Si no piensas volver,
+          gástalo antes de cerrar la cuenta.
         </Callout>
+
+        <p>
+          Esto se aplica a todo el crédito de cuenta, incluido el de un Supporter Pack. El crédito que ya
+          tenías en tu cuenta cuando esta regla entró en vigor conserva el trato más favorable que
+          tuviera, como indica la Sección 9.
+        </p>
+        <p>
+          Si tienes ese crédito anterior, o si somos nosotros quienes cerramos tu cuenta, escríbenos a{' '}
+          <Email name="support" /> y resolveremos lo de tu saldo contigo directamente y de buena fe. Para el
+          crédito de un Supporter Pack en una cuenta que cerramos por incumplir
+          nuestras Condiciones del servicio, se aplica la Sección 5 de
+          nuestras{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Condiciones de los Supporter Packs</Link>.
+        </p>
 
         <p>
           Nada de lo que dice esta sección limita nuestro derecho a revertir crédito conforme a la

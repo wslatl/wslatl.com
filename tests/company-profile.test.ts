@@ -175,7 +175,7 @@ describe('the shape the billing panel reads', () => {
     ])
     expect(Object.keys(profile.legal).toSorted()).toEqual([
       'abuse', 'acceptable-use', 'account-credit', 'backups', 'dmca', 'privacy',
-      'refund', 'sla', 'subprocessors', 'terms',
+      'refund', 'sla', 'subprocessors', 'supporter-terms', 'terms',
     ])
     expect(profile.faqs.map((faq) => faq.id)).toEqual([
       'getting-started', 'what-makes-you-different', 'supported-games', 'game-server-cost',

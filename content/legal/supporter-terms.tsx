@@ -1,0 +1,196 @@
+import { Link } from '@/components/legal/doc-link'
+import { LegalSection } from '@/components/layout/legal-layout'
+import { siteConfig } from '@/config/site'
+import { Callout, CompanyContact } from '@/components/legal/blocks'
+import { ShortLink } from '@/components/ui/short-link'
+
+export default function SupporterTermsContent() {
+  return (
+    <>
+      <LegalSection number="1" title="What a Supporter Pack Is">
+        <p>
+          A Supporter Pack is prepaid credit for WSLATL services, plus some perks in our Discord.
+          Buying one is a purchase of future hosting and nothing else. Packs are sold by WSLATL
+          LLC, a Missouri limited liability company (&ldquo;WSLATL,&rdquo; &ldquo;we,&rdquo;
+          &ldquo;our,&rdquo; or &ldquo;us&rdquo;), through our billing portal at{' '}
+          <ShortLink name="billing" />.
+        </p>
+        <p>There are three packs:</p>
+        <ul>
+          <li>
+            <strong>Supporter, $25:</strong> $25 of account credit and a Supporter role in our
+            Discord
+          </li>
+          <li>
+            <strong>Backer, $50:</strong> $55 of account credit, a Backer role in our Discord, and
+            early access to new plans
+          </li>
+          <li>
+            <strong>Champion, $100:</strong> $115 of account credit, all the perks above, and a vote
+            in feature polls in our Discord
+          </li>
+        </ul>
+        <p>
+          In these terms, <strong>paid credit</strong> is the part of the credit that equals the
+          price you paid. <strong>Bonus credit</strong> is the extra on top: $5 with Backer and $15
+          with Champion. The Supporter pack has no bonus credit.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="2" title="Not a Donation, Not an Investment">
+        <Callout tone="caution" title="You are buying hosting credit">
+          A Supporter Pack is not a charitable donation and is not tax-deductible. It is not an
+          investment and it is not a security.
+        </Callout>
+        <p>Buying a pack does not give you:</p>
+        <ul>
+          <li>Any ownership of WSLATL LLC</li>
+          <li>Any share of our profits or revenue</li>
+          <li>Any voting rights in the company</li>
+          <li>A financial return of any kind</li>
+          <li>Any right to direct the business</li>
+        </ul>
+        <p>
+          Votes in feature polls are feedback only. They help us hear what you want, but they do not
+          bind us to anything.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="3" title="Who Can Buy">
+        <ul>
+          <li>
+            <strong>Approved customers only.</strong> You need an approved WSLATL account before you
+            can buy a pack.
+          </li>
+          <li>
+            <strong>One pack per customer.</strong> You can buy one pack, of any kind.
+          </li>
+          <li>
+            <strong>10 packs in total.</strong> We will sell 10 packs altogether, counting all three
+            kinds. Once they are sold out, no more will be sold.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection number="4" title="Using the Credit">
+        <p>
+          We add the credit to your account in our billing portal. You can use it on{' '}
+          <strong>game server and VPS services only</strong>. You cannot use it for:
+        </p>
+        <ul>
+          <li>Web design or development work</li>
+          <li>Domain registrations</li>
+          <li>Third-party fees</li>
+        </ul>
+        <p>
+          On the services it covers, the credit is applied to your invoices like any other account
+          credit.
+          Your paid credit is spent first and your bonus credit last.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="5" title="Expiry">
+        <p>
+          Your credit does not expire as long as your account stays active and in good standing.
+        </p>
+        <p>
+          <strong>If you close your account yourself:</strong> you have 14 days from the day we
+          approve the closure to ask us to reopen it. If we do, your unused credit comes back with it. After those
+          14 days you lose the unused credit, except where the law requires otherwise. Use your credit
+          before you close your account if you do not plan to come back.
+        </p>
+        <p>
+          If your account is closed for breaking our{' '}
+          <Link href={siteConfig.paths.terms}>Terms of Service</Link>, you lose any unused credit,
+          except where the law requires otherwise.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="6" title="Refunds">
+        <ul>
+          <li>
+            <strong>Within 14 days, credit unused:</strong> if you have not used any of the credit,
+            you can get a full refund of the price you paid. Ask us within 14 days of buying the
+            pack.
+          </li>
+          <li>
+            <strong>After 14 days, or once any credit is used:</strong> the pack is non-refundable.
+          </li>
+          <li>
+            <strong>Bonus credit:</strong> it is never refundable and can never be exchanged for
+            cash.
+          </li>
+          <li>
+            <strong>If we close down:</strong> if WSLATL permanently stops offering services, we will
+            refund your unused paid credit, even after the 14 days. Bonus credit is not included.
+          </li>
+        </ul>
+        <p>
+          When we refund a pack, we remove its credit and its Discord role from your account.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="7" title="Not Cash, Not Transferable">
+        <p>
+          The credit has no cash value. You cannot withdraw it or transfer it to another account, and
+          apart from a refund under Section 6 you cannot exchange it for money.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="8" title="Discord Roles & Perks">
+        <p>
+          Roles and perks are our way of saying thank you. They are not a guaranteed service, and we
+          may change them over time.
+        </p>
+        <p>We can remove your role if you:</p>
+        <ul>
+          <li>Get a refund for your pack</li>
+          <li>File a chargeback</li>
+          <li>Break our Discord rules or our Terms of Service</li>
+        </ul>
+        <p>
+          <strong>Early access</strong> means you can get new plans before the public, when we
+          choose to offer that. It is not a promise of any specific product or date.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="9" title="Chargebacks">
+        <p>
+          If something is wrong with your purchase, contact us first. If you file a chargeback
+          instead, we will remove the credit and your roles, and we may suspend your account.
+          If you have already spent some of the credit, what you spent becomes an amount due on your
+          account.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="10" title="Changes to These Terms">
+        <p>
+          We can update these terms, but a change will never reduce credit you have already bought.
+          The terms in effect when you bought your pack are the ones that apply to that pack.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="11" title="Our Other Policies">
+        <p>
+          These terms add to our{' '}
+          <Link href={siteConfig.paths.terms}>Terms of Service</Link>{' '}
+          and{' '}
+          <Link href={siteConfig.paths.privacy}>Privacy Policy</Link>. Our{' '}
+          <Link href={siteConfig.paths.refund}>Refund Policy</Link>{' '}
+          and{' '}
+          <Link href={siteConfig.paths.accountCredit}>Account Credit Terms</Link>{' '}
+          also cover refunds and credit in general. If any of them conflicts with these terms, these
+          terms apply to Supporter Packs.
+        </p>
+      </LegalSection>
+
+      <LegalSection number="12" title="Contact">
+        <p>
+          To ask a question about Supporter Packs, open a ticket in our billing portal at{' '}
+          <ShortLink name="billing" />, or contact us here:
+        </p>
+        <CompanyContact />
+      </LegalSection>
+    </>
+  )
+}

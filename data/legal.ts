@@ -96,6 +96,16 @@ export const legalPages: LegalPage[] = [
       'Account credit is prepaid value you spend on WSLATL services. It does not expire and it is not redeemable for cash. Here is exactly how it works.',
   },
   {
+    key: 'supporterTerms',
+    label: 'Supporter Pack Terms',
+    title: 'Supporter Pack Terms',
+    href: siteConfig.paths.supporterTerms,
+    metaDescription:
+      'What a WSLATL Supporter Pack includes, who can buy one, how the prepaid hosting credit works, and when you can get a refund.',
+    intro:
+      'Supporter Packs are prepaid hosting credit with a few Discord perks. Here is what you get, how the credit works, and when you can get a refund.',
+  },
+  {
     key: 'subprocessors',
     label: 'Subprocessors',
     title: 'Subprocessors',

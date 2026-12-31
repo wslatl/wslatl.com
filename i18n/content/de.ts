@@ -719,6 +719,14 @@ export const de: ContentTranslation = {
       intro:
         'Guthaben ist im Voraus bezahlter Wert, den du für WSLATL Services ausgibst. Es verfällt nicht und ist nicht in Bargeld auszahlbar. Hier steht genau, wie es funktioniert.',
     },
+    supporterTerms: {
+      label: 'Bedingungen für Supporter Packs',
+      title: 'Bedingungen für Supporter Packs',
+      metaDescription:
+        'Was ein WSLATL Supporter Pack enthält, wer es kaufen kann, wie das im Voraus bezahlte Hosting-Guthaben funktioniert und wann du eine Erstattung bekommst.',
+      intro:
+        'Supporter Packs sind im Voraus bezahltes Hosting-Guthaben mit ein paar Vorteilen auf Discord. Hier steht, was du bekommst, wie das Guthaben funktioniert und wann du eine Erstattung bekommst.',
+    },
     subprocessors: {
       label: 'Unterauftragsverarbeiter',
       title: 'Unterauftragsverarbeiter',

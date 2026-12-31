@@ -23,6 +23,11 @@ export default function RefundContent() {
           document, this Refund Policy controls.
         </p>
         <p>
+          The one exception is Supporter Packs, which also follow our{' '}
+          <Link href={siteConfig.paths.supporterTerms}>Supporter Pack Terms</Link>.
+          Where those terms say something different about refunds, they apply to the pack.
+        </p>
+        <p>
           We are a small, private hosting company. This policy exists to be fair, not adversarial.
           We will always handle refund requests honestly and in good faith. If something is not
           covered below, contact us and we will work it out with you directly.
