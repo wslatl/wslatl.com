@@ -97,7 +97,8 @@ export default function SupporterTermsContent() {
           Ihre Rechnungen angerechnet. Haben Sie mehrere Packs, wird das älteste zuerst
           verbraucht. Innerhalb eines Packs wird zuerst Ihr bezahltes Guthaben verbraucht,
           zuletzt das Bonusguthaben. Wenn Ihr Konto Rechnungen automatisch mit Guthaben bezahlt,
-          kann ein neues Pack sofort genutzt werden.
+          kann ein neues Pack sofort für eine offene Rechnung genutzt werden und gilt dann für
+          eine Erstattung nicht mehr als ungenutzt.
         </p>
       </LegalSection>
 
@@ -169,7 +170,7 @@ export default function SupporterTermsContent() {
         <p>Wir können Ihre Rolle entfernen, wenn Sie:</p>
         <ul>
           <li>eine Erstattung für Ihr Pack erhalten und kein anderes Pack haben, das die Rolle enthält</li>
-          <li>einen Chargeback einleiten</li>
+          <li>für ein Pack einen Chargeback einleiten und kein anderes Pack haben, das die Rolle enthält</li>
           <li>gegen unsere Discord-Regeln oder unsere Nutzungsbedingungen verstoßen</li>
         </ul>
         <p>
@@ -184,8 +185,8 @@ export default function SupporterTermsContent() {
           Wenn mit Ihrem Kauf etwas nicht stimmt, wenden Sie sich zuerst an uns. Leiten Sie
           stattdessen einen Chargeback ein, entfernen wir das Guthaben dieses Packs und alle
           Rollen, die keines Ihrer anderen Packs enthält, und können Ihr Konto sperren. Haben
-          Sie bereits einen Teil des Guthabens ausgegeben, wird der ausgegebene Betrag auf Ihrem
-          Konto fällig.
+          Sie bereits einen Teil des Guthabens dieses Packs ausgegeben, wird der ausgegebene
+          Betrag auf Ihrem Konto fällig.
         </p>
       </LegalSection>
 

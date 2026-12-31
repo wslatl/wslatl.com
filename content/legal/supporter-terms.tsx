@@ -92,7 +92,8 @@ export default function SupporterTermsContent() {
           On the services it covers, the credit is applied to your invoices like any other
           account credit. If you have several packs, the oldest one is used up first. Within a
           pack, your paid credit is spent first and your bonus credit last. If your account pays
-          invoices from credit automatically, a new pack can be used right away.
+          invoices from credit automatically, a new pack can be used on an open invoice right
+          away, and it then no longer counts as unused for a refund.
         </p>
       </LegalSection>
 
@@ -157,7 +158,7 @@ export default function SupporterTermsContent() {
         <p>We can remove your role if you:</p>
         <ul>
           <li>Get a refund for your pack and have no other pack that includes the role</li>
-          <li>File a chargeback</li>
+          <li>File a chargeback on a pack and have no other pack that includes the role</li>
           <li>Break our Discord rules or our Terms of Service</li>
         </ul>
         <p>
@@ -170,8 +171,8 @@ export default function SupporterTermsContent() {
         <p>
           If something is wrong with your purchase, contact us first. If you file a chargeback
           instead, we will remove that pack&rsquo;s credit and any role that no other pack of
-          yours includes, and we may suspend your account. If you have already spent some of the
-          credit, what you spent becomes an amount due on your account.
+          yours includes, and we may suspend your account. If you have already spent some of
+          that pack&rsquo;s credit, what you spent becomes an amount due on your account.
         </p>
       </LegalSection>
 

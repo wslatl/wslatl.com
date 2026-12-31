@@ -98,7 +98,8 @@ export default function SupporterTermsContent() {
           tout autre avoir de compte. Si vous avez plusieurs packs, le plus ancien est utilisé
           en premier. Au sein d&rsquo;un pack, l&rsquo;avoir acheté est utilisé en premier et
           l&rsquo;avoir bonus en dernier. Si votre compte paie les factures automatiquement avec
-          l&rsquo;avoir, un nouveau pack peut être utilisé immédiatement.
+          l&rsquo;avoir, un nouveau pack peut être utilisé immédiatement sur une facture en
+          attente, et il ne compte alors plus comme non utilisé pour un remboursement.
         </p>
       </LegalSection>
 
@@ -168,7 +169,7 @@ export default function SupporterTermsContent() {
         <p>Nous pouvons retirer votre rôle si vous&nbsp;:</p>
         <ul>
           <li>Obtenez le remboursement de votre pack et n&rsquo;avez aucun autre pack qui comprend ce rôle</li>
-          <li>Déposez un chargeback</li>
+          <li>Déposez un chargeback sur un pack et n&rsquo;avez aucun autre pack qui comprend ce rôle</li>
           <li>Enfreignez les règles de notre Discord ou nos Conditions de service</li>
         </ul>
         <p>
@@ -183,8 +184,8 @@ export default function SupporterTermsContent() {
           En cas de problème avec votre achat, contactez-nous d&rsquo;abord. Si vous déposez
           plutôt un chargeback, nous retirerons l&rsquo;avoir de ce pack et les rôles
           qu&rsquo;aucun autre de vos packs ne comprend, et nous pourrons suspendre votre
-          compte. Si vous avez déjà dépensé une partie de l&rsquo;avoir, le montant dépensé
-          devient un montant dû sur votre compte.
+          compte. Si vous avez déjà dépensé une partie de l&rsquo;avoir de ce pack, le montant
+          dépensé devient un montant dû sur votre compte.
         </p>
       </LegalSection>
 

@@ -94,7 +94,8 @@ export default function SupporterTermsContent() {
           Nos serviços que ele cobre, o crédito é aplicado às suas faturas como qualquer outro
           crédito na conta. Se você tiver vários packs, o mais antigo é usado primeiro. Dentro
           de cada pack, o crédito pago é gasto primeiro e o crédito bônus por último. Se a sua
-          conta paga faturas com crédito automaticamente, um pack novo pode ser usado na hora.
+          conta paga faturas com crédito automaticamente, um pack novo pode ser usado na hora em
+          uma fatura em aberto, e então deixa de contar como não utilizado para reembolso.
         </p>
       </LegalSection>
 
@@ -161,7 +162,7 @@ export default function SupporterTermsContent() {
         <p>Podemos remover o seu cargo se você:</p>
         <ul>
           <li>Receber um reembolso do seu pack e não tiver outro pack que inclua o cargo</li>
-          <li>Abrir um chargeback</li>
+          <li>Abrir um chargeback de um pack e não tiver outro pack que inclua o cargo</li>
           <li>Violar as regras do nosso Discord ou os nossos Termos de Serviço</li>
         </ul>
         <p>
@@ -176,7 +177,7 @@ export default function SupporterTermsContent() {
           Se houver algo errado com a sua compra, fale conosco primeiro. Se, em vez disso, você
           abrir um chargeback, removeremos o crédito desse pack e os cargos que nenhum outro
           pack seu inclua, e poderemos suspender a sua conta. Se você já tiver gastado parte do
-          crédito, o valor gasto passa a ser um valor devido na sua conta.
+          crédito desse pack, o valor gasto passa a ser um valor devido na sua conta.
         </p>
       </LegalSection>
 

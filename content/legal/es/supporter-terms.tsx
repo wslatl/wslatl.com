@@ -95,7 +95,8 @@ export default function SupporterTermsContent() {
           crédito de cuenta. Si tienes varios packs, primero se gasta el más antiguo. Dentro de
           cada pack, primero se gasta el crédito pagado y al final el crédito extra. Si tu
           cuenta paga las facturas con crédito de forma automática, un pack nuevo puede usarse
-          enseguida.
+          enseguida en una factura pendiente, y entonces ya no cuenta como no usado para un
+          reembolso.
         </p>
       </LegalSection>
 
@@ -162,7 +163,7 @@ export default function SupporterTermsContent() {
         <p>Podemos retirarte el rol si:</p>
         <ul>
           <li>Obtienes un reembolso de tu pack y no tienes otro pack que incluya el rol</li>
-          <li>Presentas un contracargo</li>
+          <li>Presentas un contracargo de un pack y no tienes otro pack que incluya el rol</li>
           <li>Incumples las normas de nuestro Discord o nuestras Condiciones del servicio</li>
         </ul>
         <p>
@@ -177,7 +178,7 @@ export default function SupporterTermsContent() {
           Si hay algún problema con tu compra, contacta primero con nosotros. Si en lugar de eso
           presentas un contracargo, retiraremos el crédito de ese pack y los roles que no
           incluya ningún otro pack tuyo, y podemos suspender tu cuenta. Si ya has gastado parte
-          del crédito, lo que gastaste pasa a ser un importe pendiente en tu cuenta.
+          del crédito de ese pack, lo que gastaste pasa a ser un importe pendiente en tu cuenta.
         </p>
       </LegalSection>
 
