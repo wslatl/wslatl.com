@@ -11,7 +11,7 @@ The public website for WSLATL LLC. Private hosting based in Missouri: VPS hostin
 1. Tells visitors what WSLATL sells, what it costs, and why we are different from the big hosting companies.
 2. Publishes plan pricing for VPS and game servers on `/pricing`, with a page per supported game under `/games`.
 3. Routes visitors to the right panel (billing, game panel, VPS panel, dedicated portal, cPanel) through the header Login menu and the footer.
-4. Hosts the full legal library (ten policies) under `/legal`.
+4. Hosts the full legal library (eleven documents) under `/legal`.
 5. Shows our official referral partners on `/partners`, each with a profile page and, if they have one, their referral code.
 6. Gives partners and designers the brand kit on `/brand`: the logo to download, the colors to copy, the type, the voice and the rules for using them, with the full kit on Google Drive.
 7. Does all of that in English, Spanish, French, German and Portuguese.
@@ -163,7 +163,7 @@ Legal documents in a translation carry a notice that the English version is the 
 
 ## Legal documents
 
-Documents are built from a handful of blocks in `components/legal/blocks.tsx`, so all ten look alike: `Callout` (with a tone: note, good, caution, critical), `InfoCard` and `InfoRow` for boxed details, `CompanyContact` for the closing contact card, `Tiers` and `Tier` for rules that step up in severity, and `ScrollTable` around every table. Spacing, lists, links, and bold text come from `LegalSection` and the `.legal-body` styles, so a document should not need class names of its own.
+Documents are built from a handful of blocks in `components/legal/blocks.tsx`, so they all look alike: `Callout` (with a tone: note, good, caution, critical), `InfoCard` and `InfoRow` for boxed details, `CompanyContact` for the closing contact card, `Tiers` and `Tier` for rules that step up in severity, and `ScrollTable` around every table. Spacing, lists, links, and bold text come from `LegalSection` and the `.legal-body` styles, so a document should not need class names of its own.
 
 ---
 
