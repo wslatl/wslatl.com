@@ -1,5 +1,5 @@
 import { admin } from '@/platform/admin/app'
-import { json } from '@/platform/admin/server'
+import { adminLog, json } from '@/platform/admin/server'
 import { isId } from '@/app/admin/_careers/admin'
 import { moveRole } from '@/lib/careers/store'
 
@@ -10,5 +10,6 @@ export async function POST(request: Request) {
   const { id, by } = checked.body
   if (!isId(id) || (by !== -1 && by !== 1)) return json({ error: 'Send a role id and a direction.' }, { status: 400 })
   await moveRole(id, by)
+  adminLog(`${checked.user.name} moved role ${id} ${by < 0 ? 'up' : 'down'}`)
   return json({ ok: true })
 }

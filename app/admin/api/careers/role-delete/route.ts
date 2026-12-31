@@ -1,5 +1,5 @@
 import { admin } from '@/platform/admin/app'
-import { json } from '@/platform/admin/server'
+import { adminLog, json } from '@/platform/admin/server'
 import { isId } from '@/app/admin/_careers/admin'
 import { deleteRole } from '@/lib/careers/store'
 
@@ -10,5 +10,6 @@ export async function POST(request: Request) {
   const { id } = checked.body
   if (!isId(id)) return json({ error: 'Send a role id.' }, { status: 400 })
   await deleteRole(id)
+  adminLog(`${checked.user.name} removed role ${id}`)
   return json({ ok: true, toast: 'Role removed.' })
 }
