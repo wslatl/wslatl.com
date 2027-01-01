@@ -28,9 +28,9 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: '@types/node'
         update-types: [version-update:semver-major]
-      # TypeScript 7 dev builds publish daily. The kit pins the one every app
-      # uses (platform/versions.json) and moves it at most weekly; another one
-      # here breaks npm ci on the servers (platform/README.md, "ESLint").
+      # The kit pins the TypeScript 7 every app uses (platform/versions.json);
+      # another one here can break npm ci on the servers (the kit's own README,
+      # "Why TypeScript 7 is pinned").
       - dependency-name: '@typescript/native'
 
   # Every action is pinned to a full commit with its version in a comment
