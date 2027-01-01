@@ -171,7 +171,7 @@ describe('the shape the billing panel reads', () => {
       'name', 'shortDescription', 'team', 'updatedAt', 'version', 'website',
     ])
     expect(Object.keys(profile.links).toSorted()).toEqual([
-      'billing', 'cPanel', 'dedicated', 'discord', 'gamingPanel', 'github',
+      'billing', 'cPanel', 'dedicated', 'discord', 'gamingPanel', 'github', 'instagram',
       'register', 'status', 'tiktok', 'trustpilot', 'vpsPanel', 'x', 'youtube',
     ])
     expect(Object.keys(profile.legal).toSorted()).toEqual([

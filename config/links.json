@@ -12,6 +12,7 @@
   "trustpilot": { "path": "/trustpilot", "url": "https://www.trustpilot.com/review/wslatl.com" },
   "tiktok": { "path": "/tiktok", "url": "https://www.tiktok.com/@wslatl.llc" },
   "youtube": { "path": "/youtube", "url": "https://www.youtube.com/@wslatl" },
+  "instagram": { "path": "/instagram", "url": "https://www.instagram.com/wslatl.llc/" },
   "x": { "path": "/x", "url": "https://x.com/wslatl" },
   "credits": { "path": "/rejectmodders", "url": "https://rejectmodders.dev" }
 }

@@ -14,7 +14,7 @@ const files = [
   { path: '/email/wslatl-wide-dark.png', width: 196, height: 56 },
   { path: '/email/wslatl-mark.png', width: 64, height: 64 },
   // Each network's icon (Simple Icons, CREDITS.md) in one grey that reads on a light and a dark footer.
-  ...['tiktok', 'youtube', 'x'].map((name) => ({ path: `/email/social-${name}.png`, width: 48, height: 48 })),
+  ...['tiktok', 'youtube', 'instagram', 'x'].map((name) => ({ path: `/email/social-${name}.png`, width: 48, height: 48 })),
 ]
 
 describe('the shared email images', () => {

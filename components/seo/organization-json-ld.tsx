@@ -54,7 +54,7 @@ export function OrganizationJsonLd({ locale }: { locale: Locale }) {
           },
         ],
         // Profiles by their real addresses: search engines match these, not redirects.
-        sameAs: [shortLinks.discord, shortLinks.trustpilot, shortLinks.github, shortLinks.tiktok, shortLinks.youtube, shortLinks.x].map(({ url }) => url),
+        sameAs: [shortLinks.discord, shortLinks.trustpilot, shortLinks.github, shortLinks.tiktok, shortLinks.youtube, shortLinks.instagram, shortLinks.x].map(({ url }) => url),
       }}
     />
   )

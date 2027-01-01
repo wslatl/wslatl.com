@@ -26,6 +26,7 @@ export const sameAsAllowed = [
   'https://github.com/wslatl',
   'https://www.tiktok.com/@wslatl.llc',
   'https://www.youtube.com/@wslatl',
+  'https://www.instagram.com/wslatl.llc/',
   'https://x.com/wslatl',
 ]
 

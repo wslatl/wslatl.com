@@ -15,7 +15,7 @@ These are families the site itself loads through `next/font` (`platform/fonts.ts
 
 ## Icons
 
-The TikTok, YouTube and X icons in `components/ui/social-links.tsx`, and the same ones as pictures in `public/email/`, are from [Simple Icons](https://simpleicons.org), which is in the public domain (CC0 1.0). The marks belong to their owners, and are used only to link our profiles.
+The TikTok, YouTube, Instagram and X icons in `components/ui/social-links.tsx`, and the same ones as pictures in `public/email/`, are from [Simple Icons](https://simpleicons.org), which is in the public domain (CC0 1.0). The marks belong to their owners, and are used only to link our profiles.
 
 `components/ui/icons.tsx` holds the path data of the [Lucide](https://lucide.dev) icons the site uses, copied as it is from the `lucide-react` package (it stays a dependency, for its types and the tests). Lucide's licence, which applies to those files, is below. Some of the icons are derived from Feather, under the MIT licence further down.
 

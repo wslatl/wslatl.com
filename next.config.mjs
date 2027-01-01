@@ -19,7 +19,7 @@ const legalSlugs = [
 ]
 
 /** The pictures under public/email/, which every app's emails load from here. */
-const emailPictures = ['wslatl-wide-dark.png', 'wslatl-mark.png', 'social-tiktok.png', 'social-youtube.png', 'social-x.png']
+const emailPictures = ['wslatl-wide-dark.png', 'wslatl-mark.png', 'social-tiktok.png', 'social-youtube.png', 'social-instagram.png', 'social-x.png']
 
 /** @satisfies {import('next').NextConfig} */
 const nextConfig = {
