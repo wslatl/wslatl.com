@@ -122,7 +122,7 @@ To add a legal document: add its path to `siteConfig.paths` and its date to `eff
 
 ## Short links
 
-Every link to a panel, portal, or profile goes through a short path on this site: `/billing`, `/register`, `/game-panel`, `/vps-panel`, `/dedicated-portal`, `/cpanel`, `/status`, `/discord`, `/github` and `/trustpilot`. Pages link to the path; `next.config.mjs` redirects it to the destination in `config/links.json`.
+Every link to a panel, portal, or profile goes through a short path on this site: `/billing`, `/register`, `/game-panel`, `/vps-panel`, `/dedicated-portal`, `/cpanel`, `/status`, `/tiktok`, `/youtube`, `/x`, `/discord`, `/github` and `/trustpilot`. Pages link to the path; `next.config.mjs` redirects it to the destination in `config/links.json`.
 
 To change where one goes, edit its `url` in `config/links.json`. Nothing else changes: every button on the site follows, and so does every `wslatl.com/discord` link already shared in a chat or an email. To add one, add an entry there and link to `siteConfig.links.<name>`, or `<ShortLink name="..." />` in running text, which shows the short address itself.
 

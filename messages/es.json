@@ -51,6 +51,7 @@
     }
   },
   "footer": {
+    "followUs": "Síguenos:",
     "blurb": "Hosting privado llevado por un equipo pequeño en {location}.",
     "operates": "WSLATL LLC también opera VulnRadar (vulnradar.dev), un escáner de vulnerabilidades web de código abierto.",
     "columns": {

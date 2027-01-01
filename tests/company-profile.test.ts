@@ -114,7 +114,8 @@ describe('the company profile', () => {
   it('holds no secrets and no email addresses', () => {
     const text = JSON.stringify(profile)
     // Addresses are kept out of anything served on purpose (config/emails.ts).
-    expect(text).not.toContain('@')
+    // A profile's handle (tiktok.com/@name) is not one: nothing stands before its @.
+    expect(text).not.toMatch(/[\w.+-]@/)
     expect(text).not.toMatch(/secret|password|passwd|api[_-]?key|bearer|token|private key/i)
     expect(text).not.toMatch(/process\.env|localhost|127\.0\.0\.1/)
     // Nothing but https links, and nothing with credentials or a query string in it.
@@ -171,7 +172,7 @@ describe('the shape the billing panel reads', () => {
     ])
     expect(Object.keys(profile.links).toSorted()).toEqual([
       'billing', 'cPanel', 'dedicated', 'discord', 'gamingPanel', 'github',
-      'register', 'status', 'trustpilot', 'vpsPanel',
+      'register', 'status', 'tiktok', 'trustpilot', 'vpsPanel', 'x', 'youtube',
     ])
     expect(Object.keys(profile.legal).toSorted()).toEqual([
       'abuse', 'acceptable-use', 'account-credit', 'backups', 'dmca', 'privacy',

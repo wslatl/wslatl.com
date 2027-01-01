@@ -24,6 +24,9 @@ export const sameAsAllowed = [
   'https://discord.gg/3eKawhSbAF',
   'https://www.trustpilot.com/review/wslatl.com',
   'https://github.com/wslatl',
+  'https://www.tiktok.com/@wslatl.llc',
+  'https://www.youtube.com/@wslatl',
+  'https://x.com/wslatl',
 ]
 
 /** The share picture every card has to be: 1200x630, a PNG or a JPEG, under 5 MB. */
