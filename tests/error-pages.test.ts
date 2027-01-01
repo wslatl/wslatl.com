@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
@@ -5,6 +6,7 @@ import AdminError from '@/app/admin/error'
 import AdminNotFound from '@/app/admin/not-found'
 import MissingAdminPage from '@/app/admin/[...missing]/page'
 import GlobalError from '@/app/global-error'
+import { siteConfig } from '@/config/site'
 import { errorCopy } from '@/i18n/error-copy'
 import { rootDirectories, sharedDirectories } from '@/i18n/routing'
 import nextConfig from '../next.config.mjs'
@@ -68,6 +70,13 @@ describe('a crash in a root layout', () => {
     expect(html).toContain('<body')
     expect(html).toContain(errorCopy.es.tryAgain)
     expect(html).toContain('href="/es"')
+  })
+
+  it("names the site and its Discord as the rest of the site does, without loading the site's configuration", () => {
+    const html = renderGlobalError('/')
+    expect(html).toContain(`| ${siteConfig.brand}</title>`)
+    expect(html).toContain(`href="${siteConfig.links.discord}"`)
+    expect(readFileSync('app/global-error.tsx', 'utf8')).not.toMatch(/from '@\/config\//)
   })
 
   it('reads as English on the admin and the English pages, and never shows what went wrong', () => {

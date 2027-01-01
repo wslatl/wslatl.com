@@ -1,7 +1,6 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { siteConfig } from '@/config/site'
 import { defaultLocale, isLocale, localePath } from '@/i18n/config'
 import { errorCopy } from '@/i18n/error-copy'
 import { GlobalErrorPage, globalErrorLinkStyle } from '@/platform/components/global-error-page'
@@ -9,6 +8,12 @@ import { GlobalErrorPage, globalErrorLinkStyle } from '@/platform/components/glo
 // for when the stylesheet is gone. No policy blocks them: React sets them in
 // the browser, and style-src holds only what the server sends.
 import './globals.css'
+
+// Written out, not read from config/site.ts: this file is part of every page's
+// first load, the admin's included, and would take the whole configuration
+// with it. tests/error-pages.test.ts holds both to what the site uses.
+const brand = 'WSLATL'
+const discord = '/discord'
 
 /**
  * The last resort: a crash in a root layout takes the layout with it, so the
@@ -25,7 +30,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
   return (
     <GlobalErrorPage
       lang={locale}
-      title={`${t.heading} | ${siteConfig.brand}`}
+      title={`${t.heading} | ${brand}`}
       heading={t.heading}
       retryLabel={t.tryAgain}
       onRetry={retry}
@@ -36,7 +41,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
       {/* Classes and inline styles both: the inline styles for when the
           stylesheet itself is gone. */}
       <a
-        href={siteConfig.links.discord}
+        href={discord}
         target="_blank"
         rel="noopener noreferrer"
         className="text-link underline underline-offset-4"
