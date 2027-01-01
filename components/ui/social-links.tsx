@@ -12,11 +12,11 @@ const networks: { name: string; link: ShortLinkName; icon: string }[] = [
 /** Our social media profiles, as icons. Plain links: no widgets, and nothing loads from a network until its link is opened. */
 export function SocialLinks({ t, className }: { t: Translator; className?: string }) {
   return (
-    // Moved left by the room around each icon, so the first one lines up with the text above it.
-    <ul aria-label={t('footer.followUs')} className={className ? `-ml-2 flex gap-1 ${className}` : '-ml-2 flex gap-1'}>
+    <ul aria-label={t('footer.followUs')} className={className ? `flex gap-1 ${className}` : 'flex gap-1'}>
       {networks.map(({ name, link, icon }) => (
+        // Each icon sits at the left of its tap area, so the first one lines up with the text above it.
         <li key={link}>
-          <PlainLink href={shortLinks[link].path} external newTab={t('header.newTab')} className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground">
+          <PlainLink href={shortLinks[link].path} external newTab={t('header.newTab')} className="flex size-9 items-center rounded-md text-muted-foreground transition-colors hover:text-foreground">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5">
               <path d={icon} />
             </svg>

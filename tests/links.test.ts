@@ -134,7 +134,9 @@ describe('links', () => {
     const retired = single.filter((r) => r.permanent)
     expect(retired.length).toBeGreaterThan(0)
     expect(single.filter((r) => exists(r.source)).map((r) => r.source)).toEqual([])
-    expect(retired.filter((r) => !exists(r.destination)).map((r) => r.destination)).toEqual([])
+    // A page exists in every language, so its language is left off here.
+    const page = (path: string) => path.replace(/^\/(es|fr|de|pt)(?=\/)/, '')
+    expect(retired.filter((r) => !exists(page(r.destination))).map((r) => r.destination)).toEqual([])
   })
 
   it('holds no more than 64 KB of any request body in memory', () => {
