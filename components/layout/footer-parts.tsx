@@ -1,4 +1,5 @@
 import { siteConfig } from '@/config/site'
+import { SocialLinks } from '@/components/ui/social-links'
 import { footerColumns } from '@/data/footer'
 import type { Locale } from '@/i18n/config'
 import { localizedLegalPages } from '@/i18n/content'
@@ -22,7 +23,7 @@ export function footerParts(locale: Locale, t: Translator): Omit<SiteFooterProps
   }
 }
 
-/** The sentence under the lockup, with the slogan in English in every language, and the other business the company runs. */
+/** The sentence under the lockup, with the slogan in English in every language, the other business the company runs, and our social media. */
 export function FooterBlurb({ t }: { t: Translator }) {
   return (
     <>
@@ -30,6 +31,7 @@ export function FooterBlurb({ t }: { t: Translator }) {
         {t('footer.blurb', { location: siteConfig.location })} <span lang="en">{siteConfig.slogan}</span>
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('footer.operates')}</p>
+      <SocialLinks t={t} className="mt-4" />
     </>
   )
 }

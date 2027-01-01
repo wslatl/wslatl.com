@@ -51,6 +51,7 @@
     }
   },
   "footer": {
+    "followUs": "Suivez-nous",
     "blurb": "Hébergement privé géré par une petite équipe basée au {location}.",
     "operates": "WSLATL LLC exploite aussi VulnRadar (vulnradar.dev), un scanner de vulnérabilités web open source.",
     "columns": {

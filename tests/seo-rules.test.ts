@@ -119,7 +119,7 @@ describe('what the SEO check knows about the site', () => {
   })
 
   it('allows exactly the company profiles the site links to', () => {
-    expect(new Set(sameAsAllowed)).toEqual(new Set([shortLinks.discord.url, shortLinks.trustpilot.url, shortLinks.github.url]))
+    expect(new Set(sameAsAllowed)).toEqual(new Set([shortLinks.discord.url, shortLinks.trustpilot.url, shortLinks.github.url, shortLinks.tiktok.url, shortLinks.youtube.url, shortLinks.instagram.url, shortLinks.x.url]))
   })
 })
 

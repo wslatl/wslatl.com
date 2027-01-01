@@ -13,6 +13,8 @@ const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a
 const files = [
   { path: '/email/wslatl-wide-dark.png', width: 196, height: 56 },
   { path: '/email/wslatl-mark.png', width: 64, height: 64 },
+  // Each network's icon (Simple Icons, CREDITS.md) in one grey that reads on a light and a dark footer.
+  ...['tiktok', 'youtube', 'instagram', 'x'].map((name) => ({ path: `/email/social-${name}.png`, width: 48, height: 48 })),
 ]
 
 describe('the shared email images', () => {

@@ -3,6 +3,7 @@ import { Button } from '@/platform/components/button'
 import { LinkArrow } from '@/platform/components/cards'
 import { sectionHeadingClass } from '@/components/ui/section-header'
 import { Email } from '@/components/ui/email'
+import { SocialLinks } from '@/components/ui/social-links'
 import { siteConfig } from '@/config/site'
 import { words } from '@/i18n/words'
 
@@ -51,6 +52,7 @@ export function Contact() {
             </li>
           ))}
         </ul>
+        <SocialLinks t={t} className="mt-6" />
       </div>
     </section>
   )

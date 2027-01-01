@@ -19,7 +19,7 @@ const legalSlugs = [
 ]
 
 /** The pictures under public/email/, which every app's emails load from here. */
-const emailPictures = ['wslatl-wide-dark.png', 'wslatl-mark.png']
+const emailPictures = ['wslatl-wide-dark.png', 'wslatl-mark.png', 'social-tiktok.png', 'social-youtube.png', 'social-instagram.png', 'social-x.png']
 
 /** @satisfies {import('next').NextConfig} */
 const nextConfig = {
@@ -153,6 +153,9 @@ const nextConfig = {
       // And in the other languages, to that language's list.
       ...formerPartners.map((slug) => ({ source: `/:locale([a-z]{2})/partners/${slug}`, destination: '/:locale/partners', permanent: true })),
       ...formerGames.map((slug) => ({ source: `/:locale([a-z]{2})/games/${slug}`, destination: '/:locale/games', permanent: true })),
+      // Google once read the price units in a page's data ("/mo)") as addresses
+      // and still asks for them. Each goes to its language's pricing page.
+      ...Object.entries({ '/mo\\)': '/pricing', '/mois': '/fr/pricing', '/mes': '/es/pricing', '/Monat': '/de/pricing' }).map(([source, destination]) => ({ source, destination, permanent: true })),
       // English is served at the plain paths (proxy.ts rewrites them),
       // so /en/... would be a second address for the same page.
       { source: '/en', destination: '/', permanent: true },
