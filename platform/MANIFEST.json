@@ -1,6 +1,6 @@
 {
-  "version": "v0.4.20",
-  "commit": "76c75cabf4dd5b349eb64da68eedaf172bef9e32",
+  "version": "v0.4.21",
+  "commit": "16946e1096604e78ea5e6d927cf6ee755687d80d",
   "files": {
     "platform/README.md": {
       "sha256": "38a3a5c7fc988f3ba6648674a1a364a37519ad53014215e3463d671e46e9885b"
@@ -975,7 +975,7 @@
       "sha256": "04b9201a4c7c6635b2ffda1933d3fc23512a531ce6c5a311a32edbfcb732f327"
     },
     "platform/quality/README.md": {
-      "sha256": "d0637de3c349212c3466a528f370f70268cec4140e437bfd41417bf733f3f4a2"
+      "sha256": "84e109b45a03826479324e0a3d77405df6a936d8ca0f1278722d04123b05db1f"
     },
     "platform/quality/bundle.mjs": {
       "sha256": "5e398b9b8dffd2e452668d7389be63d9a703543fe598846249c45c7efce940bb"
@@ -1077,7 +1077,7 @@
       "sha256": "4f2c95e4575545dae370b7720ea4388683c36e3a95959014533e19b8d346d4f2"
     },
     "platform/versions.json": {
-      "sha256": "e4ad2422686b23ae0472715c891bb59574fc8646cbec13bfcb5224b465622281"
+      "sha256": "4b6356579de0934808519ecf05eedf8d324dcc8ac5c844919ba04030eed1d308"
     },
     "scripts/serve.mjs": {
       "sha256": "d2e591722af0230866213a45a49d9504b647e7ac90dc9f541dbf768a9298b92c"
