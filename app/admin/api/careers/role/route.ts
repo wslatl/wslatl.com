@@ -1,5 +1,5 @@
 import { admin } from '@/platform/admin/app'
-import { json } from '@/platform/admin/server'
+import { adminLog, json } from '@/platform/admin/server'
 import { isId } from '@/app/admin/_careers/admin'
 import { checkRole } from '@/lib/careers/roles'
 import { CareersError, saveRole } from '@/lib/careers/store'
@@ -20,5 +20,6 @@ export async function POST(request: Request) {
     if (error instanceof CareersError) return json({ error: error.message }, { status: 404 })
     throw error
   }
+  adminLog(`${checked.user.name} ${id ? `saved role ${id}` : 'added a role'}`)
   return json({ ok: true, message: id ? 'Role saved.' : 'Role added.' })
 }

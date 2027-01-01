@@ -21,7 +21,7 @@ function Written({ text }: { text: string }) {
 }
 
 export default async function ApplicationPage({ params }: { params: Promise<{ id: string }> }) {
-  await admin.signedInPage()
+  const { user } = await admin.signedInPage()
   const { id } = await params
   if (!isId(id)) notFound()
   const application = await getApplication(id)
@@ -116,24 +116,26 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
           )}
         </Section>
       )}
-      <Section title="Delete" tone="danger" description="Removes it from the file at once. It cannot be undone.">
-        <ActionButton
-          action={{
-            kind: 'post',
-            label: 'Delete application',
-            route: '/admin/api/careers/delete',
-            body: { id: application.id },
-            tone: 'danger',
-            confirm: {
-              title: `Delete the application from ${name}?`,
-              body: 'It is removed for good. This cannot be undone.',
-              confirmLabel: 'Delete application',
-              pendingLabel: 'Deleting',
-            },
-            done: { toast: 'Application deleted.', redirect: '/admin/careers' },
-          }}
-        />
-      </Section>
+      {user.mayUpdate && (
+        <Section title="Delete" tone="danger" description="Removes it from the file at once. It cannot be undone.">
+          <ActionButton
+            action={{
+              kind: 'post',
+              label: 'Delete application',
+              route: '/admin/api/careers/delete',
+              body: { id: application.id },
+              tone: 'danger',
+              confirm: {
+                title: `Delete the application from ${name}?`,
+                body: 'It is removed for good. This cannot be undone.',
+                confirmLabel: 'Delete application',
+                pendingLabel: 'Deleting',
+              },
+              done: { toast: 'Application deleted.', redirect: '/admin/careers' },
+            }}
+          />
+        </Section>
+      )}
     </Page>
   )
 }

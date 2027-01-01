@@ -8,7 +8,9 @@ export default definePlatformConfig({
   url: 'https://wslatl.com',
   repo: 'wslatl/wslatl.com',
   admin: {
-    auth: 'password',
+    // WSLATL Access, where staff have accounts of their own, once ACCESS_URL
+    // is set in .env. Until then, the kit's one shared password.
+    auth: 'access',
     // The overview (the Updates page) under Site, and the careers pages in a
     // group of their own.
     nav: [

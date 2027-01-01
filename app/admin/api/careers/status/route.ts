@@ -1,5 +1,5 @@
 import { admin } from '@/platform/admin/app'
-import { json } from '@/platform/admin/server'
+import { adminLog, json } from '@/platform/admin/server'
 import { isId, isStatus, statusSet } from '@/app/admin/_careers/admin'
 import { CareersError, setStatus } from '@/lib/careers/store'
 
@@ -15,5 +15,6 @@ export async function POST(request: Request) {
     if (error instanceof CareersError) return json({ error: error.message }, { status: 404 })
     throw error
   }
+  adminLog(`${checked.user.name} marked application ${id} ${status}`)
   return json({ ok: true, toast: `Marked ${statusSet[status].label.toLowerCase()}.` })
 }
