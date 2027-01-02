@@ -1,6 +1,6 @@
 import 'server-only'
 import nodemailer from 'nodemailer'
-import { createEmail, defineEmailBrand } from '@/platform/email'
+import { SHARED_SOCIAL, createEmail, defineEmailBrand } from '@/platform/email'
 import { siteConfig } from '@/config/site'
 import { localePath, type Locale } from '@/i18n/config'
 import { wordsFor } from '@/i18n/words'
@@ -29,6 +29,7 @@ const brand = defineEmailBrand({
     privacy: `${siteConfig.siteUrl}/legal/privacy`,
     refunds: `${siteConfig.siteUrl}/legal/refund`,
   },
+  social: SHARED_SOCIAL,
 })
 
 export interface MailSettings {

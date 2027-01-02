@@ -1,4 +1,4 @@
-import { EmailBrandError, type Theme } from './brand'
+import { EmailBrandError, readSocial, type EmailSocial, type Theme } from './brand'
 import { frameHtml, lineFooter, logoSize } from './frame'
 import * as part from './parts'
 import { IMAGE_PROTOCOLS, LINK_PROTOCOLS, clean, safeUrl } from './text'
@@ -65,6 +65,8 @@ export interface EmailParts {
     link: EmailLink
     /** The mark, drawn at 32 by 32 pixels. Leave out for a sign-off without it. */
     markUrl?: string
+    /** Social media profiles, as icons under the link: SHARED_SOCIAL for the company's. An icon may be a `cid:` picture. */
+    social?: readonly EmailSocial[]
   }
   /** Small print at the bottom: why this was sent, and links such as unsubscribe. */
   footer?: (string | EmailLink)[]
@@ -127,6 +129,7 @@ function prepare(parts: EmailParts) {
           role: clean(parts.signOff.role),
           link: link(parts.signOff.link, 'sign-off link'),
           markUrl: parts.signOff.markUrl ? safeUrl(parts.signOff.markUrl, 'mark address', IMAGE_PROTOCOLS) : undefined,
+          social: readSocial(parts.signOff.social, IMAGE_PROTOCOLS),
         }
       : undefined,
     footer: (parts.footer ?? [])
@@ -168,7 +171,7 @@ function renderText(m: Prepared): string {
   if (m.code) blocks.push(`    ${m.code}`)
   if (m.rows.length > 0) blocks.push(m.rows.map((row) => `${row.label}: ${row.value}`).join('\n'))
   if (m.button) blocks.push(`${m.button.label}:\n${m.button.url}`)
-  if (m.signOff) blocks.push(`${m.signOff.name}\n${m.signOff.role}\n${m.signOff.link.label}: ${m.signOff.link.url}`)
+  if (m.signOff) blocks.push(part.signOff(m.signOff).text)
   if (m.footer.length > 0) {
     blocks.push(
       '--\n' + m.footer.map((line) => (typeof line === 'string' ? line : `${line.label}: ${line.url}`)).join('\n'),

@@ -18,7 +18,7 @@ export function footerParts(locale: Locale, t: Translator): Omit<SiteFooterProps
     newTabLabel: t('header.newTab'),
     lockupLabel: siteConfig.brand,
     // Right as it is on a page drawn for each request, the 404 among them; on a static page it is the
-    // build's year, which footer.tsx moves on (copyright-line.tsx).
+    // build's year, which the kit's SiteFooter moves on in the browser.
     legal: t('footer.rights', { year: String(new Date().getFullYear()), company: siteConfig.legal.companyName }),
   }
 }

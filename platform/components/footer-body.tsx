@@ -114,6 +114,8 @@ export interface MiniFooterProps {
   legal: React.ReactNode
   /** The few links on the right, such as the main website, status and the privacy policy. */
   links: FooterLink[]
+  /** SocialLinks, after the links. */
+  social?: React.ReactNode
   /** The links' accessible name, such as "Footer". */
   label: string
   /** What a screen reader hears after a link that opens a new tab. */
@@ -122,7 +124,7 @@ export interface MiniFooterProps {
 }
 
 /** The other apps' footer: one line of text and a few links, under a rule. Drawn by MiniFooter and StaticMiniFooter. */
-export function MiniFooterBody({ legal, links, label, newTabLabel, className, Link }: MiniFooterProps & { Link: FooterLinkComponent }) {
+export function MiniFooterBody({ legal, links, social, label, newTabLabel, className, Link }: MiniFooterProps & { Link: FooterLinkComponent }) {
   return (
     <footer className={cn('mt-24 border-t py-8 text-[13px] text-subtle-foreground print:hidden', className)}>
       <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
@@ -143,6 +145,7 @@ export function MiniFooterBody({ legal, links, label, newTabLabel, className, Li
             ))}
           </ul>
         </nav>
+        {social}
       </div>
     </footer>
   )

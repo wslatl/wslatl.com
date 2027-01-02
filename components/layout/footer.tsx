@@ -3,19 +3,16 @@ import { Email } from '@/components/ui/email'
 import { words } from '@/i18n/words'
 import { getLocale } from '@/i18n/locale'
 import { SiteFooter } from '@/platform/components/site-footer'
-import { CopyrightLine } from './copyright-line'
 import { FooterBlurb, footerParts } from './footer-parts'
 
 /** The kit's footer, with this site's columns, its about block and its bottom line. The 404 draws static-footer.tsx. */
 export function Footer() {
   const locale = getLocale()
   const t = words()
-  const { legal, ...parts } = footerParts(locale, t)
 
   return (
     <SiteFooter
-      {...parts}
-      legal={<CopyrightLine text={legal} />}
+      {...footerParts(locale, t)}
       about={
         <>
           <FooterBlurb t={t} />

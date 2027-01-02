@@ -407,6 +407,7 @@ export function createEmail(brand: EmailBrand, options: { locale?: string } = {}
         supportEmail: b.supportEmail,
         phone: b.phone,
         legal: legalLinks(),
+        social: b.social,
         reason: clean(message.reason) || reasonFor(audience, message.optional === true),
         unsubscribe:
           unsubscribeUrl === null

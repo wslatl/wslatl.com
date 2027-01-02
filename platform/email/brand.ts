@@ -1,5 +1,6 @@
 import { locales, textIn, type Locale, type LocalizedText } from '../i18n/config'
 import { TEXT_CONTRAST, contrastRatio } from './contrast'
+import { socialProfiles } from '../lib/social'
 import { WEB_PROTOCOLS, clean, isEmailAddress, safeUrl } from './text'
 import { color } from './tokens'
 
@@ -26,6 +27,11 @@ export const SHARED_LOGO: Readonly<EmailLogo> = Object.freeze({
 /** The square mark, transparent, supplied at 64 by 64 and drawn at 32 by 32. */
 export const SHARED_MARK_URL = `https://wslatl.com/email/wslatl-mark.png?v=${EMAIL_ASSET_VERSION}`
 
+/** The company's social media profiles with their shared icons: 48 by 48 files, drawn at 24 by 24, in a grey that reads on the light and the dark card. */
+export const SHARED_SOCIAL: readonly Readonly<EmailSocial>[] = Object.freeze(
+  socialProfiles.map(({ key, name, url }) => Object.freeze({ name, url, iconUrl: `https://wslatl.com/email/social-${key}.png?v=${EMAIL_ASSET_VERSION}` })),
+)
+
 /** Who an email is for, which decides the footer's "why you got this" line. */
 export const AUDIENCES = ['customer', 'marketing', 'staff', 'guest'] as const
 
@@ -37,6 +43,14 @@ export interface EmailLogo {
   /** The picture's own size in pixels. It is drawn 28 pixels tall, at most 200 wide. */
   width: number
   height: number
+}
+
+export interface EmailSocial {
+  /** The network's name: the icon's alt text, and the words before the address in the plain text. */
+  name: string
+  url: string
+  /** The square icon, drawn at 24 by 24 pixels. */
+  iconUrl: string
 }
 
 export interface EmailBrand {
@@ -58,6 +72,8 @@ export interface EmailBrand {
   helpCenterUrl?: LocalizedText
   /** The legal pages the footer links to: one address each, or one for each language. */
   legal?: { terms?: LocalizedText; privacy?: LocalizedText; refunds?: LocalizedText }
+  /** The social media profiles the footer links to, as icons: SHARED_SOCIAL for the company's. None unless given. */
+  social?: readonly EmailSocial[]
   /**
    * The brand colour and its dark shade, and the header's colour, as
    * #rrggbb. Each must give the words drawn on it 4.5:1 or more: white on
@@ -101,6 +117,7 @@ export interface Brand {
   readonly supportEmail: string
   readonly helpCenterUrl: Readonly<Record<Locale, string>> | null
   readonly legal: Readonly<Record<'terms' | 'privacy' | 'refunds', Readonly<Record<Locale, string>> | null>>
+  readonly social: readonly EmailSocial[]
   readonly theme: Theme
   readonly logo: Readonly<EmailLogo> | null
   readonly markUrl: string
@@ -161,6 +178,15 @@ function webUrl(what: string) {
   return (value: unknown) => safeUrl(value, what, WEB_PROTOCOLS)
 }
 
+/** Social media profiles, checked: each with a name, which is all a reader gets when pictures are off. */
+export function readSocial(list: readonly EmailSocial[] | undefined, iconProtocols: readonly string[]): readonly EmailSocial[] {
+  return (list ?? []).map((item) => {
+    const name = clean(item?.name)
+    if (!name) throw new EmailBrandError('each social media profile needs the name of its network')
+    return { name, url: safeUrl(item.url, 'social media address', WEB_PROTOCOLS), iconUrl: safeUrl(item.iconUrl, 'social media icon', iconProtocols) }
+  })
+}
+
 function size(value: unknown, what: string): number {
   if (!Number.isInteger(value) || (value as number) < 1 || (value as number) > 4000) throw new EmailBrandError(`the ${what} must be a whole number of pixels`)
   return value as number
@@ -211,6 +237,7 @@ export function readBrand(brand: EmailBrand): Brand {
       privacy: eachLocale(brand.legal?.privacy, webUrl('privacy address')),
       refunds: eachLocale(brand.legal?.refunds, webUrl('refunds address')),
     }),
+    social: readSocial(brand.social, WEB_PROTOCOLS),
     theme: themeOf(brand.colors),
     logo:
       logo === null

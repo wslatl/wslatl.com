@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CopyrightLine, lineInYear } from '@/components/layout/copyright-line'
+import { CopyrightLine, lineInYear } from '@/platform/components/copyright-line'
 import { footerParts } from '@/components/layout/footer-parts'
 import { locales } from '@/i18n/config'
 import { wordsFor } from '@/i18n/words'

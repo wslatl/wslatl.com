@@ -1,5 +1,5 @@
-import type { Theme } from './brand'
-import { separatorHtml, type Block } from './parts'
+import type { EmailSocial, Theme } from './brand'
+import { separatorHtml, social, type Block } from './parts'
 import { escapeHtml as e } from './text'
 import { DARK_MEDIA, EMAIL_WIDTH, PHONE_MEDIA, TONES, color, dark, darkTone, font, separator, size } from './tokens'
 
@@ -195,6 +195,7 @@ export type FooterInput = {
   supportEmail: string
   phone: string
   legal: readonly FooterLink[]
+  social: readonly EmailSocial[]
   reason: string
   /** The unsubscribe line: the words before the link, the link's words, the words after it, and its address. */
   unsubscribe: { before: string; link: string; after: string; url: string } | null
@@ -239,6 +240,11 @@ export function footer(input: FooterInput): Block {
   if (input.legal.length > 0) {
     html.push(`<p class="wm-muted" style="margin:${f.legalMargin};${footText()}">${input.legal.map(footLink).join(footSeparator())}</p>`)
     for (const link of input.legal) text.push(`${link.label}: ${link.url}`)
+  }
+  if (input.social.length > 0) {
+    const profiles = social(input.social, f.socialMargin)
+    html.push(profiles.html)
+    text.push(profiles.text)
   }
   html.push(`<p class="wm-muted" style="margin:0;${footSmall()}">${e(input.reason)}</p>`)
   text.push('', input.reason)

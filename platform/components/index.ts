@@ -19,6 +19,7 @@ export { MiniFooter, SiteFooter, type FooterColumn, type FooterLink, type MiniFo
 export { SiteHeader, type AppLink, type NavItem, type SiteHeaderProps } from './site-header'
 export { StaticHeader, type StaticHeaderProps } from './static-header'
 export { StaticFooter, StaticMiniFooter } from './static-footer'
+export { SocialLinks, type SocialLinksProps } from './social-links'
 export { SiteLink, isExternal } from './site-link'
 export { PlainLink, type LinkProps } from './plain-link'
 export { StatusBadge, type StatusBadgeProps, type StatusTone } from './status-badge'
