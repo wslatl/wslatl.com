@@ -21,10 +21,12 @@ export {
   EmailBrandError,
   SHARED_LOGO,
   SHARED_MARK_URL,
+  SHARED_SOCIAL,
   defineEmailBrand,
   type Audience,
   type EmailBrand,
   type EmailLogo,
+  type EmailSocial,
 } from './brand'
 export { MAX_WORDING_LENGTH } from './editable'
 export { GATEWAY_PLACEHOLDER, forceDark } from './frame'

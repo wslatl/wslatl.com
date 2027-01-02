@@ -2,7 +2,9 @@ import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { NextRequest } from 'next/server'
 import { describe, expect, it } from 'vitest'
+import { shortLinks } from '@/config/links'
 import { isRootFile } from '@/i18n/routing'
+import { SHARED_SOCIAL } from '@/platform/email'
 import { proxy } from '@/proxy'
 import nextConfig from '../next.config.mjs'
 
@@ -14,7 +16,7 @@ const files = [
   { path: '/email/wslatl-wide-dark.png', width: 196, height: 56 },
   { path: '/email/wslatl-mark.png', width: 64, height: 64 },
   // Each network's icon (Simple Icons, CREDITS.md) in one grey that reads on a light and a dark footer.
-  ...['tiktok', 'youtube', 'instagram', 'x'].map((name) => ({ path: `/email/social-${name}.png`, width: 48, height: 48 })),
+  ...SHARED_SOCIAL.map(({ iconUrl }) => ({ path: new URL(iconUrl).pathname, width: 48, height: 48 })),
 ]
 
 describe('the shared email images', () => {
@@ -37,6 +39,10 @@ describe('the shared email images', () => {
       expect(response.headers.get('location')).toBeNull()
     })
   }
+
+  it('go with the same social media addresses as our short links', () => {
+    expect(SHARED_SOCIAL.map(({ url }) => url)).toEqual([shortLinks.tiktok.url, shortLinks.youtube.url, shortLinks.instagram.url, shortLinks.x.url])
+  })
 
   it('answers a page under /email/ as a page, so a probe gets our 404', () => {
     expect(isRootFile('/email/pricing')).toBe(false)

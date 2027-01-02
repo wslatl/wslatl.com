@@ -27,10 +27,9 @@ export function brandZip(version, outDir, repo = process.cwd()) {
   mkdirSync(outDir, { recursive: true })
   const name = `wslatl-brand-${version}.zip`
   // The tag is looked up by its full ref, so no branch of the same name can stand in for it.
-  // A tree has no commit time of its own, so the files would be stamped with the time of the run: pin it to the tag's commit.
-  const time = execFileSync('git', ['log', '-1', '--format=%cI', `refs/tags/${version}`], { cwd: repo, encoding: 'utf8' }).trim()
-  const bytes = execFileSync('git', ['archive', '--format=zip', `--mtime=${time}`, '--prefix=brand/', `refs/tags/${version}:kit/brand`], {
-    cwd: repo,
+  // Run from inside kit/brand, git archive packs only that folder and stamps the files with the tag's commit time.
+  const bytes = execFileSync('git', ['archive', '--format=zip', '--prefix=brand/', `refs/tags/${version}`], {
+    cwd: join(repo, 'kit', 'brand'),
     maxBuffer: 64 * 1024 * 1024,
   })
   const hash = createHash('sha256').update(bytes).digest('hex')

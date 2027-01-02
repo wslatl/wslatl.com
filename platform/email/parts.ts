@@ -1,4 +1,4 @@
-import type { Theme } from './brand'
+import type { EmailSocial, Theme } from './brand'
 import { escapeHtml as e } from './text'
 import { TONES, color, font, separator, size, tone as tones, type Tone } from './tokens'
 
@@ -393,8 +393,9 @@ export function help(line: Block): Block {
 }
 
 /** renderEmail's sign-off: the mark, then a name, a role and one direct link. */
-export function signOff(input: { name: string; role: string; link: { label: string; url: string }; markUrl?: string }): Block {
+export function signOff(input: { name: string; role: string; link: { label: string; url: string }; markUrl?: string; social: readonly EmailSocial[] }): Block {
   const s = size.signOff
+  const profiles = social(input.social, s.socialMargin)
   const mark = input.markUrl
     ? `<td valign="top" width="${s.mark + s.gap}" style="width:${s.mark + s.gap}px;padding:0 ${s.gap}px 0 0;"><img src="${e(input.markUrl)}" width="${s.mark}" height="${s.mark}" alt="" style="display:block;width:${s.mark}px;height:${s.mark}px;border:0;outline:none;text-decoration:none;"></td>`
     : ''
@@ -404,9 +405,21 @@ export function signOff(input: { name: string; role: string; link: { label: stri
       `<td valign="top" style="font-family:${font.sans};font-size:${s.size}px;line-height:${s.line}px;color:${color.body};">` +
       `<strong class="wm-strong" style="color:${color.heading};font-weight:${size.strong.weight};">${e(input.name)}</strong><br>` +
       `<span class="wm-muted" style="color:${color.muted};">${e(input.role)}</span><br>` +
-      `${link(input.link.label, input.link.url).html}` +
+      `${link(input.link.label, input.link.url).html}${profiles.html}` +
       `</td></tr></table>`,
-    text: `${input.name}\n${input.role}\n${input.link.label}: ${input.link.url}`,
+    text: [input.name, input.role, `${input.link.label}: ${input.link.url}`, profiles.text].filter(Boolean).join('\n'),
+  }
+}
+
+/** Social media profiles as a row of icons. With pictures off, each shows its network's name; in the text, its name and address. */
+export function social(items: readonly EmailSocial[], around: string): Block {
+  if (items.length === 0) return EMPTY
+  const s = size.social
+  const icon = (item: EmailSocial) =>
+    `<a href="${e(item.url)}" class="wm-footer-link" style="color:${color.muted};text-decoration:none;"><img src="${e(item.iconUrl)}" width="${s.icon}" height="${s.icon}" alt="${e(item.name)}" style="display:inline-block;height:${s.icon}px;width:auto;border:0;outline:none;text-decoration:none;vertical-align:middle;"></a>`
+  return {
+    html: `<p class="wm-muted" style="margin:${around};font-family:${font.sans};font-size:${s.size}px;line-height:${s.line}px;color:${color.muted};">${items.map(icon).join('&nbsp; ')}</p>`,
+    text: items.map((item) => `${item.name}: ${item.url}`).join('\n'),
   }
 }
 

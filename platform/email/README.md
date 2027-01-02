@@ -64,6 +64,7 @@ A string in `body` (or a list of strings and inline parts) is a paragraph. `null
 | `phone`, `supportEmail` | The footer's contacts. The help line links the support address. The phone is hidden on a phone's narrow screen, as in billing. |
 | `helpCenterUrl` | The help centre. One address, or one for each of the five languages. |
 | `legal` | `{ terms, privacy, refunds }`, each one address or one for each language. Only those given are shown. |
+| `social` | The social media profiles, as icons: `SHARED_SOCIAL` for the company's (TikTok, YouTube, Instagram, X). None are shown unless given. |
 | `colors` | `{ brand, brandDark, header }` as `#rrggbb`. Default `#0079CE`, `#005fa3` and `#0F090B`. Each must give the words drawn on it 4.5:1 or more (white on the brand colour and its dark shade, the name and label on the header colour), or the brand throws an `EmailBrandError`: a light brand colour such as `#f59e0b` gives the button's words 2.1:1. |
 | `logo` | The wide logo for a dark background, `{ url, width, height }` with the file's own size. Defaults to the shared one. `null` shows the mark beside the name. |
 | `markUrl` | The square mark. Defaults to the shared one. |
@@ -158,9 +159,9 @@ Every word reads at 4.5:1 or more on what it is drawn on, light and dark, the 11
 
 ## The pictures
 
-The shared logo and mark live once on wslatl.com, at `https://wslatl.com/email/wslatl-wide-dark.png` (196 by 56, drawn at 98 by 28) and `https://wslatl.com/email/wslatl-mark.png` (64 by 64, drawn at 32 by 32). The kit adds `?v=` with `EMAIL_ASSET_VERSION`; bump it in `brand.ts` when a file changes there, so no client shows the old one. Every picture must be an absolute address anyone can reach. There are no icons and no web fonts.
+The shared logo and mark live once on wslatl.com, at `https://wslatl.com/email/wslatl-wide-dark.png` (196 by 56, drawn at 98 by 28) and `https://wslatl.com/email/wslatl-mark.png` (64 by 64, drawn at 32 by 32). The kit adds `?v=` with `EMAIL_ASSET_VERSION`; bump it in `brand.ts` when a file changes there, so no client shows the old one. The social media icons are there too, as `social-tiktok.png`, `social-youtube.png`, `social-instagram.png` and `social-x.png` (48 by 48, drawn at 24 by 24). Every picture must be an absolute address anyone can reach. There are no other icons and no web fonts.
 
-Until both files answer there, every email of every app shows a broken picture in its header, so the tag check asks for them before each release, as a mail client would: one request, no redirect, a PNG of the right size. To ask now: `EMAIL_ASSETS_LIVE=1 npx vitest run tests/email/assets.test.ts`.
+Until all of them answer there, every email of every app shows a broken picture, so the tag check asks for them before each release, as a mail client would: one request, no redirect, a PNG of the right size. To ask now: `EMAIL_ASSETS_LIVE=1 npx vitest run tests/email/assets.test.ts`.
 
 ## The plain-text version
 
@@ -168,7 +169,7 @@ Until both files answer there, every email of every app shows a broken picture i
 
 ## renderEmail
 
-`renderEmail(parts)`, as the status app calls it, takes the same parts and returns the same `{ html, text }`, with the same checks (`mailto:` links and `cid:` pictures included) and the same plain-text version. One check is new: the logo needs its alt text, the name it shows, since it is all the header holds, or it throws an `EmailBrandError`. It is drawn with this frame now, with its logo in the dark header, its rows in a summary box and its footer lines in the frame's footer. A new message is better built with `createEmail`, which adds the brand's footer, the reason line and the help line.
+`renderEmail(parts)`, as the status app calls it, takes the same parts and returns the same `{ html, text }`, with the same checks (`mailto:` links and `cid:` pictures included) and the same plain-text version. One check is new: the logo needs its alt text, the name it shows, since it is all the header holds, or it throws an `EmailBrandError`. `signOff.social` takes the same profiles as the brand's `social`, drawn as icons under the sign-off's link; to attach the icons, pass `SHARED_SOCIAL` with each `iconUrl` changed to its `cid:`. It is drawn with this frame now, with its logo in the dark header, its rows in a summary box and its footer lines in the frame's footer. A new message is better built with `createEmail`, which adds the brand's footer, the reason line and the help line.
 
 ## Search engines
 

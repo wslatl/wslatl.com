@@ -110,17 +110,21 @@ The header is a Server Component, so none of the code that builds its class name
   newTabLabel=" (opens in a new tab)"
   lockupLabel="WSLATL"
   about="Private hosting run by a small team in Missouri, USA."
-  legal="2026 WSLATL LLC. All rights reserved."
+  legal={`© ${new Date().getFullYear()} WSLATL LLC. All rights reserved.`}
   credit={{ label: 'Credits', href: '/credits' }}
 />
 
 <MiniFooter
-  legal="2026 WSLATL LLC. Private hosting run by a small team in Missouri."
+  legal={`© ${new Date().getFullYear()} WSLATL LLC. Private hosting run by a small team in Missouri.`}
   links={[{ label: 'wslatl.com', href: 'https://wslatl.com' }, { label: 'Privacy Policy', href: '/privacy' }]}
   label="Footer"
   newTabLabel=" (opens in a new tab)"
 />
 ```
+
+**The year in `legal` keeps itself current.** Pass the line as plain text with `©` and the year, and read the year inside the function that draws the footer, never in a constant at the top of a file, which is read once. A prebuilt page keeps its build's year in the HTML, and the browser moves it on in January, never back. StaticFooter and StaticMiniFooter draw the line as it is: the 404 is drawn for each request.
+
+**SocialLinks** is the company's social media profiles as icons, never as written names; each name is there for a screen reader. It takes `label` (the list's accessible name, "Follow us") and `newTabLabel`. Give it to a MiniFooter as `social`, or put it in a SiteFooter's `about`. It has no client code, so the 404's footers can have it too.
 
 **PlanPicker** is the hero's plan picker: product tabs, a tier choice, the plans as radio buttons, the chosen plan's price and a Continue button, in one form. It is a Client Component. The app passes `products` (each with `tiers`, each with `plans`: `id`, `name`, `spec`, `price` as already formatted, `popular`), the form's `action` and `method` (the chosen plan is sent as `plan`, the tier as `tier`) or `continueHref` instead (below), `labels` (the form's, tablist's, tiers' and plans' names, the popular badge's word, and the button's text with `{plan}` where the name goes), `per` and a `note`. The kit holds no plans and no prices. The tabs are a tablist (arrow keys, Home and End move and choose), the tiers and plans are native radio groups, and everything takes the focus ring. The first product's plans are in the server's markup, so the form works before the script loads; the other tabs wait for it. **When the order page is on another site, or behind a redirect, use `continueHref`**, not `action`: Continue becomes a link to that address with `tier` and `plan` added. Browsers apply a page's `form-action` to every redirect a form submission follows, so a form posting to a short link that redirects to billing is blocked under `form-action 'self'`, and a link is not a form submission. A product with one tier shows no tier choice. The picker moves nothing when the tab or tier changes: an invisible, `aria-hidden` copy of the tallest panel (the most plans, under a tier choice if any product has one; plain elements, no inputs) sits in the same grid cell as the live panel, so the form's height is that of the tallest.
 

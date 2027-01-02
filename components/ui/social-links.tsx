@@ -18,7 +18,7 @@ export function SocialLinks({ t, className }: { t: Translator; className?: strin
         // Each icon sits at the left of its tap area, so the first one lines up with the text above it.
         <li key={link}>
           <PlainLink href={shortLinks[link].path} external newTab={t('header.newTab')} className="flex size-9 items-center rounded-md text-muted-foreground transition-colors hover:text-foreground">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" className="size-5">
               <path d={icon} />
             </svg>
             <span className="sr-only">{name}</span>

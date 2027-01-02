@@ -168,6 +168,7 @@ export const size = freeze({
     addressMargin: '0 0 10px',
     contactsMargin: '0 0 10px',
     legalMargin: '0 0 12px',
+    socialMargin: '0 0 12px',
     lineMargin: '0 0 6px',
     unsubscribeMargin: '10px 0 0',
     gatewayMargin: '6px 0 0',
@@ -276,5 +277,6 @@ export const size = freeze({
   links: { margin: '0 0 24px', size: 14, line: 24 },
   strong: { weight: 700 },
   help: { size: 14, line: 21 },
-  signOff: { mark: 32, gap: 12, size: 14, line: 21 },
+  signOff: { mark: 32, gap: 12, size: 14, line: 21, socialMargin: '8px 0 0' },
+  social: { icon: 24, size: 12, line: 24 },
 })
